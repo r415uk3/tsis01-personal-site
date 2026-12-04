@@ -1,0 +1,187 @@
+Raw output of: node scripts/check-prototypes.mjs
+Run: 2026-12-05 01:22 Asia/Almaty, Playwright Chromium (headless), prototypes served by scripts/serve.mjs on localhost:4173.
+What each line measures and the limits of the check: see the head of scripts/check-prototypes.mjs.
+The points marked "look" are judged by eye in docs/design/variants/README.md.
+
+A home  http://localhost:4173/a/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: transform
+  ok   contrast: lowest 6.86:1
+  ok   after load: all text visible
+  ok   fonts: PT Mono 500, Literata 2264
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+A education  http://localhost:4173/a/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: transform
+  ok   contrast: lowest 6.86:1
+  ok   after load: all text visible
+  ok   fonts: PT Mono 514, Literata 3124
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+A type  http://localhost:4173/a/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: transform
+  ok   contrast: lowest 6.86:1
+  ok   after load: all text visible
+  ok   fonts: PT Mono 1050, Literata 3982
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B home  http://localhost:4173/b/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 4.88:1
+  look after load: 5 text(s) hidden until hover, focus or scroll: "Page 2 of 6" (opacity 0.00); "Page 3 of 6" (opacity 0.00); "Page 4 of 6" (opacity 0.00); "Page 5 of 6" (opacity 0.00); "Page 6 of 6" (opacity 0.00)
+  ok   fonts: Golos Text 2428
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B education  http://localhost:4173/b/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 21.00:1
+  look after load: 3 text(s) hidden until hover, focus or scroll: "github.com" (opacity 0.00); "github.com" (opacity 0.00); "Page 4 of 6" (opacity 0.00)
+  ok   fonts: Golos Text 3362
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B type  http://localhost:4173/b/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 6075
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+C home  http://localhost:4173/c/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 6.05:1
+  ok   after load: all text visible
+  ok   fonts: IBM Plex Sans 2346, IBM Plex Mono 298, IBM Plex Mono Medium 54
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+C education  http://localhost:4173/c/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 6.05:1
+  ok   after load: all text visible
+  ok   fonts: IBM Plex Sans 3082, IBM Plex Mono 218, IBM Plex Mono Medium 24
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+C type  http://localhost:4173/c/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 6.05:1
+  ok   after load: all text visible
+  ok   fonts: IBM Plex Sans 5113, IBM Plex Mono 1086, IBM Plex Mono Medium 124
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+D home  http://localhost:4173/d/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 15.07:1
+  look after load: 2 text(s) hidden until hover, focus or scroll: "Yergali" (opacity 0.00); "Ussibaliyev" (opacity 0.00)
+  ok   fonts: Source Serif 4 1786, Fira Sans Extra Condensed ExtraBold 238, Fira Sans Extra Condensed Medium 359
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+D education  http://localhost:4173/d/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 15.07:1
+  ok   after load: all text visible
+  ok   fonts: Source Serif 4 2488, Fira Sans Extra Condensed ExtraBold 658, Fira Sans Extra Condensed Medium 221
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+D type  http://localhost:4173/d/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 15.07:1
+  ok   after load: all text visible
+  ok   fonts: Source Serif 4 2196, Fira Sans Extra Condensed ExtraBold 656, Fira Sans Extra Condensed Medium 1482
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+E home  http://localhost:4173/e/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 5.28:1
+  ok   after load: all text visible
+  ok   fonts: Onest 540, Vollkorn 1896
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+E education  http://localhost:4173/e/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 5.28:1
+  ok   after load: all text visible
+  ok   fonts: Onest 492, Vollkorn 3188
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+E type  http://localhost:4173/e/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 5.28:1
+  ok   after load: all text visible
+  ok   fonts: Onest 2106, Vollkorn 4344
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found. 3 point(s) to look at by eye.
+exit code: 0
