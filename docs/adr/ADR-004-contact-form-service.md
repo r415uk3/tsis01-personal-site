@@ -1,61 +1,153 @@
-# ADR-004: How the contact form stores a message
+# ADR-004: The contact form sends its message through a third-party form service
 
 | Field | Value |
 |---|---|
-| Status | **Proposed.** Needs the author's decision, because the hosting research changed the facts. |
-| Requirements | FR-09, FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19; risk R-06 |
+| Status | **Accepted.** The approach (a form service instead of PHP and MySQL) was decided by the author on 2026-12-05. The service, Web3Forms, was chosen from the research below, as the author asked; the choice holds only if a test from the real host passes (probe check 10), and the author confirms or changes it at the Phase 2 gate. |
+| Replaces | The proposal of 2026-12-04 in this record ("store the message in MySQL"), which the author rejected. The earlier text is in the git history of this file under its former name, `ADR-004-contact-form-storage.md`. |
+| Requirements | FR-09, FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19, AC-25, AC-28; risks R-06, R-12 |
+| Evidence | `docs/evidence/forms/2026-12-05-form-services.md`, `docs/evidence/hosting/2026-12-04-infinityfree-research.md` |
 
 ## Context
 
 The brief asks for a contact method that exposes no unnecessary personal data, and assesses
-forms and their validation in three languages. The author's preferred design is a form that
-stores messages in the host's MySQL database through prepared statements, with the
-credentials in a file outside the web root.
+forms and their validation in three languages.
 
-The hosting research of 2026-12-04 (`docs/evidence/hosting/`) found three things that the
-preferred design did not know:
+The first design stored messages in the host's MySQL database through a small PHP handler.
+The hosting research of 2026-12-04 found three facts that it did not know:
 
-1. `mail()` is not available, so a form cannot send email.
-2. Files outside `htdocs` are deleted. The credentials file must be inside the web root.
+1. `mail()` is not available, so a form cannot send email from the host.
+2. Files outside `htdocs` are deleted, so a credentials file must lie inside the web root.
 3. The database password **is the hosting account password**, the same one that opens FTP
    and the control panel. There is no separate database user.
 
+The AI tool still recommended MySQL, with the credentials file denied in `.htaccess`. The
+author rejected that on 2026-12-05: the password would be on the host, and on this host one
+unsupported `.htaccess` line breaks the rules for the whole site, so a single mistake could
+expose the whole account. The author decided instead:
+
+- a real HTML form with name, email and message, validated in the browser with our own
+  messages in three languages, with accessible errors, a trap field and length limits;
+- the message is sent to a free third-party form service;
+- no secret, no PHP and no MySQL on the host;
+- the three profile links stay as the fallback way to make contact.
+
+What was left to decide is which service, and how the form behaves around it.
+
 ## Options
 
-| | A. MySQL (the preferred design) | B. A file on the host | C. Links only, no form |
-|---|---|---|---|
-| Secret on the web server | The hosting account password, in `config.php` inside `htdocs` | None | None |
-| If PHP source were ever served as text | The whole account is exposed | Nothing secret is exposed | Nothing |
-| If the `.htaccess` deny rule fails | `config.php` still shows nothing, because it only returns values | The messages could be read by anyone, unless the file is a PHP file that exits at once | Nothing |
-| Injection risk | SQL injection, closed by prepared statements | None of that kind; needs file locking | None |
-| Shows validation in three languages, on the server | Yes | Yes | No form to validate |
-| Reading messages | The host's database tool | Download the file over FTP | Not applicable |
-| Deleting after 90 days (D-8) | One SQL statement | Rewrite the file | Not applicable |
-| Work | About 3 hours | About 3 hours | None |
-| Covers `FR-10`, `AC-17` to `AC-19` | Yes | Yes | No: they are dropped, with the decision recorded |
+Two services were compared on their free plans (the author named both). The full comparison
+with sources is in the evidence file; these are the points that decide.
 
-## Recommendation
+| | Web3Forms | Formspree |
+|---|---|---|
+| Messages a month, free | 250 | 50; the vendor describes the free plan as for testing and development |
+| Plain HTML post without JavaScript | Yes | Yes |
+| Where a visitor without JavaScript ends up | **On a page of our own site:** a hidden `redirect` field is free when the address is on the same domain as the form | On the vendor's own "Thanks" page. Sending the visitor to our page is a paid feature. The vendor's page can be shown in Russian, not in Kazakh |
+| Sending with `fetch` and reading the answer as JSON | Yes | Yes |
+| The value that stands in the HTML | An access key, which the vendor calls public by design: it only lets someone send mail to the owner | A form ID in the address |
+| Restricting the key to our domain | Paid | Free, but it relies on the `Referer` header |
+| Spam protection without a third-party script | Trap field, the vendor's own filter, a per-address limit | Trap field, the vendor's own filter, a per-minute limit |
+| Does the vendor keep the messages? | Its documentation contradicts itself: one page says they are not kept, another says they are kept for up to three years unless the owner sets less. We assume they are kept. | Yes, until the owner deletes them |
+| Company and servers | Web3Creative, India; servers in the United States | Formspree, Inc., United States |
+| Known risk for this project | **The vendor blocks some domains and says that free subdomains of some hosting platforms are not approved.** It names none. Our address is such a subdomain. | None found |
 
-Option A, with these conditions:
+A third option is always available: no form, links only. It is the fallback, not the choice,
+because the brief assesses forms and validation.
 
-- The hosting password is unique to this account (confirmed by the author on 2026-12-04),
-  so a leak would cost this site and nothing else.
-- `config.php` only returns an array, is denied by a `<Files>` rule, and is never in git or
-  in a transcript. The author types it on the host.
-- The probe on the real host passes: PDO connects, Kazakh text survives a round trip, the
-  session works, the deny rule works.
-- If the probe fails, or the form is not tested end to end by the review after Iteration 1,
-  the fallback is option C and backlog item B-16 is downgraded to Could (rule in
-  `docs/01-requirements.md`, section 10).
+## Decision
 
-Option B avoids the password but keeps visitors' messages in the web root, which trades the
-author's risk for the visitors'. It is the second choice.
+**Web3Forms, free plan**, on one condition: a real message sent from a page on
+`yergali-ussibaliyev.great-site.net` arrives. That is check 10 of the host probe
+(`probe/README.md`), which the author runs. The form is built only after it has passed.
 
-## Consequences of option A
+Reasons:
 
-- The account password exists in one more place. It is recorded as part of risk R-06 and
-  E-5, and the author changes it after the course if the site stays online.
-- The Contact page is a PHP page; the other pages stay static.
-- Tests of the server side need PHP: a local PHP server if one is installed, otherwise the
-  public site.
-- Nobody but the author can read messages, and no login page exists.
+1. It is the only one of the two that brings a visitor without JavaScript back to **our own
+   confirmation page, in the visitor's language**, at no cost. That is what `AC-25` and
+   `FR-10` ask for. With Formspree a Kazakh visitor without JavaScript would end on an
+   English or Russian page of another company.
+2. 250 messages a month instead of 50, on a plan the vendor does not call a test plan.
+3. The vendor states that the key is public, so having it in the HTML and in this public
+   repository is the intended use, not a leak.
+4. No third-party script is needed, so pages still load nothing from other origins (`AC-28`).
+
+If check 10 fails, the order is: **Formspree** (sending with `fetch` and our own messages; a
+visitor without JavaScript ends on the vendor's page, recorded as a limit of `AC-25`); and if
+that fails too, **links only**, with `FR-10` downgraded to Could by the rule in
+`docs/01-requirements.md`, section 10. Either change is recorded here.
+
+## How the form works
+
+```html
+<form method="post" action="https://api.web3forms.com/submit">
+  hidden: access_key   the public key, from content/site.json
+  hidden: subject      a fixed subject line for the author's mailbox
+  hidden: redirect     https://yergali-ussibaliyev.great-site.net/<lang>/contact/sent/
+  hidden: botcheck     the trap field, a checkbox that people cannot see or reach
+  name, email, message the three visible fields, each with a label
+</form>
+```
+
+| Situation | What happens |
+|---|---|
+| JavaScript on, input wrong | `form.js` shows a message in the page language at each wrong field and sends nothing (`AC-17`). |
+| JavaScript on, input valid | `form.js` sends the three fields, the key, the subject and the trap field with `fetch` (without `redirect`) and reads the JSON answer. Success: the confirmation appears in place (`AC-18`). |
+| JavaScript on, the service is down, refuses the message or does not answer within 10 seconds | One plain message in the page language: not sent, please use the links above. No technical detail (`AC-19`). What the visitor typed stays in the fields. |
+| JavaScript off, input wrong | The browser's own check stops the form, from the same rules written as HTML attributes. Its words are the browser's, in the browser's language. |
+| JavaScript off, input valid | The browser posts the form. The service answers with a redirect to `/<lang>/contact/sent/`, a small static page of ours in the page language with links back (`AC-25`). |
+| JavaScript off, the service is down or refuses the message | The visitor sees the browser's or the service's error page and can go back. **A limit of a form without script; recorded, not hidden.** |
+| The monthly limit is reached | The service refuses further messages until the next month; visitors with JavaScript get the "not sent" message with the links. The service warns the owner by email before that. |
+
+Three pages are added for this: `/en/contact/sent/`, `/ru/contact/sent/` and
+`/kk/contact/sent/`. They are not in the navigation or the sitemap file and are marked
+`noindex`.
+
+## Consequences and trade-offs
+
+- **A third-party data processor.** A visitor's name, email address and message pass
+  through, and are kept by, a company the author does not control, on servers in the United
+  States. The privacy statement beside the form names the service and links to its privacy
+  policy, before the visitor types anything (`docs/02-content-privacy-ethics.md`, section 7,
+  and item CI-21 of the content inventory). The author sets the shortest retention the
+  service offers and deletes messages as before (decision D-8).
+- **Nothing on the host can be stolen.** No password, no PHP, no database, no file the site
+  writes to. The `.htaccess` file no longer protects anything secret.
+- **No validation on a server of ours.** A request that bypasses the browser goes straight
+  to the service, which applies its own checks. Nothing typed by a visitor is ever stored by
+  the site or shown on it, so there is nothing to inject into. The former server-side part
+  of `AC-17` is removed.
+- **The key is public.** Anyone who reads the HTML can send mail to the author through it,
+  up to the monthly limit. That is the same exposure as a published email address, without
+  publishing the address, and the key can be replaced in one line of `content/site.json`.
+- **Free-plan limits.** 250 messages a month; a per-address limit that blocks a sender for
+  about an hour; restricting the key to one domain and CAPTCHA without a third-party script
+  are paid. Enough for a personal site.
+- **Content Security Policy.** Two entries name the service and nothing else:
+  `form-action 'self' https://api.web3forms.com` and
+  `connect-src 'self' https://api.web3forms.com`. `'self'` must stay in `form-action`,
+  because the service redirects back to our own page and Chromium checks that address too.
+- **No CAPTCHA.** The vendor's free CAPTCHA would load a script from another origin on our
+  page, against `NFR-04`. Spam is limited by the trap field, the length limits and the
+  vendor's filter. If spam becomes a problem, the form is switched off and the links remain.
+- **Dependence on a small vendor.** If it changes its free plan, blocks our address or
+  closes, the form stops working; the site and the links do not. The form can be moved to
+  another service by changing the form's address, its hidden fields and the two CSP entries.
+- **Testing.** Automated tests never send a real message: they intercept the request and
+  simulate the service's answer. One real message is sent by the author from the deployed
+  site (`AC-18`).
+
+## What the author has to do
+
+`TODO(Yergali)`: create the access key at Web3Forms with the mailbox that should receive
+the messages (the AI tool does not create accounts and is not given the address), set the
+retention of messages to the shortest value offered, and run probe check 10. The mailbox
+address is private and is never written into the repository; only the key is.
+
+## Not verified yet
+
+Read in the vendors' documentation on 2026-12-05, not tested: that the service accepts a
+post from our free subdomain; that "same domain" covers our address for the free redirect;
+the exact JSON answers; what a visitor without JavaScript sees when the service refuses a
+message; that Kazakh and Russian letters arrive intact; that the notification email does not
+show the owner's address to the sender. Check 10 covers the first, second and fifth; the
+rest are tested when the form is built.

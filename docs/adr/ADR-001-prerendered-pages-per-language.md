@@ -35,7 +35,7 @@ The language switcher is three ordinary links that the build fills in.
 
 - The site must be rebuilt after a text change. The build takes well under a second and is
   one command.
-- There are 22 HTML files, not 8. They are generated, so nobody edits them by hand, and
+- There are 22 HTML files, not 8 (25 since ADR-004 added a confirmation page per language). They are generated, so nobody edits them by hand, and
   `dist/` is not in git.
 - A missing translation cannot reach the site: the build stops and names the key (`AC-06`).
 - The root page `/` cannot be in "the visitor's language" without a script or a redirect.
