@@ -1,0 +1,16 @@
+{
+  "name": "tsis01-personal-site",
+  "version": "0.1.0",
+  "description": "Personal website of Yergali Ussibaliyev (Software Engineering, TSIS #01, KBTU). Dev-time tooling only; the deployed site has no dependencies.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "diagrams": "node scripts/render-diagrams.mjs",
+    "screenshot": "node scripts/screenshot.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "mermaid": "12.4.1"
+  }
+}

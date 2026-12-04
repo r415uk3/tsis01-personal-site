@@ -4,6 +4,7 @@ dist/
 
 # Secrets: the real PHP config is uploaded to the host manually and never committed
 php/config.php
+probe/htdocs/probe/config.php
 .env
 .env.*
 
@@ -26,3 +27,6 @@ playwright-report/
 Thumbs.db
 .vscode/
 .idea/
+
+# Screenshots of other people's websites (design references): studied locally, not republished
+docs/design/references/screenshots/
