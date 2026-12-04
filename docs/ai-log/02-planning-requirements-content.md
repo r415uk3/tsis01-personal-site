@@ -49,7 +49,9 @@ It also asks for a secret scan of three repositories before they are linked.
    copyright, false claims, bias in AI-generated text and account security; the contact-method
    rationale; and six open items for the author.
 5. **Updated** `AGENTS.md`, `README.md` and `.gitignore` to match the decisions.
-6. **Committed** Phase 1 in six commits and stopped at the phase gate.
+6. **Added `scripts/embed-prompt.mjs`**, the script that copies an exact prompt from the
+   session transcript into a log entry, so that the claim "copied, not retyped" can be checked.
+7. **Committed** Phase 1 in eight commits and stopped at the phase gate.
 
 Choices Claude Code made beyond the explicit instructions, each reported to the author for approval:
 
@@ -72,6 +74,7 @@ Choices Claude Code made beyond the explicit instructions, each reported to the 
 | `docs/evidence/secret-scan/` | scan record and raw gitleaks reports |
 | `docs/evidence/screenshots/` | three redacted screenshots and how they were made |
 | `scripts/redact-transcript.mjs`, `.githooks/pre-commit` | redaction and its check |
+| `scripts/embed-prompt.mjs` | copies exact prompts into log entries |
 | `docs/ai-log/README.md` | how the AI log and the redaction work |
 | `AGENTS.md`, `README.md`, `.gitignore` | updated |
 
@@ -83,6 +86,8 @@ Commits (see `git log`):
 4. `docs: add requirements and Agile plan (T1)`
 5. `docs: add content inventory, privacy classification and risk assessment (T2)`
 6. `docs: log the kickoff and requirements exchanges`
+7. `chore: add script that copies exact prompts into AI-log entries`
+8. `docs: record the prompt-copy script in AI log 02`
 
 ## Problems found
 
@@ -126,6 +131,9 @@ Commits (see `git log`):
 - **Requirements:** a script checked the identifiers: 18 FR, 11 NFR, 14 US, 33 AC and
   34 backlog items, numbered without gaps or duplicates; no reference to an undefined ID;
   every FR has at least one AC and appears in the backlog.
+- **Prompt-copy script:** run again on empty entries, it reproduced the appendix of entries
+  01 and 02 byte for byte (`cmp`); it exits 2 without arguments and 1 when the placeholder
+  or the prompt is missing.
 - **Before committing:** `node scripts/redact-transcript.mjs --check` on every file under
   `docs/`, and `gitleaks dir .` on the working tree.
 - **Not verified:** the facts in the interview are the author's statements and were not
