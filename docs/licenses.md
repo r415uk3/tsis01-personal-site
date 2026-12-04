@@ -38,10 +38,36 @@ node -e 'const fs=require("fs");const c={};for(const [p,v] of Object.entries(JSO
 
 ## Typefaces
 
-Not chosen yet. Each prototype names its typefaces and their licences in
-`docs/design/variants/`; the chosen ones are listed here before any font file is committed.
-Only typefaces that may be self-hosted free of charge (for example under the SIL Open Font
-License) and that contain the Kazakh letters ә ғ қ ң ө ұ ү һ і are considered.
+Nine typefaces are in the repository for the five design prototypes
+(`prototypes/shared/fonts/`). All are under the SIL Open Font License 1.1, which allows
+self-hosting, and each licence text is committed next to the files
+(`prototypes/shared/fonts/licenses/`). The files were copied from the npm packages of the
+Fontsource project, which repackage the Google Fonts builds; only the Latin, Latin Extended,
+Cyrillic and Cyrillic Extended subsets were kept. The packages were installed without being
+saved, so they are not dependencies of the project.
+
+Every family was checked for the Kazakh letters ә ғ қ ң ө ұ ү һ і and the Russian alphabet
+in a real browser with `scripts/check-fonts.mjs` (assumption `AS-4`). Six other candidates
+failed that check and were not used. Raw output: `docs/evidence/fonts/2026-12-05-coverage.txt`.
+
+| Typeface | Used in prototype | Source package and version | Licence | Copyright notice in the packaged licence file |
+|---|---|---|---|---|
+| Literata | A | `@fontsource-variable/literata` 5.3.0 | OFL-1.1 | 2017 The Literata Project Authors |
+| PT Mono | A | `@fontsource/pt-mono` 5.3.0 | OFL-1.1 | 2010 ParaType Inc., ParaType Ltd. |
+| Golos Text | B | `@fontsource-variable/golos-text` 5.3.0 | OFL-1.1 | 2019 The Golos Text Project Authors |
+| IBM Plex Sans | C | `@fontsource-variable/ibm-plex-sans` 5.3.0 | OFL-1.1 | 2019 IBM Corp. |
+| IBM Plex Mono | C | `@fontsource/ibm-plex-mono` 5.3.0 | OFL-1.1 | 2017 IBM Corp. |
+| Fira Sans Extra Condensed | D | `@fontsource/fira-sans-extra-condensed` 5.3.0 | OFL-1.1 | The packaged file names only "Google Inc." |
+| Source Serif 4 | D | `@fontsource-variable/source-serif-4` 5.3.1 | OFL-1.1 | The packaged file names only "Google Inc." |
+| Vollkorn | E | `@fontsource-variable/vollkorn` 5.3.0 | OFL-1.1 | 2018 The Vollkorn Project Authors |
+| Onest | E | `@fontsource-variable/onest` 5.3.1 | OFL-1.1 | 2021 The Onest Project Authors |
+
+For Fira Sans Extra Condensed and Source Serif 4 the packaged licence file does not carry
+the copyright notice of the original project. If direction D is chosen, the notice is taken
+from the project's own repository and added before the site is published.
+
+Only the typefaces of the chosen direction go into the site (`src/fonts/`). The table is
+then reduced to those, with the weights actually shipped.
 
 ## Images, icons, text
 

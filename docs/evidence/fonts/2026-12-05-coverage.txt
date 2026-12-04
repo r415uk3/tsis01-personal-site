@@ -1,0 +1,30 @@
+Typeface coverage check, 2026-12-05 (Asia/Almaty). Tool: scripts/check-fonts.mjs (headless Chromium asks which font drew each letter).
+Test letters: 18 Kazakh-specific (Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і), 66 Russian, 62 Latin letters and digits.
+Files tested: the npm packages of fontsource 5.3.x, which repackage the Google Fonts builds.
+
+== The nine families copied to prototypes/shared/fonts/ (run at 00:19)
+Fira Sans Extra Condensed (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Golos Text Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+IBM Plex Mono (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+IBM Plex Sans Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Literata Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Literata Variable (italic): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Onest Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+PT Mono (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Source Serif 4 Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Source Serif 4 Variable (italic): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Vollkorn Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Vollkorn Variable (italic): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+
+== Candidates rejected (run at 00:19)
+Yanone Kaffeesatz Variable (normal): MISSING 8: Ғ ғ Ө ө Ү ү Һ һ  <- includes Kazakh letters
+Fjalla One (normal): MISSING 84: Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я  <- includes Kazakh letters
+Anton (normal): MISSING 84: Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ І і А Б В Г Д Е Ё Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я  <- includes Kazakh letters
+Martian Mono Variable (normal): MISSING 16: Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ  <- includes Kazakh letters
+
+== Candidates rejected in the first run, a few minutes earlier in the same session (their packages were removed afterwards, so these two lines are copied from that run's output)
+JetBrains Mono Variable (normal): MISSING 12: Ә ә Ғ ғ Қ қ Ң ң Ұ ұ Һ һ  <- includes Kazakh letters
+Sofia Sans Extra Condensed Variable (normal): MISSING 16: Ә ә Ғ ғ Қ қ Ң ң Ө ө Ұ ұ Ү ү Һ һ  <- includes Kazakh letters
+
+== Candidates that passed in the first run but were not chosen (summary, not raw output)
+Oswald Variable, Roboto Condensed Variable, PT Sans Narrow, Ubuntu Condensed, Roboto Flex Variable, Fira Mono, Roboto Mono Variable, Source Code Pro Variable: all 146 test letters present
