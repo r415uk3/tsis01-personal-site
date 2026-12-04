@@ -12,6 +12,7 @@ RewriteCond %{HTTPS} off
 RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 Header set X-Probe-Set "1"
+Header set Content-Security-Policy "default-src 'self'; form-action 'self' https://api.web3forms.com; connect-src 'self' https://api.web3forms.com"
 <FilesMatch "\.html$">
 Header set Cache-Control "no-cache"
 </FilesMatch>

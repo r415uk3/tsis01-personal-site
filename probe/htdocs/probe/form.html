@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Probe: form service</title>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <h1>Probe: form service (check 10)</h1>
+  <p>Sends one test message to the form service chosen in ADR-004. Nothing typed here is
+    saved on this host.</p>
+  <form id="probe-form" action="https://api.web3forms.com/submit" method="post">
+    <p><label for="key">Access key of the form service (paste it):</label><br>
+      <input id="key" name="access_key" size="45" required autocomplete="off"></p>
+    <p><label for="email">An email address of yours, as the sender:</label><br>
+      <input id="email" name="email" type="email" size="45" required autocomplete="off"></p>
+    <p><label for="name">Name:</label><br>
+      <input id="name" name="name" size="45" value="Сынақ Тест"></p>
+    <p><label for="message">Message:</label><br>
+      <textarea id="message" name="message" rows="4" cols="60">Қазақша әріптер: ә ғ қ ң ө ұ ү һ і. Русские буквы: ё й щ ъ. Latin: abc.</textarea></p>
+    <input type="hidden" name="subject" value="Probe check 10">
+    <input type="hidden" name="redirect" value="https://yergali-ussibaliyev.great-site.net/probe/sent.html">
+    <p><button type="submit">10a. Send as a plain form</button>
+      <button type="button" id="send-fetch">10b. Send with fetch</button></p>
+  </form>
+  <pre id="result"></pre>
+</body>
+</html>
