@@ -42,22 +42,31 @@ full history (`git log --all`) of each clone:
 | Repository | Result | Assessment |
 |---|---|---|
 | `Tether` | Nothing found. | Safe to link. |
-| `lost-and-found` | One item: a framework development key that the default rules did not flag. | Needs the author's confirmation before linking. |
-| `oop-project` | One item: application data that was committed during development. | Needs the author's confirmation before linking. |
+| `lost-and-found` | One item: a framework development key that the default rules did not flag. | Reviewed and accepted by the author: dev-only key, never used in production, low risk. |
+| `oop-project` | One item: application data that was committed during development. | Reviewed and accepted by the author: demo seed data, no real credentials. |
 
 The exact locations of the two items (files, commits, branches) are not published here.
 They are recorded in the author's private evidence folder, which is git-ignored.
 
 Also noted for the privacy review: the commit histories of the two team projects show the
 teammates' GitHub names. This is information the teammates published themselves on GitHub.
-The site does not name them.
+The site does not name them, and their names and handles are redacted in the public AI log.
 
 ## 3. Decision
 
-| Repository | Link on the site? |
-|---|---|
-| `Tether` | Yes |
-| `lost-and-found` | Pending the author's confirmation |
-| `oop-project` | Pending the author's confirmation |
+Decided by the author on 2026-12-04 at the Phase 1 gate, after reading the findings.
 
-The decision and any clean-up are recorded in `docs/02-content-privacy-ethics.md`.
+| Repository | Link on the site? | Basis |
+|---|---|---|
+| `Tether` | Yes | No secrets found. |
+| `lost-and-found` | Yes | Dev-only issue reviewed and accepted. The author states that the app was never deployed publicly. |
+| `oop-project` | Yes, the default branch | Dev-only issue reviewed and accepted. The author states that the data is demo seed data with throwaway passwords. |
+
+The decision is also recorded in `docs/02-content-privacy-ethics.md` (D-6, E-7).
+
+## 4. Record of changes
+
+| Date | Change |
+|---|---|
+| 2026-12-04 | First version, with the two findings described in detail and both links pending. |
+| 2026-12-04 | Before the first push to the public repository, on the author's instruction, the detailed findings were moved to the private evidence folder and removed from this file, including from the commit that introduced it. The commits after it were re-created with the same messages, authors and dates; nothing else was changed, and the earlier local history is kept in a private backup. The author's decisions were then added. |

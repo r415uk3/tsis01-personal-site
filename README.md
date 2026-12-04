@@ -13,8 +13,8 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 
 | Phase | Task | State |
 |---|---|---|
-| 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | written, waiting for the author's approval |
-| 2 | T3 design and UML | not started |
+| 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | approved by the author on 2026-12-04 (self-review CP-1) |
+| 2 | T3 design and UML | in progress |
 | 3 | T4 implementation | not started |
 | 4 | T5 three-language experience | not started |
 | 5 | T6 testing, security and quality | not started |

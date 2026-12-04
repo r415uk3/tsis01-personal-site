@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.1, draft for approval at the Phase 1 gate |
+| Version | 0.2, approved by the author at the Phase 1 gate (self-review CP-1, 2026-12-04) |
 | Date | 2026-12-04 |
-| Source of every fact | The author's interview answers of 2026-12-04, reproduced in `docs/ai-log/02-planning-requirements-content.md` |
+| Source of every fact | The author's interview answers of 2026-12-04, reproduced in `docs/ai-log/02-planning-requirements-content.md`, and the author's decisions at the Phase 1 gate, reproduced in `docs/ai-log/03-planning-phase1-approval.md` |
 
 ## 1. Rules for content
 
@@ -22,7 +22,9 @@
 
 Language columns: **A** author's own wording · **O** official name supplied by the author ·
 **T** translation drafted by Claude Code, pending the author's review ·
-**T?** translation of an official name that the author must confirm.
+**T?** translation of an official name that the author must confirm ·
+**O?** official name supplied by the author on 2026-12-04, which the author will confirm before
+Phase 3; without that confirmation it is published as `TODO(Yergali)`, not as fact.
 
 ### 2.1 Text content
 
@@ -31,9 +33,9 @@ Language columns: **A** author's own wording · **O** official name supplied by 
 | CI-01 | Name: "Yergali Ussibaliyev" / «Ергали Усибалиев» / «Ерғали Усибалиев» | all | O | O | O | Interview A1 | Author | Public |
 | CI-02 | Role line: third-year student of Computer Systems and Software at KBTU in Almaty; junior backend developer at Invictus | Home, About | A | T | T | A2, A5 | Author | Public |
 | CI-03 | Short bio: builds backend services with Node.js and NestJS; enjoys learning new technologies early, especially breakthroughs in AI; outside work builds side projects, trains at the gym, plays competitive games, watches and edits anime | Home, About | A | T | T | A2 | Author | Public |
-| CI-04 | University: Kazakh-British Technical University (KBTU), School of Information Technologies and Engineering, started 2024, expected graduation 2028 | Education | O | T? | T? | B6 | Author | Public |
+| CI-04 | University: Kazakh-British Technical University (KBTU), School of Information Technologies and Engineering, started 2024, expected graduation 2028. School name in Russian: Школа информационных технологий и инженерии. In Kazakh: Ақпараттық технологиялар және инженерия мектебі. The full name of the university in Russian and Kazakh is still **T?**. | Education | O | O? | O? | B6, gate answer 5 | Author | Public |
 | CI-05 | Programme: "Computer Systems and Software" / «Вычислительная техника и программное обеспечение» / «Есептеу техникасы және бағдарламалық қамтамасыз ету» | Education, Home | O | O | O | B6 | Author | Public |
-| CI-06 | High school: Bilim-Innovation Lyceum, Taraz; graduated 2024; informatics and mathematics profile | Education | A | T? | T? | B7 | Author | Public |
+| CI-06 | High school: Bilim-Innovation Lyceum, Taraz; graduated 2024; informatics and mathematics profile. Name in Russian: Специализированный лицей-интернат для одаренных мальчиков «Білім-Инновация». Name in Kazakh: Дарынды ер балаларға арналған мамандандырылған «Білім-Инновация» лицей-интернаты. | Education | A | O? | O? | B7, gate answer 5 | Author | Public |
 | CI-07 | Six completed subjects, each with the author's description: Principles of Programming 1 (C++); Principles of Programming 2 (Python); Algorithms and Data Structures (C++); Object-Oriented Programming (Java); Web Development; Operating Systems and Systems Programming. No grades. | Education | A | T | T | B8 | Author | Public |
 | CI-08 | Hobbies: anime (watching and video editing); competitive gaming (CS2 on FACEIT, PUBG, Dota 2); fitness and gym | About | A | T | T | C9 | Author | Public |
 | CI-09 | Achievements: IELTS Academic 7.5 (2023); SAT 1500 (2023); started working as a junior backend developer in the second year at KBTU (January 2026) | About | A | T | T | C10 | Author | Public (decision D-3) |
@@ -71,8 +73,8 @@ Language columns: **A** author's own wording · **O** official name supplied by 
 | CI-31 | Link to `linkedin.com/in/yergali-ussibaliyev` | Author | Public profile |
 | CI-32 | Link to `t.me/sleepiswhenidie` | Author | Username only; the phone number is hidden in the author's Telegram privacy settings (stated by the author) |
 | CI-33 | Link to `github.com/r415uk3/Tether` | Author | MIT-licensed repository. Scanned: safe to link. |
-| CI-34 | Link to `github.com/r415uk3/lost-and-found` | Author and teammates | Scanned: one finding to confirm, see section 5. Not linked until confirmed. |
-| CI-35 | Link to `github.com/r415uk3/oop-project` | Author and teammates | Scanned: one finding to confirm, see section 5. Not linked until confirmed. |
+| CI-34 | Link to `github.com/r415uk3/lost-and-found` | Author and teammates | Scanned. One dev-only item, reviewed and accepted by the author (section 5). Linked. |
+| CI-35 | Link to `github.com/r415uk3/oop-project` | Author and teammates | Scanned. One dev-only item, reviewed and accepted by the author (section 5). The link goes to the default branch. |
 | CI-36 | Names of products and tests in the text (Node.js, NestJS, CS2, FACEIT, PUBG, Dota 2, IELTS, SAT and others) | Their owners | Used as plain words to state facts. No logos or artwork are used. |
 
 ### 2.4 Items in the report and repository only
@@ -124,12 +126,14 @@ Language columns: **A** author's own wording · **O** official name supplied by 
 | ID | Decision | Reasoning |
 |---|---|---|
 | D-1 | Contact is through three profile links and a contact form. No email address and no phone number are published. | See section 7. |
-| D-2 | The graduation-session portrait is used, credited as "Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024". | The author is the only subject, the family paid for the photos, the use is personal and non-commercial. The remaining copyright risk is E-2. TODO(Yergali): confirm the credit wording. |
-| D-3 | IELTS 7.5 and SAT 1500 are published as achievements. | The brief forbids grades. The author treats grades as course marks, GPA and transcripts, which stay omitted, and treats standardized test results as achievements that people commonly list on a CV. This is the author's reading of the rule; the stricter reading would be to name the tests without the numbers. |
+| D-2 | The graduation-session portrait is used, credited as "Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024". | The author is the only subject, the family paid for the photos, the use is personal and non-commercial. The author keeps this photo and accepts the remaining copyright risk (E-2, decided 2026-12-04). The credit wording is confirmed with the other strings in the review table (`docs/05-i18n-review.md`). |
+| D-3 | IELTS 7.5 and SAT 1500 are published as achievements. | The brief forbids grades. The author treats grades as course marks, GPA and transcripts, which stay omitted, and treats standardized test results as achievements that people commonly list on a CV. This is the author's reading of the rule; the stricter reading would be to name the tests without the numbers. Confirmed by the author on 2026-12-04 as a deliberate decision: these are standardized test scores, not course grades (risk E-8). |
 | D-4 | The employer is named, and nothing else about it is said. | The fact of employment is the author's own; no logo, system, client, code or metric is used. |
 | D-5 | Team projects state the author's part and do not name teammates. | Truthful about the author's contribution without publishing other people's names. |
-| D-6 | A repository is linked only after its full history was scanned for secrets and the findings were resolved. | Brief: links only when safe to publish. Evidence: `docs/evidence/secret-scan/2026-12-04-linked-repos.md`. |
-| D-7 | Public copies of prompts, transcripts and screenshots are redacted: hosting account username, email addresses (the author's and the course submission mailbox), the patronymic, and the local computer user name. | The repository is public. Redactions are marked `[REDACTED-…]`, made by one script, and checked by a pre-commit hook. The unredacted transcript stays on the author's machine. |
+| D-6 | A repository is linked only after its full history was scanned for secrets and the findings were resolved. All three repositories are linked: `Tether` had no finding; the one dev-only item in each of the other two was reviewed and accepted by the author on 2026-12-04. | Brief: links only when safe to publish. Evidence: `docs/evidence/secret-scan/2026-12-04-linked-repos.md`. |
+| D-7 | Public copies of prompts, transcripts and screenshots are redacted: hosting account username, email addresses (the author's and the course submission mailbox), the patronymic, and the local computer user name. | The repository is public. Redactions are marked `[REDACTED-…]`, made by one script, and checked by a pre-commit hook. The unredacted transcript stays on the author's machine. Since 2026-12-04 the redaction also covers teammates' names and GitHub handles and the exact locations of the secret-scan findings; these literal values are kept in a git-ignored list, not in the script. |
+| D-8 | A message sent through the contact form is deleted after the author has replied, and at the latest 90 days after it was sent. | Keeps visitors' data no longer than its purpose needs. Decided by the author on 2026-12-04. |
+| D-9 | The public record of the secret scan gives the tool, the date and the outcome, but not where the items are. The detailed findings are kept in the git-ignored `docs/evidence/private/`. | A public pointer to the exact file and commit would help someone misuse even a low-risk item. Decided by the author on 2026-12-04, before the first push. |
 
 ## 5. Other people
 
@@ -145,12 +149,15 @@ The brief asks that permission is noted for anything about other people.
 | Tester 1 | Role only ("a family member"), device types, observations | Report | Agreed to be referred to as "Tester 1". Consent to take part is recorded in the test protocol (Phase 5). |
 | Visitors who use the form | Their message | Database only | They are told how it is used by the privacy statement before they send it. |
 
-**Findings of the secret scan that need the author's confirmation before linking**
+**Outcome of the secret scan of the linked repositories**
 
-| Repository | Finding | What the author needs to confirm |
+| Repository | Result | The author's decision (2026-12-04) |
 |---|---|---|
-| `lost-and-found` | A framework development key is present in the history. | That the app was never deployed publicly with this key. |
-| `oop-project` | Application data with a few user records was committed during development. | That these are demo accounts with throwaway passwords, not real people's data. |
+| `Tether` | No secrets found. | Linked. |
+| `lost-and-found` | One dev-only item (a framework development key). | Reviewed and accepted: dev-only key, never used in production, low risk. The author states that the app was never deployed publicly. Linked. |
+| `oop-project` | One dev-only item (application data committed during development). | Reviewed and accepted: demo seed data, no real credentials. The author states that the records are demo accounts with throwaway passwords. The default branch is linked. |
+
+Where the two items are is not published (D-9).
 
 ## 6. Risk assessment
 
@@ -159,12 +166,13 @@ Likelihood (L) and impact (I): low, medium, high.
 | ID | Risk | L | I | Mitigation | Residual risk |
 |---|---|---|---|---|---|
 | E-1 | **Oversharing.** The site or repository reveals more than intended: contact data, age, employer details, photo metadata, account names in screenshots, the patronymic in a logged prompt. | M | H | The classification in section 3 decides what is published. The photo is stripped of metadata. Screenshots and logs are redacted and a pre-commit hook checks them. No email or phone on the site (`AC-16`). | Low. Public profiles (GitHub, LinkedIn, Telegram) show what the author chose to put there. |
-| E-2 | **Copyright.** The portrait was taken by a hired photographer. Buying photos for personal use does not usually transfer the right to publish them, and there is no written licence. Fonts, icons or code could also be used against their licence. | M | M | Portrait: personal non-commercial use, the author is the only subject, a credit is shown, and the photo is removed on request. Fonts and tools: open licences only, each recorded in `docs/licenses.md`. Icons and graphics are drawn for the project. Design references are not copied. | Medium for the portrait until permission is obtained or the photo is replaced with one the author took. Low for everything else. |
+| E-2 | **Copyright.** The portrait was taken by a hired photographer. Buying photos for personal use does not usually transfer the right to publish them, and there is no written licence. Fonts, icons or code could also be used against their licence. | M | M | Portrait: personal non-commercial use, the author is the only subject, a credit is shown, and the photo is removed on request. Fonts and tools: open licences only, each recorded in `docs/licenses.md`. Icons and graphics are drawn for the project. Design references are not copied. | Medium for the portrait, **accepted by the author on 2026-12-04**. Rationale: the author is the subject and the only person in the frame, the family paid for the photos, the use is personal and non-commercial, and the source is credited. The photo is removed if the photographer or the lyceum asks. Low for everything else. |
 | E-3 | **False or inflated claims.** A statement about the author is wrong, exaggerated or cannot be backed up. | M | H | All content comes from the interview; this inventory maps each item to its source; team projects state the author's actual part; "in progress" work is labelled; test scores can be shown privately; no testimonials, statistics or invented numbers. | Low. |
 | E-4 | **Bias in AI-generated text.** The AI tool drafts English copy and both translations. Known tendencies: promotional filler ("passionate developer"), overstated seniority, assumptions about a person (in this project the tool twice wrote a gendered pronoun for the author that the author had not stated; both were found and removed), weaker and more literal output in Kazakh than in Russian or English, and Russian-influenced Kazakh phrasing. | H | M | The author's own wording is the source; a written list of banned filler phrases; neutral wording about the author; the author reviews every Russian and Kazakh string against a glossary; official names are supplied by the author, not guessed (the Kazakh spelling of the name was asked for, not generated). | Low after the author's review; unreviewed strings are not published. |
-| E-5 | **Account security.** The hosting, GitHub, FTP, database or Telegram account is taken over, or a secret is published. | L | H | Passwords are never given to the AI tool. The real PHP configuration is git-ignored. The hosting username is redacted. Commits use a no-reply address. gitleaks scans this repository and every linked one. TODO(Yergali): confirm that two-factor authentication is on for GitHub and that the hosting password is unique. | Low once confirmed. |
-| E-6 | **Visitors' data.** Messages sent through the form contain personal data of other people. | M | M | Collect only what is needed to reply; store with prepared statements; show nothing publicly; state use and retention in the privacy statement; delete on request. | Low. The host keeps its own server logs, which the author cannot control; the privacy statement says so. |
-| E-7 | **Third parties in linked repositories.** A linked repository exposes a secret or someone else's data. | L | M | Full-history scan before linking; findings resolved or the link is left out (D-6). | Low. |
+| E-5 | **Account security.** The hosting, GitHub, FTP, database or Telegram account is taken over, or a secret is published. | L | H | Passwords are never given to the AI tool. The real PHP configuration is git-ignored. The hosting username is redacted. Commits use a no-reply address. gitleaks scans this repository and every linked one. Two-factor authentication is on for GitHub and the hosting password is unique (stated by the author on 2026-12-04). | Low. |
+| E-6 | **Visitors' data.** Messages sent through the form contain personal data of other people. | M | M | Collect only what is needed to reply; store with prepared statements; show nothing publicly; state use and retention in the privacy statement; delete after the reply and at the latest after 90 days (D-8); delete on request. | Low. The host keeps its own server logs, which the author cannot control; the privacy statement says so. |
+| E-7 | **Third parties in linked repositories.** A linked repository exposes a secret or someone else's data. | L | M | Full-history scan before linking; findings resolved or the link is left out (D-6). The scan found one dev-only item in each of two repositories; the author reviewed both and states that neither is a production secret or a real person's data. Their locations are not published (D-9). | Low, accepted by the author. |
+| E-8 | **Reading of the "no grades" rule.** An assessor may read the brief's ban on grades as covering the IELTS and SAT numbers. | L | M | A deliberate decision of the author (D-3): they are standardized test scores listed as achievements, not course grades. Course grades, GPA and transcripts stay omitted (`AC-13`), and the score reports are not published. The numbers can be removed by editing one content entry. | Accepted by the author on 2026-12-04. |
 
 ## 7. Contact method
 
@@ -186,8 +194,8 @@ How the form treats the visitor's data (this becomes the privacy statement):
 - It is used only to reply. It is not shared, published or used for anything else.
 - The site has no analytics and no advertising, and loads nothing from other sites.
 - The hosting provider keeps its own technical logs, which the author does not control.
-- TODO(Yergali): decide how long messages are kept. Proposal: deleted after the reply, and at
-  the latest 90 days after they were sent.
+- A message is deleted after the author has replied, and at the latest 90 days after it was
+  sent (D-8).
 - A visitor can ask for deletion through any of the contact links.
 
 If Phase 2 shows that the form cannot be built safely on this host, the fallback is the three
@@ -195,17 +203,18 @@ links alone, recorded as an ADR (`R-06` in `docs/01-requirements.md`).
 
 ## 8. Open items for the author
 
-| # | Item | Blocks |
-|---|---|---|
-| 1 | Put the original portrait file into `src/img/originals/` (git-ignored). | Design variants, home page |
-| 2 | Confirm the official Russian and Kazakh names of the KBTU school and of the lyceum, or approve the drafts in the review table. | Education page |
-| 3 | Confirm the two secret-scan findings in section 5. | Links to two projects |
-| 4 | Decide the retention period for form messages. | Privacy statement |
-| 5 | Confirm two-factor authentication on GitHub and a unique hosting password. | Security review |
-| 6 | Confirm the photo credit wording, and consider asking the lyceum or photographer for permission (E-2). | Home page |
+| # | Item | Blocks | Status |
+|---|---|---|---|
+| 1 | Put the original portrait file into `src/img/originals/` (git-ignored). | Design variants, home page | **Open** |
+| 2 | Confirm the official Russian and Kazakh names of the KBTU school and of the lyceum. | Education page | Names supplied on 2026-12-04 (CI-04, CI-06). **Open:** the author confirms them before Phase 3, otherwise they are marked `TODO(Yergali)`. The full university name in Russian and Kazakh is confirmed in the review table. |
+| 3 | Confirm the two secret-scan findings in section 5. | Links to two projects | Closed 2026-12-04: reviewed and accepted, all three repositories are linked. |
+| 4 | Decide the retention period for form messages. | Privacy statement | Closed 2026-12-04: after the reply, 90 days at most (D-8). |
+| 5 | Confirm two-factor authentication on GitHub and a unique hosting password. | Security review | Closed 2026-12-04: both confirmed by the author (E-5). |
+| 6 | Confirm the photo credit wording, and consider asking the lyceum or photographer for permission (E-2). | Home page | Risk accepted on 2026-12-04 (E-2). **Open:** the credit wording, confirmed in the review table. |
 
 ## 9. Document history
 
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-04 | First version, written from the interview before any code. |
+| 0.2 | 2026-12-04 | Approved at the Phase 1 gate. Recorded the author's decisions: both team repositories are linked after review (D-6, E-7); the portrait is kept and its copyright risk accepted (D-2, E-2); the IELTS and SAT numbers stay as a deliberate decision (D-3, new risk E-8); form messages are kept 90 days at most (new D-8); account security confirmed (E-5); official names of the school and the lyceum supplied (CI-04, CI-06); the locations of the scan findings are not published (new D-9); the redaction covers teammates' handles (D-7). |
