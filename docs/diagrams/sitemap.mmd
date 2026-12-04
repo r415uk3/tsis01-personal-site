@@ -1,0 +1,30 @@
+%% Sitemap. Every page exists once per language under /en/, /ru/ and /kk/ (FR-01, FR-02).
+flowchart TD
+  root["/<br/>Language chooser<br/>Қазақша, Русский, English"]
+
+  root --> kk["/kk/  Басты бет"]
+  root --> ru["/ru/  Главная"]
+  root --> en["/en/  Home"]
+
+  subgraph lang["The same seven pages in each language (shown for /en/)"]
+    direction TB
+    en --> about["/en/about/<br/>bio, hobbies,<br/>achievements,<br/>outside class"]
+    en --> education["/en/education/<br/>KBTU, high school,<br/>six subjects"]
+    en --> projects["/en/projects/<br/>projects, roles,<br/>skills"]
+    en --> plans["/en/plans/<br/>study and<br/>career plans"]
+    en --> contact["/en/contact/<br/>links, form,<br/>privacy statement"]
+    en -.-> notfound["/en/404.html<br/>page not found"]
+  end
+
+  kk -. "same structure" .-> lang
+  ru -. "same structure" .-> lang
+
+  contact --> github("github.com/r415uk3")
+  contact --> linkedin("LinkedIn profile")
+  contact --> telegram("Telegram username")
+  projects --> repos("Three scanned<br/>repositories")
+
+  root -.-> files["/sitemap.xml<br/>/robots.txt<br/>/favicon.svg"]
+
+  classDef external fill:#ffffff,stroke:#888888,stroke-dasharray:4 3,color:#333333;
+  class github,linkedin,telegram,repos external;

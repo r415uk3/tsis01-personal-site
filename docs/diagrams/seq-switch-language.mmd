@@ -1,0 +1,27 @@
+%% Sequence: a visitor arrives, chooses a language, then switches language on a page.
+%% FR-01, FR-03, FR-12; AC-01 to AC-05. No step needs JavaScript; the "opt" blocks are extras.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser
+  participant S as Web server (static files)
+
+  V->>B: Opens the site address /
+  B->>S: GET /
+  S-->>B: index.html with three links (kk, ru, en)
+  opt JavaScript is on
+    B->>B: Read saved choice from localStorage, else the browser language
+    B->>B: Mark that link as "suggested" (no redirect)
+  end
+  V->>B: Clicks "English"
+  B->>S: GET /en/
+  S-->>B: /en/index.html, lang="en", English title and metadata
+
+  V->>B: Opens Education, then clicks "Қазақша" in the switcher
+  Note over B: The switcher link was written at build time:<br/>href="/kk/education/" hreflang="kk" lang="kk"
+  B->>S: GET /kk/education/
+  S-->>B: /kk/education/index.html, lang="kk", Kazakh title and metadata
+  opt JavaScript is on
+    B->>B: Save "kk" in localStorage for the next visit to /
+  end
+  B-->>V: The same page, in Kazakh

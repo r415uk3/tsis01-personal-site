@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1240" width="360" height="1240" font-family="Helvetica, Arial, sans-serif" font-size="13">
+<title>Wireframe: inner page (Education), mobile 360 px</title>
+<rect width="360" height="1240" fill="#ffffff"/>
+<rect x="0.5" y="0.5" width="359" height="1239" fill="none" stroke="#222" stroke-width="1"/>
+<rect x="0" y="0" width="360" height="56" fill="none" stroke="#444" stroke-width="1"/>
+<text x="12" y="34" fill="#222" font-size="14" font-weight="bold">Yergali Ussibaliyev</text>
+<text x="206" y="34" fill="#222">KK|RU|EN</text>
+<rect x="284" y="16" width="64" height="26" fill="none" stroke="#444" stroke-width="1"/>
+<text x="292" y="34" fill="#222">Menu</text>
+<rect x="16" y="76" width="328" height="80" fill="none" stroke="#444" stroke-width="1"/>
+<text x="28" y="108" fill="#222" font-size="24" font-weight="bold">Education (h1)</text>
+<text x="28" y="134" fill="#222" font-size="13">One sentence about the page</text>
+<rect x="16" y="172" width="328" height="86" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="190" fill="#222">2024 to 2028 (expected)</text>
+<text x="24" y="206" fill="#222">KBTU, school, programme</text>
+<rect x="16" y="266" width="328" height="70" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="284" fill="#222">2024</text>
+<text x="24" y="300" fill="#222">Lyceum, Taraz: profile</text>
+<text x="28" y="366" fill="#222" font-size="14" font-weight="bold">Completed subjects (h2)</text>
+<rect x="16" y="380" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="398" fill="#222">Principles of Programming 1 (C++)</text>
+<text x="24" y="414" fill="#222">description</text>
+<rect x="16" y="498" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="516" fill="#222">Principles of Programming 2 (Python)</text>
+<text x="24" y="532" fill="#222">description</text>
+<rect x="16" y="616" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="634" fill="#222">Algorithms and Data Structures</text>
+<text x="24" y="650" fill="#222">description</text>
+<rect x="16" y="734" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="752" fill="#222">Object-Oriented Programming</text>
+<text x="24" y="768" fill="#222">description, link</text>
+<rect x="16" y="852" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="870" fill="#222">Web Development</text>
+<text x="24" y="886" fill="#222">description, link</text>
+<rect x="16" y="970" width="328" height="110" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="988" fill="#222">Operating Systems</text>
+<text x="24" y="1004" fill="#222">description</text>
+<rect x="16" y="1096" width="328" height="44" fill="none" stroke="#444" stroke-width="1"/>
+<text x="24" y="1114" fill="#222">Next page: Projects</text>
+<rect x="0" y="1160" width="360" height="80" fill="none" stroke="#444" stroke-width="1"/>
+<text x="12" y="1188" fill="#222">GitHub · LinkedIn · Telegram</text>
+<text x="12" y="1212" fill="#222">Last updated: date · KK | RU | EN</text>
+</svg>

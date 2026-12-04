@@ -1,0 +1,39 @@
+%% Use-case view, drawn as a flowchart because Mermaid has no use-case diagram type.
+%% Actors are outside the box; use cases are the rounded shapes inside it.
+flowchart LR
+  visitor("Visitor<br/>assessor, recruiter, fellow student")
+  owner("Site owner<br/>Yergali")
+
+  subgraph site["Personal website"]
+    direction TB
+    uc1("Choose a language on arrival<br/>US-01")
+    uc2("Switch language and stay on the same page<br/>US-02")
+    uc3("Read about Yergali, education, projects, plans<br/>US-04, US-05, US-06")
+    uc4("Open a professional link<br/>US-07")
+    uc5("Send a message through the contact form<br/>US-07")
+    uc6("Read the privacy statement<br/>US-07")
+    uc7("Switch between light and dark theme<br/>US-12")
+    uc8("Print a CV<br/>US-14")
+    uc9("Change a text in one content file and rebuild<br/>US-11")
+    uc10("Read and delete received messages")
+  end
+
+  visitor --> uc1
+  visitor --> uc2
+  visitor --> uc3
+  visitor --> uc4
+  visitor --> uc5
+  visitor --> uc6
+  visitor --> uc7
+  visitor --> uc8
+  owner --> uc9
+  owner --> uc10
+
+  uc5 -. "includes" .-> val("Validate input in the browser and on the server")
+  uc5 -. "includes" .-> store("Store the message")
+  uc1 -. "extends" .-> sug("Mark a suggested language<br/>only with JavaScript")
+
+  auth["No login: authentication is out of scope on purpose"]
+  site ~~~ auth
+  classDef note fill:#ffffff,stroke:#888888,stroke-dasharray:4 3,color:#333333;
+  class auth note;

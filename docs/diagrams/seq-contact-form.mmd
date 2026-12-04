@@ -1,0 +1,40 @@
+%% Sequence: a visitor sends a message through the contact form.
+%% FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19, AC-25.
+sequenceDiagram
+  autonumber
+  actor V as Visitor
+  participant B as Browser
+  participant P as Contact page (PHP)
+  participant D as MySQL database
+
+  V->>B: Opens /en/contact/
+  B->>P: GET /en/contact/
+  P->>P: Start a session, create a CSRF token
+  P-->>B: Page with the form, the token in a hidden field, and a hidden trap field
+
+  V->>B: Fills in name, way to reply, message and presses Send
+  opt JavaScript is on
+    B->>B: Check required fields and lengths, show messages in English
+    Note over B,P: If a field is wrong, nothing is sent
+  end
+  B->>P: POST /en/contact/ (fields and token)
+
+  P->>P: Check the token, the trap field and the time since the last message
+  P->>P: Validate every field again (same rules as the browser)
+
+  alt Input is not valid, or the token is wrong
+    P-->>B: The form again, with what was typed and a message per field
+  else Input is valid
+    P->>D: INSERT with a prepared statement (name, reply_to, message, created_at)
+    alt The database answers
+      D-->>P: Row stored
+      P-->>B: Redirect to /en/contact/?sent=1
+      B->>P: GET /en/contact/?sent=1
+      P-->>B: Confirmation in English
+    else The database cannot be reached
+      D--xP: Error
+      P->>P: Keep the technical error to itself
+      P-->>B: "Not sent. Please use the links above." (no technical detail)
+    end
+  end
+  B-->>V: Result in the page language
