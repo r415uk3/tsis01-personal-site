@@ -69,6 +69,8 @@ scripts/redact-transcript.mjs redacts private values from transcripts and logs; 
                               (other people's handles) come from the git-ignored list
                               docs/evidence/private/redaction-terms.txt
 scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
+scripts/export-transcript.mjs writes a readable phase transcript from the Claude Code session file
+scripts/private-list.mjs      reads the git-ignored list of literal private values
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
 prototypes/                   (planned) design variants, kept as design history
@@ -98,6 +100,7 @@ git config core.hooksPath .githooks                      # once per clone: enabl
 node scripts/redact-transcript.mjs <file>...             # replace private values in place
 node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private value is left
 node scripts/embed-prompt.mjs <session.jsonl> <entry.md> "<text in the prompt>"   # copy an exact prompt into an AI-log entry
+node scripts/export-transcript.mjs <session.jsonl> docs/ai-log/transcripts/phase-N.txt [from] [until]   # phase transcript; redact it afterwards
 gitleaks dir .                                           # scan the working tree for secrets
 ```
 

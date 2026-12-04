@@ -29,12 +29,24 @@ replaces the placeholder with the prompt. This keeps the logged prompt identical
 
 ## Transcripts
 
-At the end of every phase, and always before `/compact` or `/clear`, the author exports the
-conversation:
+Each phase has one transcript, `docs/ai-log/transcripts/phase-N.txt`. It is written from the
+session file that Claude Code keeps on the author's machine:
 
+```sh
+node scripts/export-transcript.mjs <session.jsonl> docs/ai-log/transcripts/phase-N.txt [from] [until]
+node scripts/redact-transcript.mjs docs/ai-log/transcripts/phase-N.txt
 ```
-/export docs/ai-log/transcripts/phase-N.txt
-```
+
+The session file is used, not the `/export` command, because Claude Code compacts a long
+conversation on its own, and the session file stays complete when that happens (it happened
+during Phase 1, before an export had been made). `[from]` and `[until]` are UTC times that
+cut one phase out of a session that covers several.
+
+A transcript contains every prompt and every answer in full, and each tool call with its
+result. Tool output longer than 25 lines is cut and says so. A tool step that shows where a
+secret-scan finding is located is left out as a whole and marked as withheld (decision D-9
+in `docs/02-content-privacy-ethics.md`). The author can still run
+`/export docs/ai-log/transcripts/phase-N.txt` as a second copy before `/compact` or `/clear`.
 
 ## Redaction
 
