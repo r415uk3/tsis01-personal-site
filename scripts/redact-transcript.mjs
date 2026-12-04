@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// Replaces private values in text files with [REDACTED-…] markers, so that exported
+// Claude Code transcripts and AI-log entries can be committed to this public repository.
+//
+//   node scripts/redact-transcript.mjs <file>...           rewrite each file in place
+//   node scripts/redact-transcript.mjs --check <file>...   change nothing; exit 1 if a private value is found
+//
+// Every rule is a pattern, not a literal value, so this file contains nothing private.
+// Running it twice is safe, because a [REDACTED-…] marker never matches a rule.
+import { readFileSync, writeFileSync } from "node:fs";
+
+// Addresses that are public on purpose and stay readable.
+const PUBLIC_EMAILS = /^(noreply@anthropic\.com|git@github\.com|[\w.+-]+@users\.noreply\.github\.com)$/;
+
+// Each rule says what to look for and what to write instead.
+const RULES = [
+  {
+    name: "hosting account username (also the FTP login)",
+    pattern: /\bif0_\d+/g,
+    replace: () => "[REDACTED-ACCOUNT-ID]",
+  },
+  {
+    name: "email address",
+    pattern: /[\w.%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,
+    replace: (match) => (PUBLIC_EMAILS.test(match) ? match : "[REDACTED-EMAIL]"),
+  },
+  {
+    // The name follows "/Users/" in a path, or "-Users-" in the folder names Claude Code creates.
+    name: "local user name in a home-directory path",
+    pattern: /([/-])Users\1[A-Za-z0-9._]+/g,
+    replace: (_match, separator) => `${separator}Users${separator}[REDACTED-USER]`,
+  },
+  {
+    name: "patronymic after the Cyrillic surname and first name",
+    pattern: /(Усибалиев\s+Ергали)\s+\p{Lu}\p{Ll}+/gu,
+    replace: (_match, surnameAndName) => `${surnameAndName} [REDACTED-PATRONYMIC]`,
+  },
+];
+
+// Applies every rule to the text. Returns the new text and how many values each rule replaced.
+function redact(text) {
+  const counts = {};
+  for (const rule of RULES) {
+    counts[rule.name] = 0;
+    text = text.replace(rule.pattern, (...match) => {
+      const replacement = rule.replace(...match);
+      if (replacement !== match[0]) counts[rule.name] += 1;
+      return replacement;
+    });
+  }
+  return { text, counts };
+}
+
+const args = process.argv.slice(2);
+const checkOnly = args[0] === "--check";
+const files = checkOnly ? args.slice(1) : args;
+
+if (files.length === 0) {
+  console.error("Usage: node scripts/redact-transcript.mjs [--check] <file>...");
+  process.exit(2);
+}
+
+let total = 0;
+for (const file of files) {
+  const original = readFileSync(file, "utf8");
+  if (original.includes("\0")) continue; // a binary file (image, font) has no text to redact
+
+  const { text, counts } = redact(original);
+  for (const [name, count] of Object.entries(counts)) {
+    if (count === 0) continue;
+    total += count;
+    // Report the rule and the count only, never the value itself.
+    console.log(`${file}: ${count} x ${name}`);
+  }
+  if (!checkOnly && text !== original) writeFileSync(file, text);
+}
+
+if (checkOnly && total > 0) {
+  console.error(`${total} private value(s) found. Run the script without --check to redact them.`);
+  process.exit(1);
+}
+console.log(checkOnly ? "OK: no private values found." : `Done: ${total} value(s) redacted.`);

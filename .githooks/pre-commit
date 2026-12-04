@@ -1,0 +1,10 @@
+#!/bin/sh
+# Blocks a commit when a staged file under docs/ still contains a private value
+# (hosting account username, personal email address, local user name, patronymic).
+# docs/ is where conversation text and tool output are saved, so that is what is checked.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Fix a blocked commit:    node scripts/redact-transcript.mjs <the files it lists>, then stage them again
+
+git diff --cached --name-only --diff-filter=ACM -z -- docs/ |
+  xargs -0 -r node scripts/redact-transcript.mjs --check

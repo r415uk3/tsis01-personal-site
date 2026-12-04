@@ -1,0 +1,56 @@
+# AI log
+
+Evidence for task T7 (AI workflow). One file per meaningful exchange with the AI tool,
+named `NN-<phase>-<topic>.md`, in the order the exchanges happened.
+
+## What an entry contains
+
+1. Date and time, phase, tool (Claude Code), model (as shown by `/status`).
+2. The exact prompt, verbatim, in an appendix at the end of the entry.
+3. A faithful summary of the full response, and a pointer to the exported transcript.
+4. The output that was used: files and commits.
+5. Problems found in the output, and the changes made because of them.
+6. How the result was verified: commands and evidence files.
+7. `## My evaluation`, written by the author. The AI tool leaves it empty.
+
+An entry is created with the `/log-exchange` command (`.claude/commands/log-exchange.md`).
+
+## How prompts are captured
+
+Prompts are not retyped. Claude Code keeps every session as a JSONL file on the author's
+machine; a small script copies the prompt text from that file into the entry. This keeps
+the logged prompt identical to what was sent.
+
+## Transcripts
+
+At the end of every phase, and always before `/compact` or `/clear`, the author exports the
+conversation:
+
+```
+/export docs/ai-log/transcripts/phase-N.txt
+```
+
+## Redaction
+
+This repository is public, and prompts, tool output and transcripts can contain private
+values. Before anything in this folder is committed, private values are replaced with
+`[REDACTED-…]` markers:
+
+```sh
+node scripts/redact-transcript.mjs docs/ai-log/*.md docs/ai-log/transcripts/*   # rewrite in place
+node scripts/redact-transcript.mjs --check docs/ai-log/*.md                     # verify
+```
+
+| Marker | Replaces | Why |
+|---|---|---|
+| `[REDACTED-ACCOUNT-ID]` | the hosting account username | It is also the FTP login, half of a credential. |
+| `[REDACTED-EMAIL]` | any email address except GitHub and Anthropic no-reply addresses | The author's addresses are private; the course mailbox belongs to someone else. |
+| `[REDACTED-USER]` | the user name of the development computer in file paths | Not needed, and it can name a person. |
+| `[REDACTED-PATRONYMIC]` | the patronymic after the author's Cyrillic name | Classified private in `docs/02-content-privacy-ethics.md`. |
+
+The rules are patterns inside `scripts/redact-transcript.mjs`, so the script holds no private
+value itself. A pre-commit hook (`.githooks/pre-commit`) runs the check on every staged file
+under `docs/` and stops the commit if a private value is left. The unredacted originals stay
+in Claude Code's session files on the author's machine and are not part of the repository.
+
+A redaction changes nothing else in the text. Everything outside a marker is verbatim.
