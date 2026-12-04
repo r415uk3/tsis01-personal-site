@@ -53,9 +53,14 @@ node scripts/redact-transcript.mjs --check docs/ai-log/*.md                     
 | `[REDACTED-EMAIL]` | any email address except GitHub and Anthropic no-reply addresses | The author's addresses are private; the course mailbox belongs to someone else. |
 | `[REDACTED-USER]` | the user name of the development computer in file paths | Not needed, and it can name a person. |
 | `[REDACTED-PATRONYMIC]` | the patronymic after the author's Cyrillic name | Classified private in `docs/02-content-privacy-ethics.md`. |
+| `[REDACTED-HANDLE]` | the name or GitHub handle of another person, for example a teammate | The site and this repository do not name other people. |
+| `[REDACTED-SCAN-DETAIL]` | the file, commit or branch where a secret-scan finding is located | The public scan record gives the outcome only (decision D-9). |
 
-The rules are patterns inside `scripts/redact-transcript.mjs`, so the script holds no private
-value itself. A pre-commit hook (`.githooks/pre-commit`) runs the check on every staged file
+The first four rules are patterns inside `scripts/redact-transcript.mjs`, so the script holds
+no private value itself. The last two cannot be patterns: they are literal values, read from
+the git-ignored list `docs/evidence/private/redaction-terms.txt` (one `LABEL value` per line)
+on the author's machine. On a clone without that list the script says so and applies the
+pattern rules only. A pre-commit hook (`.githooks/pre-commit`) runs the check on every staged file
 under `docs/` and stops the commit if a private value is left. The unredacted originals stay
 in Claude Code's session files on the author's machine and are not part of the repository.
 

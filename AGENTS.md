@@ -65,7 +65,9 @@ content/{en,ru,kk}.json       (planned) every text string: content, UI labels, v
 templates/                    (planned) HTML partials, no hard-coded visible text
 src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
 php/                          (planned) contact handler, config.example.php
-scripts/redact-transcript.mjs redacts private values from transcripts and logs
+scripts/redact-transcript.mjs redacts private values from transcripts and logs; literal values
+                              (other people's handles) come from the git-ignored list
+                              docs/evidence/private/redaction-terms.txt
 scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
@@ -79,7 +81,8 @@ docs/
   04-implementation-notes.md … 08-launch.md, reflection.md, licenses.md   (planned)
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored)
-  evidence/secret-scan/       gitleaks reports for this and the linked repositories
+  evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
+                              located stays in evidence/private/
   evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
 ```
 

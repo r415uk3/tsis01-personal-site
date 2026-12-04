@@ -5,15 +5,18 @@
 //   node scripts/redact-transcript.mjs <file>...           rewrite each file in place
 //   node scripts/redact-transcript.mjs --check <file>...   change nothing; exit 1 if a private value is found
 //
-// Every rule is a pattern, not a literal value, so this file contains nothing private.
-// Running it twice is safe, because a [REDACTED-…] marker never matches a rule.
-import { readFileSync, writeFileSync } from "node:fs";
+// Every rule in this file is a pattern, not a literal value, so this file contains nothing
+// private. Values that no pattern can describe (another person's GitHub handle, for example)
+// are read from a git-ignored list, see PRIVATE_LIST below.
+// Running the script twice is safe, because a [REDACTED-…] marker never matches a rule.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 // Addresses that are public on purpose and stay readable.
 const PUBLIC_EMAILS = /^(noreply@anthropic\.com|git@github\.com|[\w.+-]+@users\.noreply\.github\.com)$/;
 
 // Each rule says what to look for and what to write instead.
-const RULES = [
+const PATTERN_RULES = [
   {
     name: "hosting account username (also the FTP login)",
     pattern: /\bif0_\d+/g,
@@ -37,11 +40,40 @@ const RULES = [
   },
 ];
 
+// The private list is a git-ignored text file on the author's machine. Each line holds a
+// label, a space and a literal value, for example "HANDLE some-name". The value is replaced
+// with [REDACTED-HANDLE]. Lines that are empty or start with "#" are skipped.
+const PRIVATE_LIST = fileURLToPath(new URL("../docs/evidence/private/redaction-terms.txt", import.meta.url));
+
+// Turns every line of the private list into a rule of the same shape as the pattern rules.
+function rulesFromPrivateList() {
+  if (!existsSync(PRIVATE_LIST)) {
+    console.error("Note: no private list on this machine; only the pattern rules are applied.");
+    return [];
+  }
+  const entries = [];
+  for (const line of readFileSync(PRIVATE_LIST, "utf8").split("\n")) {
+    const space = line.indexOf(" ");
+    if (line.startsWith("#") || space === -1) continue;
+    entries.push({ label: line.slice(0, space), value: line.slice(space + 1).trim() });
+  }
+  // Longer values first, so that a short value never cuts a longer one that contains it.
+  entries.sort((a, b) => b.value.length - a.value.length);
+  return entries.map(({ label, value }) => ({
+    name: `value from the private list (${label})`,
+    // The backslashes make every special character literal; "i" ignores letter case.
+    pattern: new RegExp(value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+    replace: () => `[REDACTED-${label}]`,
+  }));
+}
+
+const RULES = [...PATTERN_RULES, ...rulesFromPrivateList()];
+
 // Applies every rule to the text. Returns the new text and how many values each rule replaced.
 function redact(text) {
   const counts = {};
   for (const rule of RULES) {
-    counts[rule.name] = 0;
+    counts[rule.name] ??= 0; // several list entries can share one name
     text = text.replace(rule.pattern, (...match) => {
       const replacement = rule.replace(...match);
       if (replacement !== match[0]) counts[rule.name] += 1;
