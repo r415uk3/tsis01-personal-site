@@ -7,7 +7,10 @@
   "license": "MIT",
   "scripts": {
     "diagrams": "node scripts/render-diagrams.mjs",
-    "screenshot": "node scripts/screenshot.mjs"
+    "screenshot": "node scripts/screenshot.mjs",
+    "prototypes": "node scripts/serve.mjs prototypes 4173",
+    "check:fonts": "node scripts/check-fonts.mjs",
+    "capture": "node scripts/capture-variants.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
