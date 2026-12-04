@@ -15,6 +15,11 @@
 // may keep the dialogue only inside the record of each request it sends to the model
 // ("api-request" rows, which name the messages added since the request before). This
 // script reads both and shows each message once.
+//
+// Not everything that arrives in the author's place was written by the author. Notes that
+// Claude Code adds for the model (reminders, the summary written when compacting, notices
+// about images, background tasks and usage) are left out. The report of a subagent is
+// shown under its own heading, SUBAGENT REPORT.
 import { readFileSync, writeFileSync } from "node:fs";
 import { readPrivateList } from "./private-list.mjs";
 
@@ -74,17 +79,33 @@ const messages = new Map(); // "api-request-blob" rows: hash -> message
 const requests = []; // "api-request" rows of the main conversation
 const inRange = (time) => time >= from && time <= until;
 
-// Turns the parts of one message into transcript blocks. A part that was already taken
-// from the other form of the dialogue is skipped. With keep = false nothing is written,
-// but the parts are still remembered as taken.
-function addParts(parts, speaker, time, keep) {
+const NOTE = /^\s*(<system-reminder|This session is being continued from a previous conversation|\[Image: |\[SYSTEM NOTIFICATION|<task-notification|\[Usage limit|\[Earlier usage-limit|Base directory for this skill:|<local-command-)/;
+const REPORT = /^\s*(?:<system-reminder[^>]*>\s*)?Another Claude session sent a message[\s\S]*?<agent-message from="[^"]*">\s*([\s\S]*?)\s*<\/agent-message>/;
+
+// Turns the parts of one message into transcript blocks. With fromRequest = true the
+// message comes from a request record: a part that was already taken from an ordinary row,
+// or from an earlier request, is skipped. Ordinary rows are never skipped, because the
+// same words can be said twice. With keep = false nothing is written, but the parts are
+// still remembered as taken.
+function addParts(parts, role, time, keep, fromRequest) {
   for (const part of parts) {
     let key = null;
     let block = null;
     if (part.type === "text") {
-      const text = part.text.trim();
+      let speaker = role === "user" ? "AUTHOR" : "CLAUDE CODE";
+      let text = part.text.trim();
       if (text === "" || text.startsWith("<command-name>")) continue; // a slash command such as /clear
+      if (role === "user") {
+        const report = text.match(REPORT);
+        if (report) {
+          speaker = "SUBAGENT REPORT";
+          text = report[1];
+        } else if (NOTE.test(text)) {
+          continue;
+        }
+      }
       key = `${speaker}:${text}`;
+      if (fromRequest && shown.has(key)) continue;
       block = `=== ${speaker}, ${almatyTime(time)} ===\n${text}`;
     } else if (part.type === "tool_use") {
       key = part.id;
@@ -93,7 +114,7 @@ function addParts(parts, speaker, time, keep) {
       key = `result:${part.tool_use_id}`;
       block = withholdScanDetail(`[tool result]\n${shorten(resultText(part.content))}`);
     }
-    if (key === null || shown.has(key)) continue;
+    if (key === null || (part.type !== "text" && shown.has(key))) continue;
     shown.add(key);
     if (keep) entries.push({ time, block });
   }
@@ -115,25 +136,22 @@ for (const line of readFileSync(sessionPath, "utf8").split("\n")) {
     continue;
   }
   // Skip rows that are not part of the dialogue: notes the tool adds for itself, the
-  // summary it writes when compacting, and the inner steps of helper agents.
-  if (row.isMeta || row.isCompactSummary || row.isSidechain) continue;
+  // summary it writes when compacting, and the inner steps of helper agents. The final
+  // report of a helper agent is stored as such a note, but it belongs to the record.
+  const isReport = partsOf(row.message?.content).some((part) => part.type === "text" && REPORT.test(part.text));
+  if (row.isCompactSummary || row.isSidechain || (row.isMeta && !isReport)) continue;
   if (row.type !== "user" && row.type !== "assistant") continue;
-  const speaker = row.type === "user" ? "AUTHOR" : "CLAUDE CODE";
-  addParts(partsOf(row.message?.content), speaker, row.timestamp, inRange(row.timestamp));
+  addParts(partsOf(row.message?.content), row.type, row.timestamp, inRange(row.timestamp), false);
 }
 
 // 2. The messages that exist only inside the requests to the model. Each request names the
 // messages added since the one before ("tail"); they get the time of that request, which is
-// a few seconds later than the message itself. Notes that Claude Code adds for the model
-// (reminders, the summary written when compacting) are not part of the dialogue.
-const isNote = (text) => /^\s*(<system-reminder|This session is being continued from a previous conversation)/.test(text);
+// a few seconds later than the message itself.
 for (const request of requests) {
   for (const hash of request.tail ?? []) {
     const message = messages.get(hash);
     if (!message || (message.role !== "user" && message.role !== "assistant")) continue;
-    const speaker = message.role === "user" ? "AUTHOR" : "CLAUDE CODE";
-    const parts = partsOf(message.content).filter((part) => !(part.type === "text" && isNote(part.text)));
-    addParts(parts, speaker, request.timestamp, inRange(request.timestamp));
+    addParts(partsOf(message.content), message.role, request.timestamp, inRange(request.timestamp), true);
   }
 }
 
