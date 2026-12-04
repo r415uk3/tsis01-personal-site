@@ -2,8 +2,8 @@
 node_modules/
 dist/
 
-# Secrets: the real PHP config is uploaded to the host manually and never committed
-php/config.php
+# Secrets: the site itself has none (ADR-004). The optional database check of the probe uses
+# a config file that the author types on the host; it must never be committed.
 probe/htdocs/probe/config.php
 .env
 .env.*

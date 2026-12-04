@@ -19,13 +19,15 @@ TSIS #01, at KBTU (Kazakh-British Technical University).
 ## 2. Scope
 
 **In scope:** a static multi-page site (home, about, education, projects, plans, contact,
-localized 404), pre-rendered per language; an optional small PHP contact handler;
-the engineering evidence for assessed tasks T1 to T8.
+localized 404), pre-rendered per language; a contact form that posts to a third-party form
+service (ADR-004); the engineering evidence for assessed tasks T1 to T8.
 
 **Out of scope, on purpose:**
 
 - **Authentication.** The brief makes it optional, no private content is published, and
   leaving it out shrinks the attack surface. Never add a cosmetic login.
+- **Server-side code and a database.** No PHP, no MySQL and no secret on the host (ADR-004):
+  on this host the database password is the hosting account password.
 - Anything paid (hosting, domain, subscriptions).
 - Runtime frameworks, runtime CDN requests, third-party trackers or analytics.
 - A Node runtime on the server. InfinityFree serves static files, PHP and MySQL only.
@@ -38,10 +40,11 @@ the engineering evidence for assessed tasks T1 to T8.
 2. **Publish no private data:** no phone number, home address, grades, ID numbers or
    documents. The public / private / omitted classification in
    `docs/02-content-privacy-ethics.md` decides what may appear on the site.
-3. **Never commit secrets or private values.** FTP and database passwords are never given
-   to an agent. The real `php/config.php` is git-ignored; only `php/config.example.php` is
-   committed. Text that comes from a conversation or a tool (transcripts, logs, reports) is
-   redacted with `scripts/redact-transcript.mjs` before it is committed (section 5).
+3. **Never commit secrets or private values.** Hosting and FTP passwords are never given
+   to an agent and are never stored on the host. The site holds no secret; the key of the
+   form service is public by design (ADR-004). Text that comes from a conversation or a
+   tool (transcripts, logs, reports) is redacted with `scripts/redact-transcript.mjs`
+   before it is committed (section 5).
 4. **Honest testing.** A test is marked passed only after it was actually run.
    Raw outputs (reports, screenshots, logs) are saved under `docs/evidence/`.
 5. **Evidence is a deliverable.** Each meaningful AI exchange gets an entry in `docs/ai-log/`
@@ -62,9 +65,10 @@ AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
 package.json                  dev-time tooling only (Playwright, Mermaid); no site dependency
 content/{en,ru,kk}.json       (planned) every text string: content, UI labels, validation, metadata
+content/site.json             (planned) values that are the same in every language: site address,
+                              profile links, address and public key of the form service
 templates/                    (planned) HTML partials, no hard-coded visible text
 src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
-php/                          (planned) contact handler, config.example.php
 scripts/redact-transcript.mjs redacts private values from transcripts and logs; literal values
                               (other people's handles) come from the git-ignored list
                               docs/evidence/private/redaction-terms.txt
@@ -73,9 +77,14 @@ scripts/export-transcript.mjs writes a readable phase transcript from the Claude
 scripts/private-list.mjs      reads the git-ignored list of literal private values
 scripts/screenshot.mjs        takes a screenshot of a page at a given width with Playwright
 scripts/render-diagrams.mjs   renders docs/diagrams/*.mmd to SVG with Mermaid
+scripts/serve.mjs             serves a folder on localhost for previews (no dependency)
+scripts/check-fonts.mjs       checks in a real browser that a typeface has the Kazakh and Russian letters
+scripts/capture-variants.mjs  screenshots and motion captures of the design prototypes
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
-prototypes/                   (planned) design variants, kept as design history
+prototypes/a … e/             the five design variants (Home, Education, type specimen), kept as
+                              design history; prototypes/shared/ holds their content, typefaces
+                              and the portrait placeholder; prototypes/captures/ the motion captures
 probe/                        throwaway files and a checklist for testing the real host; run by
                               the author, never deployed with the site
 dist/                         (planned) build output, git-ignored, uploaded to htdocs/
@@ -87,7 +96,8 @@ docs/
   diagrams/                   Mermaid sources (.mmd) and the SVG rendered from them
   wireframes/                 low-fidelity wireframes (SVG)
   adr/                        architecture decision records; adr/README.md is the index
-  design/                     brief.md, references/sources.md; (planned) variants/
+  design/                     brief.md, references/sources.md, prototype-brief.md (the brief the
+                              prototypes were built from), variants/ (screenshots and rationale)
   licenses.md                 licence of every tool, typeface and reused item
   04-implementation-notes.md … 08-launch.md, reflection.md   (planned)
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
@@ -95,6 +105,8 @@ docs/
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
                               located stays in evidence/private/
   evidence/hosting/           research on what the host allows, and the probe results
+  evidence/fonts/             raw output of the typeface coverage check
+  evidence/forms/             research on the form services compared in ADR-004
   evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
 ```
 
@@ -115,7 +127,10 @@ node scripts/export-transcript.mjs <session.jsonl> docs/ai-log/transcripts/phase
 gitleaks dir .                                           # scan the working tree for secrets
 npm install                                              # dev tooling; then once: npx playwright install chromium
 npm run diagrams                                         # render docs/diagrams/*.mmd to SVG
-npm run screenshot -- <url> <output.png> [width] [height] [full]   # screenshot of a page
+npm run screenshot -- <url> <output.png> [width] [height] [full] [still]   # screenshot of a page
+npm run prototypes                                       # serve prototypes/ at http://localhost:4173/
+npm run check:fonts -- prototypes/shared/fonts/*.css     # do the typefaces contain the Kazakh letters?
+npm run capture                                          # screenshots and motion captures of the variants
 ```
 
 Commits are made as `Yergali Ussibaliyev` with the GitHub no-reply address of the account
