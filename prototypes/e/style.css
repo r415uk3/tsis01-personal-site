@@ -1,0 +1,789 @@
+/* Direction E, "Plain chapters".
+   An identity column that stays in place, and a column of chapters with the years in its
+   margin. Order of this file: tokens, base, links, identity column, chapter column, type
+   specimen, wider screens, motion. Phone first: the media queries only add wider layouts. */
+
+/* ---------- 1. Design tokens ---------- */
+
+:root {
+  /* Colour: a white page, one ink, one accent, one tint. Contrast ratios are in README.md. */
+  --color-page: #ffffff;
+  --color-ink: #17191c;
+  --color-burgundy: #7a1b35;   /* links, the current marker, the reading rule, focus */
+  --color-tint: #e6eef1;       /* the identity column */
+  --color-rule: #b7c4ca;       /* hairlines only, never text */
+  --quiet: 0.66;               /* opacity of quieter ink text: still 5.3:1 on the tint */
+
+  /* Type: Vollkorn is read, Onest labels. */
+  --font-serif: 'Vollkorn Variable', serif;
+  --font-sans: 'Onest Variable', sans-serif;
+  --text-small: 0.8125rem;     /* 13px: photo credit, language names */
+  --text-label: 0.9375rem;     /* 15px: navigation, years, footer */
+  --text-prose: 1.0625rem;     /* 17px on a phone, 19px from 48rem */
+  --text-lead: 1.3125rem;      /* 21px, then 24px */
+  --text-title: 1.625rem;      /* 26px, then 30px: chapter headings */
+  --text-display: 2.25rem;     /* 36px, then 46px: the h1 of an inner page */
+  --name-line: 2.75rem;        /* height of one name row: 44px, a full tap target */
+
+  /* Space: steps of the 30px text line (half a line, one, two). */
+  --space-xs: 0.5rem;
+  --space-s: 0.9375rem;
+  --space-m: 1.875rem;
+  --space-l: 3.75rem;
+
+  /* Layout */
+  --gutter: 1rem;              /* page padding on a phone */
+  --measure: 35rem;            /* the text column: about 65 characters of prose */
+  --margin-col: 0rem;          /* the year margin; it opens at 48rem */
+  --margin-gap: 0rem;
+  --rule-x: calc(var(--gutter) / -2);   /* where the reading rule stands */
+  --tap-pad: 0.75rem;          /* padding that makes a one-line link 44px high */
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;   /* a phone must not enlarge the text when it is turned */
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-prose);
+  line-height: 1.6;                 /* a serif with long extenders needs open lines */
+  /* Vollkorn's default digits are old-style: its 1 looks like a capital I, which misreads
+     in "Principles of Programming 1". Lining digits are unambiguous. */
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;               /* a heading of two lines gets two even lines */
+}
+
+p {
+  text-wrap: pretty;                /* no single word alone on the last line, where supported */
+}
+
+/* The names of the author's own projects are titles, so they are set in italic. */
+cite {
+  font-style: italic;
+}
+
+img {
+  display: block;
+}
+
+/* ---------- 3. Links ---------- */
+
+/* A link is burgundy and has a thin line under it, so colour is never the only sign.
+   On hover and on keyboard focus a second, thicker line slides in from the left.
+   Both lines are pseudo-elements: a transform can be animated, a text-decoration cannot. */
+a {
+  --link-pad: 0rem;                 /* vertical padding of the link, if it has any */
+  --under: 0.22em;                  /* distance of the line from the bottom of the link box */
+  position: relative;
+  padding-block: var(--link-pad);
+  color: var(--color-burgundy);
+  text-decoration: none;
+  white-space: nowrap;              /* one line, so the underline is one piece */
+}
+
+a::before,
+a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--link-pad) + var(--under));
+  background: currentColor;
+}
+
+a::before {
+  height: 1px;
+}
+
+a::after {
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right;          /* it leaves through the right ... */
+  transition: transform 300ms var(--ease);
+}
+
+a:hover::after,
+a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;           /* ... and arrives from the left */
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 3px;
+}
+
+/* Links inside a sentence get a taller touch area on touch screens. Padding on an inline
+   box does not move the lines of text. */
+@media (pointer: coarse) {
+  .entry__text a {
+    --link-pad: 0.65rem;
+  }
+}
+
+/* The current page and the current language: heavier and underlined in burgundy.
+   This line never moves, so it is a plain text-decoration. Not colour alone. */
+[aria-current],
+.is-current {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-burgundy);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+a[aria-current]::after {
+  content: none;
+}
+
+/* The skip link is the first thing a keyboard reaches. It waits above the window. */
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-s);
+  left: var(--space-s);
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  transform: translateY(-200%);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.skip::before,
+.skip::after {
+  content: none;
+}
+
+/* ---------- 4. Identity column ---------- */
+
+.identity {
+  background: var(--color-tint);
+}
+
+/* .sample is a copy of the column in another language, on the type specimen page. */
+.identity__inner,
+.sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  container-type: inline-size;      /* lets the names size themselves to this column (cqi) */
+}
+
+.identity__inner {
+  padding: var(--space-m) var(--gutter);
+}
+
+/* Portrait and credit. The placeholder is 4:5; a real photo is cropped to the same box. */
+.portrait {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-s);
+}
+
+.portrait img {
+  width: 4rem;
+  height: 5rem;
+  object-fit: cover;
+}
+
+.portrait figcaption {
+  max-width: 15rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.4;
+  opacity: var(--quiet);
+}
+
+/* The name in three scripts.
+   Row 1: the name in the language of the page (the h1 on Home), with that language's name.
+   Rows 2 and 3: the same name in the other two scripts. Each of these rows is one link of
+   the language switcher, with the language's own name at the right edge.
+   The size of the names is worked out from the width of the column (100cqi): take away
+   4.5rem for the language name and a gap, and divide by 8.25, the width of each of the
+   three names in em. So a name and its language always fill one row exactly. The block
+   is no wider than a row at the largest size (2.75rem x 8.25 + 4.5rem). */
+.names {
+  position: relative;               /* the current language's name is placed against this box */
+  max-width: 27.25rem;
+  font-size: 1.5rem;                /* kept by a browser that does not know cqi */
+  font-size: clamp(1.5rem, calc((100cqi - 4.5rem) / 8.25), 2.75rem);
+  line-height: var(--name-line);
+}
+
+.names__first {
+  font-size: inherit;               /* the h1 takes the size of the block */
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.names__first a {
+  --under: 0.15em;
+  display: inline-block;
+  color: inherit;
+}
+
+/* Navigation links have no line at rest: their place on the page says what they are. */
+.names a::before,
+.pages a::before {
+  content: none;
+}
+
+.names__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-xs);
+  color: inherit;
+  white-space: nowrap;
+}
+
+a.names__row::after {
+  content: none;                    /* the sliding line goes under the name only, see below */
+}
+
+.names__name {
+  position: relative;
+  opacity: var(--quiet);
+  transition: opacity 300ms var(--ease);
+}
+
+a.names__row:hover .names__name,
+a.names__row:focus-visible .names__name {
+  opacity: 1;                       /* a name comes to full strength when it is pointed at */
+}
+
+.names__name::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15em;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 300ms var(--ease);
+}
+
+a.names__row:hover .names__name::after,
+a.names__row:focus-visible .names__name::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.names__lang {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: var(--color-burgundy);
+}
+
+/* The current language belongs to row 1 but is the first item of the switcher list. It is
+   placed at the top right of the block. Its list item has the font and line height of the
+   name, so the small word sits on the same baseline as the name beside it. */
+.names__here {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.names__here .names__lang {
+  --link-pad: 0.9rem;               /* a small word, padded to a 44px touch area */
+  color: inherit;
+}
+
+.role {
+  max-width: 27rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* The six pages: a row that wraps where it must (longer Russian and Kazakh labels simply
+   take another line), and a vertical list beside the chapters on a wide screen. */
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-m);
+}
+
+.pages a,
+.pages span {
+  display: inline-block;
+  padding-block: var(--tap-pad);
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.25rem;
+}
+
+.pages a {
+  --link-pad: var(--tap-pad);
+  --under: -0.125rem;
+}
+
+/* ---------- 5. Chapter column ---------- */
+
+.chapters {
+  padding: var(--space-m) var(--gutter) var(--space-l);
+}
+
+/* The reading rule: a hairline along the whole column, and over it a burgundy line that
+   is scaled to the part already read. motion.js writes --read (0 to 1). Without it the
+   line is complete, which is the final state. */
+main {
+  position: relative;
+}
+
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--rule-x);
+}
+
+main::before {
+  width: 1px;
+  background: var(--color-rule);
+}
+
+main::after {
+  width: 2px;
+  margin-left: -0.5px;              /* centred on the hairline */
+  background: var(--color-burgundy);
+  transform: scaleY(var(--read, 1));
+  transform-origin: top;
+}
+
+/* Everything that is not an entry starts where the text column starts. */
+main > h1,
+main > p,
+.chapter > h2,
+.chapter > p {
+  max-width: var(--measure);
+  margin-inline-start: calc(var(--margin-col) + var(--margin-gap));
+}
+
+.page-title {
+  font-size: var(--text-display);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.lead {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+/* Under a page title the lead is the standfirst of the page, in italic. */
+.page-title + .lead {
+  margin-top: var(--space-s);
+  font-style: italic;
+}
+
+.after-lead {
+  margin-top: var(--space-s);
+}
+
+.chapter {
+  margin-top: var(--space-l);
+}
+
+.chapter > h2 {
+  margin-bottom: var(--space-s);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* An entry: a title or a sentence in the text column, and a label (a year, a language,
+   a page name) that moves into the margin when there is room for one. */
+.entry + .entry {
+  margin-top: var(--space-s);
+}
+
+.entries--spaced .entry + .entry {
+  margin-top: var(--space-m);
+}
+
+.entry__label,
+.footer {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.4;
+}
+
+.entry__label {
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;   /* digits of equal width: years line up */
+}
+
+.entry__label a,
+.footer a {
+  --link-pad: var(--tap-pad);
+  --under: -0.125rem;
+  display: inline-block;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+
+.entry__title {
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.entry__text {
+  max-width: var(--measure);
+}
+
+/* The last entry of an inner page: the link to the next page, at the size of a heading. */
+.next {
+  margin-top: var(--space-l);
+}
+
+.next a {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+/* Footer: the three links, and the date of the last update where the years stand. */
+.footer {
+  margin-top: var(--space-l);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-m);
+}
+
+.footer__note {
+  opacity: var(--quiet);
+}
+
+/* ---------- 6. Type specimen page ---------- */
+
+.note {
+  margin-bottom: var(--space-m);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.5;
+}
+
+/* A copy of the identity column in Russian or Kazakh, to see the header with longer words.
+   The language links of the real header lead to these copies. */
+.sample {
+  max-width: 30rem;
+  padding: var(--space-m);
+  background: var(--color-tint);
+  scroll-margin-top: var(--space-m);
+}
+
+/* One line of a typeface in one weight, style and size. The default is the lead. */
+.specimen {
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.specimen--italic {
+  font-style: italic;
+}
+
+.specimen--medium {
+  font-weight: 500;
+}
+
+.specimen--bold {
+  font-weight: 600;
+}
+
+.specimen--display {
+  font-size: var(--text-display);
+  line-height: 1.15;
+}
+
+.specimen--title {
+  font-size: var(--text-title);
+  line-height: 1.2;
+}
+
+.specimen--entry {
+  font-size: 1.1em;
+  line-height: 1.35;
+}
+
+.specimen--sans {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  line-height: 1.6;
+}
+
+.specimen--small {
+  font-size: var(--text-small);
+}
+
+/* ---------- 7. Wider screens ---------- */
+
+/* From 48rem the type grows and there is room for the year margin beside the text. */
+@media (min-width: 48rem) {
+  :root {
+    --text-prose: 1.1875rem;
+    --text-lead: 1.5rem;
+    --text-title: 1.875rem;
+    --text-display: 2.875rem;
+    --name-line: 1.25;
+    --gutter: 2.5rem;
+    --margin-col: 10rem;
+    --margin-gap: 2.5rem;
+    --rule-x: calc(var(--margin-col) + var(--margin-gap) / 2);
+  }
+
+  .entry,
+  .footer {
+    display: grid;
+    grid-template-columns: var(--margin-col) minmax(0, var(--measure));
+    column-gap: var(--margin-gap);
+    align-items: baseline;          /* the label sits on the baseline of the first line */
+  }
+
+  /* The label starts in the first row and may run down beside the rest of the entry,
+     so a label of two lines does not push the text below the title away. */
+  .entry__label,
+  .footer__note {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    text-align: end;
+  }
+
+  .entry__title,
+  .entry__text,
+  .sample,
+  .footer__links {
+    grid-column: 2;
+  }
+
+  /* "(expected)" and the date of the last update go on a line of their own. */
+  .entry__note,
+  .footer__note time {
+    display: block;
+  }
+}
+
+/* From 72rem the identity column stands beside the chapters. */
+@media (min-width: 72rem) {
+  .page {
+    display: grid;
+    grid-template-columns: clamp(24rem, 36vw, 36rem) minmax(0, 1fr);
+  }
+
+  /* The column must fit in the window to stay in place, so its vertical spacing and the
+     portrait follow the height of the window (vh) and tighten in a low one. */
+  .identity__inner {
+    gap: clamp(1.125rem, 3.4vh, var(--space-m));
+    padding: min(var(--space-l), 5vh) clamp(1.75rem, 3vw, 3rem);
+  }
+
+  .portrait img {
+    width: auto;
+    height: clamp(4.5rem, 12vh, 6.875rem);
+    aspect-ratio: 4 / 5;
+  }
+
+  .pages {
+    flex-direction: column;
+    align-items: flex-start;        /* each link is as wide as its word, not as the column */
+  }
+
+  .chapters {
+    padding: var(--space-l) var(--space-m) var(--space-l) clamp(2rem, 4vw, 4.5rem);
+  }
+}
+
+/* A mouse does not need 44px rows; a touch screen of the same width keeps them. */
+@media (min-width: 72rem) and (pointer: fine) {
+  :root {
+    --tap-pad: 0.375rem;
+  }
+}
+
+/* The identity column stays in place only if the window is high enough to show all of
+   it: 41rem with a mouse, 48rem with the taller rows of a touch screen (both measured,
+   see README). In a lower window it scrolls away with the page, so it never covers
+   anything and never needs a scroll bar of its own. */
+@media (min-width: 72rem) and (min-height: 48rem),
+  (min-width: 72rem) and (min-height: 41rem) and (pointer: fine) {
+  .identity__inner {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .identity__inner > nav {
+    margin-top: auto;               /* the navigation rests at the foot of the column */
+  }
+}
+
+/* ---------- 8. Motion ---------- */
+
+/* 8.1 Load: the three names are set one after another, each dropping onto its line.
+   Then the two that are not the current language settle to the quieter tone.
+   Only under html.js, so without JavaScript the names are simply there. */
+html.js .identity .names__first,
+html.js .identity .names__here,
+html.js .identity .names__row {
+  animation: name-is-set 450ms var(--ease) backwards;
+}
+
+html.js .identity .names__row--second {
+  animation-delay: 220ms;
+}
+
+html.js .identity .names__row--third {
+  animation-delay: 440ms;
+}
+
+html.js .identity .names__name {
+  animation: name-settles 500ms var(--ease) 900ms backwards;
+}
+
+/* A visitor who arrives from another page of the site already has the names in front of
+   them: the identity column stays, so nothing is set again (class added by motion.js). */
+html.identity-stays .identity .names__first,
+html.identity-stays .identity .names__here,
+html.identity-stays .identity .names__row,
+html.identity-stays .identity .names__name {
+  animation: none;
+}
+
+@keyframes name-is-set {
+  from {
+    opacity: 0;
+    transform: translateY(-0.2em);
+  }
+}
+
+@keyframes name-settles {
+  from {
+    opacity: 1;
+  }
+}
+
+/* 8.2 Scroll: while motion.js follows the reading position, the labels in the margin are
+   quiet and the label of the entry being read is at full strength. Labels that are links
+   are never dimmed: burgundy at this opacity would fall below 4.5:1. */
+html.is-following .entry__label {
+  opacity: var(--quiet);
+  transition: opacity 300ms var(--ease);
+}
+
+html.is-following .is-reading .entry__label,
+html.is-following .entry__label--link {
+  opacity: 1;
+}
+
+/* 8.3 Between pages: the identity column stays, the chapter column turns like a page. */
+@view-transition {
+  navigation: auto;
+}
+
+.identity {
+  view-transition-name: identity;
+}
+
+.chapters {
+  view-transition-name: chapters;
+}
+
+/* No morphing of position or size: only opacity and transform are animated. */
+::view-transition-group(identity),
+::view-transition-group(chapters) {
+  animation: none;
+}
+
+/* The new identity column is shown at once, without a cross-fade: it "stays". */
+::view-transition-old(identity) {
+  display: none;
+}
+
+::view-transition-new(identity) {
+  animation: none;
+}
+
+::view-transition-old(chapters) {
+  animation: chapter-leaves 250ms var(--ease) both;
+}
+
+::view-transition-new(chapters) {
+  animation: chapter-arrives 450ms var(--ease) 150ms both;
+}
+
+@keyframes chapter-leaves {
+  to {
+    opacity: 0;
+    transform: translateX(-1.5rem);
+  }
+}
+
+@keyframes chapter-arrives {
+  from {
+    opacity: 0;
+    transform: translateX(1.5rem);
+  }
+}
+
+/* 8.4 Reduced motion: everything above is switched off and the final state is shown. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

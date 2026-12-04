@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education: Yergali Ussibaliyev</title>
+  <meta name="description" content="Where I study, where I studied before, and what each completed subject taught me.">
+  <link rel="stylesheet" href="../shared/fonts/vollkorn.css">
+  <link rel="stylesheet" href="../shared/fonts/onest.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- In the head and without defer, so that the class "js" is set before the first paint. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <!-- The identity column: the same on every page. Here the name is the site name
+         (a link to Home), not a heading: the h1 of this page is "Education". -->
+    <header class="identity">
+      <div class="identity__inner">
+        <figure class="portrait">
+          <img src="../shared/portrait-placeholder.svg" alt="Portrait of Yergali Ussibaliyev." width="88" height="110">
+          <figcaption>Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024.</figcaption>
+        </figure>
+
+        <div class="names">
+          <p class="names__first"><a href="index.html">Yergali Ussibaliyev</a></p>
+          <nav aria-label="Language">
+            <ul>
+              <li class="names__here">
+                <a class="names__lang" href="education.html" lang="en" hreflang="en" aria-current="true">English</a>
+              </li>
+              <li>
+                <a class="names__row names__row--second" href="type.html#ru" lang="ru" hreflang="ru">
+                  <span class="names__name">Ергали Усибалиев</span>
+                  <span class="names__lang">Русский</span>
+                </a>
+              </li>
+              <li>
+                <a class="names__row names__row--third" href="type.html#kk" lang="kk" hreflang="kk">
+                  <span class="names__name">Ерғали Усибалиев</span>
+                  <span class="names__lang">Қазақша</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <p class="role">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+
+        <nav aria-label="Main">
+          <ul class="pages">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="education.html" aria-current="page">Education</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Plans</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- The chapter column: the part that changes from page to page. -->
+    <div class="chapters">
+      <main id="main">
+        <h1 class="page-title">Education</h1>
+        <p class="lead">Where I study, where I studied before, and what each completed subject taught me.</p>
+
+        <section class="chapter" aria-labelledby="timeline">
+          <h2 id="timeline">Timeline</h2>
+          <!-- Newest first, so the list is ordered. In each entry the title comes first for
+               a screen reader; on a wide screen the label moves into the margin beside it.
+               role="list": Safari stops announcing a list when its numbers are removed. -->
+          <ol class="entries entries--spaced" role="list">
+            <li class="entry">
+              <h3 class="entry__title">Kazakh-British Technical University (KBTU)</h3>
+              <p class="entry__label"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> <span class="entry__note">(expected)</span></p>
+              <p class="entry__text">School of Information Technologies and Engineering, Almaty. Programme: Computer Systems and Software. Third year.</p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Bilim-Innovation Lyceum, Taraz</h3>
+              <p class="entry__label">Graduated <time datetime="2024">2024</time></p>
+              <p class="entry__text">Informatics and mathematics profile.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="chapter" aria-labelledby="subjects">
+          <h2 id="subjects">Completed subjects</h2>
+          <!-- In the order the author gave them. The label is the language of the course. -->
+          <ol class="entries entries--spaced" role="list">
+            <li class="entry">
+              <h3 class="entry__title">Principles of Programming 1</h3>
+              <p class="entry__label">C++</p>
+              <p class="entry__text">My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them.</p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Principles of Programming 2</h3>
+              <p class="entry__label">Python</p>
+              <p class="entry__text">OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (<cite>Snake</cite>, <cite>Racer</cite>, <cite>Paint</cite>): my first multi-file projects.</p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Algorithms and Data Structures</h3>
+              <p class="entry__label">C++</p>
+              <p class="entry__text">Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity.</p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Object-Oriented Programming</h3>
+              <p class="entry__label">Java</p>
+              <p class="entry__text">A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.</p>
+              <p class="entry__text"><a href="https://github.com/r415uk3/oop-project">University information system</a></p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Web Development</h3>
+              <p class="entry__text">A lost-and-found web app for students: Angular frontend, Django REST Framework backend.</p>
+              <p class="entry__text"><a href="https://github.com/r415uk3/lost-and-found"><cite>Lost &amp; Found</cite></a></p>
+            </li>
+            <li class="entry">
+              <h3 class="entry__title">Operating Systems and Systems Programming</h3>
+              <p class="entry__text">How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores.</p>
+            </li>
+          </ol>
+        </section>
+
+        <div class="entry next">
+          <p class="entry__label">Next page</p>
+          <p class="entry__text"><a href="#">Projects</a></p>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <ul class="footer__links">
+          <li><a href="https://github.com/r415uk3">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+          <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+        </ul>
+        <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yergali Ussibaliyev</title>
+  <meta name="description" content="Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.">
+  <link rel="stylesheet" href="../shared/fonts/vollkorn.css">
+  <link rel="stylesheet" href="../shared/fonts/onest.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- In the head and without defer, so that the class "js" is set before the first paint. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="page">
+    <!-- The identity column: the same on every page. -->
+    <header class="identity">
+      <div class="identity__inner">
+        <figure class="portrait">
+          <img src="../shared/portrait-placeholder.svg" alt="Portrait of Yergali Ussibaliyev." width="88" height="110">
+          <figcaption>Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024.</figcaption>
+        </figure>
+
+        <!-- The name in three scripts. The first line is the name in the language of the
+             page: on Home it is the h1. The other two lines are links of the language
+             switcher, so a screen reader meets one heading and one list of three languages. -->
+        <div class="names">
+          <h1 class="names__first"><a href="index.html">Yergali Ussibaliyev</a></h1>
+          <nav aria-label="Language">
+            <ul>
+              <li class="names__here">
+                <a class="names__lang" href="index.html" lang="en" hreflang="en" aria-current="true">English</a>
+              </li>
+              <li>
+                <a class="names__row names__row--second" href="type.html#ru" lang="ru" hreflang="ru">
+                  <span class="names__name">Ергали Усибалиев</span>
+                  <span class="names__lang">Русский</span>
+                </a>
+              </li>
+              <li>
+                <a class="names__row names__row--third" href="type.html#kk" lang="kk" hreflang="kk">
+                  <span class="names__name">Ерғали Усибалиев</span>
+                  <span class="names__lang">Қазақша</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <p class="role">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+
+        <nav aria-label="Main">
+          <ul class="pages">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Plans</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- The chapter column: the part that changes from page to page. -->
+    <div class="chapters">
+      <main id="main">
+        <p class="lead">I build backend services with Node.js and NestJS, and I enjoy learning new technologies early, especially breakthroughs in AI.</p>
+        <p class="after-lead">Outside of work I build side projects, train at the gym, play competitive games (CS2 on FACEIT, PUBG, Dota 2), and watch and edit anime.</p>
+
+        <section class="chapter" aria-labelledby="now">
+          <h2 id="now">Now</h2>
+          <!-- role="list": Safari stops announcing a list when its bullets are removed. -->
+          <ul class="entries" role="list">
+            <li class="entry">
+              <p class="entry__label">Since <time datetime="2026-01">January 2026</time></p>
+              <p class="entry__text">Junior backend developer at Invictus, a fitness club network.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> <span class="entry__note">(expected)</span></p>
+              <p class="entry__text">Computer Systems and Software at KBTU, now in the third year.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label">In progress</p>
+              <p class="entry__text"><cite>Sandyq</cite>, a warehouse cell booking app. I am the mobile lead on a small team.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="chapter" aria-labelledby="next">
+          <h2 id="next">Where to go next</h2>
+          <ul class="entries" role="list">
+            <li class="entry">
+              <p class="entry__label entry__label--link"><a href="#">About</a></p>
+              <p class="entry__text">Hobbies, achievements and what I do outside class.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label entry__label--link"><a href="education.html">Education</a></p>
+              <p class="entry__text">KBTU, the lyceum in Taraz, and six completed subjects.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label entry__label--link"><a href="#">Projects</a></p>
+              <p class="entry__text"><cite>Tether</cite>, <cite>Lost &amp; Found</cite>, a university information system, <cite>Sandyq</cite> and this website.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label entry__label--link"><a href="#">Plans</a></p>
+              <p class="entry__text">Finish the degree in 2028, grow into a mid-level backend engineer, then build my own products.</p>
+            </li>
+            <li class="entry">
+              <p class="entry__label entry__label--link"><a href="#">Contact</a></p>
+              <p class="entry__text">GitHub, LinkedIn, Telegram, or a short form.</p>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <ul class="footer__links">
+          <li><a href="https://github.com/r415uk3">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+          <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+        </ul>
+        <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
