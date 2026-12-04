@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education – Yergali Ussibaliyev</title>
+  <meta name="description" content="Where I study, where I studied before, and what each completed subject taught me.">
+  <meta name="theme-color" content="#ffd800">
+  <!-- The page title is set in this file, so it is fetched early and the letters do not rise in a fallback face. -->
+  <link rel="preload" href="../shared/fonts/fira-sans-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/fonts/fira-sans-extra-condensed.css">
+  <link rel="stylesheet" href="../shared/fonts/source-serif-4.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Not deferred on purpose: its first line marks the page as "js" before anything is painted. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="index.html">
+      <span class="wordmark__line">Yergali</span>
+      <span class="wordmark__line">Ussibaliyev</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">Home</a></li>
+        <li><a class="site-nav__link" href="#">About</a></li>
+        <li><a class="site-nav__link" href="education.html" aria-current="page">Education</a></li>
+        <li><a class="site-nav__link" href="#">Projects</a></li>
+        <li><a class="site-nav__link" href="#">Plans</a></li>
+        <li><a class="site-nav__link" href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <ul class="lang__list">
+        <li><a class="site-nav__link" href="type.html#kk" lang="kk" hreflang="kk">Қазақша</a></li>
+        <li><a class="site-nav__link" href="type.html#ru" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a class="site-nav__link" href="education.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <h1 class="display">
+        <span class="display__line">Education</span>
+      </h1>
+      <p class="page-head__intro">Where I study, where I studied before, and what each completed subject taught me.</p>
+    </div>
+
+    <div class="sheet">
+      <section class="section" aria-labelledby="timeline-title">
+        <h2 class="title" id="timeline-title">Timeline</h2>
+        <!-- role="list": some screen readers drop the list meaning when the markers are removed. -->
+        <ol class="rows" role="list">
+          <li class="row">
+            <h3 class="row__title">Kazakh-British Technical University (KBTU)</h3>
+            <p class="row__label label"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> (expected)</p>
+            <div class="row__text">
+              <p>School of Information Technologies and Engineering, Almaty. Programme: Computer Systems and Software. Third year.</p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Bilim-Innovation Lyceum, Taraz</h3>
+            <p class="row__label label">Graduated <time datetime="2024">2024</time></p>
+            <div class="row__text">
+              <p>Informatics and mathematics profile.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" aria-labelledby="subjects-title">
+        <h2 class="title" id="subjects-title">Completed subjects</h2>
+        <ol class="rows" role="list">
+          <li class="row">
+            <h3 class="row__title">Principles of Programming 1</h3>
+            <p class="row__label label">C++</p>
+            <div class="row__text">
+              <p>My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them.</p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Principles of Programming 2</h3>
+            <p class="row__label label">Python</p>
+            <div class="row__text">
+              <p>OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (Snake, Racer, Paint): my first multi-file projects.</p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Algorithms and Data Structures</h3>
+            <p class="row__label label">C++</p>
+            <div class="row__text">
+              <p>Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity.</p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Object-Oriented Programming</h3>
+            <p class="row__label label">Java</p>
+            <div class="row__text">
+              <p>A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.</p>
+              <p><a class="text-link text-link--line" href="https://github.com/r415uk3/oop-project">University information system</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Web Development</h3>
+            <div class="row__text">
+              <p>A lost-and-found web app for students: Angular frontend, Django REST Framework backend.</p>
+              <p><a class="text-link text-link--line" href="https://github.com/r415uk3/lost-and-found">Lost &amp; Found</a></p>
+            </div>
+          </li>
+          <li class="row">
+            <h3 class="row__title">Operating Systems and Systems Programming</h3>
+            <div class="row__text">
+              <p>How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="section" aria-labelledby="next-page-title">
+        <h2 class="title" id="next-page-title">Next page</h2>
+        <div class="rows">
+          <a class="row row--link" href="#">
+            <span class="row__title">Projects</span>
+            <span class="row__text">Tether, Lost &amp; Found, a university information system, Sandyq and this website.</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="site-footer__links">
+      <li><a class="site-nav__link" href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a class="site-nav__link" href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a class="site-nav__link" href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="site-footer__note label">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+</body>
+</html>

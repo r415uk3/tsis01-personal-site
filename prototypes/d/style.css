@@ -1,0 +1,802 @@
+/* Prototype D, "Condensed poster". One style sheet for Home, Education and the type specimen.
+   Order: 1 tokens, 2 base, 3 header, 4 display line, 5 Home first screen, 6 white sheet,
+   7 rows, 8 page head, 9 footer, 10 type specimen, 11 wider screens, 12 motion,
+   13 reduced motion. */
+
+/* ---------- 1. Design tokens ---------- */
+
+:root {
+  /* Three colours only: the yellow field, black type, white reading sheet. */
+  --color-yellow: #ffd800;
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+
+  --font-display: 'Fira Sans Extra Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Source Serif 4 Variable', Georgia, serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-page: clamp(1rem, 3.333vw, 4rem);   /* left and right margin of the page */
+  --space-section: clamp(3rem, 7vw, 6rem);    /* between the parts of the white sheet */
+
+  /* The display size is computed from the longest line of the name. "USSIBALIYEV" in
+     Fira Sans Extra Condensed 800 is 4.89em wide (measured in the browser; the Cyrillic
+     forms are narrower, 4.56em). Dividing the free width by 4.95 leaves a 1% reserve,
+     so the name fills its field and can never be wider than it. */
+  --size-display: clamp(2.5rem, calc((100vw - 2 * var(--space-page)) / 4.95), 13rem);
+  /* The title of an inner page is one step smaller, so the name stays the largest thing on
+     the site. Its divisor comes from the longest title expected, the Russian "ОБРАЗОВАНИЕ"
+     (5.64em wide), again with a small reserve. */
+  --size-page-title: clamp(2.25rem, calc((100vw - 2 * var(--space-page)) / 5.75), 11rem);
+  --size-title: clamp(2.75rem, 6.4vw, 6rem);       /* section titles on the white sheet */
+  --size-row: clamp(1.75rem, 3vw, 2.75rem);        /* title of a row */
+  --size-row-link: clamp(2.5rem, 4.6vw, 4.25rem);  /* title of a row that is a link */
+  --size-label: 1.0625rem;                         /* small condensed labels, navigation */
+  --size-lead: clamp(1.375rem, 1.95vw, 2rem);      /* the introduction */
+  --size-role: clamp(1.125rem, 1.55vw, 1.5rem);    /* the sentence under a display line */
+  --size-text: 1.0625rem;                          /* reading text */
+
+  --rule: 2px solid var(--color-ink);
+
+  /* The axis of the poster: seven twelfths to the left, five to the right. minmax(0, …)
+     keeps the two parts exact even when a long word would like more room. */
+  --grid-axis: minmax(0, 7fr) minmax(0, 5fr);
+
+  --ease-out: cubic-bezier(0.2, 0.75, 0.2, 1);   /* things that arrive */
+  --ease-wipe: cubic-bezier(0.7, 0, 0.2, 1);     /* wipes */
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* The yellow field is the ground of the whole site. Header, first screen and footer
+     show it; the reading parts are a white sheet laid on top. */
+  background: var(--color-yellow);
+  scroll-padding-top: 7rem;   /* a jump to #main must not land under the sticky header */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  font: 400 var(--size-text)/1.6 var(--font-text);
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-page);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-200%);   /* out of sight until it is focused */
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Small condensed labels: dates, programming languages, the photo credit. */
+.label {
+  font: 500 var(--size-label)/1.3 var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* A link inside reading text: underlined, and marked with the yellow on hover and focus. */
+.text-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.text-link:hover,
+.text-link:focus-visible {
+  background: var(--color-yellow);
+}
+
+/* A link that stands on a line of its own gets a 44px tap target. The padding makes the
+   box taller; background-clip keeps the yellow mark on the text only. */
+.text-link--line {
+  display: inline-block;
+  padding: 0.55rem 0;
+  background-clip: content-box;
+}
+
+/* ---------- 3. Header ---------- */
+
+/* Phone: the six links in the first row, the wordmark and the languages in the second.
+   The wordmark is in the lower row so that the name can dock into it from below without
+   crossing the links. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "nav  nav"
+    "mark lang";
+  align-items: center;
+  padding: 0 var(--space-page);
+  background: var(--color-yellow);
+  font: 500 var(--size-label)/1.2 var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+/* The name in small: same face, weight, case and line height as the display line, so the
+   large name can shrink onto it exactly. */
+.wordmark {
+  grid-area: mark;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.5rem;
+  color: inherit;
+  font: 800 1.125rem/0.86 var(--font-display);
+  letter-spacing: 0;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.wordmark__line {
+  display: block;
+}
+
+.site-nav {
+  grid-area: nav;
+}
+
+.lang {
+  grid-area: lang;
+}
+
+.site-nav__list,
+.lang__list,
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__list {
+  justify-content: space-between;
+  column-gap: var(--space-2);
+}
+
+.lang__list {
+  column-gap: var(--space-3);
+}
+
+/* Links on the yellow field (navigation, languages, footer). A black bar is drawn under
+   the link on hover and focus; the current page keeps its bar. */
+.site-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;   /* 44px tap target */
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0.4rem;
+  left: 0;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link:focus-visible::after,
+.site-nav__link[aria-current]::after {
+  transform: scaleX(1);
+}
+
+/* ---------- 4. Display line: the name, and the title of an inner page ---------- */
+
+.display {
+  font: 800 var(--size-display)/0.86 var(--font-display);
+  text-transform: uppercase;
+  overflow-wrap: break-word;   /* only matters if the web font fails and a wider face is used */
+}
+
+.display__line {
+  display: block;
+}
+
+/* ---------- 5. Home: the first screen ---------- */
+
+.hero {
+  display: grid;
+}
+
+/* The space above the name is part of the poster. On a phone it also gives the name room
+   to shrink before it reaches the header. */
+.hero__field {
+  padding: 6.5rem var(--space-page) var(--space-6);
+}
+
+.hero__role {
+  max-width: 34em;
+  margin-top: var(--space-5);
+  font-size: var(--size-role);
+  line-height: 1.45;
+}
+
+.hero__portrait {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-height: 40rem;   /* on a tablet the full-width photo would otherwise be taller than the screen */
+}
+
+/* The photo fills its half whatever its own proportions are. The crop is anchored a little
+   above the middle, where the face of a portrait is. Shown in grey so that the page stays
+   yellow, black and white. */
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1);
+}
+
+/* The credit sits on a piece of the yellow field, so it is readable on any photo. */
+.hero__portrait figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-yellow);
+}
+
+/* ---------- 6. The white sheet ---------- */
+
+.sheet {
+  padding: var(--space-section) 0;
+  background: var(--color-paper);
+}
+
+.band {
+  display: grid;
+  gap: var(--space-7);
+  padding: 0 var(--space-page);
+}
+
+.lead {
+  max-width: 36em;
+  font-size: var(--size-lead);
+  line-height: 1.4;
+}
+
+.title {
+  margin-bottom: var(--space-5);
+  font: 800 var(--size-title)/0.95 var(--font-display);
+}
+
+.section {
+  margin-top: var(--space-section);
+}
+
+.section:first-child {
+  margin-top: 0;
+}
+
+.section > .title {
+  margin-right: var(--space-page);
+  margin-left: var(--space-page);
+}
+
+.facts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule);
+}
+
+.facts li {
+  padding: var(--space-3) 0 var(--space-4);
+  border-top: var(--rule);
+}
+
+/* ---------- 7. Rows: one pattern for links, schools and subjects ---------- */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--rule);
+}
+
+.row {
+  display: block;
+  padding: var(--space-5) var(--space-page);
+  border-top: var(--rule);
+}
+
+.row__title {
+  display: block;
+  font: 800 var(--size-row)/1 var(--font-display);
+}
+
+.row__label {
+  margin-top: var(--space-1);
+}
+
+.row__text {
+  display: block;
+  max-width: 36em;
+  margin-top: var(--space-3);
+}
+
+
+/* A row that is a link. On hover and focus it inverts: a white layer in "difference"
+   blend mode turns white into black and black into white wherever it covers the row.
+   Only the layer's scale changes; no colour is animated. */
+.row--link {
+  position: relative;
+  isolation: isolate;   /* the blend stays inside the row */
+  background: var(--color-paper);
+  color: inherit;
+  text-decoration: none;
+}
+
+.row--link .row__title {
+  font-size: var(--size-row-link);
+}
+
+.row--link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: scaleY(0);
+  transform-origin: top;   /* on the way out the layer leaves through the top */
+  transition: transform 320ms var(--ease-wipe);
+}
+
+.row--link:focus-visible::after {
+  transform: scaleY(1);
+  transform-origin: bottom;   /* on the way in it rises from the bottom */
+}
+
+@media (hover: hover) {
+  .row--link:hover::after {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+/* ---------- 8. Head of an inner page: its title on the yellow field ---------- */
+
+.page-head {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-8) var(--space-page) var(--space-6);
+}
+
+.page-head .display {
+  font-size: var(--size-page-title);
+}
+
+.page-head__intro {
+  max-width: 34em;
+  font-size: var(--size-role);
+  line-height: 1.45;
+}
+
+/* ---------- 9. Footer ---------- */
+
+.site-footer {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-page) var(--space-7);
+}
+
+.site-footer__links {
+  column-gap: var(--space-5);
+  font: 800 clamp(1.5rem, 7vw, 2rem)/1 var(--font-display);   /* the three fit in one line at 360px */
+}
+
+/* ---------- 10. Type specimen ---------- */
+
+/* A copy of the Home field, as wide as the real one, to try the name in each script. */
+.specimen-field {
+  margin: var(--space-3) 0 var(--space-6);
+  padding: var(--space-6) var(--space-page);
+  background: var(--color-yellow);
+}
+
+.specimen-field:last-child {
+  margin-bottom: 0;
+}
+
+.specimen-field--title .display {
+  font-size: var(--size-page-title);
+}
+
+.specimen-note {
+  margin: 0 var(--space-page);
+}
+
+/* A copy of the header for the longer Russian and Kazakh labels. It is not a header:
+   it does not stick, and its items are not links. */
+.site-header--sample {
+  position: static;
+  margin-top: var(--space-3);
+}
+
+.site-header--sample + .specimen-note {
+  margin-top: var(--space-6);
+}
+
+.specimen-letters {
+  overflow-wrap: break-word;
+}
+
+.specimen-letters--display {
+  font: 800 var(--size-display)/0.95 var(--font-display);
+}
+
+.specimen-letters--title {
+  font: 800 var(--size-title)/0.95 var(--font-display);
+}
+
+.specimen-letters--row {
+  font: 800 var(--size-row)/1 var(--font-display);
+}
+
+.specimen-letters--lead {
+  font-size: var(--size-lead);
+  line-height: 1.4;
+}
+
+/* ---------- 11. Wider screens ---------- */
+
+/* From 480px the six links no longer need the whole row: they stand together on the left. */
+@media (min-width: 30em) {
+  .site-nav__list {
+    justify-content: flex-start;
+    column-gap: var(--space-5);
+  }
+}
+
+/* From 864px: one header row, and the first screen splits along the axis. */
+@media (min-width: 54em) {
+  :root {
+    /* The name now has seven twelfths of the width. */
+    --size-display: clamp(2.5rem, calc((58.333vw - 2 * var(--space-page)) / 4.95), 13rem);
+    --size-page-title: clamp(2.25rem, calc((58.333vw - 2 * var(--space-page)) / 5.75), 11rem);
+    --size-label: 1.1875rem;
+    --size-text: 1.1875rem;
+  }
+
+  .site-header {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: "mark nav lang";
+    column-gap: var(--space-5);
+    min-height: 4rem;
+  }
+
+  .site-nav__list {
+    column-gap: var(--space-5);
+  }
+
+  .lang {
+    padding-left: var(--space-5);
+    border-left: var(--rule);
+  }
+
+  .hero {
+    grid-template-columns: var(--grid-axis);
+    /* One screen high, less the header; not higher than 1088px on a very tall window. */
+    min-height: min(calc(100vh - 4rem), 68rem);
+    min-height: min(calc(100svh - 4rem), 68rem);
+  }
+
+  /* Name and role stand on the bottom edge, as a poster title does. */
+  .hero__field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+
+  /* The photo takes the height of the first screen and the full width of its part. */
+  .hero__portrait {
+    aspect-ratio: auto;
+    max-height: none;
+  }
+
+  .hero__portrait img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .page-head {
+    grid-template-columns: var(--grid-axis);
+    align-items: end;
+    align-items: last baseline;   /* title and sentence stand on one line; older browsers keep "end" */
+    gap: 0;
+    padding: 7rem 0 var(--space-7);
+  }
+
+  .page-head .display {
+    padding-left: var(--space-page);
+  }
+
+  .page-head__intro {
+    padding-right: var(--space-page);
+  }
+
+  .specimen-field {
+    width: 58.333vw;   /* the width of the field on Home */
+  }
+}
+
+/* From 1024px: the white sheet uses the same axis. */
+@media (min-width: 64em) {
+  .band {
+    grid-template-columns: var(--grid-axis);
+    gap: 0;
+    padding: 0;
+  }
+
+  .lead {
+    padding: 0 var(--space-8) 0 var(--space-page);
+  }
+
+  .now {
+    padding-right: var(--space-page);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: var(--grid-axis);
+    grid-template-rows: auto 1fr;   /* a long text makes the second row taller, not the gap under the title */
+    align-items: baseline;   /* title and text share their first baseline */
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .row__title,
+  .row__label {
+    grid-column: 1;
+    padding: 0 var(--space-6) 0 var(--space-page);
+  }
+
+  .row__text {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    padding-right: var(--space-page);
+  }
+
+  /* Type specimen: the rows of letters keep the stacked form at every width. */
+  .row--stack {
+    display: block;
+    padding-right: var(--space-page);
+    padding-left: var(--space-page);
+  }
+
+  .row--stack .row__label {
+    padding: 0;
+  }
+
+  .site-footer {
+    grid-template-columns: var(--grid-axis);
+    align-items: baseline;
+    gap: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .site-footer__links {
+    padding-left: var(--space-page);
+  }
+
+  .site-footer__note {
+    padding-right: var(--space-page);
+  }
+}
+
+/* ---------- 12. Motion ---------- */
+
+/* Every animation below starts from a "from" state and ends in the normal state of the
+   page. If an animation does not run, the normal state is simply shown. */
+
+/* 12.1 Load: the letters rise from the baseline. motion.js cuts the display line into
+   letters and numbers them with --i; the line is the mask they rise behind. */
+.display.is-split .display__line {
+  overflow: hidden;
+}
+
+.letter {
+  display: inline-block;
+  animation: letter-rise 480ms var(--ease-out) backwards;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+@keyframes letter-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+/* 12.2 Load: then the yellow field draws back to its own half and uncovers the portrait. */
+html.js .hero__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: uncover 650ms var(--ease-wipe) 600ms backwards;
+}
+
+@keyframes uncover {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+/* 12.3 Scroll: the name docks into the header. motion.js writes --dock (0 at the top of
+   the page, 1 when docked) and --dock-shrink (how much smaller the wordmark is). The name
+   shrinks toward its bottom left corner, and that corner scrolls with the page. When the
+   corner reaches the wordmark the two are the same size, and they are swapped. */
+html.can-dock .hero .display {
+  position: relative;
+  z-index: 20;   /* above the header, which it enters from below */
+  transform: scale(calc(1 - var(--dock, 0) * var(--dock-shrink, 0)));
+  transform-origin: left bottom;
+}
+
+html.can-dock .site-header .wordmark {
+  opacity: 0;   /* the large name stands in for it */
+}
+
+html.can-dock .site-header .wordmark:focus-visible,
+html.can-dock.is-docked .site-header .wordmark {
+  opacity: 1;
+}
+
+html.can-dock.is-docked .hero .display {
+  opacity: 0;
+}
+
+/* 12.4 Between pages: the yellow field wipes across. A second yellow sheet lies behind
+   the page. It has a name, so during a page change the browser lifts it out as a layer
+   of its own; the keyframes slide it across the window. The old page is swapped for the
+   new one at half time, while the sheet covers everything. Browsers without view
+   transitions just open the next page. */
+@view-transition {
+  navigation: auto;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-yellow);
+  view-transition-name: field;
+}
+
+/* The header keeps its place while the field passes under it. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+.site-header--sample {
+  view-transition-name: none;
+}
+
+::view-transition-group(field) {
+  animation: field-across 640ms var(--ease-wipe) both;
+}
+
+@keyframes field-across {
+  from {
+    transform: translateX(-100%);
+  }
+
+  45%,
+  55% {
+    transform: none;
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* step-end: the value jumps at the end of the 320ms, it does not fade. */
+::view-transition-old(root) {
+  animation: swap-out 320ms step-end both;
+}
+
+::view-transition-new(root) {
+  animation: swap-in 320ms step-end both;
+}
+
+@keyframes swap-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- 13. Reduced motion: nothing moves, the final state is shown at once ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
