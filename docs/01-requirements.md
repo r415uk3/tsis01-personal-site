@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.1, draft for approval at the Phase 1 gate |
+| Version | 0.2, approved by the author at the Phase 1 gate with one condition (self-review CP-1, section 14) |
 | Date | 2026-12-04 |
 | Written before code | Yes. At the commit that adds this file the repository contains no HTML, CSS, JavaScript or PHP of the site. `git log` shows the order. |
-| Sources | The assignment brief (reproduced in `docs/ai-log/01-planning-kickoff-interview.md`) and the author's interview answers (`docs/ai-log/02-planning-requirements-content.md`) |
+| Sources | The assignment brief (reproduced in `docs/ai-log/01-planning-kickoff-interview.md`), the author's interview answers (`docs/ai-log/02-planning-requirements-content.md`) and the author's decisions at the Phase 1 gate (`docs/ai-log/03-planning-phase1-approval.md`) |
 
 Identifier legend: `FR` functional requirement, `NFR` non-functional requirement, `US` user story,
 `AC` acceptance criterion, `R` risk, `C` constraint, `B` backlog item. IDs are never renumbered.
@@ -313,6 +313,64 @@ in `docs/06-testing.md`.
 | NFR-10 | AC-05, AC-07, AC-08 |
 | NFR-11 | AC-10, AC-13, text scan of `dist/` |
 
+### Verification plan
+
+Condition of approval at the Phase 1 gate (CP-1): **every acceptance criterion is checked by
+an automated test or by a short manual step.** The table says how. Type **A** is an automated
+check whose output is saved under `docs/evidence/`; type **M** is a manual step of a few
+minutes with a written procedure and a recorded result. "Build" means the production build
+served locally; "deployed" means the public site, opened in a real browser. The tools are
+confirmed in Phase 2 and the test IDs (`T-01`…) are assigned in `docs/06-testing.md`.
+
+| AC | How it is checked | Type | Runs on |
+|---|---|---|---|
+| AC-01 | Playwright opens the root with JavaScript on and off, expects the three links by name, and follows each. | A | build |
+| AC-02 | Playwright opens the root with the browser language set to Russian, Kazakh and English, expects that language to be marked and the address unchanged, then repeats with a saved choice. | A | build |
+| AC-03 | Playwright follows every switcher link on every page and compares the address with the expected equivalent page. | A | build |
+| AC-04 | Playwright reads the switcher: three names, the mark on the current language, `lang` and `hreflang` on each link. | A | build |
+| AC-05 | Playwright compares `lang`, title, description and Open Graph tags with the content file of that language, and counts the `hreflang` links. | A | build |
+| AC-06 | A script builds from a copy of the content with one key removed and one key emptied, and expects a failing exit code and the key name in the output. | A | build |
+| AC-07 | Playwright reads the `Content-Type` header and asks the browser whether the site font covers the nine letters; the font file is also checked at build time. The author looks at the saved screenshot of a Kazakh page. | A + M | deployed |
+| AC-08 | A script compares the sequence of headings and navigation items of each page in the three languages. | A | build |
+| AC-09 | Playwright expects the name, field of study, current work, introduction, a portrait with non-empty alternative text, and the five links. | A | build |
+| AC-10 | Playwright expects the four blocks. A text scan of the build looks for email addresses, phone numbers and a list of forbidden terms. The author reads the page against the classification table (a checklist). | A + M | build |
+| AC-11 | Playwright expects the study plan and both career horizons, non-empty. | A | build |
+| AC-12 | Playwright expects the university block, the high school block and six subjects, each with a description. | A | build |
+| AC-13 | A text scan of the build looks for grade words in the three languages and checks that the only scores are the two allowed ones. The author confirms on the checklist. | A + M | build |
+| AC-14 | Playwright expects the five parts of every project, and the label without a link on the project in progress. | A | build |
+| AC-15 | A test expects every external address to start with `https://` and to be on the approved list, and a link checker requests each one. Links that refuse automated requests are opened by hand once. | A + M | deployed |
+| AC-16 | Playwright expects the three links and the privacy statement; the text scan of AC-10 covers email addresses and phone numbers. | A | build |
+| AC-17 | Playwright submits empty, invalid and too long values in the three languages and expects localized messages and no request. The same values are then posted with the browser checks switched off, and the server must reject them with localized messages. | A | build and form handler |
+| AC-18 | Playwright submits a valid message and expects the localized confirmation. The author sees the stored row in the database and deletes it. | A + M | deployed |
+| AC-19 | Playwright sends a request without a valid token and expects the localized refusal. The handler is also run without a reachable database and must show the localized failure message with no technical detail. | A | form handler |
+| AC-20 | Playwright opens every page at the four widths and expects the page to be no wider than the viewport; screenshots are saved. The author looks through them for overlap and clipping. | A + M | build |
+| AC-21 | Playwright at 360 px expects every navigation and switcher item to be visible, to work, and to measure at least 24 x 24 px. | A | build |
+| AC-22 | Playwright presses Tab through a page: the first stop is the skip link, the order follows the document, and each focused element has a visible outline. The author walks one page per language by keyboard. | A + M | build |
+| AC-23 | axe runs on every page in every language; Playwright counts `h1`, landmarks, alternative texts and `aria-current`. | A | build |
+| AC-24 | Playwright emulates reduced motion and expects no running animation and no transition time. | A | build |
+| AC-25 | Playwright with JavaScript disabled expects visible content, working navigation and switcher, and a form that submits and gets a full page back. | A | build and form handler |
+| AC-26 | Playwright opens one unknown address per language and expects status 404, localized text and a link to that home page. | A | deployed |
+| AC-27 | Playwright opens the `http://` address and expects to end on `https://`. | A | deployed |
+| AC-28 | Playwright records every request while each page loads and expects none to another origin. | A | build, deployed |
+| AC-29 | A script strips tags and placeholders from the templates and expects no words to remain; a build test changes one value in a temporary copy of a content file and expects it on the built page. | A | build |
+| AC-30 | Playwright emulates a dark system theme, uses the toggle, opens another page and expects the choice to be kept; axe checks contrast in both themes. | A | build |
+| AC-31 | Playwright reads `sitemap.xml` and `robots.txt` and requests the favicon and share image of every page. | A | deployed |
+| AC-32 | Playwright emulates print and expects navigation, switcher and toggle to be hidden and dark text on white. | A | build |
+| AC-33 | Playwright compares the footer date with the date the build script recorded. | A | build |
+
+**Rule for an AC that cannot be tested in time.** If the check for an AC cannot be run by
+Sunday 6 December, the backlog item that delivers it is downgraded to **Could**, and the AC
+is reported in the traceability matrix as "not delivered" with the reason. An AC is never
+left in the matrix as untested or assumed to pass.
+
+Criteria that depend on something outside the code, and so are watched first:
+
+| AC | Depends on | Backlog item | Decided at |
+|---|---|---|---|
+| AC-17 (server part), AC-18, AC-19, AC-25 (form part) | A working form handler and database on the host | B-16 | Review after Iteration 1 (5 December, evening). If B-16 is downgraded, `FR-10` becomes Could and the Contact page keeps the links and the privacy statement (`FR-09`). |
+| AC-07, AC-26, AC-27, AC-31 | The deployed site and what the host allows in `.htaccess` | B-14, B-15, B-24, B-33 | First deployment (B-15), again at release. |
+| AC-25 on the deployed site | Whether the host's own browser check needs JavaScript (`AS-3`) | B-33 | Phase 2 capability check. The criterion itself is tested on the build. |
+
 ## 11. Coverage of the brief
 
 How each website requirement of the brief maps to this document.
@@ -421,7 +479,7 @@ actually decides at the gate.
 
 | # | Date | Type | What was reviewed | Outcome | Changes made afterwards |
 |---|---|---|---|---|---|
-| CP-1 | 2026-12-04 | Self-review, no teacher checkpoint held | Phase 1: this document, the content inventory, the privacy classification, `AGENTS.md` | TODO(Yergali): recorded at the Phase 1 gate | |
+| CP-1 | 2026-12-04 | Self-review, no teacher checkpoint held | Phase 1: this document, the content inventory, the privacy classification, `AGENTS.md` | Approved by the author with one condition: every AC must be checkable by an automated test or a short manual step, and if an AC cannot be tested by Sunday its backlog item is downgraded to Could rather than leaving a gap in traceability. | Added the verification plan and the downgrade rule (section 10, version 0.2). Recorded the author's decisions on the linked repositories, the portrait, the test scores, message retention, account security and official names in `docs/02-content-privacy-ethics.md` (version 0.2). Before the first push, moved the detailed secret-scan findings to private evidence and extended the redaction to teammates' handles. |
 
 Further self-reviews are planned at the end of Phase 2 (design choice), Iteration 1,
 Iteration 2 (after the user test) and Phase 6 (agentic review). A row is added when each
@@ -432,3 +490,4 @@ one has taken place.
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-04 | First version, written from the brief and the interview, before any code. |
+| 0.2 | 2026-12-04 | Approved at the Phase 1 gate (CP-1). Added the verification plan for every AC and the rule for an AC that cannot be tested in time. No requirement, story or criterion was changed. |
