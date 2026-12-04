@@ -1,0 +1,26 @@
+# Probe for the hosting capability check. Steps and expected results: probe/README.md.
+# If every page shows the host's error page after the upload, delete block 3 and try again,
+# then block 2. The block that had to go contains a directive the host does not allow.
+
+# Block 1: directives that the host's staff confirm
+Options -Indexes
+ErrorDocument 404 /probe/404.html
+
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+Header set X-Probe-Set "1"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+
+# Block 2: not confirmed by staff
+Header always set X-Probe-Always "1"
+AddDefaultCharset UTF-8
+
+# Block 3: not confirmed by staff
+<Files "config.php">
+Require all denied
+</Files>

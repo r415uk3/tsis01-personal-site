@@ -1,0 +1,2 @@
+# A "not found" page for one language folder (FR-13). Checked by step 4 in probe/README.md.
+ErrorDocument 404 /probe/kk/404.html
