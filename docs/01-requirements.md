@@ -3,10 +3,10 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.2, approved by the author at the Phase 1 gate with one condition (self-review CP-1, section 14) |
-| Date | 2026-12-04 |
+| Version | 0.3. Approved by the author at the Phase 1 gate with one condition (self-review CP-1); changed after the author's review of the design on 2026-12-05 (self-review CP-2, section 14) |
+| Date | 2026-12-04, updated 2026-12-05 |
 | Written before code | Yes. At the commit that adds this file the repository contains no HTML, CSS, JavaScript or PHP of the site. `git log` shows the order. |
-| Sources | The assignment brief (reproduced in `docs/ai-log/01-planning-kickoff-interview.md`), the author's interview answers (`docs/ai-log/02-planning-requirements-content.md`) and the author's decisions at the Phase 1 gate (`docs/ai-log/03-planning-phase1-approval.md`) |
+| Sources | The assignment brief (reproduced in `docs/ai-log/01-planning-kickoff-interview.md`), the author's interview answers (`docs/ai-log/02-planning-requirements-content.md`) the author's decisions at the Phase 1 gate (`docs/ai-log/03-planning-phase1-approval.md`) and the author's decisions on the design of 2026-12-05 (`docs/ai-log/05-design-prototypes-and-form-service.md`) |
 
 Identifier legend: `FR` functional requirement, `NFR` non-functional requirement, `US` user story,
 `AC` acceptance criterion, `R` risk, `C` constraint, `B` backlog item. IDs are never renumbered.
@@ -62,7 +62,8 @@ things, with some personality shown through hobbies. Clear and confident, not fl
 - Pages, each in English, Russian and Kazakh: Home, About, Education, Projects, Plans, Contact,
   and a "page not found" page. A language chooser at the site root.
 - Language switching from every page to the same page in another language.
-- A contact form with validation in three languages, and public professional links.
+- A contact form with validation in three languages, sent through a third-party form service
+  (ADR-004), and public professional links.
 - A privacy statement.
 - Responsive layout, accessibility to WCAG 2.2 AA, light and dark theme, restrained animation.
 - Deployment to InfinityFree over HTTPS.
@@ -74,7 +75,8 @@ things, with some personality shown through hobbies. Clear and confident, not fl
 | **Authentication** (login, accounts, private pages) | The brief makes it optional and gives zero credit for a cosmetic login. The site publishes no private content, so there is nothing to protect, and leaving it out removes a whole class of attacks (credential storage, sessions, brute force). |
 | Blog, CMS or admin panel | Not required; content changes by editing a JSON file and rebuilding. |
 | Analytics, trackers, embedded third-party widgets | Privacy (`NFR-04`); they would send visitor data to third parties. |
-| Sending email from the server | The contact form stores messages instead; whether the host allows mail is verified in Phase 2. |
+| Server-side code and a database (PHP, MySQL) | Decided by the author on 2026-12-05 (ADR-004). On this host the database password is the hosting account password, and a file with it would have to lie inside the web root. The site therefore holds no secret and runs no code on the server. |
+| Sending email from the server | The host does not allow it. The form service forwards a message to the author's mailbox (ADR-004). |
 | Custom domain, paid hosting, paid services | Budget is zero (`C-03`). |
 | Grades, documents, certificates as files | Forbidden by the brief and classified as omitted in `docs/02-content-privacy-ethics.md`. |
 | Anything internal to the author's employer | Company confidentiality; only the employer name and the role are public. |
@@ -84,7 +86,7 @@ things, with some personality shown through hobbies. Clear and confident, not fl
 | ID | Constraint | Source |
 |---|---|---|
 | C-01 | Deadline 2026-12-06 23:59:59 Asia/Almaty, no resubmission. About 56 hours remained when this was written. | Brief |
-| C-02 | Hosting is InfinityFree free hosting: static files, PHP and MySQL; no Node runtime on the server. The deployed site is static HTML, CSS and JS with optional small PHP. | Brief |
+| C-02 | Hosting is InfinityFree free hosting: static files, PHP and MySQL; no Node runtime on the server. The deployed site is static HTML, CSS and JS; PHP and MySQL are not used (ADR-004). | Brief |
 | C-03 | Nothing paid: no hosting, domain or subscription. | Brief |
 | C-04 | HTTPS uses the host's certificate for free subdomains; a custom certificate cannot be installed, and the parent domain `great-site.net` is not the author's. | Brief |
 | C-05 | Three complete languages: Kazakh, Russian, English, including metadata and validation messages. | Brief |
@@ -93,22 +95,22 @@ things, with some personality shown through hobbies. Clear and confident, not fl
 | C-08 | No private identifiers, home address, phone number, grades or documents are published. | Brief |
 | C-09 | The author must be able to explain all code and decisions, so simple solutions are preferred over clever ones. | Brief |
 | C-10 | No runtime frameworks and no runtime requests to CDNs; fonts are self-hosted; dependencies are dev-time only. | Brief |
-| C-11 | Passwords (FTP, database) are never given to the AI tool; the author enters them. | Brief |
+| C-11 | Passwords (hosting account, FTP) are never given to the AI tool; the author enters them. No password is stored on the host. | Brief |
 | C-12 | The tool is Claude Code; every meaningful AI exchange is logged with the exact prompt. | Brief |
 | C-13 | Submission is by email as separate attachments, no archives. | Brief |
 
 ## 6. Assumptions to verify
 
-These are believed but not yet checked. Each is verified in the phase named and the result
-is recorded there.
+These were believed but not checked when version 0.1 was written. Each is verified in the
+phase named. The last column was added in version 0.3 and gives the result so far.
 
-| ID | Assumption | Verified in |
-|---|---|---|
-| AS-1 | The host honours `.htaccess` for redirects, custom error pages and response headers. | Phase 2 (design), Phase 7 (deployed site) |
-| AS-2 | PHP can write to the MySQL database on the free plan; PHP `mail()` is restricted. | Phase 2 |
-| AS-3 | The host puts a JavaScript and cookie challenge in front of non-browser clients, so command-line checkers may fail and a real browser is needed for deployed-site tests. | Phase 7 |
-| AS-4 | A typeface exists that is free to self-host, has character, and covers the Kazakh letters ә ғ қ ң ө ұ ү һ і. | Phase 2 |
-| AS-5 | Tester 1 is available on Saturday 5 December with an iPhone and a Windows laptop. | Phase 5 |
+| ID | Assumption | Verified in | Result |
+|---|---|---|---|
+| AS-1 | The host honours `.htaccess` for redirects, custom error pages and response headers. | Phase 2 (design), Phase 7 (deployed site) | True according to the host's documentation (2026-12-04), with a limit: only an allow-list of directives works, and one unsupported line replaces every page with an error page. Not yet tested on the account: the probe in `probe/` does that. |
+| AS-2 | PHP can write to the MySQL database on the free plan; PHP `mail()` is restricted. | Phase 2 | True according to the documentation; `mail()` is not available at all. No longer needed: the site uses neither PHP nor MySQL (ADR-004). |
+| AS-3 | The host puts a JavaScript and cookie challenge in front of non-browser clients, so command-line checkers may fail and a real browser is needed for deployed-site tests. | Phase 7 | Confirmed by the documentation, and stricter than assumed: the check also stops a person whose browser has JavaScript switched off. `AC-25` was reworded for it on 2026-12-05. |
+| AS-4 | A typeface exists that is free to self-host, has character, and covers the Kazakh letters ә ғ қ ң ө ұ ү һ і. | Phase 2 | True. Nine free typefaces passed `scripts/check-fonts.mjs` on 2026-12-05 and six candidates failed (`docs/evidence/fonts/2026-12-05-coverage.txt`). |
+| AS-5 | Tester 1 is available on Saturday 5 December with an iPhone and a Windows laptop. | Phase 5 | Open. |
 
 ## 7. Risks
 
@@ -121,12 +123,13 @@ Likelihood (L) and impact (I): low, medium, high.
 | R-03 | Kazakh or Russian text is wrong or unnatural, because it is drafted by an AI. | M | H | The author reviews every string in a side-by-side table; a glossary keeps terms consistent. | None: unreviewed text is not published. |
 | R-04 | The AI invents or inflates a claim about the author. | M | H | Content comes only from the interview; missing facts become `TODO(Yergali)`; a content inventory maps every item to its source. | Remove the claim. |
 | R-05 | Private data leaks: photo metadata, account names, email addresses, secrets in linked repositories. | M | H | Privacy classification; EXIF stripping; a redaction script with a pre-commit check; secret scans of linked repositories. | Remove, and rotate anything that leaked. |
-| R-06 | The contact form cannot be built safely on this host, or it is abused for spam or injection. | M | M | Server-side validation, prepared statements, CSRF token, honeypot, rate limit, length limits. | Publish the professional links only and record the decision as an ADR. |
+| R-06 | The contact form cannot be built safely on this host, or it is abused for spam or injection. | M | M | No code and no secret on the host (ADR-004). Trap field, length limits and the form service's own spam filter; typed text is never inserted into a page as HTML. | Publish the professional links only and record the decision as an ADR. |
 | R-07 | The site looks generic or AI-generated, or resembles another submission. | M | H | Reference study, five different design variants, the author chooses; a written list of patterns to avoid. | Iterate the design before implementation. |
 | R-08 | Design or animation harms accessibility. | M | M | WCAG 2.2 AA target; automated axe checks; keyboard test; `prefers-reduced-motion`. | Remove the effect. |
 | R-09 | AI evidence is lost when the conversation is compacted or cleared. | M | H | Export the transcript at the end of every phase; prompts are copied from the session transcript by script. | Local session files remain on the author's machine. |
 | R-10 | The source is lost, or the single machine fails. | L | H | Git with a GitHub remote; small commits; a tagged release. | Clone from GitHub. |
 | R-11 | A security header set for the subdomain affects a parent domain that is not the author's. | L | M | HSTS with a modest `max-age`, no `includeSubDomains`, no `preload`. | Remove the header. |
+| R-12 | The third-party form service refuses messages from this free subdomain, changes or ends its free plan, is unavailable, or keeps visitors' messages longer than stated. | M | M | A test from the real host before the form is built (probe check 10). The form fails gracefully and the contact links always work (`AC-19`). The privacy statement names the service. The shortest retention is set. The service can be replaced by changing the form's address, its hidden fields and two CSP entries (ADR-004). | The second service compared in ADR-004; if that fails too, links only, and `FR-10` becomes Could. |
 
 ## 8. Functional requirements
 
@@ -143,7 +146,7 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | FR-07 | The Projects page presents each project with a description, the author's role, the technologies, and its status, plus the skills they demonstrate. A project has a link only if its repository was scanned and approved as safe. | M |
 | FR-08 | The Plans page presents the study plan and the career plan. | M |
 | FR-09 | The Contact page lists the professional links (GitHub, LinkedIn, Telegram) and a short privacy statement. | M |
-| FR-10 | The Contact page has a form that collects only what is needed to reply (a name, a way to reply, a message). It validates input in the browser and again on the server, shows messages in the page language, stores a valid message, and confirms success or explains failure. | M |
+| FR-10 | The Contact page has a form with three fields: name, email and message. It checks the input in the browser and shows a message in the page language beside each wrong field, has a hidden trap field against bots and a length limit on every field, and sends a valid message to a third-party form service that forwards it to the author by email (ADR-004). It confirms success or explains failure in the page language. | M |
 | FR-11 | Every page has the same navigation to all main pages, marks the current page, and starts with a skip link to the main content. | M |
 | FR-12 | Every page has a title, a meta description and Open Graph tags in its own language, the correct `lang` attribute, and `hreflang` links to its other language versions. | M |
 | FR-13 | An unknown address shows a "page not found" page in the language of the address, with a way back to the home page. | M |
@@ -162,12 +165,12 @@ Each has a measurable target and a way to verify it. Test IDs are assigned in `d
 | NFR-01 | Responsiveness | Every page is usable at viewport widths 360, 768, 1280 and 1920 px: no horizontal scrolling, no overlapping or clipped content. Touch targets are at least 24 x 24 CSS px. | Playwright viewport tests, screenshots |
 | NFR-02 | Usability | Any main page is reachable from any other page in one click. Changing language takes one click and keeps the page. Terms are consistent across languages (glossary). In the manual test, Tester 1 completes every task without help. | Playwright, manual user test |
 | NFR-03 | Accessibility | WCAG 2.2 level AA. axe reports 0 serious and 0 critical violations on every page in every language. Lighthouse Accessibility is at least 95. Text contrast is at least 4.5:1 (3:1 for large text and UI parts). Everything works by keyboard with a visible focus indicator. | axe, Lighthouse, keyboard test |
-| NFR-04 | Privacy | Nothing classified private or omitted appears in the built site or the public repository. Published images contain no EXIF or GPS metadata. Pages make 0 requests to other origins. The site sets no tracking cookie. The form stores only what the visitor typed plus a timestamp. | Redaction check, metadata check, Playwright request log |
-| NFR-05 | Security | Every HTTP request is redirected to HTTPS. Security headers are set where the host allows (HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`). Directory listing is off. Form input is validated on the server, stored with prepared statements, and escaped on output; the form has a CSRF token, a honeypot and a rate limit. No secret is in the repository. `npm audit` reports 0 high and 0 critical findings. | Deployed-site tests, gitleaks, `npm audit`, code review |
+| NFR-04 | Privacy | Nothing classified private or omitted appears in the built site or the public repository. Published images contain no EXIF or GPS metadata. Pages make 0 requests to other origins while they load. The site sets no cookie of its own. A contact message leaves the site only when the visitor submits the form: it goes to one named form service, which the privacy statement describes, and contains only the three fields the visitor filled in. | Redaction check, metadata check, Playwright request log |
+| NFR-05 | Security | Every HTTP request is redirected to HTTPS. Security headers are set where the host allows (HSTS, CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`). Directory listing is off. The site runs no code on the server and holds no secret. The form can post only to the form service (CSP `form-action` and `connect-src`), has a trap field and length limits, and text typed by the visitor is never inserted into a page as HTML. No secret is in the repository. `npm audit` reports 0 high and 0 critical findings. | Deployed-site tests, gitleaks, `npm audit`, code review |
 | NFR-06 | Performance | On the production build, Lighthouse mobile gives Performance at least 95, LCP under 2.5 s, CLS under 0.1 and TBT under 200 ms. The files needed to render any page total at most 500 kB, and JavaScript at most 20 kB, before compression. The deployed site is measured too and reported; the response time of free hosting is outside the project's control (`C-02`). | Lighthouse reports, size check on `dist/` |
 | NFR-07 | Maintainability | All visible text lives in `content/<lang>.json`; templates contain none. The build fails if a key is missing or empty in any language. The build script has no dependencies. `README.md` and `AGENTS.md` describe commands and conventions. Commits follow Conventional Commits and reference requirement IDs. | i18n check, code review, `git log` |
-| NFR-08 | Compatibility | The site works in current Chromium, Firefox and WebKit, in Safari on iOS and a browser on Windows, and with JavaScript disabled. | Playwright in three engines, manual test, no-JS test |
-| NFR-09 | Dependability | A wrong address gives a helpful localized page. If the message store is unavailable, the form says so in the page language, shows no technical detail, and the contact links still work. The source is backed up on GitHub and the release is tagged. | Playwright, failure test, `git` |
+| NFR-08 | Compatibility | The site works in current Chromium, Firefox and WebKit, in Safari on iOS and a browser on Windows, and with JavaScript disabled (on InfinityFree: once the host's own browser check has been passed, see `AC-25`). | Playwright in three engines, manual test, no-JS test |
+| NFR-09 | Dependability | A wrong address gives a helpful localized page. If the form service cannot be reached or refuses a message, the form says so in the page language, shows no technical detail, and the contact links still work. The source is backed up on GitHub and the release is tagged. | Playwright, failure test, `git` |
 | NFR-10 | Language quality | Pages are served as UTF-8 with the correct `lang`. The Kazakh letters ә ғ қ ң ө ұ ү һ і render in the site's own font, not a fallback. The author has reviewed every Russian and Kazakh string. | Font coverage check, deployed-site test, review table |
 | NFR-11 | Truthfulness and originality | Every statement about the author traces to a row of the content inventory. The built site contains no placeholder text and no `TODO`. | Content inventory, text scan of `dist/` |
 
@@ -226,9 +229,9 @@ in `docs/06-testing.md`.
 *As a visitor who wants to reach Yergali, I want professional links, a contact form and a clear privacy statement, so that I can send a message and know how my data is used.* Covers `FR-09`, `FR-10`, `NFR-04`, `NFR-09`.
 
 - **AC-16** Given the Contact page, then it shows links to Yergali's GitHub, LinkedIn and Telegram and a privacy statement in the page language. No email address and no phone number appears anywhere on the site.
-- **AC-17** Given the contact form, when I submit it with a required field empty or a value that is invalid or too long, then nothing is sent and each wrong field shows a message in the page language. The server applies the same rules to requests that bypass the browser checks.
-- **AC-18** Given the contact form filled in correctly, when I submit it, then the message is stored and I see a confirmation in the page language.
-- **AC-19** Given the message store is unavailable or the request is rejected, when I submit the form, then I see a message in the page language that it was not sent and that the links above can be used instead, with no technical detail.
+- **AC-17** Given the contact form, when I submit it with a required field empty or a value that is invalid or too long, then nothing is sent and each wrong field shows a message in the page language. The fields also carry the HTML attributes for the same rules, so the browser's own check stops a wrong value when JavaScript is off.
+- **AC-18** Given the contact form filled in correctly, when I submit it, then the message is sent to the form service and I see a confirmation in the page language.
+- **AC-19** Given the form service cannot be reached or refuses the message, when I submit the form, then I see a message in the page language that it was not sent and that the links above can be used instead, with no technical detail.
 
 ### US-08 Use the site on a phone (Must)
 
@@ -249,10 +252,10 @@ in `docs/06-testing.md`.
 
 *As a visitor with JavaScript disabled, on an old link, or on an insecure address, I want the site to still work and stay private, so that I always get the content safely.* Covers `FR-13`, `NFR-04`, `NFR-05`, `NFR-08`.
 
-- **AC-25** Given JavaScript is disabled, when I browse the site, then all content is visible and navigation, language switching and the contact form work.
+- **AC-25** Given JavaScript is disabled, when I browse the pages of the site, then all content is visible and navigation, language switching and the contact form work. On InfinityFree this holds once the host's own browser check has been passed: that check needs JavaScript and cannot be switched off (hosting limitation, `AS-3`).
 - **AC-26** Given an address that does not exist under `/en/`, `/ru/` or `/kk/`, when I open it, then the response status is 404 and I see a "page not found" page in that language with a link to its home page.
 - **AC-27** Given the site address with `http://`, when I open it, then I am redirected to the same address with `https://`.
-- **AC-28** Given any page, when it loads, then the browser makes no request to any other origin.
+- **AC-28** Given any page, when it loads, then the browser makes no request to any other origin. A request to the form service happens only when the visitor submits the contact form.
 
 ### US-11 Change content in one place (Must)
 
@@ -340,15 +343,15 @@ confirmed in Phase 2 and the test IDs (`T-01`…) are assigned in `docs/06-testi
 | AC-14 | Playwright expects the five parts of every project, and the label without a link on the project in progress. | A | build |
 | AC-15 | A test expects every external address to start with `https://` and to be on the approved list, and a link checker requests each one. Links that refuse automated requests are opened by hand once. | A + M | deployed |
 | AC-16 | Playwright expects the three links and the privacy statement; the text scan of AC-10 covers email addresses and phone numbers. | A | build |
-| AC-17 | Playwright submits empty, invalid and too long values in the three languages and expects localized messages and no request. The same values are then posted with the browser checks switched off, and the server must reject them with localized messages. | A | build and form handler |
-| AC-18 | Playwright submits a valid message and expects the localized confirmation. The author sees the stored row in the database and deletes it. | A + M | deployed |
-| AC-19 | Playwright sends a request without a valid token and expects the localized refusal. The handler is also run without a reachable database and must show the localized failure message with no technical detail. | A | form handler |
+| AC-17 | Playwright submits empty, invalid and too long values in the three languages and expects a localized message at each wrong field and no request to the form service. It also reads the `required`, `type`, `minlength` and `maxlength` attributes of the fields. | A | build |
+| AC-18 | Playwright submits a valid message with the form service's answer simulated as a success and expects the localized confirmation; the captured request must go to the form service and contain only the three fields, the trap field and the service's own settings. On the deployed site the author sends one real message and sees it arrive in the mailbox. | A + M | build, deployed |
+| AC-19 | Playwright submits a valid message twice, with the form service's answer simulated first as an error and then as unreachable, and expects the localized failure message with the fallback links and no technical detail. | A | build |
 | AC-20 | Playwright opens every page at the four widths and expects the page to be no wider than the viewport; screenshots are saved. The author looks through them for overlap and clipping. | A + M | build |
 | AC-21 | Playwright at 360 px expects every navigation and switcher item to be visible, to work, and to measure at least 24 x 24 px. | A | build |
 | AC-22 | Playwright presses Tab through a page: the first stop is the skip link, the order follows the document, and each focused element has a visible outline. The author walks one page per language by keyboard. | A + M | build |
 | AC-23 | axe runs on every page in every language; Playwright counts `h1`, landmarks, alternative texts and `aria-current`. | A | build |
 | AC-24 | Playwright emulates reduced motion and expects no running animation and no transition time. | A | build |
-| AC-25 | Playwright with JavaScript disabled expects visible content, working navigation and switcher, and a form that submits and gets a full page back. | A | build and form handler |
+| AC-25 | Playwright with JavaScript disabled expects visible content, working navigation and switcher, and a form that the browser can submit to the form service. On the deployed site the author repeats this by hand after one normal visit, and records what a first visit without JavaScript shows. | A + M | build, deployed |
 | AC-26 | Playwright opens one unknown address per language and expects status 404, localized text and a link to that home page. | A | deployed |
 | AC-27 | Playwright opens the `http://` address and expects to end on `https://`. | A | deployed |
 | AC-28 | Playwright records every request while each page loads and expects none to another origin. | A | build, deployed |
@@ -367,9 +370,9 @@ Criteria that depend on something outside the code, and so are watched first:
 
 | AC | Depends on | Backlog item | Decided at |
 |---|---|---|---|
-| AC-17 (server part), AC-18, AC-19, AC-25 (form part) | A working form handler and database on the host | B-16 | Review after Iteration 1 (5 December, evening). If B-16 is downgraded, `FR-10` becomes Could and the Contact page keeps the links and the privacy statement (`FR-09`). |
+| AC-18 (real message), AC-25 (form part) | An account at the form service, created by the author, and its public form key | B-16 | Review after Iteration 1 (5 December, evening). Until the key exists, the form is built and tested against a simulated answer. If no key exists at release, `FR-10` becomes Could and the Contact page keeps the links and the privacy statement (`FR-09`). |
 | AC-07, AC-26, AC-27, AC-31 | The deployed site and what the host allows in `.htaccess` | B-14, B-15, B-24, B-33 | First deployment (B-15), again at release. |
-| AC-25 on the deployed site | Whether the host's own browser check needs JavaScript (`AS-3`) | B-33 | Phase 2 capability check. The criterion itself is tested on the build. |
+| AC-25 on the deployed site | The host's own browser check, which needs JavaScript (`AS-3`, confirmed by the host's documentation on 2026-12-04) | B-33 | Decided on 2026-12-05: the criterion is reworded and the limitation is recorded. The probe on the real host shows what a visitor without JavaScript sees. |
 
 ## 11. Coverage of the brief
 
@@ -433,7 +436,7 @@ Size is the expected effort including review: **S** under 1 hour, **M** 1 to 3 h
 
 | ID | Item | Pri. | Size | Refs |
 |---|---|---|---|---|
-| B-16 | Contact form: validation in browser and on server, storage, localized messages, graceful failure | M | L | FR-10, AC-17, AC-18, AC-19 |
+| B-16 | Contact form: three fields, validation in the browser with localized messages, trap field, sending to the form service, confirmation, graceful failure | M | M | FR-10, AC-17, AC-18, AC-19 |
 | B-17 | Security headers and hardening in `.htaccess` | M | S | NFR-05 |
 | B-18 | Accessibility pass to WCAG 2.2 AA | M | M | NFR-03, AC-22, AC-23 |
 | B-19 | Fixes for the defects found in the user test | M | M | NFR-02 |
@@ -480,8 +483,9 @@ actually decides at the gate.
 | # | Date | Type | What was reviewed | Outcome | Changes made afterwards |
 |---|---|---|---|---|---|
 | CP-1 | 2026-12-04 | Self-review, no teacher checkpoint held | Phase 1: this document, the content inventory, the privacy classification, `AGENTS.md` | Approved by the author with one condition: every AC must be checkable by an automated test or a short manual step, and if an AC cannot be tested by Sunday its backlog item is downgraded to Could rather than leaving a gap in traceability. | Added the verification plan and the downgrade rule (section 10, version 0.2). Recorded the author's decisions on the linked repositories, the portrait, the test scores, message retention, account security and official names in `docs/02-content-privacy-ethics.md` (version 0.2). Before the first push, moved the detailed secret-scan findings to private evidence and extended the redaction to teammates' handles. |
+| CP-2 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, first part: the design document, the diagrams and wireframes, ADR-001, ADR-002 and the proposed ADR-004, the hosting research, the probe, the reference shortlist and the draft design brief | Approved, with one proposal rejected: the author refused the recommended MySQL storage, because it would put the hosting account password on the host, and decided on a form sent through a third-party form service with no PHP, no MySQL and no secret on the host. The reference shortlist was approved as it is. The rewording of `AC-25` was approved. The probe keeps all its checks. Reference screenshots stay unpublished. Five prototypes with motion were ordered. | Version 0.3 of this document: `FR-10`, `NFR-04`, `NFR-05`, `NFR-08`, `NFR-09`, `AC-17`, `AC-18`, `AC-19`, `AC-25`, `AC-28`, their verification rows, `B-16`, `C-02`, `C-11`, `R-06`, new risk `R-12`, the scope and the exclusions, and the results of the assumptions `AS-1` to `AS-4`. ADR-004 rewritten after research on two form services. `docs/02-content-privacy-ethics.md` version 0.3 (third-party processor). `docs/03-design.md` version 0.2, three diagrams and the contact wireframe redrawn. A tenth probe check for the form service. No requirement was removed and no ID was reused. |
 
-Further self-reviews are planned at the end of Phase 2 (design choice), Iteration 1,
+Further self-reviews are planned at the end of Phase 2 (choice of the visual direction), Iteration 1,
 Iteration 2 (after the user test) and Phase 6 (agentic review). A row is added when each
 one has taken place.
 
@@ -491,3 +495,4 @@ one has taken place.
 |---|---|---|
 | 0.1 | 2026-12-04 | First version, written from the brief and the interview, before any code. |
 | 0.2 | 2026-12-04 | Approved at the Phase 1 gate (CP-1). Added the verification plan for every AC and the rule for an AC that cannot be tested in time. No requirement, story or criterion was changed. |
+| 0.3 | 2026-12-05 | After the author's review of the design (CP-2). The contact form is sent through a third-party form service, and the site has no server-side code and no secret on the host (ADR-004): `FR-10`, `NFR-04`, `NFR-05`, `NFR-09`, `AC-17` to `AC-19`, `AC-28`, `B-16`, `C-02`, `C-11`, `R-06`, new `R-12`, scope and exclusions. `AC-25` and `NFR-08` now state the hosting limitation: the host's own browser check needs JavaScript. The assumptions table gained a result column. The server-side half of `AC-17` was removed with the server; nothing else was removed, and no ID was renumbered. |

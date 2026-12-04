@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.2, approved by the author at the Phase 1 gate (self-review CP-1, 2026-12-04) |
-| Date | 2026-12-04 |
-| Source of every fact | The author's interview answers of 2026-12-04, reproduced in `docs/ai-log/02-planning-requirements-content.md`, and the author's decisions at the Phase 1 gate, reproduced in `docs/ai-log/03-planning-phase1-approval.md` |
+| Version | 0.3. Approved at the Phase 1 gate (CP-1, 2026-12-04); updated after the author's decision of 2026-12-05 to send the contact form through a third-party form service (CP-2, ADR-004) |
+| Date | 2026-12-04, updated 2026-12-05 |
+| Source of every fact | The author's interview answers of 2026-12-04, reproduced in `docs/ai-log/02-planning-requirements-content.md`, and the author's decisions at the Phase 1 gate, reproduced in `docs/ai-log/03-planning-phase1-approval.md`, and the author's decisions of 2026-12-05, reproduced in `docs/ai-log/05-design-prototypes-and-form-service.md` |
 
 ## 1. Rules for content
 
@@ -50,8 +50,8 @@ Phase 3; without that confirmation it is published as `TODO(Yergali)`, not as fa
 | CI-18 | Study plan: finish the KBTU bachelor's degree, expected 2028 | Plans | A | T | T | E14 | Author | Public |
 | CI-19 | Career plan: grow from junior to mid-level backend engineer in the next one to two years; in the long term, build own products | Plans | A | T | T | E15 | Author | Public |
 | CI-20 | Contact links: GitHub `r415uk3`, LinkedIn `yergali-ussibaliyev`, Telegram `@sleepiswhenidie` | Contact | O | O | O | F16 | Author | Public |
-| CI-21 | Privacy statement | Contact | T | T | T | Drafted by Claude Code from the real data flows of the site; approved by the author | Author | Public |
-| CI-22 | Interface text: navigation, buttons, form labels, validation messages, "page not found" text, page titles and descriptions | all | T | T | T | Drafted by Claude Code; reviewed by the author | Author | Public |
+| CI-21 | Privacy statement. Since 2026-12-05 it names the form service that receives a message (a third-party data processor, ADR-004) and links to that service's privacy policy | Contact | T | T | T | Drafted by Claude Code from the real data flows of the site (section 7); approved by the author | Author | Public |
+| CI-22 | Interface text: navigation, buttons, form labels, validation messages, the "message sent" page, "page not found" text, page titles and descriptions | all | T | T | T | Drafted by Claude Code; reviewed by the author | Author | Public |
 
 ### 2.2 Photos, icons, fonts and other assets
 
@@ -117,9 +117,11 @@ Phase 3; without that confirmation it is published as `TODO(Yergali)`, not as fa
 | Gaming nicknames and FACEIT profile | Omitted | Not professional; the author's decision. |
 | Names of teammates | Omitted from the site | They are not named. Their GitHub names are visible in the linked team repositories, where they published them themselves. |
 | Identity of the manual tester | Private | Referred to as "Tester 1". |
-| Hosting account username; FTP and database passwords | Private | The username is redacted in screenshots and logs. Passwords are never given to the AI tool and never committed. |
+| Hosting account username; hosting, FTP and database password (one and the same on this host) | Private | The username is redacted in screenshots and logs. The password is never given to the AI tool, never committed and, since 2026-12-05, never stored on the host (ADR-004). |
+| The mailbox that receives messages from the form | Private | Known only to the author and to the form service. Never written into the repository or the site. |
+| Access key of the form service | Public | It stands in the HTML of the Contact page. The service describes it as public by design: it only lets someone send a message to the author (ADR-004). |
 | User name of the development computer | Private | Redacted from transcripts and tool output. |
-| Messages sent by visitors through the form | Private | Stored in the database, read only by the author, never published. See section 7. |
+| Messages sent by visitors through the form | Private | Not stored by the site. They pass through the form service to the author's mailbox, are read only by the author and are never published. See section 7. |
 
 ## 4. Decisions
 
@@ -132,8 +134,9 @@ Phase 3; without that confirmation it is published as `TODO(Yergali)`, not as fa
 | D-5 | Team projects state the author's part and do not name teammates. | Truthful about the author's contribution without publishing other people's names. |
 | D-6 | A repository is linked only after its full history was scanned for secrets and the findings were resolved. All three repositories are linked: `Tether` had no finding; the one dev-only item in each of the other two was reviewed and accepted by the author on 2026-12-04. | Brief: links only when safe to publish. Evidence: `docs/evidence/secret-scan/2026-12-04-linked-repos.md`. |
 | D-7 | Public copies of prompts, transcripts and screenshots are redacted: hosting account username, email addresses (the author's and the course submission mailbox), the patronymic, and the local computer user name. | The repository is public. Redactions are marked `[REDACTED-…]`, made by one script, and checked by a pre-commit hook. The unredacted transcript stays on the author's machine. Since 2026-12-04 the redaction also covers teammates' names and GitHub handles and the exact locations of the secret-scan findings; these literal values are kept in a git-ignored list, not in the script. |
-| D-8 | A message sent through the contact form is deleted after the author has replied, and at the latest 90 days after it was sent. | Keeps visitors' data no longer than its purpose needs. Decided by the author on 2026-12-04. |
+| D-8 | A message sent through the contact form is deleted after the author has replied, and at the latest 90 days after it was sent. | Keeps visitors' data no longer than its purpose needs. Decided by the author on 2026-12-04. Since 2026-12-05 this means the copy in the author's mailbox and the copy at the form service, where the author also sets the shortest retention the service offers. |
 | D-9 | The public record of the secret scan gives the tool, the date and the outcome, but not where the items are. The detailed findings are kept in the git-ignored `docs/evidence/private/`. | A public pointer to the exact file and commit would help someone misuse even a low-risk item. Decided by the author on 2026-12-04, before the first push. |
+| D-10 | The contact form sends its message through a third-party form service (Web3Forms, subject to a test from the real host). The site itself runs no code on the server and holds no password. The privacy statement names the service. | The only way to store or send a message from this host would put the hosting account password into a file on it. A named processor that the visitor is told about is the smaller risk. Decided by the author on 2026-12-05; the service was chosen in ADR-004. |
 
 ## 5. Other people
 
@@ -169,8 +172,8 @@ Likelihood (L) and impact (I): low, medium, high.
 | E-2 | **Copyright.** The portrait was taken by a hired photographer. Buying photos for personal use does not usually transfer the right to publish them, and there is no written licence. Fonts, icons or code could also be used against their licence. | M | M | Portrait: personal non-commercial use, the author is the only subject, a credit is shown, and the photo is removed on request. Fonts and tools: open licences only, each recorded in `docs/licenses.md`. Icons and graphics are drawn for the project. Design references are not copied. | Medium for the portrait, **accepted by the author on 2026-12-04**. Rationale: the author is the subject and the only person in the frame, the family paid for the photos, the use is personal and non-commercial, and the source is credited. The photo is removed if the photographer or the lyceum asks. Low for everything else. |
 | E-3 | **False or inflated claims.** A statement about the author is wrong, exaggerated or cannot be backed up. | M | H | All content comes from the interview; this inventory maps each item to its source; team projects state the author's actual part; "in progress" work is labelled; test scores can be shown privately; no testimonials, statistics or invented numbers. | Low. |
 | E-4 | **Bias in AI-generated text.** The AI tool drafts English copy and both translations. Known tendencies: promotional filler ("passionate developer"), overstated seniority, assumptions about a person (in this project the tool twice wrote a gendered pronoun for the author that the author had not stated; both were found and removed), weaker and more literal output in Kazakh than in Russian or English, and Russian-influenced Kazakh phrasing. | H | M | The author's own wording is the source; a written list of banned filler phrases; neutral wording about the author; the author reviews every Russian and Kazakh string against a glossary; official names are supplied by the author, not guessed (the Kazakh spelling of the name was asked for, not generated). | Low after the author's review; unreviewed strings are not published. |
-| E-5 | **Account security.** The hosting, GitHub, FTP, database or Telegram account is taken over, or a secret is published. | L | H | Passwords are never given to the AI tool. The real PHP configuration is git-ignored. The hosting username is redacted. Commits use a no-reply address. gitleaks scans this repository and every linked one. Two-factor authentication is on for GitHub and the hosting password is unique (stated by the author on 2026-12-04). | Low. |
-| E-6 | **Visitors' data.** Messages sent through the form contain personal data of other people. | M | M | Collect only what is needed to reply; store with prepared statements; show nothing publicly; state use and retention in the privacy statement; delete after the reply and at the latest after 90 days (D-8); delete on request. | Low. The host keeps its own server logs, which the author cannot control; the privacy statement says so. |
+| E-5 | **Account security.** The hosting, GitHub, FTP, database or Telegram account is taken over, or a secret is published. | L | H | Passwords are never given to the AI tool. No password is stored on the host: the site has no server-side code and no database (ADR-004, decided on 2026-12-05). The hosting username is redacted. Commits use a no-reply address. gitleaks scans this repository and every linked one. Two-factor authentication is on for GitHub and the hosting password is unique (stated by the author on 2026-12-04). | Low. |
+| E-6 | **Visitors' data.** Messages sent through the form contain personal data of other people, and since 2026-12-05 they pass through a third-party form service on servers in the United States (D-10). | M | M | Collect only what is needed to reply (name, email, message); send nothing until the visitor presses Send; name the service and link to its privacy policy beside the form; show nothing publicly; set the shortest retention the service offers; delete after the reply and at the latest after 90 days (D-8); delete on request. | Medium-low, accepted with D-10. The author cannot control what the service and the host keep in their own logs; the privacy statement says so. The service's documentation contradicts itself on how long it keeps messages, so the statement assumes that it keeps them. |
 | E-7 | **Third parties in linked repositories.** A linked repository exposes a secret or someone else's data. | L | M | Full-history scan before linking; findings resolved or the link is left out (D-6). The scan found one dev-only item in each of two repositories; the author reviewed both and states that neither is a production secret or a real person's data. Their locations are not published (D-9). | Low, accepted by the author. |
 | E-8 | **Reading of the "no grades" rule.** An assessor may read the brief's ban on grades as covering the IELTS and SAT numbers. | L | M | A deliberate decision of the author (D-3): they are standardized test scores listed as achievements, not course grades. Course grades, GPA and transcripts stay omitted (`AC-13`), and the score reports are not published. The numbers can be removed by editing one content entry. | Accepted by the author on 2026-12-04. |
 
@@ -185,21 +188,29 @@ The brief asks for a contact method that exposes no unnecessary personal data.
 | Home or work address | The address | Rejected; forbidden by the brief |
 | Links to GitHub and LinkedIn | Profiles that are already public and professional | **Chosen** |
 | Link to Telegram by username | The username only; the phone number is hidden by the author's settings | **Chosen** |
-| Contact form that stores the message | Nothing about the author | **Chosen** |
+| Contact form that stores the message in the host's database | Nothing about the author, but the hosting account password would lie in a file on the host | Rejected by the author on 2026-12-05 (ADR-004) |
+| Contact form that sends the message through a form service | Nothing about the author: the mailbox stays private. The visitor's message passes through one named company. | **Chosen** (D-10) |
 
 How the form treats the visitor's data (this becomes the privacy statement):
 
-- It asks only for a name, a way to reply, and the message.
-- The message is stored in a database at the hosting provider and is read only by the author.
-- It is used only to reply. It is not shared, published or used for anything else.
-- The site has no analytics and no advertising, and loads nothing from other sites.
-- The hosting provider keeps its own technical logs, which the author does not control.
+- It asks only for a name, an email address for the reply, and the message.
+- Nothing is sent anywhere until the visitor presses Send. Then the three fields go to
+  Web3Forms, a form service run by another company on servers in the United States. It
+  forwards the message to the author's mailbox and may keep a copy. The statement names the
+  service and links to its privacy policy.
+- The message is read only by the author and used only to reply. It is not shared,
+  published or used for anything else.
+- The site has no analytics and no advertising, and its pages load nothing from other sites.
+- The hosting provider keeps its own technical logs and sets one technical cookie for its
+  browser check; the author controls neither.
 - A message is deleted after the author has replied, and at the latest 90 days after it was
-  sent (D-8).
+  sent (D-8), in the mailbox and at the form service.
 - A visitor can ask for deletion through any of the contact links.
 
-If Phase 2 shows that the form cannot be built safely on this host, the fallback is the three
-links alone, recorded as an ADR (`R-06` in `docs/01-requirements.md`).
+The service's name in this text follows ADR-004: if the test from the real host fails and
+another service is used, the statement names that one. If no service can be used, the
+fallback is the three links alone, with no form and nothing to state about it (`R-06` and
+`R-12` in `docs/01-requirements.md`).
 
 ## 8. Open items for the author
 
@@ -211,6 +222,8 @@ links alone, recorded as an ADR (`R-06` in `docs/01-requirements.md`).
 | 4 | Decide the retention period for form messages. | Privacy statement | Closed 2026-12-04: after the reply, 90 days at most (D-8). |
 | 5 | Confirm two-factor authentication on GitHub and a unique hosting password. | Security review | Closed 2026-12-04: both confirmed by the author (E-5). |
 | 6 | Confirm the photo credit wording, and consider asking the lyceum or photographer for permission (E-2). | Home page | Risk accepted on 2026-12-04 (E-2). **Open:** the credit wording, confirmed in the review table. |
+| 7 | Create the access key at the form service with the mailbox that should receive messages, set the shortest retention, and run check 10 of the host probe (`probe/README.md`). | Contact form | **Open** since 2026-12-05 (ADR-004). |
+| 8 | Read the service's privacy policy and confirm the wording of the privacy statement, in particular how long the service keeps a message. | Privacy statement | **Open** since 2026-12-05. |
 
 ## 9. Document history
 
@@ -218,3 +231,4 @@ links alone, recorded as an ADR (`R-06` in `docs/01-requirements.md`).
 |---|---|---|
 | 0.1 | 2026-12-04 | First version, written from the interview before any code. |
 | 0.2 | 2026-12-04 | Approved at the Phase 1 gate. Recorded the author's decisions: both team repositories are linked after review (D-6, E-7); the portrait is kept and its copyright risk accepted (D-2, E-2); the IELTS and SAT numbers stay as a deliberate decision (D-3, new risk E-8); form messages are kept 90 days at most (new D-8); account security confirmed (E-5); official names of the school and the lyceum supplied (CI-04, CI-06); the locations of the scan findings are not published (new D-9); the redaction covers teammates' handles (D-7). |
+| 0.3 | 2026-12-05 | The author decided that the contact form sends its message through a third-party form service and that no password is stored on the host (D-10, ADR-004). Updated: inventory items CI-21 and CI-22, the privacy classification (password, mailbox, access key, messages), D-8, risks E-5 and E-6, the contact method and the data-handling text of section 7, open items 7 and 8. |
