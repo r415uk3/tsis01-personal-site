@@ -18,8 +18,14 @@ An entry is created with the `/log-exchange` command (`.claude/commands/log-exch
 ## How prompts are captured
 
 Prompts are not retyped. Claude Code keeps every session as a JSONL file on the author's
-machine; a small script copies the prompt text from that file into the entry. This keeps
-the logged prompt identical to what was sent.
+machine, and `scripts/embed-prompt.mjs` copies the prompt text from that file into the entry:
+
+```sh
+node scripts/embed-prompt.mjs <session.jsonl> docs/ai-log/NN-<phase>-<topic>.md "<text the prompt contains>"
+```
+
+The entry is written with a `<<<PROMPT>>>` placeholder in its appendix, and the script
+replaces the placeholder with the prompt. This keeps the logged prompt identical to what was sent.
 
 ## Transcripts
 

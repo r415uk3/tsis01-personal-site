@@ -66,6 +66,7 @@ templates/                    (planned) HTML partials, no hard-coded visible tex
 src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
 php/                          (planned) contact handler, config.example.php
 scripts/redact-transcript.mjs redacts private values from transcripts and logs
+scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
 prototypes/                   (planned) design variants, kept as design history
@@ -93,6 +94,7 @@ Available now:
 git config core.hooksPath .githooks                      # once per clone: enable the pre-commit check
 node scripts/redact-transcript.mjs <file>...             # replace private values in place
 node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private value is left
+node scripts/embed-prompt.mjs <session.jsonl> <entry.md> "<text in the prompt>"   # copy an exact prompt into an AI-log entry
 gitleaks dir .                                           # scan the working tree for secrets
 ```
 
@@ -143,7 +145,7 @@ to a test in `docs/06-testing.md`. A change is done only when:
 Tool: **Claude Code**. Record the model name shown by `/status` in every entry.
 
 Each meaningful exchange gets `docs/ai-log/NN-<phase>-<topic>.md` with: date and time, tool,
-model, the exact prompt (verbatim), a faithful summary of the full response with a pointer
+model, the exact prompt (verbatim, copied with `scripts/embed-prompt.mjs`), a faithful summary of the full response with a pointer
 to the exported transcript, the output used (files, commits), problems found, changes made,
 how it was verified, and an empty `## My evaluation` section.
 
