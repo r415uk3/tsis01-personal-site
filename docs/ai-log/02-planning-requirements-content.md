@@ -7,7 +7,7 @@
 | Exchange type | Planning |
 | Tool | Claude Code |
 | Model | Claude Fable 5.2 (`claude-fable-5-2`), effort xHigh. Confirmed by the author with `/status`. |
-| Transcript | `docs/ai-log/transcripts/phase-1.txt`. TODO(Yergali): export at the end of Phase 1. |
+| Transcript | `docs/ai-log/transcripts/phase-1.txt` (added on 2026-12-04 with entry 03) |
 
 ## Prompt
 
