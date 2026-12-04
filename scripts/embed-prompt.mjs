@@ -38,8 +38,9 @@ if (prompt === null) {
   process.exit(1);
 }
 
-// Claude Code wraps pasted text in <pasted_content> tags. They are not part of the prompt.
-prompt = prompt.replace(/^\s*<pasted_content id="[^"]*">\n/, "").replace(/\n<\/pasted_content id="[^"]*">\s*$/, "");
+// Claude Code wraps pasted text in <pasted_content> tags, at the start, the end or in the
+// middle of a message. The tags are not part of the prompt; the pasted text is.
+prompt = prompt.replace(/<pasted_content id="[^"]*">\n?/g, "").replace(/\n?<\/pasted_content id="[^"]*">/g, "").trim();
 
 const entry = readFileSync(entryPath, "utf8");
 if (!entry.includes("<<<PROMPT>>>")) {
