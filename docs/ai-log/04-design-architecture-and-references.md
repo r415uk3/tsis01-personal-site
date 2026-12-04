@@ -167,7 +167,6 @@ Commits (see `git log`):
 ## Appendix A: exact prompt of the author (verbatim)
 
 `````text
-`````text
 1. Approved, with one condition: every AC must be checkable by an automated test or a short manual step. If an AC can't be tested by Sunday, downgrade its backlog item to Could rather than leave a gap in traceability.
 
 2. lost-and-found: it was never deployed publicly. The key is Django's auto-generated dev key and is only used with DEBUG on. Link the repo; note in the scan record "dev-only key, never used in production, low risk".
@@ -187,7 +186,6 @@ Commits (see `git log`):
 9. Before pushing: the public secret-scan record should not describe exactly where the issues are. Move the detailed findings to docs/evidence/private/ and keep only a summary in the public file (tool, date, "no secrets found / dev-only issues reviewed and accepted"). Also add the teammate's GitHub handle to the redaction rules. Then push. The backup matters.
 
 Your extra calls are all accepted. Proceed to Phase 2 after the push.
-`````
 `````
 
 ## Appendix B: prompt given to the research subagent (verbatim)
