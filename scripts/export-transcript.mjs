@@ -9,6 +9,12 @@
 // conversation does not. [from] and [until] are optional UTC times, for example
 // 2026-12-04T15:33:00Z, that cut one phase out of a long session.
 // Run scripts/redact-transcript.mjs on the output before committing it.
+//
+// The session file holds the dialogue in two forms. Normally every message is a row of its
+// own ("user" or "assistant"). After a compaction in the middle of a long turn, Claude Code
+// may keep the dialogue only inside the record of each request it sends to the model
+// ("api-request" rows, which name the messages added since the request before). This
+// script reads both and shows each message once.
 import { readFileSync, writeFileSync } from "node:fs";
 import { readPrivateList } from "./private-list.mjs";
 
@@ -62,35 +68,77 @@ function resultText(content) {
   return (content ?? []).filter((part) => part.type === "text").map((part) => part.text).join("\n");
 }
 
-const blocks = [];
+const entries = []; // { time, block }, sorted by time before writing
+const shown = new Set(); // ids of tool calls and results, and texts, that are already taken
+const messages = new Map(); // "api-request-blob" rows: hash -> message
+const requests = []; // "api-request" rows of the main conversation
+const inRange = (time) => time >= from && time <= until;
+
+// Turns the parts of one message into transcript blocks. A part that was already taken
+// from the other form of the dialogue is skipped. With keep = false nothing is written,
+// but the parts are still remembered as taken.
+function addParts(parts, speaker, time, keep) {
+  for (const part of parts) {
+    let key = null;
+    let block = null;
+    if (part.type === "text") {
+      const text = part.text.trim();
+      if (text === "" || text.startsWith("<command-name>")) continue; // a slash command such as /clear
+      key = `${speaker}:${text}`;
+      block = `=== ${speaker}, ${almatyTime(time)} ===\n${text}`;
+    } else if (part.type === "tool_use") {
+      key = part.id;
+      block = withholdScanDetail(describeToolCall(part));
+    } else if (part.type === "tool_result") {
+      key = `result:${part.tool_use_id}`;
+      block = withholdScanDetail(`[tool result]\n${shorten(resultText(part.content))}`);
+    }
+    if (key === null || shown.has(key)) continue;
+    shown.add(key);
+    if (keep) entries.push({ time, block });
+  }
+}
+
+const partsOf = (content) => (typeof content === "string" ? [{ type: "text", text: content }] : content ?? []);
+
+// 1. The ordinary rows.
 for (const line of readFileSync(sessionPath, "utf8").split("\n")) {
   if (line.trim() === "") continue;
   const row = JSON.parse(line); // each line of the session file is one JSON object
-  if (row.timestamp && (row.timestamp < from || row.timestamp > until)) continue;
+  if (row.type === "api-request-blob") messages.set(row.hash, row.message);
+  if (row.type === "api-request" && row.querySource === "repl_main_thread") requests.push(row);
 
   if (row.type === "system" && row.subtype === "compact_boundary") {
-    blocks.push("=== Claude Code compacted the conversation here. This transcript is not affected. ===");
+    if (inRange(row.timestamp)) {
+      entries.push({ time: row.timestamp, block: "=== Claude Code compacted the conversation here. This transcript is not affected. ===" });
+    }
     continue;
   }
   // Skip rows that are not part of the dialogue: notes the tool adds for itself, the
   // summary it writes when compacting, and the inner steps of helper agents.
   if (row.isMeta || row.isCompactSummary || row.isSidechain) continue;
   if (row.type !== "user" && row.type !== "assistant") continue;
+  const speaker = row.type === "user" ? "AUTHOR" : "CLAUDE CODE";
+  addParts(partsOf(row.message?.content), speaker, row.timestamp, inRange(row.timestamp));
+}
 
-  const content = row.message?.content;
-  const parts = typeof content === "string" ? [{ type: "text", text: content }] : content ?? [];
-  for (const part of parts) {
-    if (part.type === "text" && part.text.startsWith("<command-name>")) continue; // a slash command such as /clear
-    if (part.type === "text" && part.text.trim() !== "") {
-      const speaker = row.type === "user" ? "AUTHOR" : "CLAUDE CODE";
-      blocks.push(`=== ${speaker}, ${almatyTime(row.timestamp)} ===\n${part.text.trim()}`);
-    } else if (part.type === "tool_use") {
-      blocks.push(withholdScanDetail(describeToolCall(part)));
-    } else if (part.type === "tool_result") {
-      blocks.push(withholdScanDetail(`[tool result]\n${shorten(resultText(part.content))}`));
-    }
+// 2. The messages that exist only inside the requests to the model. Each request names the
+// messages added since the one before ("tail"); they get the time of that request, which is
+// a few seconds later than the message itself. Notes that Claude Code adds for the model
+// (reminders, the summary written when compacting) are not part of the dialogue.
+const isNote = (text) => /^\s*(<system-reminder|This session is being continued from a previous conversation)/.test(text);
+for (const request of requests) {
+  for (const hash of request.tail ?? []) {
+    const message = messages.get(hash);
+    if (!message || (message.role !== "user" && message.role !== "assistant")) continue;
+    const speaker = message.role === "user" ? "AUTHOR" : "CLAUDE CODE";
+    const parts = partsOf(message.content).filter((part) => !(part.type === "text" && isNote(part.text)));
+    addParts(parts, speaker, request.timestamp, inRange(request.timestamp));
   }
 }
+
+entries.sort((a, b) => (a.time < b.time ? -1 : a.time > b.time ? 1 : 0)); // stable: equal times keep their order
+const blocks = entries.map((entry) => entry.block);
 
 const header = [
   "Transcript of a Claude Code session, written by scripts/export-transcript.mjs.",
