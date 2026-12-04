@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.1, draft for the author's review. The visual direction is not chosen yet (section 12). |
-| Date | 2026-12-04 |
-| Inputs | `docs/01-requirements.md` (0.2), `docs/02-content-privacy-ethics.md` (0.2), the hosting research in `docs/evidence/hosting/2026-12-04-infinityfree-research.md` |
+| Version | 0.2. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`). The visual direction is not chosen yet (section 12). |
+| Date | 2026-12-04, updated 2026-12-05 |
+| Inputs | `docs/01-requirements.md` (0.3), `docs/02-content-privacy-ethics.md` (0.3), the hosting research in `docs/evidence/hosting/2026-12-04-infinityfree-research.md`, the form service research in `docs/evidence/forms/` |
 | Written before code | Yes. The repository contains no page, style sheet or script of the site at this commit. |
 
 This document explains the structure of the site: its pages, its parts, how navigation and
@@ -25,12 +25,12 @@ last column are settled by the probe in `probe/` (section 13).
 | `.htaccess` (`AS-1`) | Honoured, but since about September 2026 only an allow-list of directives works, and one unsupported line replaces the whole site with an error page. Rewrite rules, `Header set`, `ErrorDocument`, `Options -Indexes` and per-folder files are confirmed by staff. | Keep `.htaccess` short and use only confirmed directives. Add lines one block at a time on the host. Do not use the control panel's tools that write into the same file. | `Header always set`, `AddDefaultCharset`, a real 404 status, `<Files>` with `Require all denied` |
 | HTTPS | Free subdomains get HTTPS from a system-wide certificate. It is enabled, not enforced: the redirect is ours to write. The `www.` name has no certificate. | Redirect HTTP to HTTPS in `.htaccess` with the host's documented rule. Never redirect to `www.`. HSTS with `max-age` only. | No redirect loop on our address |
 | Caching | The host sends static files, HTML included, with a 30-day `Cache-Control`. | Set `Cache-Control: no-cache` for HTML ourselves, or a returning visitor sees an old page. Give CSS and JS a version in the address. | The header we set wins |
-| PHP and MySQL (`AS-2`) | PHP 8.4. PDO and MySQLi are available. The database is reachable only from the hosting account. The default connection charset is `latin1`. The database password is the hosting account password. | Use PDO with `charset=utf8mb4`, or Kazakh and Russian text is damaged. The form's config file holds the account password: see ADR-004. | A UTF-8 round trip, sessions |
-| `mail()` (`AS-2`) | Not available on free hosting. | The form stores the message; it does not send email. | none |
-| Files outside `htdocs` | Not possible: they are deleted, and PHP cannot read above `htdocs`. | The config file must live inside `htdocs`. It is a PHP file that only returns values, it is denied in `.htaccess`, and it is never in git. | The deny rule works |
-| Browser check (`AS-3`) | Every first request gets a small page that needs JavaScript and sets a cookie named `__test`, then reloads. It cannot be turned off. A visitor with JavaScript disabled is stopped by it. Tools without a browser (cURL, validators, link-preview fetchers, uptime monitors) are stopped too. A form post sent after the cookie expired arrives as an empty page request. | (1) "Works without JavaScript" can be true of our pages, but not of the first visit on this host: see section 14. (2) Tests of the public site need a real browser. (3) Link previews will not show, although the tags are there. (4) The form must cope with a post that arrives empty. | What a no-JS visitor sees; a post after the cookie is deleted |
-| PHP sessions | Work; the host's cookie does not affect them. | A session can hold the CSRF token. | Counter test in the probe |
-| Limits | HTML, PHP and JS files up to 1 MB, other files 10 MB; 50,000 requests a day; no server logs; FTP with explicit TLS; the account needs 5 visits every 30 days to stay active; addresses that contain `chat` or `includes` are refused. | No folder or file name contains those two words. Errors cannot be read from a log, so the form reports failure to the visitor and nothing else. | none |
+| PHP and MySQL (`AS-2`) | PHP 8.4. PDO and MySQLi are available. The database is reachable only from the hosting account. The default connection charset is `latin1`. **The database password is the hosting account password.** | A form that stores messages in MySQL would put the account password, which is also the FTP and control-panel password, into a file on the host. The author decided against it on 2026-12-05: the site uses neither PHP nor MySQL (ADR-004). | Not needed. The probe keeps an optional database check as evidence. |
+| `mail()` (`AS-2`) | Not available on free hosting. | The site cannot send email itself. A form service forwards each message to the author's mailbox (ADR-004). | none |
+| Files outside `htdocs` | Not possible: they are deleted, and PHP cannot read above `htdocs`. | A secret could only lie inside the web root, where one failing `.htaccess` line could expose it. The site therefore holds no secret at all (ADR-004). | none |
+| Browser check (`AS-3`) | Every first request gets a small page that needs JavaScript and sets a cookie named `__test`, then reloads. It cannot be turned off. A visitor with JavaScript disabled is stopped by it. Tools without a browser (cURL, validators, link-preview fetchers, uptime monitors) are stopped too. A form post sent after the cookie expired arrives as an empty page request. | (1) "Works without JavaScript" can be true of our pages, but not of the first visit on this host: see section 14. (2) Tests of the public site need a real browser. (3) Link previews will not show, although the tags are there. (4) The contact form posts to another origin, so the check never touches a message; the visitor comes back to our site with an ordinary page request. | What a no-JS visitor sees |
+| PHP sessions | Work; the host's cookie does not affect them. | Not used: the site has no server-side code. | Kept in the probe as evidence |
+| Limits | HTML, PHP and JS files up to 1 MB, other files 10 MB; 50,000 requests a day; no server logs; FTP with explicit TLS; the account needs 5 visits every 30 days to stay active; addresses that contain `chat` or `includes` are refused. | No folder or file name contains those two words. The site must stay visited to stay online until grading is over. | none |
 
 The assumptions are therefore: `AS-1` true with limits, `AS-2` true, `AS-3` true and stricter
 than assumed.
@@ -38,10 +38,11 @@ than assumed.
 ## 2. Architecture in one paragraph
 
 The site is a set of plain HTML files, written once per language by a small build script
-from three content files and a few templates. The web server only hands out files. One page,
-Contact, is a PHP page, because its form needs a server to check and store a message.
-There is no framework, no database for content, no login and no script that the pages need
-in order to show their content.
+from three content files and a few templates. The web server only hands out files: the site
+runs no code on the server and holds no secret. The contact form is plain HTML that sends
+a message to a third-party form service, which forwards it to the author's mailbox (ADR-004).
+There is no framework, no database, no login and no script that the pages need in order to
+show their content.
 
 ![Component diagram](diagrams/component.svg)
 
@@ -50,12 +51,14 @@ Source: `docs/diagrams/component.mmd`.
 | Part | Where | Role |
 |---|---|---|
 | Content | `content/en.json`, `ru.json`, `kk.json` | Every visible text: page content, labels, validation messages, titles and descriptions. Same keys in all three. |
+| Settings | `content/site.json` | Values that are not text and are the same in every language: the site's address, the three profile links, the address and public key of the form service. |
 | Templates | `templates/` | HTML with named gaps such as `{{home.intro}}`. No visible text of their own. |
 | Presentation | `src/css/`, `src/js/`, `src/img/`, `src/fonts/` | Hand-written CSS with custom properties; small scripts that only add comfort; optimized images; self-hosted fonts. |
 | Build | `scripts/build.mjs`, `scripts/check-i18n.mjs` | Checks the content files, fills the templates once per language, copies assets, writes `sitemap.xml`. Fails on a missing or empty key. |
 | Output | `dist/` | What is uploaded to `htdocs/`. Generated, not in git. |
-| Form | `php/` | Validates and stores a message. Reads the database settings from `config.php`, which exists only on the host. |
-| Server rules | `src/.htaccess` | HTTPS redirect, response headers, error pages, protection of the config file. |
+| Form | `templates/contact.html`, `src/js/form.js` | A plain HTML form on the Contact page. The script checks the input and shows localized messages; the message itself goes to the form service. The service's address and public key come from `content/site.json`, not from the template. |
+| Form service | Third party (ADR-004) | Receives a message when a visitor submits the form and forwards it to the author by email. The only third party the site talks to, and only on that action. |
+| Server rules | `src/.htaccess` | HTTPS redirect, response headers, error pages. |
 | Tests | `tests/` | Playwright and axe, run against the build and against the public site. |
 
 Why pages are written at build time and not translated in the browser: ADR-001.
@@ -76,10 +79,11 @@ Source: `docs/diagrams/sitemap.mmd`.
 | `/<lang>/projects/` | Projects | Five projects with role, technologies, status and link; skills | FR-07 |
 | `/<lang>/plans/` | Plans | Study plan; career plan for one to two years and for the long term | FR-08 |
 | `/<lang>/contact/` | Contact | Three links, the form, the privacy statement | FR-09, FR-10 |
+| `/<lang>/contact/sent/` | Message sent | Where the form service sends a visitor back after a form post without JavaScript: a confirmation, and links to Contact and Home. Not in the navigation or `sitemap.xml`; marked `noindex`. | FR-10, AC-25 |
 | `/<lang>/404.html` | Page not found | Message and a link to that language's home page | FR-13 |
 | `/sitemap.xml`, `/robots.txt` | For search engines | All pages with language alternates | FR-16 |
 
-`<lang>` is `en`, `ru` or `kk`. That gives 1 + 3 x 7 = 22 pages. Addresses are folders
+`<lang>` is `en`, `ru` or `kk`. That gives 1 + 3 x 8 = 25 pages. Addresses are folders
 (`/en/about/`), so no address shows a file extension and none can break if the file type
 changes.
 
@@ -104,7 +108,7 @@ layout
 |---|---|---|
 | `layout.html` | every page | The frame above. |
 | `home.html`, `about.html`, `education.html`, `projects.html`, `plans.html`, `not-found.html` | one page each | Lists (subjects, projects, skills) are repeated from arrays in the content file. |
-| `contact.html` | Contact | Becomes `contact/index.php`: the same HTML with a few PHP gaps for the token, the typed values and the messages. |
+| `contact.html` | Contact | A static page like the others. The form's target and public key are filled in from `content/site.json` at build time. |
 | `chooser.html` | `/` | Has no language of its own; each link carries its own `lang`. |
 
 Semantics: landmarks `header`, `nav`, `main`, `footer`; one `h1` per page; headings in order;
@@ -117,7 +121,7 @@ Scripts (all optional for reading the site):
 | `theme.js` | Applies the saved theme early; the toggle | The system theme is used |
 | `nav.js` | Opens and closes the menu on small screens | The menu is a visible list |
 | `lang.js` | Remembers the chosen language; marks the suggestion on `/` | Three plain links |
-| `form.js` | Checks the form before sending, with the same rules as the server | The server checks and shows the same messages |
+| `form.js` | Checks the form before sending and shows a localized message at each wrong field; sends the message with `fetch` and shows the result on the page | The browser's own check applies (same rules, from the HTML attributes) and the browser posts the form itself |
 | `reveal.js` | Small entrance animations, off when reduced motion is requested | Everything is visible from the start |
 
 ## 5. Navigation
@@ -158,80 +162,74 @@ Source: `docs/diagrams/seq-switch-language.mmd`.
 
 ## 7. Storage
 
+The site stores nothing on the server. There is no database and no file that the site
+writes to.
+
 | Data | Where | Why |
 |---|---|---|
-| Site content in three languages | JSON files in the repository | Versioned, reviewable side by side, no database to attack or back up. A text is changed in one place (`US-11`). |
-| Messages from the form | One MySQL table on the host (ADR-004) | The only data that visitors create. Read by the author in the host's database tool; no admin page exists, so there is nothing to log in to. |
-| Language choice, theme choice | `localStorage` in the visitor's browser: two keys | Comfort only. Never sent to the server. |
-| CSRF token | PHP session on the server; a session cookie on the Contact page only | Needed to protect the form. Ends with the browser session. |
-| Database settings | `config.php` on the host, inside `htdocs` | The host allows no other place. Not in git; denied to web requests. |
+| Site content in three languages | JSON files in the repository | Versioned, reviewable side by side, nothing to attack or back up on the server. A text is changed in one place (`US-11`). |
+| Messages from the form | Not stored by the site. The form service forwards each one to the author's mailbox; what the service itself keeps, and for how long, is in ADR-004 and in the privacy statement. | The site needs no secret and no server-side code. The author deletes a message after replying, 90 days at the latest (decision D-8). |
+| Language choice, theme choice | `localStorage` in the visitor's browser: two keys | Comfort only. Never sent anywhere. |
+| Secrets | None | The key of the form service is public by design: it stands in for the author's email address and is restricted to this site's address where the service allows that. |
 
-Table for messages (proposed):
-
-| Column | Type | Content |
-|---|---|---|
-| `id` | `INT UNSIGNED AUTO_INCREMENT`, primary key | Row number |
-| `created_at` | `DATETIME` | Time of sending, UTC |
-| `name` | `VARCHAR(80)` | As typed |
-| `reply_to` | `VARCHAR(120)` | As typed |
-| `message` | `TEXT` | As typed |
-
-The table and the connection use `utf8mb4`. Nothing else is stored: no address of the
-visitor's computer, no browser name (`NFR-04`). Rows older than 90 days are deleted by the
-handler each time a new message is stored, which keeps decision D-8 without a scheduled job
-(the host has none).
-
-Cookies: our pages set one, the session cookie on the Contact page. The host sets its own
-`__test` cookie for its browser check. Neither tracks a visitor, and both are named in the
-privacy statement.
+Cookies: our pages set none. The host sets its own `__test` cookie for its browser check. It
+does not track a visitor, and the privacy statement names it.
 
 ## 8. Contact form
 
 ![Sequence: contact form](diagrams/seq-contact-form.svg)
 
-Source: `docs/diagrams/seq-contact-form.mmd`.
+Source: `docs/diagrams/seq-contact-form.mmd`. The service is Web3Forms, on the condition
+that a test from the real host passes; the comparison and the reasons are in ADR-004.
 
-The Contact page is the only PHP page. It shows the form, and it receives the form.
+The form is ordinary HTML: `<form method="post" action="https://api.web3forms.com/submit">`
+with three visible fields, one trap field that people do not see (`botcheck`), and three
+hidden settings that the service asks for: its public key (`access_key`), a subject line for
+the author's mailbox (`subject`) and the address of our own confirmation page (`redirect`).
 
-| Rule | Browser (with JavaScript) | Server (always) |
+| Rule | Field attribute (always) | `form.js` (with JavaScript) |
 |---|---|---|
-| Name: required, 2 to 80 characters | yes | yes |
-| Way to reply: required, 3 to 120 characters | yes | yes |
-| Message: required, 10 to 2000 characters | yes | yes |
-| Trap field that people do not see must be empty | no | yes; a filled trap is answered like a success and stored nowhere |
-| CSRF token equals the one in the session | no | yes |
-| At least 60 seconds since this visitor's last message | no | yes, kept in the session |
-| At most 20 messages in the last hour in total | no | yes, counted in the table |
+| Name: required, 2 to 80 characters | `required minlength="2" maxlength="80"` | Same rule, message in the page language |
+| Email: required, a plausible address, at most 120 characters | `type="email" required maxlength="120"` | Same rule, message in the page language |
+| Message: required, 10 to 2000 characters | `required minlength="10" maxlength="2000"` | Same rule, message in the page language |
+| Trap field must stay empty | Hidden from people and from assistive technology | A filled trap is not sent at all |
 
-- **Messages** for each rule exist in the three content files. The build writes them into the
-  page (for the browser) and into a small PHP array (for the server), so both speak the page
-  language and cannot drift apart.
-- **Output** is escaped with `htmlspecialchars` wherever typed text is shown again.
-- **Storing** uses one prepared statement. No SQL is built from typed text.
-- **After success** the server redirects to the same page with `?sent=1`, so reloading the
-  page does not send the message twice.
-- **If the database cannot be reached**, the visitor reads, in the page language, that the
-  message was not sent and that the links on the page can be used. No technical detail is
-  shown. The free plan keeps no error log, so nothing more can be recorded.
-- **If the host's browser check swallows the post** (the visitor's `__test` cookie expired
-  while they were typing), the page arrives without data. The form is shown again with a
-  short note. With JavaScript, `form.js` keeps the typed text in the page's memory for that
-  reload; without it the visitor types again.
-- **Rate limiting** stores no address of the visitor. The price is that it is basic: a
-  determined sender can drop the session. The total cap protects the table from flooding.
+- **Messages** for each rule exist in the three content files. The build writes them into
+  the page as `data-` attributes of the fields, so the script holds no text of its own.
+- **Errors are accessible:** each message is tied to its field with `aria-describedby`, the
+  field gets `aria-invalid`, the first wrong field receives focus, and a summary is announced
+  through a live region.
+- **With JavaScript,** a valid message is sent with `fetch` as JSON, without the `redirect`
+  field, and the page shows the result in place: a confirmation, or "not sent" with the three contact links. Network errors, a
+  refusal by the service and a time-out all lead to the same plain message, without
+  technical detail (`AC-19`).
+- **Without JavaScript,** the browser applies the same rules from the attributes, in its
+  own words, and posts the form itself. The service then sends the visitor back to
+  `/<lang>/contact/sent/`, our own confirmation page in the page language. If the service is down in that moment, the visitor sees the browser's
+  or the service's error page and can go back; this is a limit of a form without script and
+  is recorded.
+- **Nothing typed is put back into a page as HTML.** The script only sets text content.
+- **Spam:** the trap field, the length limits, and the filtering of the form service. The
+  site has no server to rate-limit with; the service's limit of 250 messages a month is the
+  backstop. No CAPTCHA: the free one would load a script from another origin (`NFR-04`).
+- **Tests never send a real message.** They intercept the request to the service and
+  simulate its answer; one real message is sent by hand from the deployed site (`AC-18`).
+- **Privacy:** the message leaves the site only on the visitor's action and goes to one
+  named service. The privacy statement beside the form says so before the visitor types.
 
 ## 9. Security design
 
 | Measure | How | Requirement |
 |---|---|---|
 | HTTPS only | Redirect in `.htaccess` with the rule the host documents; HSTS `max-age=15552000` (180 days), without `includeSubDomains` and without `preload`, because the parent domain is not ours | NFR-05, R-11 |
-| Response headers | `Content-Security-Policy` that allows only our own origin for scripts, styles, fonts, images and form targets; `X-Content-Type-Options: nosniff`; `Referrer-Policy: strict-origin-when-cross-origin`; `Permissions-Policy` that switches off camera, microphone and location | NFR-05 |
+| Response headers | `Content-Security-Policy` that allows only our own origin for scripts, styles, fonts and images, and for form targets and `fetch` only our own origin plus the one origin of the form service (`form-action 'self' https://api.web3forms.com`, `connect-src 'self' https://api.web3forms.com`); `X-Content-Type-Options: nosniff`; `Referrer-Policy: strict-origin-when-cross-origin`; `Permissions-Policy` that switches off camera, microphone and location | NFR-05 |
 | No inline script or style | Needed for a strict CSP; the theme script is a small file in `head` | NFR-05 |
 | No third-party request | Fonts, scripts and images are our own files | NFR-04, AC-28 |
-| Config file | Returns values only; denied in `.htaccess`; not in git; only `config.example.php` is committed | NFR-05 |
+| No server-side code, no secret | Nothing on the host can be stolen or injected into: no PHP, no database, no password file (ADR-004) | NFR-05 |
 | Directory listing | Off by default on the host; `Options -Indexes` states it | NFR-05 |
 | External links | `rel="noopener noreferrer"` | NFR-05 |
 | No authentication | Nothing private is published and there is no admin page, so there is no password to steal from the site | Scope |
+| Fresh pages | `Cache-Control: no-cache` for HTML, because the host's default lets browsers keep a page for 30 days | NFR-09 |
 
 Headers are sent by Apache, behind the host's front server. Which of them reach the browser
 is measured on the public site in Phase 7 and reported as is.
@@ -278,23 +276,24 @@ What the wireframes decide:
 ## 13. Probe on the real host
 
 Because one unsupported `.htaccess` line takes the site down, the rules are tried on the
-host before the site is built on them. `probe/` holds a few throwaway files and a checklist
-(`probe/README.md`). The author uploads them, opens five addresses, and the results are
-recorded in `docs/evidence/hosting/`. The probe files are deleted from the host afterwards.
+host before the site is built on them. `probe/` holds ten throwaway files and a checklist
+of ten checks (`probe/README.md`): what to upload, which address to open, what to record,
+and how to remove everything afterwards. The author runs it, and the results are recorded
+in `docs/evidence/hosting/`. Four of the checks concern PHP, which the site no longer uses;
+they are kept as evidence of what the host does. Check 10 sends a test message to the form
+service from the real host and decides whether ADR-004 stands.
 
-## 14. Changes to the requirements that this design proposes
+## 14. Changes to the requirements caused by this design
 
-Each needs the author's approval at the next self-review (CP-2). Nothing in
-`docs/01-requirements.md` has been changed yet.
+Version 0.1 of this document proposed six changes. The author decided on them on 2026-12-05
+(self-review CP-2), and they are applied in `docs/01-requirements.md` version 0.3.
 
-| # | Item | Now | Proposed | Why |
+| # | Item | Before | Now | Why |
 |---|---|---|---|---|
-| 1 | `AC-25`, `NFR-08` | The site works with JavaScript disabled. | Our pages and the form need no JavaScript. This is tested on the build, and on the public site after the host's browser check has been passed once. The host's check itself needs JavaScript; this is recorded as a hosting limit. | The host stops a no-JS visitor before our page is reached. We cannot change that on the free plan. |
-| 2 | Project brief (not a numbered requirement) | The real config file is uploaded outside `htdocs`, if the host permits. | Config inside `htdocs`, denied by rule, values only. | The host deletes files outside `htdocs`. |
-| 3 | `NFR-05` | Security headers "where the host allows". | Unchanged, plus `Cache-Control: no-cache` for HTML. | The host's 30-day default would show old pages. |
-| 4 | `FR-16`, `AC-31` | A share image per language. | Unchanged, with a recorded limit: link-preview services cannot read the tags on this host. | The browser check stops their fetchers. |
-| 5 | `AC-19` | Tested with the message store unavailable. | Tested by running the handler with wrong database settings: locally if PHP is available, otherwise once on the host by the author. | No PHP on the development machine yet. |
-| 6 | Risk `R-06` | Form cannot be built safely. | Add: the form's config holds the hosting account password. | Decision for ADR-004. |
+| 1 | `AC-25`, `NFR-08` | The site works with JavaScript disabled. | Unchanged for our pages, with the limit written into the criterion: on InfinityFree it holds once the host's own browser check has been passed. | The host stops a no-JS visitor before our page is reached, and the check cannot be switched off. Approved by the author. |
+| 2 | `FR-10`, `NFR-04`, `NFR-05`, `NFR-09`, `AC-17` to `AC-19`, `AC-28`, `B-16`, `C-02`, `C-11`, `R-06` | A form validated and stored by a PHP handler in MySQL. | A plain HTML form sent through a third-party form service; no PHP, no MySQL, no secret on the host. New risk `R-12`. | The database password on this host is the account password. Decided by the author (ADR-004). |
+| 3 | `NFR-05` | Security headers "where the host allows". | Text unchanged. `Cache-Control: no-cache` for HTML is added as a design measure (section 9). | The host's 30-day default would show old pages. |
+| 4 | `FR-16`, `AC-31` | A share image per language. | Text unchanged. Limit recorded: link-preview services cannot read the tags on this host. | The browser check stops their fetchers. |
 
 ## 15. Reused components and licences
 
@@ -306,3 +305,4 @@ it, and the typefaces once chosen, are listed with their licences in `docs/licen
 | Version | Date | Change |
 |---|---|---|
 | 0.1 | 2026-12-04 | First version: hosting facts, architecture, sitemap, components, navigation, language switching, storage, form, security, diagrams, wireframes. Visual direction pending. |
+| 0.2 | 2026-12-05 | After the author's decisions (CP-2): no PHP and no MySQL; the form goes through a form service (sections 1, 2, 4, 7, 8, 9, diagrams, contact wireframe); `AC-25` reworded; section 14 now lists applied changes. |

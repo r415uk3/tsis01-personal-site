@@ -1,12 +1,12 @@
 %% Component view: what is in the repository, what the build makes of it,
-%% and what runs where. NFR-07, C-02, C-10.
+%% and what runs where. NFR-04, NFR-05, NFR-07, C-02, C-10, ADR-004.
 flowchart LR
   subgraph repo["Repository (source)"]
     direction TB
     content["content/en.json, ru.json, kk.json<br/>every visible text"]
+    settings["content/site.json<br/>site address, profile links,<br/>address and public key of the form service"]
     templates["templates/<br/>layout and page partials, no visible text"]
     assets["src/css, src/js,<br/>src/img, src/fonts"]
-    php["php/<br/>contact handler, config.example.php"]
     htaccess["src/.htaccess<br/>HTTPS redirect, headers, error pages"]
   end
 
@@ -20,34 +20,31 @@ flowchart LR
   subgraph dist["dist/ (generated, not in git)"]
     direction TB
     rootpage["index.html<br/>language chooser"]
-    pages["en/, ru/, kk/<br/>pages and 404.html"]
-    contactpage["contact/index.php<br/>in each language folder:<br/>the page with the form"]
+    pages["en/, ru/, kk/<br/>pages and 404.html,<br/>the contact page with a plain HTML form"]
     static["assets/, sitemap.xml,<br/>robots.txt, .htaccess"]
-    handler["php/ contact handler"]
   end
 
-  subgraph host["InfinityFree (Apache, PHP, MySQL)"]
+  subgraph host["InfinityFree (Apache; static files only, no PHP, no database)"]
     direction TB
-    htdocs["htdocs/ = contents of dist/"]
-    config["config.php<br/>database credentials,<br/>uploaded by hand, never in git"]
-    db[("MySQL: table messages")]
+    htdocs["htdocs/ = contents of dist/<br/>no secret"]
   end
 
   browser("Visitor's browser")
+  formservice("Form service (third party, ADR-004)")
+  mailbox("Author's mailbox")
   tests["tests/<br/>Playwright and axe"]
 
   content --> check
   content --> buildjs
+  settings --> buildjs
   templates --> buildjs
   assets --> buildjs
-  php --> buildjs
   htaccess --> buildjs
-  buildjs --> rootpage & pages & contactpage & static & handler
+  buildjs --> rootpage & pages & static
 
   static -- "upload of dist/ over FTP<br/>by the author" --> htdocs
-  contactpage -. "at run time" .-> handler
-  handler -. "reads" .-> config
-  handler -- "prepared INSERT" --> db
-  browser -- "HTTPS" --> htdocs
+  browser -- "HTTPS: pages and assets" --> htdocs
+  browser -- "HTTPS POST, only when the visitor<br/>submits the contact form" --> formservice
+  formservice -- "forwards the message by email" --> mailbox
   tests -. "checks the build" .-> pages
   tests -. "checks the public site" .-> htdocs

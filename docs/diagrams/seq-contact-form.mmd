@@ -1,40 +1,37 @@
 %% Sequence: a visitor sends a message through the contact form.
-%% FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19, AC-25.
+%% FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19, AC-25; ADR-004.
 sequenceDiagram
   autonumber
   actor V as Visitor
   participant B as Browser
-  participant P as Contact page (PHP)
-  participant D as MySQL database
+  participant S as Our site (static files)
+  participant F as Form service (Web3Forms)
+  participant M as Author's mailbox
 
   V->>B: Opens /en/contact/
-  B->>P: GET /en/contact/
-  P->>P: Start a session, create a CSRF token
-  P-->>B: Page with the form, the token in a hidden field, and a hidden trap field
+  B->>S: GET /en/contact/
+  S-->>B: Static page with the form and the public key
 
-  V->>B: Fills in name, way to reply, message and presses Send
-  opt JavaScript is on
-    B->>B: Check required fields and lengths, show messages in English
-    Note over B,P: If a field is wrong, nothing is sent
-  end
-  B->>P: POST /en/contact/ (fields and token)
+  V->>B: Fills in name, email and message, presses Send
 
-  P->>P: Check the token, the trap field and the time since the last message
-  P->>P: Validate every field again (same rules as the browser)
-
-  alt Input is not valid, or the token is wrong
-    P-->>B: The form again, with what was typed and a message per field
-  else Input is valid
-    P->>D: INSERT with a prepared statement (name, reply_to, message, created_at)
-    alt The database answers
-      D-->>P: Row stored
-      P-->>B: Redirect to /en/contact/?sent=1
-      B->>P: GET /en/contact/?sent=1
-      P-->>B: Confirmation in English
-    else The database cannot be reached
-      D--xP: Error
-      P->>P: Keep the technical error to itself
-      P-->>B: "Not sent. Please use the links above." (no technical detail)
+  alt JavaScript is on
+    B->>B: form.js checks the fields and shows messages in English
+    Note over B,S: If a field is wrong, nothing is sent
+    B->>F: fetch POST as JSON (name, email, message, key, trap field)
+    alt The service accepts the message
+      F-->>B: 200, success
+      F-)M: Email with the message
+      B-->>V: Confirmation in English, shown in the page
+    else The service refuses, is down or does not answer within 10 seconds
+      F--xB: Error or no answer
+      B-->>V: "Not sent. Please use the links above." (no technical detail)
     end
+  else JavaScript is off
+    B->>B: The browser checks required, type and length from the HTML attributes
+    B->>F: Plain form POST (same fields and the address of our "sent" page)
+    F-)M: Email with the message
+    F-->>B: 303 redirect to /en/contact/sent/
+    B->>S: GET /en/contact/sent/
+    S-->>B: Static confirmation page in English
+    B-->>V: Confirmation page
   end
-  B-->>V: Result in the page language

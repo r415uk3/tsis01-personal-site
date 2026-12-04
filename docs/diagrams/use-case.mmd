@@ -15,8 +15,10 @@ flowchart LR
     uc7("Switch between light and dark theme<br/>US-12")
     uc8("Print a CV<br/>US-14")
     uc9("Change a text in one content file and rebuild<br/>US-11")
-    uc10("Read and delete received messages")
   end
+
+  service("Form service<br/>third party, ADR-004")
+  mail("Read a message in the mailbox, reply,<br/>delete it within 90 days<br/>outside the site")
 
   visitor --> uc1
   visitor --> uc2
@@ -27,13 +29,14 @@ flowchart LR
   visitor --> uc7
   visitor --> uc8
   owner --> uc9
-  owner --> uc10
+  owner --> mail
 
-  uc5 -. "includes" .-> val("Validate input in the browser and on the server")
-  uc5 -. "includes" .-> store("Store the message")
+  uc5 -. "includes" .-> val("Check the input in the browser,<br/>messages in the page language")
+  uc5 -- "sends the message" --> service
+  service -- "forwards it by email" --> mail
   uc1 -. "extends" .-> sug("Mark a suggested language<br/>only with JavaScript")
 
   auth["No login: authentication is out of scope on purpose"]
   site ~~~ auth
   classDef note fill:#ffffff,stroke:#888888,stroke-dasharray:4 3,color:#333333;
-  class auth note;
+  class auth,mail note;
