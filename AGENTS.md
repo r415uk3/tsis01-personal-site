@@ -1,0 +1,151 @@
+# AGENTS.md
+
+Source of truth for every AI agent and human working in this repository.
+`CLAUDE.md` contains only `@AGENTS.md`, so Claude Code and other tools read the same rules.
+
+## 1. Project
+
+Personal website of **Yergali Ussibaliyev**, built for the course *Software Engineering*,
+TSIS #01, at KBTU (Kazakh-British Technical University).
+
+- Public URL: <https://yergali-ussibaliyev.great-site.net> (InfinityFree free hosting, HTTPS)
+- Deadline: 2026-12-06 23:59:59 Asia/Almaty. No resubmission.
+- Languages: English (`en`), Russian (`ru`), Kazakh (`kk`). All three are complete and equivalent.
+- Grading rule: *"A website that exists without verifiable engineering evidence is incomplete."*
+  The documents under `docs/` are graded as closely as the site.
+- The author must be able to explain every line in a live demo.
+  **Prefer the simple, explainable solution over the clever one.**
+
+## 2. Scope
+
+**In scope:** a static multi-page site (home, about, education, projects, plans, contact,
+localized 404), pre-rendered per language; an optional small PHP contact handler;
+the engineering evidence for assessed tasks T1 to T8.
+
+**Out of scope, on purpose:**
+
+- **Authentication.** The brief makes it optional, no private content is published, and
+  leaving it out shrinks the attack surface. Never add a cosmetic login.
+- Anything paid (hosting, domain, subscriptions).
+- Runtime frameworks, runtime CDN requests, third-party trackers or analytics.
+- A Node runtime on the server. InfinityFree serves static files, PHP and MySQL only.
+
+## 3. Hard rules
+
+1. **Never invent facts about Yergali.** Every biographical claim, subject description,
+   achievement, project and plan comes from Yergali's own answers. If something is missing,
+   write `TODO(Yergali): …` and ask. A fabricated claim is a graded defect.
+2. **Publish no private data:** no phone number, home address, grades, ID numbers or
+   documents. The public / private / omitted classification in
+   `docs/02-content-privacy-ethics.md` decides what may appear on the site.
+3. **Never commit secrets or private values.** FTP and database passwords are never given
+   to an agent. The real `php/config.php` is git-ignored; only `php/config.example.php` is
+   committed. Text that comes from a conversation or a tool (transcripts, logs, reports) is
+   redacted with `scripts/redact-transcript.mjs` before it is committed (section 5).
+4. **Honest testing.** A test is marked passed only after it was actually run.
+   Raw outputs (reports, screenshots, logs) are saved under `docs/evidence/`.
+5. **Evidence is a deliverable.** Each meaningful AI exchange gets an entry in `docs/ai-log/`
+   (see section 8). Never write the "My evaluation" section; that is Yergali's.
+6. **Phase gates.** Work in the agreed phases. At the end of each phase: commit, summarize,
+   list open questions, then stop and wait for approval.
+7. **Minimal dependencies.** Dev-time tooling only. Every dependency, font and reused
+   component is recorded with its licence in `docs/licenses.md`.
+8. **Originality.** Design references are studied for principles only and never copied.
+
+## 4. Repository map
+
+Items marked *(planned)* do not exist yet. Remove the mark when the item is created.
+
+```
+AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
+.claude/commands/             shared Claude Code commands (log-exchange)
+.githooks/pre-commit          blocks a commit if docs/ still contains a private value
+package.json                  (planned) dev-time tooling only
+content/{en,ru,kk}.json       (planned) every text string: content, UI labels, validation, metadata
+templates/                    (planned) HTML partials, no hard-coded visible text
+src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
+php/                          (planned) contact handler, config.example.php
+scripts/redact-transcript.mjs redacts private values from transcripts and logs
+scripts/                      (planned) build.mjs, check-i18n.mjs
+tests/                        (planned) Playwright specs
+prototypes/                   (planned) design variants, kept as design history
+dist/                         (planned) build output, git-ignored, uploaded to htdocs/
+report/                       (planned) sources and build script for the submission PDFs
+docs/
+  01-requirements.md          FR, NFR, user stories, ACs, backlog, checkpoint log
+  02-content-privacy-ethics.md content inventory, privacy classification, risks
+  03-design.md, diagrams/, wireframes/, adr/, design/   (planned)
+  04-implementation-notes.md … 08-launch.md, reflection.md, licenses.md   (planned)
+  ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
+  evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored)
+  evidence/secret-scan/       gitleaks reports for this and the linked repositories
+  evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
+```
+
+## 5. Commands
+
+There is no site code before the design phase is approved, so there is no build yet.
+Build, i18n check, test and preview commands are added when `package.json` is created.
+
+Available now:
+
+```sh
+git config core.hooksPath .githooks                      # once per clone: enable the pre-commit check
+node scripts/redact-transcript.mjs <file>...             # replace private values in place
+node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private value is left
+gitleaks dir .                                           # scan the working tree for secrets
+```
+
+Commits are made as `Yergali Ussibaliyev` with the GitHub no-reply address of the account
+`r415uk3` (repository-local git config), so no personal email enters the public history.
+
+## 6. Conventions
+
+**Identifiers.** `FR-01` functional requirement · `NFR-01` non-functional requirement ·
+`US-01` user story · `AC-01` acceptance criterion · `T-01` test · `ADR-001` design decision.
+IDs are never renumbered or reused once committed.
+
+**Commits.** Conventional Commits (`feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`).
+Small and meaningful. Reference requirement IDs in the body, for example `Refs: FR-03, AC-05`.
+The history must show the real process, so never squash it.
+
+**Content and i18n.**
+- Visible text never lives in templates, CSS or JS. It lives in `content/<lang>.json`.
+- The three language files have identical keys. A missing or empty key fails the build.
+- Every page sets the correct `lang`, is served as UTF-8, and links to the same page in the
+  other two languages.
+- Kazakh and Russian text is reviewed by Yergali. Flag every string you are unsure of.
+
+**Code.** The technical design is proposed in the kickoff brief and decided in Phase 2
+(`docs/adr/`). Until an ADR says otherwise:
+- semantic HTML, one `h1` per page, landmarks, a skip link;
+- hand-written CSS with custom properties, mobile-first, no framework;
+- JavaScript as progressive enhancement only; the site works with JS disabled;
+- animations respect `prefers-reduced-motion`;
+- files are UTF-8 with LF line endings and 2-space indentation (`.editorconfig`).
+
+**Quality targets.** WCAG 2.2 AA; Lighthouse ≥ 95 in all four categories on mobile;
+measurable targets are defined as NFRs in `docs/01-requirements.md`.
+
+## 7. Acceptance criteria
+
+The acceptance contract is the list of `AC-xx` in `docs/01-requirements.md`; each AC maps
+to a test in `docs/06-testing.md`. A change is done only when:
+
+1. the build and the i18n check pass;
+2. the tests that cover the change were run and their output is saved under `docs/evidence/`;
+3. no placeholder, dead code, unsourced claim or secret was added;
+4. the affected docs are updated (requirements, traceability, licences, this file);
+5. the commit message references the requirement IDs.
+
+## 8. AI evidence
+
+Tool: **Claude Code**. Record the model name shown by `/status` in every entry.
+
+Each meaningful exchange gets `docs/ai-log/NN-<phase>-<topic>.md` with: date and time, tool,
+model, the exact prompt (verbatim), a faithful summary of the full response with a pointer
+to the exported transcript, the output used (files, commits), problems found, changes made,
+how it was verified, and an empty `## My evaluation` section.
+
+Prompts given to subagents must be context-engineered: they state the requirements (by ID),
+the repo map, the constraints and the relevant files.

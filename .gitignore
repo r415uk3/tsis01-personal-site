@@ -1,0 +1,28 @@
+# Dependencies and build output (dist/ is rebuilt by the build script and uploaded by hand)
+node_modules/
+dist/
+
+# Secrets: the real PHP config is uploaded to the host manually and never committed
+php/config.php
+.env
+.env.*
+
+# Private evidence: raw dashboard screenshots that show hosting account details.
+# Redacted copies live in docs/evidence/screenshots/.
+docs/evidence/private/
+
+# Original photos with metadata. Processed copies without EXIF live in src/img/.
+src/img/originals/
+
+# Raw test tooling output (curated copies are saved under docs/evidence/)
+test-results/
+playwright-report/
+
+# Claude Code machine-specific settings (shared commands in .claude/commands/ are committed)
+.claude/settings.local.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
