@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yergali Ussibaliyev</title>
+  <meta name="description" content="Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.">
+  <!-- The two Latin font files are fetched early, so the text does not change typeface during the load sequence. -->
+  <link rel="preload" href="../shared/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Not deferred on purpose: it adds the class "js" to <html> before the first paint. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- data-request holds the address a link has on the real site. The status bar shows it. -->
+  <header class="site-header">
+    <a class="site-name" href="index.html" data-request="/en/">Yergali Ussibaliyev</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" aria-current="page" data-request="/en/">Home</a></li>
+        <li><a href="#" data-request="/en/about/">About</a></li>
+        <li><a href="education.html" data-request="/en/education/">Education</a></li>
+        <li><a href="#" data-request="/en/projects/">Projects</a></li>
+        <li><a href="#" data-request="/en/plans/">Plans</a></li>
+        <li><a href="#" data-request="/en/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <ul>
+        <li><a href="type.html" lang="kk" hreflang="kk" data-request="/kk/">Қазақша</a></li>
+        <li><a href="type.html" lang="ru" hreflang="ru" data-request="/ru/">Русский</a></li>
+        <li><a href="index.html" lang="en" hreflang="en" aria-current="true" data-request="/en/">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="hero__text">
+        <h1 class="name"><span>Yergali</span> <span>Ussibaliyev</span></h1>
+        <p class="lead">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+      </div>
+
+      <!-- The plate: the portrait is the page node of the drawing. The portrait and its
+           credit are content. The drawing around it repeats the navigation as a picture,
+           so it is hidden from screen readers. -->
+      <div class="plate">
+        <figure class="portrait">
+          <img src="../shared/portrait-placeholder.svg" alt="Portrait of Yergali Ussibaliyev" width="800" height="1000">
+          <figcaption>Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024.</figcaption>
+        </figure>
+        <div class="request" aria-hidden="true">
+          <span class="request__who">visitor</span>
+          <span class="request__visitor"></span>
+          <span class="request__line request__line--out"></span>
+          <span class="request__line request__line--down"></span>
+          <span class="request__label"><b>GET</b> /en/</span>
+          <span class="request__arrival">/en/ <span class="request__status">200</span></span>
+          <span class="request__line request__line--stub"></span>
+          <span class="request__line request__line--bus"></span>
+          <ul class="request__pages">
+            <li data-node="/en/about/">/en/about/</li>
+            <li data-node="/en/education/">/en/education/</li>
+            <li data-node="/en/projects/">/en/projects/</li>
+            <li data-node="/en/plans/">/en/plans/</li>
+            <li data-node="/en/contact/">/en/contact/</li>
+          </ul>
+          <span class="request__dot"></span>
+        </div>
+      </div>
+
+      <p class="intro">I build backend services with Node.js and NestJS, and I enjoy learning new technologies early, especially breakthroughs in AI. Outside of work I build side projects, train at the gym, play competitive games (CS2 on FACEIT, PUBG, Dota 2), and watch and edit anime.</p>
+    </div>
+
+    <section class="now" aria-labelledby="now-title">
+      <h2 id="now-title">Now</h2>
+      <ul class="facts">
+        <li>
+          <span class="facts__when">Since <time datetime="2026-01">January 2026</time>:</span>
+          <span>junior backend developer at Invictus, a fitness club network.</span>
+        </li>
+        <li>
+          <span class="facts__when"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> (expected):</span>
+          <span>Computer Systems and Software at KBTU, now in the third year.</span>
+        </li>
+        <li>
+          <span class="facts__when">In progress:</span>
+          <span>Sandyq, a warehouse cell booking app. I am the mobile lead on a small team.</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="next" aria-labelledby="next-title">
+      <h2 id="next-title">Where to go next</h2>
+      <ul class="next__list">
+        <li>
+          <h3 class="next__title"><a href="#" data-request="/en/about/">About</a></h3>
+          <p class="next__line">Hobbies, achievements and what I do outside class.</p>
+          <p class="next__path" aria-hidden="true"><b class="next__method">GET</b> /en/about/</p>
+        </li>
+        <li>
+          <h3 class="next__title"><a href="education.html" data-request="/en/education/">Education</a></h3>
+          <p class="next__line">KBTU, the lyceum in Taraz, and six completed subjects.</p>
+          <p class="next__path" aria-hidden="true"><b class="next__method">GET</b> /en/education/</p>
+        </li>
+        <li>
+          <h3 class="next__title"><a href="#" data-request="/en/projects/">Projects</a></h3>
+          <p class="next__line">Tether, Lost &amp; Found, a university information system, Sandyq and this website.</p>
+          <p class="next__path" aria-hidden="true"><b class="next__method">GET</b> /en/projects/</p>
+        </li>
+        <li>
+          <h3 class="next__title"><a href="#" data-request="/en/plans/">Plans</a></h3>
+          <p class="next__line">Finish the degree in 2028, grow into a mid-level backend engineer, then build my own products.</p>
+          <p class="next__path" aria-hidden="true"><b class="next__method">GET</b> /en/plans/</p>
+        </li>
+        <li>
+          <h3 class="next__title"><a href="#" data-request="/en/contact/">Contact</a></h3>
+          <p class="next__line">GitHub, LinkedIn, Telegram, or a short form.</p>
+          <p class="next__path" aria-hidden="true"><b class="next__method">GET</b> /en/contact/</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="site-footer__links">
+      <li><a href="https://github.com/r415uk3" data-request="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/" data-request="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie" data-request="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="site-footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+
+  <!-- The status bar. It comes up when a link is hovered or focused and shows the request
+       that link would make (filled in by motion.js). Left: the request that produced this
+       page. Decorative, so hidden from screen readers, which announce link targets themselves. -->
+  <p class="status" aria-hidden="true">
+    <span class="status__here"><b>GET</b> /en/ <span class="status__code">200</span></span>
+    <span class="status__next"><b>GET</b> <span class="status__path"></span></span>
+  </p>
+</body>
+</html>

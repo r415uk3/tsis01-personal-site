@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education | Yergali Ussibaliyev</title>
+  <meta name="description" content="Where I study, where I studied before, and what each completed subject taught me.">
+  <!-- The two Latin font files are fetched early, so the text does not change typeface during the load sequence. -->
+  <link rel="preload" href="../shared/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../shared/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-sans.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Not deferred on purpose: it adds the class "js" to <html> before the first paint. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- data-request holds the address a link has on the real site. The status bar shows it. -->
+  <header class="site-header">
+    <a class="site-name" href="index.html" data-request="/en/">Yergali Ussibaliyev</a>
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html" data-request="/en/">Home</a></li>
+        <li><a href="#" data-request="/en/about/">About</a></li>
+        <li><a href="education.html" aria-current="page" data-request="/en/education/">Education</a></li>
+        <li><a href="#" data-request="/en/projects/">Projects</a></li>
+        <li><a href="#" data-request="/en/plans/">Plans</a></li>
+        <li><a href="#" data-request="/en/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <ul>
+        <li><a href="type.html" lang="kk" hreflang="kk" data-request="/kk/education/">Қазақша</a></li>
+        <li><a href="type.html" lang="ru" hreflang="ru" data-request="/ru/education/">Русский</a></li>
+        <li><a href="education.html" lang="en" hreflang="en" aria-current="true" data-request="/en/education/">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- The route. Everything with aria-hidden is drawing: the request line that arrives at
+         the page node, the line of the route, the station rings and the dot. The text
+         beside it is complete without them. -->
+    <div class="route">
+      <div class="route__travelled">
+        <div class="arrival" aria-hidden="true">
+          <span class="arrival__visitor"></span>
+          <span class="arrival__who">visitor</span>
+          <span class="arrival__line"></span>
+          <span class="arrival__request"><b>GET</b> /en/education/</span>
+          <span class="arrival__status">200</span>
+        </div>
+        <span class="route__track" aria-hidden="true"></span>
+        <span class="route__ink" aria-hidden="true"></span>
+        <span class="route__page" aria-hidden="true"></span>
+
+        <div class="page-head">
+          <h1 class="name">Education</h1>
+          <p class="lead">Where I study, where I studied before, and what each completed subject taught me.</p>
+        </div>
+
+        <section aria-labelledby="timeline-title">
+          <h2 id="timeline-title">Timeline</h2>
+          <ol class="stops" role="list">
+            <li class="stop">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <p class="stop__tag">Graduated <time datetime="2024">2024</time></p>
+              <h3>Bilim-Innovation Lyceum, Taraz</h3>
+              <p>Informatics and mathematics profile.</p>
+            </li>
+            <li class="stop">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <p class="stop__tag"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> (expected)</p>
+              <h3>Kazakh-British Technical University (KBTU)</h3>
+              <p>School of Information Technologies and Engineering, Almaty. Programme: Computer Systems and Software. Third year.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section aria-labelledby="subjects-title">
+          <h2 id="subjects-title">Completed subjects</h2>
+          <ol class="stops" role="list">
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Principles of Programming 1 <span class="stop__tag">C++</span></h3>
+              <p>My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them.</p>
+            </li>
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Principles of Programming 2 <span class="stop__tag">Python</span></h3>
+              <p>OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (Snake, Racer, Paint): my first multi-file projects.</p>
+            </li>
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Algorithms and Data Structures <span class="stop__tag">C++</span></h3>
+              <p>Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity.</p>
+            </li>
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Object-Oriented Programming <span class="stop__tag">Java</span></h3>
+              <p>A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.</p>
+              <p class="stop__link"><a href="https://github.com/r415uk3/oop-project" data-request="https://github.com/r415uk3/oop-project">University information system</a></p>
+            </li>
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Web Development</h3>
+              <p>A lost-and-found web app for students: Angular frontend, Django REST Framework backend.</p>
+              <p class="stop__link"><a href="https://github.com/r415uk3/lost-and-found" data-request="https://github.com/r415uk3/lost-and-found">Lost &amp; Found</a></p>
+            </li>
+            <li class="stop stop--minor">
+              <span class="stop__marker" aria-hidden="true"></span>
+              <h3>Operating Systems and Systems Programming</h3>
+              <p>How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores.</p>
+            </li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- Not travelled yet: the dashed part of the route, to the expected end of the degree. -->
+      <div class="route__ahead">
+        <p class="stop stop--end">
+          <span class="stop__marker" aria-hidden="true"></span>
+          <span class="stop__tag"><time datetime="2028">2028</time> (expected)</span>
+        </p>
+      </div>
+
+      <p class="next-page">Next page: <a href="#" data-request="/en/projects/">Projects</a></p>
+
+      <span class="route__rider" aria-hidden="true"><span class="route__dot"></span></span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <ul class="site-footer__links">
+      <li><a href="https://github.com/r415uk3" data-request="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/" data-request="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie" data-request="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="site-footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+
+  <!-- The status bar. It comes up when a link is hovered or focused and shows the request
+       that link would make (filled in by motion.js). Left: the request that produced this
+       page. Decorative, so hidden from screen readers, which announce link targets themselves. -->
+  <p class="status" aria-hidden="true">
+    <span class="status__here"><b>GET</b> /en/education/ <span class="status__code">200</span></span>
+    <span class="status__next"><b>GET</b> <span class="status__path"></span></span>
+  </p>
+</body>
+</html>

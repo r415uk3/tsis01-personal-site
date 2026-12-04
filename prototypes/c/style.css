@@ -1,0 +1,1341 @@
+/* Prototype C, "Schematic".
+   The site drawn the way a backend developer would sketch it: a request that travels
+   to a page. Drafting film, navy ink, one orange dot.
+
+   Contents
+   1. Tokens            5. Home: hero and plate     9. Motion: load sequence
+   2. Base              6. Home: the drawing       10. Motion: page transition
+   3. Header            7. Home: Now and Next      11. Type specimen
+   4. Footer, status    8. Education: the route    12. Reduced motion            */
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  /* Colour. Contrast ratios are listed in README.md. */
+  --color-film: #e3e9ed; /* page ground: pale grey-blue drafting film */
+  --color-ink: #14264f; /* deep navy: all text and all drawn lines */
+  --color-ink-soft: #45557a; /* secondary text: credit, addresses, footer note */
+  --color-rule: #b5c1cd; /* hairlines between rows; the part of the route not yet drawn */
+  --color-signal: #e8470a; /* signal orange: the travelling dot, nothing else */
+
+  /* Type. Sans for everything that is read; mono for addresses, methods and drawing labels. */
+  --font-sans: 'IBM Plex Sans Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --size-name: clamp(2.75rem, 1.9rem + 3.4vw, 4.5rem); /* h1: 44 px on a phone, 72 px on a desktop */
+  --size-lead: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); /* role line and opening sentence */
+  --size-text: 1.0625rem; /* 17 px body */
+  --size-h2: 1.375rem;
+  --size-h3: 1.125rem;
+  --size-small: 0.875rem;
+  --size-mono: 0.8125rem; /* 13 px */
+
+  /* Space. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --page-pad: 1rem; /* left and right margin of the page */
+  --page-max: 75rem; /* widest content column */
+  --measure: 34rem; /* about 66 characters of body text */
+
+  /* Drawing. Two stroke weights, as on a technical drawing: the path of the request is
+     thick, everything else is thin. The Home drawing sits on a grid of --u. */
+  --line: 2px;
+  --hair: 1px;
+  /* 41 units wide: 328 px, which fits a 360 px screen. On a narrower one the unit shrinks. */
+  --u: min(8px, calc((100vw - 2 * var(--page-pad)) / 41));
+
+  /* Motion. */
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1); /* comes to rest */
+  --ease-leave: cubic-bezier(0.45, 0, 0.7, 0.7); /* first leg of the dot: picks up speed */
+  --ease-arrive: cubic-bezier(0.2, 0.5, 0.3, 1); /* last leg of the dot: slows down */
+  --load-delay: 0.15s; /* when the load sequence starts */
+
+  --status-h: 0px; /* height of the status bar; it exists only on wide screens with a pointer */
+}
+
+@media (min-width: 30em) {
+  :root {
+    --u: 10px;
+    --page-pad: 1.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  :root {
+    --u: 11px;
+    --page-pad: 2.5rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --u: 13px;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-film);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--size-text);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: 0.2em;
+}
+
+/* Links have the colour of the text, so the underline is what marks them. */
+a:hover {
+  text-decoration-thickness: var(--line);
+}
+
+:focus-visible {
+  outline: var(--line) solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-film);
+}
+
+/* GET and 200 are set in the heavier mono weight; <b> carries no importance here. */
+b {
+  font-weight: 500;
+}
+
+/* One column for the whole page: the window minus a margin on each side, at most 75rem. */
+main,
+.site-header,
+.site-footer {
+  width: min(100% - 2 * var(--page-pad), var(--page-max));
+  margin-inline: auto;
+}
+
+/* Off-screen until it receives keyboard focus; then it sits at the left edge of the content. */
+.skip-link {
+  position: absolute;
+  left: max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+  top: 0;
+  z-index: 20;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-ink);
+  color: var(--color-film);
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--color-film);
+  outline-offset: -5px;
+}
+
+h2 {
+  font-size: var(--size-h2);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* ---------- 3. Header ---------- */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  padding-block: var(--space-2);
+}
+
+.site-name {
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* On a phone the six links take two rows of three under the name. No menu button:
+   every link is visible and works without JavaScript. */
+.site-nav {
+  order: 3;
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.lang ul,
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-2);
+}
+
+/* 2.75rem is 44 px: the height of a tap target. */
+.site-name,
+.site-nav a,
+.lang a,
+.site-footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.site-nav a,
+.lang a {
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.lang a:hover,
+.site-name:hover {
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+}
+
+.lang {
+  font-size: var(--size-mono);
+}
+
+/* The current page and the current language: heavier and underlined, not only coloured. */
+.site-nav a[aria-current],
+.lang a[aria-current] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.4em;
+}
+
+/* From 640 px the six links stand in one row under the name. */
+@media (min-width: 40em) {
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-4);
+    font-size: var(--size-text);
+  }
+}
+
+@media (min-width: 64em) {
+  .site-header {
+    padding-block: var(--space-3);
+  }
+
+  .site-name {
+    font-size: var(--size-text);
+  }
+
+  .lang {
+    font-size: var(--size-small);
+  }
+
+  .lang ul {
+    column-gap: var(--space-3);
+  }
+}
+
+/* From 1280 px name, links and languages share one row. The width is chosen for the
+   longest labels (Russian), so the header is the same in all three languages. */
+@media (min-width: 80em) {
+  .site-nav {
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+  }
+
+  .lang {
+    margin-left: var(--space-4);
+  }
+}
+
+/* ---------- 4. Footer and status bar ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-5);
+  margin-top: var(--space-7);
+  padding-block: var(--space-3);
+  border-top: var(--hair) solid var(--color-rule);
+  /* Room for the fixed status bar, so it never covers the footer. */
+  margin-bottom: var(--status-h);
+}
+
+.site-footer__links {
+  column-gap: var(--space-4);
+}
+
+.site-footer__note {
+  color: var(--color-ink-soft);
+  font-size: var(--size-small);
+}
+
+/* The status bar: like the strip at the bottom of a browser window. It waits below the
+   edge and comes up while a link is hovered or focused (class "is-on" from motion.js).
+   A touch screen has no hover and a narrow window has no room, so it exists only on wide
+   screens with a pointer. */
+.status {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 64em) {
+  :root {
+    --status-h: 2rem;
+  }
+
+  .status {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--status-h);
+    /* Same left and right edges as the page content. */
+    padding-inline: max(var(--page-pad), calc((100% - var(--page-max)) / 2));
+    background: var(--color-ink);
+    color: var(--color-film);
+    font-family: var(--font-mono);
+    font-size: var(--size-mono);
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(100%);
+    /* Leaving waits 0.2 s, so the bar stays up while the pointer moves between links. */
+    transition: opacity 0.25s var(--ease-out) 0.2s, transform 0.25s var(--ease-out) 0.2s;
+  }
+
+  .status.is-on {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .status__code {
+    margin-left: var(--space-2);
+  }
+}
+
+/* ---------- 5. Home: hero and plate ---------- */
+
+.hero {
+  display: grid;
+  row-gap: var(--space-5);
+  padding-top: var(--space-5);
+}
+
+.name {
+  font-size: var(--size-name);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* First name and family name on a line each, at every width and in every script. */
+.name span {
+  display: block;
+}
+
+.lead {
+  max-width: 38rem;
+  margin-top: var(--space-4);
+  font-size: var(--size-lead);
+  line-height: 1.45;
+}
+
+.intro {
+  max-width: var(--measure);
+}
+
+/* The plate holds the portrait and the drawing. The portrait is in normal flow and gives
+   the plate its height; the drawing lies over it and is positioned on the unit grid. */
+.plate {
+  position: relative;
+  width: calc(var(--u) * 41);
+}
+
+/* The portrait is the page node: 16 x 20 units, with its top edge at 9 units. */
+.portrait {
+  padding: calc(var(--u) * 9) 0 0 calc(var(--u) * 5);
+}
+
+.portrait img {
+  display: block;
+  width: calc(var(--u) * 16);
+  height: calc(var(--u) * 20);
+  object-fit: cover;
+  outline: var(--hair) solid var(--color-ink);
+}
+
+.portrait figcaption {
+  margin-top: calc(var(--u) * 1.5);
+  color: var(--color-ink-soft);
+  font-size: var(--size-small);
+  line-height: 1.4;
+}
+
+@media (min-width: 64em) {
+  /* Text on the left, the plate on the right, top edges aligned. */
+  .hero {
+    grid-template-columns: minmax(0, 1fr) calc(var(--u) * 41);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-6);
+    padding-top: var(--space-6);
+  }
+
+  .hero__text,
+  .intro {
+    grid-column: 1;
+  }
+
+  .plate {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------- 6. Home: the drawing ---------- */
+
+/* Every piece is placed with left and top in units of --u, so the whole drawing grows
+   with one number. Read it as: visitor, GET /en/, the page (the portrait), 200, and the
+   five pages this page links to. */
+.request {
+  position: absolute;
+  inset: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: calc(var(--u) * 2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (min-width: 64em) {
+  .request {
+    font-size: var(--size-mono);
+  }
+}
+
+.request > * {
+  position: absolute;
+}
+
+.request__who {
+  left: 0;
+  top: 0;
+}
+
+/* The visitor: a circle at (1, 3.5). */
+.request__visitor {
+  left: calc(var(--u) * 1 - 6px);
+  top: calc(var(--u) * 3.5 - 6px);
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: var(--line) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-film);
+}
+
+.request__line {
+  background: var(--color-ink);
+}
+
+/* The request line, first leg: from the visitor 12 units to the right. */
+.request__line--out {
+  left: calc(var(--u) * 1);
+  top: calc(var(--u) * 3.5 - 1px);
+  width: calc(var(--u) * 12 + 1px);
+  height: var(--line);
+  transform-origin: left center;
+}
+
+/* Second leg: 5.5 units down, onto the top edge of the portrait. */
+.request__line--down {
+  left: calc(var(--u) * 13 - 1px);
+  top: calc(var(--u) * 3.5 - 1px);
+  width: var(--line);
+  height: calc(var(--u) * 5.5 + 1px);
+  transform-origin: center top;
+}
+
+.request__label {
+  left: calc(var(--u) * 3);
+  top: calc(var(--u) * 4.25);
+}
+
+/* Address of the page and its answer, above the portrait, right of the arrival point. */
+.request__arrival {
+  left: calc(var(--u) * 14.5);
+  top: calc(var(--u) * 6.5);
+}
+
+.request__status {
+  margin-left: var(--space-1);
+  padding: 0 0.3125rem;
+  border: var(--hair) solid var(--color-ink);
+  font-weight: 500;
+}
+
+/* From the right edge of the portrait to the five pages: a stub, a vertical bus, and a
+   short stub with a square node for each page. */
+.request__line--stub {
+  left: calc(var(--u) * 21);
+  top: calc(var(--u) * 19);
+  width: calc(var(--u) * 2.5);
+  height: var(--hair);
+  transform-origin: left center;
+}
+
+.request__line--bus {
+  left: calc(var(--u) * 23.5);
+  top: calc(var(--u) * 11);
+  width: var(--hair);
+  height: calc(var(--u) * 16 + 1px);
+  transform-origin: center;
+}
+
+/* The list starts at 9 units and every row is 4 units high, so the nodes sit at
+   11, 15, 19, 23 and 27 units: the middle one is level with the stub. */
+.request__pages {
+  left: calc(var(--u) * 23.5);
+  top: calc(var(--u) * 9);
+}
+
+.request__pages li {
+  position: relative;
+  height: calc(var(--u) * 4);
+  padding-left: calc(var(--u) * 3.25);
+  line-height: calc(var(--u) * 4);
+}
+
+.request__pages li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(var(--u) * 2);
+  width: calc(var(--u) * 2);
+  height: var(--hair);
+  background: var(--color-ink);
+}
+
+.request__pages li::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--u) * 2);
+  top: calc(var(--u) * 2 - 3px);
+  width: 7px;
+  height: 7px;
+  border: var(--hair) solid var(--color-ink);
+  background: var(--color-film);
+}
+
+/* A hovered or focused link fills the node it points to (class set by motion.js). */
+.request__pages li.is-target::after {
+  background: var(--color-ink);
+}
+
+/* The dot. Its resting place is the end of the request line, on the edge of the page. */
+.request__dot {
+  left: calc(var(--u) * 13 - 5px);
+  top: calc(var(--u) * 9 - 5px);
+  z-index: 2;
+}
+
+.request__dot,
+.route__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-signal);
+  /* A ring of film colour keeps the dot apart from the line under it. Never animated. */
+  box-shadow: 0 0 0 2px var(--color-film);
+}
+
+/* ---------- 7. Home: Now and Where to go next ---------- */
+
+/* Both sections open with a rule of the same weight as the request line. */
+.now,
+.next {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: var(--line) solid var(--color-ink);
+}
+
+/* Facts as labelled lines: the date on the left, the fact on the right. */
+.facts {
+  margin-top: var(--space-3);
+}
+
+.facts li {
+  display: grid;
+  padding-block: 0.625rem;
+  border-top: var(--hair) solid var(--color-rule);
+}
+
+.facts__when {
+  font-weight: 500;
+}
+
+@media (min-width: 40em) {
+  .facts li {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+}
+
+.next__list {
+  margin-top: var(--space-3);
+}
+
+/* One row per page: name, one line about it, and its address. */
+.next__list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: var(--hair) solid var(--color-rule);
+}
+
+.next__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* The link covers its whole row, so the row is one large target. */
+.next__title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.next__line {
+  grid-column: 1 / -1;
+  max-width: var(--measure);
+}
+
+.next__path {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+}
+
+/* On hover or focus the address becomes the request: GET appears in front of it. */
+.next__method {
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out);
+}
+
+.next__list li:hover .next__method,
+.next__list li:focus-within .next__method {
+  opacity: 1;
+}
+
+.next__list li:hover .next__path,
+.next__list li:focus-within .next__path {
+  color: var(--color-ink);
+}
+
+@media (min-width: 64em) {
+  /* The heading "Now" stands in the same column as the page names below it, and the
+     dates in the same column as the lines about the pages. */
+  .now {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  .facts {
+    margin-top: 0;
+  }
+
+  .facts li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .next__list li {
+    grid-template-columns: 14rem minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  .next__line {
+    grid-column: 2;
+  }
+
+  .next__path {
+    grid-column: 3;
+    align-self: auto;
+  }
+}
+
+/* ---------- 8. Education: the route ---------- */
+
+/* Three numbers place everything on the route:
+   --axis-x  where the vertical line runs
+   --text-x  where the text column starts
+   --node-y  how far below the top of the h1 the page node sits (the middle of its first line)
+   --arrival-h  room above the h1 for the request line, needed on a phone only */
+.route {
+  position: relative;
+  --axis-x: 0.5rem;
+  --text-x: 1.75rem;
+  --node-y: calc(var(--size-name) * 0.53);
+  --arrival-h: 5.25rem;
+  /* The request line: where the dot starts, measured back from the page node. */
+  --request-x: 0px;
+  --request-y: calc(var(--arrival-h) + var(--node-y) - 6px);
+  margin-top: var(--space-5);
+}
+
+.route__travelled,
+.route__ahead {
+  position: relative;
+  padding-left: var(--text-x);
+}
+
+.route__travelled {
+  padding-top: var(--arrival-h);
+}
+
+.route__travelled > *,
+.route__ahead > * {
+  max-width: var(--measure);
+}
+
+/* The route. The pale track is always there. The ink lies on it and is scaled from the
+   top: by motion.js while the page is read, or complete (1) without JavaScript. */
+.route__track,
+.route__ink {
+  position: absolute;
+  left: calc(var(--axis-x) - 1px);
+  top: calc(var(--arrival-h) + var(--node-y));
+  bottom: 0;
+  width: var(--line);
+}
+
+.route__track {
+  background: var(--color-rule);
+}
+
+.route__ink {
+  background: var(--color-ink);
+  transform: scaleY(var(--ink, 1));
+  transform-origin: center top;
+}
+
+html.js .route {
+  --ink: 0;
+}
+
+/* The page node: a square, where the request arrives and the route begins. */
+.route__page {
+  position: absolute;
+  left: calc(var(--axis-x) - 9px);
+  top: calc(var(--arrival-h) + var(--node-y) - 9px);
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  border: var(--line) solid var(--color-ink);
+  background: var(--color-film);
+}
+
+/* The request line. On a phone it comes down from the visitor above the h1. */
+.arrival {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  line-height: 1.25rem;
+  white-space: nowrap;
+}
+
+.arrival > * {
+  position: absolute;
+}
+
+.arrival__visitor {
+  left: calc(var(--axis-x) - 6px);
+  top: 0;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: var(--line) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-film);
+}
+
+.arrival__line {
+  left: calc(var(--axis-x) - 1px);
+  top: 6px;
+  width: var(--line);
+  height: var(--request-y);
+  background: var(--color-ink);
+  transform-origin: left top;
+}
+
+.arrival__who {
+  left: var(--text-x);
+  top: calc(6px - 0.625rem);
+}
+
+.arrival__request {
+  left: var(--text-x);
+  top: 1.5rem;
+}
+
+.arrival__status {
+  left: var(--text-x);
+  top: 3rem;
+  padding: 0 0.3125rem;
+  border: var(--hair) solid var(--color-ink);
+  font-weight: 500;
+}
+
+/* The dot. The rider is moved down the route by motion.js (--ride, in pixels);
+   the dot inside it makes the short trip from the visitor when the page loads. */
+.route__rider {
+  position: absolute;
+  left: calc(var(--axis-x) - 5px);
+  top: calc(var(--arrival-h) + var(--node-y) - 5px);
+  z-index: 2;
+  transform: translateY(var(--ride, 0px));
+}
+
+.route__dot {
+  display: block;
+}
+
+/* Text of the page. */
+.page-head .lead {
+  margin-top: var(--space-3);
+}
+
+.route h2 {
+  margin-top: var(--space-6);
+  font-size: var(--size-h2);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.stops {
+  margin-top: var(--space-4);
+}
+
+.stop {
+  position: relative;
+}
+
+.stop + .stop {
+  margin-top: var(--space-5);
+}
+
+.stop--minor + .stop--minor {
+  margin-top: var(--space-4);
+}
+
+.stop h3 {
+  font-size: var(--size-h3);
+  font-weight: 600;
+  line-height: 1.5rem;
+}
+
+.stop h3 + p {
+  margin-top: var(--space-1);
+}
+
+/* A link on a line of its own gets padding, so it is 44 px high for a finger. */
+.stop__link a,
+.next-page a {
+  display: inline-block;
+  padding-block: 0.5625rem;
+}
+
+/* Station labels: years for the schools, the programming language for a subject. */
+.stop__tag {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
+/* On a phone the language sits after the subject name as a small boxed label. */
+h3 .stop__tag {
+  display: inline-block;
+  margin-left: var(--space-1);
+  padding: 0 0.3125rem;
+  border: var(--hair) solid var(--color-ink);
+  line-height: 1.25rem;
+  vertical-align: 0.0625rem;
+}
+
+/* The station: a ring on the line, level with the first line of its text (line height
+   1.5rem, so the middle is at 0.75rem). The ring is filled once the dot has passed. */
+.stop__marker {
+  position: absolute;
+  left: calc(var(--axis-x) - var(--text-x) - 6px);
+  top: calc(0.75rem - 6px);
+  width: 12px;
+  height: 12px;
+  border: var(--line) solid var(--color-ink);
+  border-radius: 50%;
+  background: var(--color-film);
+}
+
+.stop__marker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-ink);
+}
+
+/* Subjects are smaller stations than the two schools. */
+.stop--minor .stop__marker {
+  left: calc(var(--axis-x) - var(--text-x) - 4px);
+  top: calc(0.75rem - 4px);
+  width: 8px;
+  height: 8px;
+}
+
+html.js .stop__marker::after {
+  transform: scale(0);
+  transition: transform 0.25s var(--ease-out);
+}
+
+html.js .stop.is-passed .stop__marker::after {
+  transform: scale(1);
+}
+
+/* The part that has not happened yet: a dashed line to 2028 and a ring that stays empty. */
+.route__ahead {
+  padding-top: var(--space-6);
+}
+
+.route__ahead::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--axis-x) - 1px);
+  top: 0;
+  height: calc(var(--space-6) + 0.75rem - 6px);
+  border-left: var(--line) dashed var(--color-ink);
+}
+
+.stop--end .stop__marker::after {
+  content: none;
+}
+
+.next-page {
+  margin-top: var(--space-6);
+  padding-left: var(--text-x);
+  font-size: var(--size-lead);
+}
+
+.next-page a {
+  font-weight: 500;
+}
+
+@media (min-width: 64em) {
+  /* Wide screens: a column of labels left of the line, and the request arrives from the
+     far left, level with the h1. */
+  .route {
+    --label-w: clamp(12rem, 27vw, 24rem);
+    --axis-x: calc(var(--label-w) + 1rem);
+    --text-x: calc(var(--label-w) + 3.5rem);
+    --arrival-h: 0px;
+    --request-x: calc(var(--axis-x) - 6px);
+    --request-y: 0px;
+    margin-top: var(--space-6);
+  }
+
+  .arrival__visitor {
+    left: 0;
+    top: calc(var(--node-y) - 6px);
+  }
+
+  .arrival__line {
+    left: 6px;
+    top: calc(var(--node-y) - 1px);
+    width: var(--request-x);
+    height: var(--line);
+  }
+
+  .arrival__who {
+    left: 0;
+    top: calc(var(--node-y) + 0.75rem);
+  }
+
+  .arrival__request {
+    left: 2rem;
+    top: calc(var(--node-y) - 1.875rem);
+  }
+
+  .arrival__status {
+    left: auto;
+    right: calc(100% - var(--axis-x) + 1rem);
+    top: calc(var(--node-y) + 0.75rem);
+  }
+
+  /* Labels move out of the text into the column left of the line, right-aligned. */
+  .stop__tag,
+  h3 .stop__tag {
+    position: absolute;
+    top: 0;
+    right: calc(100% + var(--text-x) - var(--axis-x) + 1rem);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    line-height: 1.5rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 9. Motion: load sequence ---------- */
+
+/* One moment, about 1.4 s, CSS only. Each animation names only its starting state
+   ("from"), and "backwards" holds that state until the animation's turn comes. The
+   normal styles above are the final state, so a browser that runs no animation shows
+   the finished page.
+     0.00 s  the request line is drawn, the dot rides at its tip
+     0.70 s  the dot arrives: 200 appears
+     0.70 s  Home: stub, bus and the five nodes are drawn
+     0.75 s  the text settles from pencil to full ink                                  */
+
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes draw-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The text waits a little paler and a little lower, like pencil before ink. At 0.66 it
+   still has a contrast of 4.57:1 on the film, so it can be read while it waits. */
+@keyframes settle {
+  from {
+    opacity: 0.66;
+    transform: translateY(0.375rem);
+  }
+}
+
+/* Home: the dot goes 12 units right, then 5.5 units down. It starts 12 units left of
+   and 5.5 units above its resting place. */
+@keyframes travel-home {
+  /* The two curves are --ease-leave and --ease-arrive, written out: a timing function
+     inside a keyframe does not read custom properties reliably. */
+  from {
+    transform: translate(calc(var(--u) * -12), calc(var(--u) * -5.5));
+    animation-timing-function: cubic-bezier(0.45, 0, 0.7, 0.7);
+  }
+
+  60% {
+    transform: translate(0, calc(var(--u) * -5.5));
+    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+  }
+}
+
+/* Education: one straight leg, from the visitor to the page node. */
+@keyframes travel-education {
+  from {
+    transform: translate(calc(var(--request-x) * -1), calc(var(--request-y) * -1));
+  }
+}
+
+/* Vertical on a phone, horizontal on a wide screen: the media query swaps the axis. */
+@keyframes draw-request {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@media (min-width: 64em) {
+  @keyframes draw-request {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* Each line gets the same duration and curve as the leg of the dot that draws it, so the
+   dot stays on the tip of the line. */
+.request__line--out {
+  animation: draw-x 0.42s var(--ease-leave) var(--load-delay) backwards;
+}
+
+.request__line--down {
+  animation: draw-y 0.28s var(--ease-arrive) calc(var(--load-delay) + 0.42s) backwards;
+}
+
+.request__dot {
+  animation: travel-home 0.7s var(--load-delay) backwards;
+}
+
+.arrival__line {
+  animation: draw-request 0.6s var(--ease-out) var(--load-delay) backwards;
+}
+
+.route__dot {
+  animation: travel-education 0.6s var(--ease-out) var(--load-delay) backwards;
+}
+
+.request__status,
+.arrival__status {
+  animation: appear 0.25s var(--ease-out) calc(var(--load-delay) + 0.7s) backwards;
+}
+
+.request__line--stub {
+  animation: draw-x 0.2s var(--ease-out) calc(var(--load-delay) + 0.7s) backwards;
+}
+
+.request__line--bus {
+  animation: draw-y 0.25s var(--ease-out) calc(var(--load-delay) + 0.85s) backwards;
+}
+
+/* The five nodes appear from the middle outwards, as the bus reaches them. */
+.request__pages li {
+  animation: appear 0.25s var(--ease-out) calc(var(--load-delay) + 1s) backwards;
+}
+
+.request__pages li:nth-child(3) {
+  animation-delay: calc(var(--load-delay) + 0.9s);
+}
+
+.request__pages li:nth-child(2),
+.request__pages li:nth-child(4) {
+  animation-delay: calc(var(--load-delay) + 0.95s);
+}
+
+.hero__text,
+.intro,
+.page-head,
+.route section,
+.route__ahead .stop {
+  animation: settle 0.45s var(--ease-out) calc(var(--load-delay) + 0.75s) backwards;
+}
+
+.intro {
+  animation-delay: calc(var(--load-delay) + 0.81s);
+}
+
+/* ---------- 10. Motion: page transition ---------- */
+
+/* Cross-document view transition: the page cross-fades, the header and the status bar
+   stay where they are, and the dot flies from where it was on the old page to the
+   visitor on the new page. Then the load sequence takes it along the new request line. */
+@view-transition {
+  navigation: auto;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+.status {
+  view-transition-name: status-bar;
+}
+
+.request__dot,
+.route__dot {
+  view-transition-name: request-dot;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+
+::view-transition-group(request-dot) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+/* Set by motion.js when the page was reached through a view transition. */
+html.arrived {
+  --load-delay: 0.5s;
+}
+
+/* ---------- 11. Type specimen ---------- */
+
+.specimen {
+  padding-top: var(--space-5);
+}
+
+.specimen__note {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+  color: var(--color-ink-soft);
+}
+
+.specimen section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-3);
+  border-top: var(--line) solid var(--color-ink);
+}
+
+/* One sample: what it is (in mono), then the sample itself. */
+.specimen__sample {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--hair) solid var(--color-rule);
+}
+
+.specimen__caption {
+  margin-bottom: var(--space-2);
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+}
+
+.specimen__letters {
+  font-size: 1.75rem;
+  line-height: 1.4;
+}
+
+.specimen__letters--mono {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+}
+
+.specimen__letters--300 {
+  font-weight: 300;
+}
+
+.specimen__letters--500 {
+  font-weight: 500;
+}
+
+.specimen__letters--600 {
+  font-weight: 600;
+}
+
+.specimen__text {
+  max-width: var(--measure);
+}
+
+/* A copy of the header as plain text. It keeps the header's own classes, so it wraps
+   exactly as the real header would with these words. */
+.specimen__header {
+  width: auto;
+}
+
+.specimen__header span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.specimen__current {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: var(--line);
+  text-underline-offset: 0.4em;
+}
+
+.specimen__mono {
+  font-family: var(--font-mono);
+  font-size: var(--size-mono);
+  line-height: 2;
+}
+
+.specimen__mono--small {
+  font-size: 0.75rem;
+}
+
+.specimen__chip {
+  padding: 0 0.3125rem;
+  border: var(--hair) solid var(--color-ink);
+}
+
+@media (min-width: 64em) {
+  /* The caption stands in the same left column as "Now" on Home. */
+  .specimen__sample {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: var(--space-3);
+  }
+
+  /* The header copy needs the full width of the page to be a fair test. */
+  .specimen__sample--wide {
+    display: block;
+  }
+}
+
+/* ---------- 12. Reduced motion ---------- */
+
+/* Everything off: no animation, no transition, no page transition, and the route is
+   shown complete. motion.js checks the same setting and does not start the route. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  @view-transition {
+    navigation: none;
+  }
+
+  html.js .route {
+    --ink: 1;
+  }
+
+  html.js .stop__marker::after {
+    transform: none;
+  }
+}
