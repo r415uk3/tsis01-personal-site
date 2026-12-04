@@ -6,7 +6,8 @@
 //
 // The preview server must be running: node scripts/serve.mjs prototypes 4173
 // Screenshots go to docs/design/variants/ (reduced motion, so every block is in its final
-// state). Films go to prototypes/captures/ as MP4 and GIF (converted with ffmpeg).
+// state). Films go to prototypes/captures/ as MP4 and as a small GIF that a Markdown page
+// can show (both converted with ffmpeg).
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
@@ -71,7 +72,7 @@ for (const letter of letters) {
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", webm, "-an", "-vf", "fps=30", "-c:v", "libx264",
     "-crf", "27", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `${FILMS}/${letter}.mp4`]);
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", webm, "-vf",
-    "fps=10,scale=640:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
+    "fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
     `${FILMS}/${letter}.gif`]);
   rmSync(tmp, { recursive: true });
   console.log(`${letter} film: saved ${FILMS}/${letter}.mp4 and ${letter}.gif`);
