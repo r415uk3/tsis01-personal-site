@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yergali Ussibaliyev</title>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Loaded in the head on purpose: its first line adds the class "js" to <html>
+       before anything is painted, so the load sequence never flashes. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header grid">
+    <a class="site-name reveal" href="index.html">Yergali Ussibaliyev</a>
+    <nav class="nav subgrid" aria-label="Main">
+      <ul class="subgrid">
+        <li class="reveal"><a href="index.html" aria-current="page">Home</a></li>
+        <li class="reveal"><a href="#">About</a></li>
+        <li class="reveal"><a href="education.html">Education</a></li>
+        <li class="reveal"><a href="#">Projects</a></li>
+        <li class="reveal"><a href="#">Plans</a></li>
+        <li class="reveal"><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="langs subgrid" aria-label="Language">
+      <ul class="subgrid">
+        <li class="reveal"><a href="type.html" lang="kk" hreflang="kk">Қазақша</a></li>
+        <li class="reveal"><a href="type.html" lang="ru" hreflang="ru">Русский</a></li>
+        <li class="reveal"><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero grid">
+      <h1 class="hero__name display reveal">Yergali Ussibaliyev</h1>
+      <p class="hero__role statement reveal">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+      <figure class="hero__portrait reveal">
+        <img src="../shared/portrait-placeholder.svg" alt="Portrait of Yergali Ussibaliyev." width="800" height="1000">
+        <figcaption>Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, <time datetime="2024">2024</time>.</figcaption>
+      </figure>
+      <p class="hero__intro reveal">I build backend services with Node.js and NestJS, and I enjoy learning new technologies early, especially breakthroughs in AI. Outside of work I build side projects, train at the gym, play competitive games (CS2 on FACEIT, PUBG, Dota 2), and watch and edit anime.</p>
+    </section>
+
+    <section class="now grid ruled" aria-labelledby="now-title">
+      <h2 class="section-title reveal" id="now-title">Now</h2>
+      <ul class="subgrid" role="list">
+        <li class="fact subgrid">
+          <p class="fact__when reveal">
+            <span class="word">Since January</span>
+            <time class="year year--now" datetime="2026">2026</time>
+          </p>
+          <p class="fact__what reveal">junior backend developer at Invictus, a fitness club network.</p>
+        </li>
+        <li class="fact subgrid">
+          <p class="fact__when reveal">
+            <time class="year" id="year-2024" datetime="2024">2024</time>
+            <span class="word">to</span>
+            <time class="year year--expected" id="year-2028" datetime="2028">2028</time>
+            <span class="word">(expected)</span>
+          </p>
+          <p class="fact__what reveal">Computer Systems and Software at KBTU, now in the third year.</p>
+        </li>
+        <li class="fact fact--undated subgrid">
+          <p class="fact__when reveal">
+            <span class="word">In progress</span>
+          </p>
+          <p class="fact__what reveal">Sandyq, a warehouse cell booking app. I am the mobile lead on a small team.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="next grid ruled" aria-labelledby="next-title">
+      <h2 class="section-title reveal" id="next-title">Where to go next</h2>
+      <ul class="rows subgrid" role="list">
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">About</span>
+            <span class="row__text">Hobbies, achievements and what I do outside class.</span>
+            <span class="row__meta">Page 2 of 6</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="education.html">
+            <span class="row__title">Education</span>
+            <span class="row__text">KBTU, the lyceum in Taraz, and six completed subjects.</span>
+            <span class="row__meta">Page 3 of 6</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Projects</span>
+            <span class="row__text">Tether, Lost &amp; Found, a university information system, Sandyq and this website.</span>
+            <span class="row__meta">Page 4 of 6</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Plans</span>
+            <span class="row__text">Finish the degree in 2028, grow into a mid-level backend engineer, then build my own products.</span>
+            <span class="row__meta">Page 5 of 6</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Contact</span>
+            <span class="row__text">GitHub, LinkedIn, Telegram, or a short form.</span>
+            <span class="row__meta">Page 6 of 6</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer grid ruled">
+    <ul class="footer__links subgrid">
+      <li><a href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+</body>
+</html>

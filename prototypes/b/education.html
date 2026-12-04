@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education, Yergali Ussibaliyev</title>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- Loaded in the head on purpose: its first line adds the class "js" to <html>
+       before anything is painted, so the load sequence never flashes. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- The red rule beside the first grid line. motion.js makes it as long as the part of
+       the page that has been read. Without JavaScript it is simply a full rule. -->
+  <div class="reading-rule" aria-hidden="true"></div>
+
+  <header class="site-header grid">
+    <a class="site-name reveal" href="index.html">Yergali Ussibaliyev</a>
+    <nav class="nav subgrid" aria-label="Main">
+      <ul class="subgrid">
+        <li class="reveal"><a href="index.html">Home</a></li>
+        <li class="reveal"><a href="#">About</a></li>
+        <li class="reveal"><a href="education.html" aria-current="page">Education</a></li>
+        <li class="reveal"><a href="#">Projects</a></li>
+        <li class="reveal"><a href="#">Plans</a></li>
+        <li class="reveal"><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <nav class="langs subgrid" aria-label="Language">
+      <ul class="subgrid">
+        <li class="reveal"><a href="type.html" lang="kk" hreflang="kk">Қазақша</a></li>
+        <li class="reveal"><a href="type.html" lang="ru" hreflang="ru">Русский</a></li>
+        <li class="reveal"><a href="education.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">Education</h1>
+      <p class="page-head__lead reveal">Where I study, where I studied before, and what each completed subject taught me.</p>
+    </section>
+
+    <!-- A band: the years stand in the left columns and stay in place (position: sticky)
+         while the entries of those years pass on the right. -->
+    <section class="band grid ruled" aria-labelledby="kbtu-title">
+      <p class="band__years reveal">
+        <time class="year" id="year-2024" datetime="2024">2024</time>
+        <span class="word">to</span>
+        <time class="year year--expected" id="year-2028" datetime="2028">2028</time>
+        <span class="word">(expected)</span>
+      </p>
+      <div class="band__entries subgrid">
+        <article class="entry entry--school subgrid">
+          <h2 class="entry__title reveal" id="kbtu-title">Kazakh-British Technical University (KBTU)</h2>
+          <div class="entry__text reveal">
+            <p>School of Information Technologies and Engineering, Almaty.</p>
+            <p>Programme: Computer Systems and Software.</p>
+            <p>Third year.</p>
+          </div>
+        </article>
+
+        <h3 class="section-title reveal" id="subjects-title">Completed subjects</h3>
+        <ol class="subgrid" role="list" aria-labelledby="subjects-title">
+          <li class="entry subgrid">
+            <div class="entry__head reveal">
+              <h4 class="entry__title">Principles of Programming 1</h4>
+              <p class="label">C++</p>
+            </div>
+            <div class="entry__text reveal">
+              <p>My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them.</p>
+            </div>
+          </li>
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">Principles of Programming 2</h4>
+              <p class="label">Python</p>
+            </div>
+            <div class="entry__text">
+              <p>OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (Snake, Racer, Paint): my first multi-file projects.</p>
+            </div>
+          </li>
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">Algorithms and Data Structures</h4>
+              <p class="label">C++</p>
+            </div>
+            <div class="entry__text">
+              <p>Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity.</p>
+            </div>
+          </li>
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">Object-Oriented Programming</h4>
+              <p class="label">Java</p>
+            </div>
+            <div class="entry__text">
+              <p>A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.</p>
+              <a class="row row--inline" href="https://github.com/r415uk3/oop-project">
+                <span class="row__title">University information system</span>
+                <span class="row__meta">github.com</span>
+              </a>
+            </div>
+          </li>
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">Web Development</h4>
+            </div>
+            <div class="entry__text">
+              <p>A lost-and-found web app for students: Angular frontend, Django REST Framework backend.</p>
+              <a class="row row--inline" href="https://github.com/r415uk3/lost-and-found">
+                <span class="row__title">Lost &amp; Found</span>
+                <span class="row__meta">github.com</span>
+              </a>
+            </div>
+          </li>
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">Operating Systems and Systems Programming</h4>
+            </div>
+            <div class="entry__text">
+              <p>How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="lyceum-title">
+      <p class="band__years">
+        <span class="word">Graduated</span>
+        <time class="year" datetime="2024">2024</time>
+      </p>
+      <div class="band__entries subgrid">
+        <article class="entry entry--school subgrid">
+          <h2 class="entry__title" id="lyceum-title">Bilim-Innovation Lyceum, Taraz</h2>
+          <div class="entry__text">
+            <p>Informatics and mathematics profile.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="next grid ruled" aria-label="Next page">
+      <a class="row subgrid" href="#">
+        <span class="row__title"><span class="row__label">Next page</span> Projects</span>
+        <span class="row__text">Tether, Lost &amp; Found, a university information system, Sandyq and this website.</span>
+        <span class="row__meta">Page 4 of 6</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer grid ruled">
+    <ul class="footer__links subgrid">
+      <li><a href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+</body>
+</html>

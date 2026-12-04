@@ -1,0 +1,967 @@
+/* Direction B, "Swiss grid".
+   One typeface (Golos Text), black on white, one red, and a column grid whose lines are
+   drawn on the page. Mobile first: 4 columns on a phone, 12 columns from 700 px. */
+
+/* ---------- 1. Design tokens ---------- */
+
+:root {
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-red: #e30613;   /* "here and now": current page, current year, reading position, focus */
+  --color-line: #d8d8d8;  /* the grid lines; decoration, never text */
+
+  --font-sans: 'Golos Text Variable', sans-serif;
+
+  /* Few sizes on purpose. Hierarchy comes from size and weight only. */
+  --size-meta: 0.875rem;      /* 14 px: credit, labels, meta cells */
+  --size-text: 1rem;          /* 16 px on a phone, 17 px from 700 px: everything that is read */
+  --size-title: 1.375rem;     /* 22 px: section titles, subject names, words beside a year */
+  --size-statement: 1.5rem;   /* 24 px on a phone, 34 px from 700 px */
+  --size-display: 14cqw;      /* the name and the page title; 1cqw = 1% of the width of <main> */
+
+  /* The grid: --cols columns, a --gutter between them, a --margin left and right. */
+  --cols: 4;
+  --margin: 1rem;
+  --gutter: 0.5rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: 5rem;
+
+  /* Motion: one curve for things that arrive, one for the lines that fall. */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-fall: cubic-bezier(0.5, 0, 0.9, 0.5);
+  --type-start: 350ms;  /* the type starts to appear this long after the first line */
+  --type-step: 40ms;    /* extra delay for every column further to the right */
+}
+
+@media (min-width: 43.75em) {
+  :root {
+    --cols: 12;
+    --margin: 2rem;
+    --gutter: 1rem;
+    --size-text: 1.0625rem;
+    --size-display: 9.4cqw;
+    --size-statement: 2.125rem;
+  }
+}
+
+@media (min-width: 80em) {
+  :root {
+    --margin: 3rem;
+    --gutter: 1.5rem;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  position: relative; /* the grid lines are positioned against the whole page */
+  min-height: 100vh;
+  margin: 0;
+  font-size: var(--size-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* The display size and the year numerals are measured against the width of <main>
+   (container query units), so a scrollbar cannot push them off the grid. */
+main {
+  container-type: inline-size;
+}
+
+/* ---------- 3. The grid ---------- */
+
+/* Every band of the page is one of these: the same columns, gutters and margins. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+}
+
+/* A nested element that keeps using the column lines of its parent. */
+.subgrid {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+/* The visible lines: one hairline on the left edge of every column, over the whole page
+   height, behind the content. One more line closes the grid on the right. */
+.gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.gridlines span {
+  border-left: 1px solid var(--color-line);
+  transform-origin: top;
+}
+
+.gridlines span:nth-child(n + 5) {
+  display: none; /* a phone has 4 columns */
+}
+
+.gridlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--margin);
+  border-left: 1px solid var(--color-line);
+  transform-origin: top;
+}
+
+@media (min-width: 43.75em) {
+  .gridlines span:nth-child(n + 5) {
+    display: block;
+  }
+}
+
+/* A heavy horizontal rule from margin to margin opens every band below the first. */
+.ruled::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-ink);
+}
+
+/* ---------- 4. Type roles ---------- */
+
+/* The name on Home and the page title elsewhere. */
+.display {
+  font-size: var(--size-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+/* A large sentence in text weight: the role line. */
+.statement {
+  font-size: var(--size-statement);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  padding-block: var(--space-2) var(--space-3);
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* A small word that belongs to a year: "Since January", "to", "(expected)". */
+.word {
+  display: block;
+  font-size: var(--size-title);
+  line-height: 1.5;
+}
+
+/* The signature: a year as four very large digits that stand on the grid lines.
+   --module is one column plus one gutter. A digit of Golos Text 900 is 0.65 em wide on
+   average (measured: 0.63 to 0.67 em), so the font size below makes one digit as wide as
+   --digit-cols columns, and the letter-spacing puts one gutter between the digits. */
+.year {
+  --digit-cols: 1;
+  --module: calc((100cqw - 2 * var(--margin) + var(--gutter)) / var(--cols));
+  display: block;
+  font-size: calc((var(--module) * var(--digit-cols) - var(--gutter)) / 0.65);
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: var(--gutter);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Three states of time. A past year is solid black, the current year is red, a year that
+   is only expected is drawn in outline. The words beside the year say the same thing,
+   so the meaning never depends on the colour. */
+.year--now {
+  color: var(--color-red);
+}
+
+.year--expected {
+  color: var(--color-paper);
+  -webkit-text-stroke: 0.03em var(--color-ink);
+  paint-order: stroke fill; /* the white fill covers the inner half of the stroke */
+}
+
+/* A small boxed label: the programming language of a subject. */
+.label {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--size-meta);
+  font-weight: 600;
+}
+
+/* ---------- 5. Header ---------- */
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  z-index: 2;
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-110%); /* above the window until it has focus */
+}
+
+.skip:focus {
+  transform: translateY(0);
+}
+
+.site-header a {
+  position: relative; /* for the bar on top of the item */
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px tap target */
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap; /* a long label may reach into the gutter, it never breaks in two */
+}
+
+.site-header .site-name {
+  grid-column: 1 / -1;
+  font-size: var(--size-text);
+  font-weight: 700;
+}
+
+/* Phone: the header is a small table. Two navigation items per row, each on its own
+   pair of columns; the three languages on columns 1, 2 and 3. */
+.nav,
+.langs {
+  border-top: 1px solid var(--color-ink);
+}
+
+.nav li {
+  grid-column: span 2;
+}
+
+.langs li {
+  grid-column: span 1;
+}
+
+/* A bar as wide as the item's column. It marks the current page (red, with bolder text,
+   so not by colour alone) and draws from the left on hover and keyboard focus. */
+.nav a::before,
+.langs a::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease);
+}
+
+.nav a:hover::before,
+.nav a:focus-visible::before,
+.langs a:hover::before,
+.langs a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.site-header a[aria-current],
+.site-header .is-current {
+  font-weight: 600;
+}
+
+.site-header a[aria-current]::before,
+.site-header .is-current::before {
+  background: var(--color-red);
+  transform: scaleX(1);
+}
+
+.site-header::after {
+  content: "";
+  grid-column: 1 / -1;
+  border-bottom: 2px solid var(--color-ink);
+}
+
+/* The position of an item in its list. The load sequence uses it to find the column. */
+.site-header li:nth-child(1) { --n: 1; }
+.site-header li:nth-child(2) { --n: 2; }
+.site-header li:nth-child(3) { --n: 3; }
+.site-header li:nth-child(4) { --n: 4; }
+.site-header li:nth-child(5) { --n: 5; }
+.site-header li:nth-child(6) { --n: 6; }
+
+/* From 700 px: name and languages on the first row, navigation on the second,
+   every item on two columns. */
+@media (min-width: 43.75em) {
+  .site-header .site-name {
+    grid-column: 1 / span 6;
+  }
+
+  .site-header .langs {
+    grid-column: 7 / span 6;
+    grid-row: 1;
+    border-top: 0;
+  }
+
+  .site-header .nav {
+    grid-row: 2;
+  }
+
+  .langs li {
+    grid-column: span 2;
+    --col: calc(5 + var(--n) * 2);
+  }
+
+  .nav li {
+    --col: calc(var(--n) * 2 - 1);
+  }
+}
+
+/* From 1400 px a column is wide enough for the longest label ("Образование"), so the
+   header becomes one row and every item sits on a column of its own: the name on
+   column 1, the navigation on columns 4 to 9, the languages on columns 10 to 12. */
+@media (min-width: 87.5em) {
+  .site-header a {
+    min-height: 4rem;
+  }
+
+  .site-header .site-name {
+    grid-column: 1 / span 3;
+  }
+
+  .site-header .nav {
+    grid-column: 4 / span 6;
+    grid-row: 1;
+    border-top: 0;
+  }
+
+  .site-header .langs {
+    grid-column: 10 / span 3;
+    grid-row: 1;
+  }
+
+  .nav li {
+    grid-column: span 1;
+    --col: calc(3 + var(--n));
+  }
+
+  .langs li {
+    grid-column: span 1;
+    --col: calc(9 + var(--n));
+  }
+
+  /* In one row the bar moves to the top edge of the page. */
+  .nav a::before,
+  .langs a::before {
+    top: 0;
+    bottom: auto;
+  }
+}
+
+/* ---------- 6. Home ---------- */
+
+.hero {
+  row-gap: var(--space-3);
+  padding-block: var(--space-4) var(--space-5);
+}
+
+.hero > * {
+  grid-column: 1 / -1;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover; /* the real photo is cropped to this frame */
+}
+
+.hero__portrait figcaption {
+  padding-top: var(--space-1);
+  font-size: var(--size-meta);
+  line-height: 1.4;
+}
+
+.now,
+.next {
+  padding-bottom: var(--space-5);
+}
+
+/* One fact of "Now": when (the year) and what. */
+.fact {
+  row-gap: var(--space-2);
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.fact > * {
+  grid-column: 1 / -1;
+}
+
+/* ---------- 7. Rows that are links ---------- */
+
+/* "Where to go next" is a table of contents: one link per row. */
+.rows > li {
+  border-top: 1px solid var(--color-ink);
+}
+
+.row {
+  position: relative; /* for the red bar */
+  row-gap: 0.25rem;
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.row > * {
+  grid-column: 1 / -1;
+  transition: transform 300ms var(--ease), opacity 300ms var(--ease);
+}
+
+.row__title {
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.row__label {
+  display: block;
+  font-size: var(--size-meta);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+/* The meta cell: a small box, like the label of a subject. */
+.row__meta {
+  justify-self: start; /* as wide as its text, not as wide as its columns */
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--size-meta);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A link inside a subject: the same behaviour on one line. */
+.row--inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 2.75rem; /* 44 px tap target */
+  margin-top: var(--space-2);
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--color-ink);
+}
+
+.row--inline .row__title {
+  font-size: var(--size-text);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Hover and keyboard focus: the words of the row step one gutter to the right, a red bar
+   grows in the space they left, and the meta cell appears in its place on the grid. */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--gutter) / 2);
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.row:hover .row__title,
+.row:hover .row__text,
+.row:focus-visible .row__title,
+.row:focus-visible .row__text {
+  transform: translateX(var(--gutter));
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* The meta cell is hidden only where a pointer can hover and JavaScript has started.
+   On touch screens and without JavaScript it is simply always there. */
+@media (hover: hover) {
+  html.js .row__meta {
+    opacity: 0;
+  }
+
+  html.js .row:hover .row__meta,
+  html.js .row:focus-visible .row__meta {
+    opacity: 1;
+  }
+}
+
+/* ---------- 8. Education ---------- */
+
+.page-head {
+  row-gap: var(--space-2);
+  padding-block: var(--space-4);
+}
+
+.page-head > * {
+  grid-column: 1 / -1;
+}
+
+.band {
+  padding-bottom: var(--space-4);
+}
+
+.band__years {
+  grid-column: 1 / -1;
+  padding-block: var(--space-2);
+}
+
+.entry {
+  row-gap: var(--space-1);
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.band__entries > .entry:first-child {
+  border-top: 0; /* the heavy rule of the band is already above it */
+}
+
+.entry > * {
+  grid-column: 1 / -1;
+}
+
+.entry__title {
+  font-size: var(--size-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.entry--school .entry__title {
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.band .section-title {
+  margin-top: var(--space-3);
+  border-top: 2px solid var(--color-ink);
+}
+
+/* The red rule beside the first grid line. It is as tall as the page, and motion.js
+   scales it to the share of the page that has been read (--progress, from 0 to 1).
+   Without JavaScript --progress is not set and the whole rule is shown. */
+.reading-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin) - 3px);
+  width: 3px;
+  background: var(--color-red);
+  transform: scaleY(var(--progress, 1));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+/* ---------- 9. Footer ---------- */
+
+.site-footer {
+  row-gap: var(--space-1);
+  padding-bottom: var(--space-4);
+}
+
+.footer__links {
+  padding-top: var(--space-2);
+}
+
+.footer__links li {
+  grid-column: 1 / -1;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+}
+
+.footer__note {
+  grid-column: 1 / -1;
+  font-size: var(--size-meta);
+}
+
+/* ---------- 10. Type specimen ---------- */
+
+.specimen {
+  row-gap: var(--space-2);
+  padding-bottom: var(--space-4);
+}
+
+.specimen > * {
+  grid-column: 1 / -1;
+}
+
+.specimen__note {
+  max-width: 38rem; /* keeps the line under about 80 characters */
+  padding-bottom: var(--space-2);
+}
+
+.specimen .hero {
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.specimen .site-header {
+  margin-top: var(--space-2);
+}
+
+.sample {
+  row-gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-ink);
+}
+
+.sample > * {
+  grid-column: 1 / -1;
+}
+
+.w400 { font-weight: 400; }
+.w600 { font-weight: 600; }
+.w700 { font-weight: 700; }
+.w800 { font-weight: 800; }
+.w900 { font-weight: 900; }
+
+.size-title { font-size: var(--size-title); line-height: 1.3; }
+.size-meta { font-size: var(--size-meta); }
+
+/* ---------- 11. Wider screens ---------- */
+
+@media (min-width: 43.75em) {
+  /* Home: the name beside the portrait, both ending on the same baseline. */
+  .hero {
+    align-items: last baseline;
+  }
+
+  .hero__name,
+  .hero__role,
+  .hero__intro {
+    grid-column: 1 / span 8;
+  }
+
+  .hero__portrait {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    --col: 9;
+  }
+
+  /* On Home a digit of a year is two columns wide, so a year fills columns 1 to 8. */
+  .fact .year {
+    --digit-cols: 2;
+  }
+
+  .fact > * {
+    grid-column: 1 / span 8;
+  }
+
+  .row {
+    align-items: baseline;
+  }
+
+  .row__title {
+    grid-column: 1 / span 4;
+  }
+
+  .row__text {
+    grid-column: 5 / span 6;
+    grid-row: 1;
+    --col: 5;
+  }
+
+  .row__meta {
+    grid-column: 11 / span 2;
+    grid-row: 1;
+    --col: 11;
+  }
+
+  /* Education: the years in columns 1 to 4, pinned while their entries pass
+     in columns 5 to 12. */
+  .page-head__title {
+    grid-column: 1 / span 8;
+  }
+
+  .band__years {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: var(--space-2);
+    align-self: start;
+  }
+
+  .band .band__entries {
+    grid-column: 5 / span 8;
+    --col: 5;
+  }
+
+  .entry > * {
+    --col: 5;
+  }
+
+  .footer__links li {
+    grid-column: span 2;
+  }
+
+  .footer__note {
+    padding-top: var(--space-1);
+  }
+
+  /* Type specimen: three years side by side, four columns each. */
+  .sample .year {
+    grid-column: span 4;
+  }
+}
+
+/* From 1280 px every page has the same spine: statements in columns 1 to 8,
+   the supporting text in columns 9 to 12. */
+@media (min-width: 80em) {
+  .hero__role {
+    grid-row: 2;
+    align-self: first baseline;
+  }
+
+  .hero__intro {
+    grid-column: 9 / span 4;
+    grid-row: 2;
+    align-self: first baseline;
+    --col: 9;
+  }
+
+  /* The fact ends on the baseline of its year. A fact without a year starts on the
+     same line as its words. */
+  .fact {
+    align-items: last baseline;
+  }
+
+  .fact--undated {
+    align-items: first baseline;
+  }
+
+  .fact__what {
+    grid-column: 9 / span 4;
+    --col: 9;
+  }
+
+  .row__title {
+    grid-column: 1 / span 6;
+  }
+
+  .row__meta {
+    grid-column: 7 / span 2;
+    --col: 7;
+  }
+
+  .row__text {
+    grid-column: 9 / span 4;
+    --col: 9;
+  }
+
+  .page-head {
+    align-items: last baseline;
+  }
+
+  .page-head__lead {
+    grid-column: 9 / span 4;
+    --col: 9;
+  }
+
+  .entry > :first-child {
+    grid-column: 1 / span 4;
+  }
+
+  .entry > .entry__text {
+    grid-column: 5 / span 4;
+    --col: 9;
+  }
+
+  .footer__links {
+    grid-column: 1 / span 8;
+  }
+
+  .footer__note {
+    grid-column: 9 / span 4;
+    grid-row: 2;
+    align-self: center;
+  }
+
+  .sample__show {
+    grid-column: 1 / span 8;
+  }
+
+  .sample__note {
+    grid-column: 9 / span 4;
+  }
+}
+
+/* ---------- 12. Motion ---------- */
+
+/* Page transitions between Home and Education (View Transitions API). The two years
+   that both pages show keep their names, so the browser moves and resizes them from
+   their old place to their new one. Everything else cross-fades; the grid lines are
+   in the same place on both pages, so they appear to stand still. */
+@view-transition {
+  navigation: auto;
+}
+
+#year-2024 {
+  view-transition-name: year-2024;
+}
+
+#year-2028 {
+  view-transition-name: year-2028;
+}
+
+::view-transition-group(year-2024),
+::view-transition-group(year-2028) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease);
+}
+
+/* The digits stand wider apart on Education than on Home, so a cross-fade of the old
+   and the new picture would show a double image. Only the new picture travels. */
+::view-transition-old(year-2024),
+::view-transition-old(year-2028) {
+  display: none;
+}
+
+::view-transition-new(year-2024),
+::view-transition-new(year-2028) {
+  animation: none;
+}
+
+/* Load sequence, part 1: the grid lines fall from the top, one after another.
+   --i is the number of the line. Only when JavaScript runs (html.js), and not when the
+   page arrives through a page transition (html.arrived, set by motion.js). */
+.gridlines span:nth-child(1) { --i: 0; }
+.gridlines span:nth-child(2) { --i: 1; }
+.gridlines span:nth-child(3) { --i: 2; }
+.gridlines span:nth-child(4) { --i: 3; }
+.gridlines span:nth-child(5) { --i: 4; }
+.gridlines span:nth-child(6) { --i: 5; }
+.gridlines span:nth-child(7) { --i: 6; }
+.gridlines span:nth-child(8) { --i: 7; }
+.gridlines span:nth-child(9) { --i: 8; }
+.gridlines span:nth-child(10) { --i: 9; }
+.gridlines span:nth-child(11) { --i: 10; }
+.gridlines span:nth-child(12) { --i: 11; }
+.gridlines::after { --i: 12; }
+
+html.js:not(.arrived) .gridlines span,
+html.js:not(.arrived) .gridlines::after {
+  animation: line-fall 600ms var(--ease-fall) backwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+@keyframes line-fall {
+  from { transform: scaleY(0); }
+}
+
+/* Load sequence, part 2: the type appears column by column, from left to right.
+   --col is the column an element starts on; it is set where the element is placed. */
+html.js:not(.arrived) .reveal {
+  animation: type-in 300ms var(--ease) backwards;
+  animation-delay: calc(var(--type-start) + var(--col, 1) * var(--type-step));
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--gutter)));
+  }
+}
+
+/* Reduced motion: nothing moves and nothing waits. The final state is shown at once. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .row:hover .row__title,
+  .row:hover .row__text,
+  .row:focus-visible .row__title,
+  .row:focus-visible .row__text {
+    transform: none;
+  }
+
+  .row::before {
+    display: none;
+  }
+
+  html.js .row__meta {
+    opacity: 1;
+  }
+}
