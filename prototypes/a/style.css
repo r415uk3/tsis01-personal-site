@@ -1,0 +1,926 @@
+/* Prototype A, "Paper and index".
+   A page set like a document: one text column on the left, an index of the
+   site's paths on the right edge, and a ruled status line under the title.
+
+   Order of this file:
+    1 tokens        5 page head      9 footer
+    2 base          6 status line   10 type specimen
+    3 links         7 text          11 motion
+    4 index         8 rows          12 reduced motion */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+
+:root {
+  /* Colour: buff paper, blue-black ink, one accent (bottle green). */
+  --color-paper: #ece0b2;
+  --color-paper-shade: #dfd09a;
+  --color-ink: #131c27;
+  --color-ink-soft: #3f4a52;
+  --color-rule: #857b4f;
+  --color-green: #0f4a37;
+
+  /* Type: Literata for everything that is read; PT Mono only for the index
+     and the status line. */
+  --font-text: 'Literata Variable', Georgia, serif;
+  --font-mono: 'PT Mono', 'Courier New', monospace;
+
+  /* Type scale. Phone sizes here, larger sizes from 64rem (see below). */
+  --text-mono: 0.8125rem;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-h3: 1.25rem;
+  --text-lead: 1.3125rem;
+  --text-h2: 1.625rem;
+  --text-display: clamp(3rem, 14.5vw, 5.75rem);
+  --leading-text: 1.6;
+  --leading-display: 1;
+
+  /* The text column: about 62 characters of Literata at body size. */
+  --measure: 36rem;
+
+  /* Space. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --page-margin: 1rem;
+
+  /* Index column: its width and the height of one row. */
+  --index-width: 16rem;
+  --index-row: 2rem;
+
+  /* Space above and below a link that stands alone, so that it is 44 px
+     high whatever its type size (1.3em is the line height of a link). */
+  --tap: calc((2.75rem - 1.3em) / 2);
+
+  /* One easing curve for everything that moves. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --text-body: 1.1875rem;
+    --text-h3: 1.375rem;
+    --text-lead: 1.5rem;
+    --text-h2: 1.875rem;
+    --text-display: clamp(5rem, 9.4vw, 9rem);
+    --page-margin: clamp(2.5rem, 6vw, 6rem);
+  }
+}
+
+/* Very wide screens: every size that is given in rem grows by one eighth,
+   so the page does not look small in a large window. */
+@media (min-width: 105rem) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+/* Touch screens get taller rows in the index column (44 px). */
+@media (pointer: coarse) {
+  :root {
+    --index-row: 2.75rem;
+  }
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* A link to a section stops a little above it. */
+  scroll-padding-top: var(--space-4);
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-text);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Headings use the italic of the text face. */
+h2,
+h3 {
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  margin-bottom: var(--space-3);
+}
+
+h3 {
+  font-size: var(--text-h3);
+}
+
+/* Dates are set in old-style figures, as a book sets them in running text. */
+time {
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* The skip link is the first focusable element. It waits above the window
+   and comes down when it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 10;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* 3. Links ----------------------------------------------------------------- */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 3px;
+}
+
+/* Every link draws its own underline with two thin boxes:
+   ::before is a hairline that is always there (links in the text and footer),
+   ::after is a green line that draws from the left on hover and on focus.
+   --tap-pad adds space above and below a link that stands alone, so that a
+   finger can hit it (see --tap); the underline stays under the words. */
+main a,
+.footer a,
+.site-name,
+.toc a,
+.lang a,
+.entry .label {
+  --tap-pad: 0rem;
+  position: relative;
+  display: inline-block;
+  padding-block: var(--tap-pad);
+  line-height: 1.3;
+}
+
+main a::before,
+.footer a::before,
+main a::after,
+.footer a::after,
+.site-name::after,
+.toc a::after,
+.lang a::after,
+.entry .label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tap-pad) + 0.04em);
+  height: 1px;
+  background: var(--color-ink-soft);
+}
+
+main a::after,
+.footer a::after,
+.site-name::after,
+.toc a::after,
+.lang a::after,
+.entry .label::after {
+  height: 2px;
+  background: var(--color-green);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--ease);
+}
+
+/* On hover and on keyboard focus the words take the green as well. */
+main a:hover,
+main a:focus-visible,
+.footer a:hover,
+.footer a:focus-visible,
+.site-name:hover,
+.site-name:focus-visible,
+.toc a:hover,
+.toc a:focus-visible,
+.lang a:hover,
+.lang a:focus-visible,
+.entry:hover .label,
+.entry:focus-visible .label {
+  color: var(--color-green);
+}
+
+main a:hover::after,
+main a:focus-visible::after,
+.footer a:hover::after,
+.footer a:focus-visible::after,
+.site-name:hover::after,
+.site-name:focus-visible::after,
+.toc a:hover::after,
+.toc a:focus-visible::after,
+.lang a:hover::after,
+.lang a:focus-visible::after,
+.entry:hover .label::after,
+.entry:focus-visible .label::after,
+/* The current page and the current language keep the green line. */
+.entry[aria-current] .label::after,
+.lang a[aria-current]::after {
+  transform: scaleX(1);
+}
+
+/* 4. Index (the header) ---------------------------------------------------- */
+
+/* Phone: the index is the header. Site name and languages share the first
+   row (the languages move under the name when they do not fit); the six
+   paths form a ruled grid of three columns. */
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: var(--space-3);
+  padding: var(--space-2) var(--page-margin) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.4;
+}
+
+.site-name {
+  --tap-pad: var(--tap);
+  order: 1;
+  font-family: var(--font-text);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+
+.lang {
+  order: 2;
+}
+
+.lang ul {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.lang a {
+  --tap-pad: var(--tap);
+}
+
+.paths {
+  order: 3;
+  flex: 0 0 100%;
+}
+
+/* The rules of the grid are its 1 px gaps: the list is painted with the
+   rule colour and every cell with the paper colour. */
+.paths ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-rule);
+  border: 1px solid var(--color-rule);
+}
+
+.paths li {
+  background: var(--color-paper);
+}
+
+.entry {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: var(--space-1) var(--space-2);
+}
+
+.entry .path {
+  color: var(--color-ink-soft);
+  font-size: 0.6875rem;
+}
+
+.entry .label {
+  align-self: flex-start;
+}
+
+/* The list of sections is shown only where the index is a column. */
+.toc {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .paths ul {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: the page becomes two columns and the header becomes the
+   index column, anchored to the right edge and kept in view. */
+@media (min-width: 64rem) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--index-width);
+  }
+
+  main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  /* The rule between the two columns, down the whole page: an empty box in
+     the index column that only has a left border. */
+  body::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    border-left: 1px solid var(--color-ink);
+    pointer-events: none;
+  }
+
+  .index {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    overflow-y: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--space-4);
+  }
+
+  .site-name {
+    --tap-pad: 0rem;
+    align-self: flex-start;
+    margin-bottom: var(--space-5);
+    font-size: 1.25rem;
+  }
+
+  .paths {
+    order: 2;
+    flex: none;
+  }
+
+  .paths ul {
+    display: block;
+    background: none;
+    border: 0;
+  }
+
+  .paths li {
+    background: none;
+  }
+
+  /* One row per page: the path, then the name of the page. */
+  .entry {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: var(--index-row);
+    padding: 0;
+  }
+
+  .entry .path {
+    flex: 0 0 12ch;
+    font-size: inherit;
+  }
+
+  .entry .label {
+    align-self: auto;
+  }
+
+  .toc {
+    display: block;
+    order: 3;
+    margin-top: var(--space-5);
+  }
+
+  .toc p {
+    color: var(--color-ink-soft);
+    margin-bottom: var(--space-1);
+  }
+
+  .toc ul {
+    position: relative;
+  }
+
+  .toc a {
+    --tap-pad: calc((var(--index-row) - 1.3em) / 2);
+    display: block;
+    width: max-content;
+  }
+
+  /* The marker: a band one row high with a green edge that sits on the rule
+     of the column. motion.js writes the number of the section being read
+     into --row, and the band moves down by that many rows. Without
+     JavaScript nothing would move it, so it is only drawn with JavaScript. */
+  html.js .toc ul::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--space-4));
+    right: calc(-1 * var(--space-4));
+    height: var(--index-row);
+    background: var(--color-paper-shade);
+    border-left: 5px solid var(--color-green);
+    transform: translateY(calc(var(--row, 0) * var(--index-row)));
+    transition: transform 380ms var(--ease);
+  }
+
+  .lang {
+    order: 4;
+    margin-top: auto;
+    padding-top: var(--space-4);
+  }
+
+  .lang ul {
+    display: block;
+  }
+
+  .lang a {
+    --tap-pad: calc((var(--index-row) - 1.3em) / 2);
+  }
+}
+
+/* 5. Page head: the title set large, standing on the status line ----------- */
+
+main {
+  padding: var(--space-4) var(--page-margin) 0;
+}
+
+/* The head is two display lines high on every page and the title stands on
+   its bottom edge. So the status line is at the same height on every page
+   and can stay in place when the page changes. */
+.head {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(2 * var(--leading-display) * var(--text-display));
+}
+
+/* A flex column, so that the negative margins of the lines below are not
+   merged with each other (margins of flex items never collapse) and every
+   line takes exactly one line height. flex-start: a line is only as wide
+   as its words. */
+.display {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: var(--text-display);
+  font-style: italic;
+  font-weight: 300;
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+}
+
+/* Each line of the title is a window (overflow hidden) with the words
+   inside it, so that the words can rise into the window on load. The
+   padding keeps the descenders and the slant of the italic from being cut
+   off; the negative margin gives the space back to the layout. */
+.display .line {
+  display: block;
+  overflow: hidden;
+  padding: 0.1em 0.2em 0.26em 0.1em;
+  margin: -0.1em -0.2em -0.26em -0.1em;
+}
+
+.display .line > span {
+  display: block;
+}
+
+/* 6. Status line ------------------------------------------------------------ */
+
+/* One strip of cells. The cells flow like words, so on a narrow screen the
+   strip takes two or three rows. The 1 px gaps between the cells show the
+   paper: these are the rules that divide the cells. */
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  /* Room for the descenders of the title above. */
+  margin-top: calc(0.27 * var(--text-display));
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  /* Line height and padding in rem give rows of whole pixels (40 px), so
+     the 1 px rules between the rows stay sharp. */
+  line-height: 1.25rem;
+  color: var(--color-paper);
+}
+
+/* position: relative, because the cover of the load sequence (section 11)
+   is placed inside the cell. */
+.status li {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 0.625rem 0.75rem;
+  background: var(--color-green);
+}
+
+.status time {
+  font-variant-numeric: normal;
+}
+
+/* 7. Text -------------------------------------------------------------------- */
+
+.lead {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+}
+
+.intro {
+  max-width: var(--measure);
+  margin-top: var(--space-4);
+}
+
+.portrait {
+  max-width: 24rem;
+  margin-top: var(--space-4);
+}
+
+/* The frame is 4:5 whatever the photo is; object-fit crops the photo to it. */
+.portrait img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.portrait figcaption {
+  margin-top: var(--space-2);
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+  font-style: italic;
+  line-height: 1.45;
+}
+
+section {
+  margin-top: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  main {
+    padding-top: var(--space-5);
+    padding-right: var(--space-5);
+  }
+}
+
+/* Home, from 80rem: the text column on the left, the portrait beside it.
+   (Below that width there is no room for both, and the portrait stays
+   between the lead and the introduction.) Everything goes into the first
+   column; the portrait alone takes the second and runs down beside the text. */
+@media (min-width: 80rem) {
+  .beside-portrait {
+    display: grid;
+    grid-template-columns: var(--measure) minmax(12rem, 19rem);
+    column-gap: clamp(2.5rem, 5vw, 6rem);
+    justify-content: start;
+    align-items: start;
+  }
+
+  .beside-portrait > * {
+    grid-column: 1;
+  }
+
+  .beside-portrait > .portrait {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    /* Level with the capitals of the first line of the lead. */
+    margin-top: calc(var(--space-5) + 0.5rem);
+  }
+}
+
+/* 8. Rows: ruled lists with a narrow first column --------------------------- */
+
+.rows {
+  max-width: var(--measure);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.rows > li {
+  display: grid;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.rows h3 {
+  margin-bottom: var(--space-1);
+}
+
+.row-key {
+  color: var(--color-ink-soft);
+}
+
+.row-key a {
+  --tap-pad: var(--tap);
+  color: var(--color-ink);
+  font-style: italic;
+  font-size: var(--text-h3);
+}
+
+@media (min-width: 40rem) {
+  .rows > li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+
+  .row-key a {
+    --tap-pad: 0rem;
+  }
+}
+
+/* Education: the six subjects use the full width of the text column. */
+.subjects > li {
+  display: block;
+}
+
+/* Name of the subject on the left, its language on the right. */
+.subject-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-4);
+}
+
+.tool {
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+.subject-link {
+  margin-top: var(--space-1);
+}
+
+.subject-link a,
+.next-page a {
+  --tap-pad: var(--tap);
+}
+
+.next-page {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+}
+
+.next-page a {
+  font-style: italic;
+  font-size: var(--text-h3);
+}
+
+/* 9. Footer ------------------------------------------------------------------ */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-5);
+  margin: var(--space-6) var(--page-margin) 0;
+  padding: var(--space-2) 0 var(--space-5);
+  border-top: 1px solid var(--color-ink);
+  font-size: var(--text-small);
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.footer a {
+  --tap-pad: var(--tap);
+}
+
+.footer p {
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 64rem) {
+  .footer {
+    margin-right: var(--space-5);
+  }
+}
+
+/* 10. Type specimen (type.html) ---------------------------------------------- */
+
+.specimen > li {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.specimen-label {
+  color: var(--color-ink-soft);
+  font-size: var(--text-small);
+}
+
+.specimen-name {
+  margin-top: var(--space-3);
+}
+
+.specimen .lead {
+  margin-top: var(--space-2);
+}
+
+.specimen .intro {
+  margin-top: var(--space-3);
+}
+
+.letters {
+  margin-top: var(--space-1);
+}
+
+.letters-display {
+  font-size: var(--text-display);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.letters-h2 {
+  font-size: var(--text-h2);
+  font-style: italic;
+}
+
+.letters-h3 {
+  font-size: var(--text-h3);
+  font-style: italic;
+}
+
+.letters-lead {
+  font-size: var(--text-lead);
+}
+
+.letters-small {
+  font-size: var(--text-small);
+}
+
+.letters-italic {
+  font-style: italic;
+}
+
+.letters-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+}
+
+/* The navigation labels in Russian and Kazakh, set exactly like the index. */
+.paths-sample {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  line-height: 1.4;
+}
+
+@media (min-width: 64rem) {
+  .paths-sample {
+    width: calc(var(--index-width) - 2 * var(--space-4));
+  }
+}
+
+/* 11. Motion ------------------------------------------------------------------ */
+
+/* Between pages: the page cross-fades. The index and the status line have
+   names of their own, so the browser treats them as the same object on both
+   pages and keeps them in place. */
+@view-transition {
+  navigation: auto;
+}
+
+.index {
+  view-transition-name: index;
+}
+
+.status {
+  view-transition-name: status;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease);
+}
+
+/* On load (only with JavaScript, and not after a page transition): the
+   lines of the title rise into their windows, then the cells of the status
+   line fill from left to right. "backwards" keeps the start state during
+   the delay; when an animation has ended, the element is an ordinary
+   element again. */
+@keyframes rise {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes uncover {
+  from {
+    transform: scaleX(1);
+  }
+}
+
+html.js:not(.arrived) .head .line > span {
+  animation: rise 640ms var(--ease) backwards;
+}
+
+html.js:not(.arrived) .head .line:nth-child(2) > span {
+  animation-delay: 130ms;
+}
+
+/* A cell fills because a cover in the paper colour, which lies over the
+   cell, is pulled away towards the right: the green and the words come out
+   from the left. At rest the cover has no width (scaleX(0)). */
+html.js:not(.arrived) .status li::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+  transform: scaleX(0);
+  transform-origin: right center;
+  animation: uncover 380ms var(--ease) backwards;
+  animation-delay: calc(620ms + var(--cell) * 120ms);
+}
+
+/* The place of a cell in the strip, used for the delays above. */
+.status li:nth-child(1) {
+  --cell: 0;
+}
+
+.status li:nth-child(2) {
+  --cell: 1;
+}
+
+.status li:nth-child(3) {
+  --cell: 2;
+}
+
+.status li:nth-child(4) {
+  --cell: 3;
+}
+
+/* 12. Reduced motion: nothing moves, the final state is shown at once -------- */
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* motion.js does not follow the reading position in this mode, so the
+     marker is not drawn: a marker that stands still would point at the
+     wrong section. */
+  html.js .toc ul::before {
+    display: none;
+  }
+}

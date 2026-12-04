@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Education – Yergali Ussibaliyev</title>
+  <meta name="description" content="Where I study, where I studied before, and what each completed subject taught me.">
+  <link rel="stylesheet" href="../shared/fonts/literata.css">
+  <link rel="stylesheet" href="../shared/fonts/pt-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <!-- In the head and not deferred: it marks the page as "JavaScript is on" before the first paint. -->
+  <script src="motion.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- The header. On a wide screen it is the index column on the right edge. -->
+  <header class="index">
+    <a class="site-name" href="index.html">Yergali Ussibaliyev</a>
+
+    <nav class="paths" aria-label="Site">
+      <ul>
+        <li><a class="entry" href="index.html"><span class="path" aria-hidden="true">/</span> <span class="label">Home</span></a></li>
+        <li><a class="entry" href="#"><span class="path" aria-hidden="true">/about/</span> <span class="label">About</span></a></li>
+        <li><a class="entry" href="education.html" aria-current="page"><span class="path" aria-hidden="true">/education/</span> <span class="label">Education</span></a></li>
+        <li><a class="entry" href="#"><span class="path" aria-hidden="true">/projects/</span> <span class="label">Projects</span></a></li>
+        <li><a class="entry" href="#"><span class="path" aria-hidden="true">/plans/</span> <span class="label">Plans</span></a></li>
+        <li><a class="entry" href="#"><span class="path" aria-hidden="true">/contact/</span> <span class="label">Contact</span></a></li>
+      </ul>
+    </nav>
+
+    <nav class="toc" aria-labelledby="toc-title">
+      <p id="toc-title">On this page</p>
+      <ul>
+        <li><a href="#top">Top</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#subjects">Completed subjects</a></li>
+      </ul>
+    </nav>
+
+    <nav class="lang" aria-label="Language">
+      <ul>
+        <li><a href="type.html" lang="kk" hreflang="kk">Қазақша</a></li>
+        <li><a href="type.html" lang="ru" hreflang="ru">Русский</a></li>
+        <li><a href="education.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="head" id="top">
+      <h1 class="display">
+        <span class="line"><span>Education</span></span>
+      </h1>
+    </div>
+
+    <!-- The status line: four small true facts, one per cell. -->
+    <ul class="status" aria-label="Status">
+      <li>Almaty, UTC+5</li>
+      <li>Third year at KBTU</li>
+      <li>Junior backend developer since <time datetime="2026-01">January 2026</time></li>
+      <li>Updated <time datetime="2026-12-05">5 December 2026</time></li>
+    </ul>
+
+    <p class="lead">Where I study, where I studied before, and what each completed subject taught me.</p>
+
+    <section id="timeline">
+      <h2>Timeline</h2>
+      <!-- Newest first. -->
+      <ol class="rows">
+        <li>
+          <p class="row-key"><time datetime="2024">2024</time> to <time datetime="2028">2028</time> (expected)</p>
+          <div>
+            <h3>Kazakh-British Technical University (KBTU)</h3>
+            <p>School of Information Technologies and Engineering, Almaty. Programme: Computer Systems and Software. Third year.</p>
+          </div>
+        </li>
+        <li>
+          <p class="row-key">Graduated <time datetime="2024">2024</time></p>
+          <div>
+            <h3>Bilim-Innovation Lyceum, Taraz</h3>
+            <p>Informatics and mathematics profile.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="subjects">
+      <h2>Completed subjects</h2>
+      <!-- In the order the author gave them. The language of a course is a small label. -->
+      <ol class="rows subjects">
+        <li>
+          <div class="subject-head">
+            <h3>Principles of Programming 1</h3>
+            <p class="tool">C++</p>
+          </div>
+          <p>My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them.</p>
+        </li>
+        <li>
+          <div class="subject-head">
+            <h3>Principles of Programming 2</h3>
+            <p class="tool">Python</p>
+          </div>
+          <p>OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (Snake, Racer, Paint): my first multi-file projects.</p>
+        </li>
+        <li>
+          <div class="subject-head">
+            <h3>Algorithms and Data Structures</h3>
+            <p class="tool">C++</p>
+          </div>
+          <p>Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity.</p>
+        </li>
+        <li>
+          <div class="subject-head">
+            <h3>Object-Oriented Programming</h3>
+            <p class="tool">Java</p>
+          </div>
+          <p>A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.</p>
+          <p class="subject-link"><a href="https://github.com/r415uk3/oop-project">University information system</a></p>
+        </li>
+        <li>
+          <div class="subject-head">
+            <h3>Web Development</h3>
+          </div>
+          <p>A lost-and-found web app for students: Angular frontend, Django REST Framework backend.</p>
+          <p class="subject-link"><a href="https://github.com/r415uk3/lost-and-found">Lost &amp; Found</a></p>
+        </li>
+        <li>
+          <div class="subject-head">
+            <h3>Operating Systems and Systems Programming</h3>
+          </div>
+          <p>How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores.</p>
+        </li>
+      </ol>
+
+      <p class="next-page">Next page: <a href="#">Projects</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <ul>
+      <li><a href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p>Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+</body>
+</html>
