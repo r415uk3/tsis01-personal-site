@@ -2,13 +2,15 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft for the author's review.** The author may remove or add references (and drop in own screenshots) before any prototype is built. |
+| Status | **Approved by the author on 2026-12-05, without changes**, after looking at contact sheets of all twelve at both widths. The prototypes were built after this approval. |
 | Date | 2026-12-04 |
 | How | The five galleries named in the brief were browsed in the author's Chrome by Claude Code: read-only, in a tab of its own, no login, no cookie banner accepted. 19 live sites were opened from the galleries; 12 are shortlisted. Each shortlisted site was then captured at 1440 x 900 and 390 x 844 with Playwright (`scripts/screenshot.mjs`). |
 | Rule | References are studied for principles only. Nothing is copied: no code, text, image, typeface file or layout. |
 
 The screenshots stay on the author's machine (`docs/design/references/screenshots/`,
 git-ignored): they are pictures of other people's work, and this repository is public.
+The author confirmed this on 2026-12-05: the report cites each reference by name and address
+with what was borrowed and what was avoided, and shows no image of anyone else's work.
 Each site can be opened from its link.
 
 Typeface names below are those the page's own styles report. They describe the reference;

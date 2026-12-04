@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft.** It becomes final after the author has edited the reference shortlist (`references/sources.md`). The visual direction itself is chosen later, from prototypes, and recorded in ADR-003. |
-| Date | 2026-12-04 |
+| Status | **Final for the prototypes.** The author approved the reference shortlist and the five directions on 2026-12-05 and added the motion requirements. The working brief that the prototypes were built from is `prototype-brief.md`. The visual direction itself is chosen from the prototypes and recorded in ADR-003. |
+| Date | 2026-12-04, updated 2026-12-05 |
 
 ## Who it is for, and the impression
 
@@ -26,7 +26,10 @@ buzzwords.**
    at least 4.5:1, measured and written down for each prototype.
 5. **One signature element** per direction, tied to something true about the author (three
    languages, backend work, the timeline of studies), not decoration for its own sake.
-6. **Motion with a purpose,** small, and off when the visitor asks for reduced motion.
+6. **Motion with a purpose.** Each direction has its own motion language (a page-load
+   sequence, one scroll-linked element, considered hover states, page transitions), made
+   with CSS and a little JavaScript, animating only `transform` and `opacity`, and off when
+   the visitor asks for reduced motion. The full rules are in `prototype-brief.md`, section 5.
 7. **Works in three languages.** Russian and Kazakh lines are longer than English ones; the
    layout must not depend on a short headline.
 8. **Explainable.** Plain CSS that the author can read line by line: custom properties, grid,
@@ -39,7 +42,7 @@ rounded cards; a centred "Hi, I'm ..." hero; emoji as icons; a neutral system sa
 only typeface; everything centred; filler copy; invented statistics or testimonials. Each
 prototype is checked against this list and the result is written into its rationale.
 
-## Planned directions (draft, to be fixed after the reference review)
+## The five directions (approved by the author on 2026-12-05)
 
 Five prototypes, each with Home and one inner page, the same content, and a different
 layout, type pairing, palette and signature element.
