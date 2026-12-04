@@ -14,7 +14,7 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 | Phase | Task | State |
 |---|---|---|
 | 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | approved by the author on 2026-12-04 (self-review CP-1) |
-| 2 | T3 design and UML | in progress |
+| 2 | T3 design and UML | in progress: design document, diagrams, wireframes, ADRs and the reference shortlist are written; the visual direction is not chosen yet |
 | 3 | T4 implementation | not started |
 | 4 | T5 three-language experience | not started |
 | 5 | T6 testing, security and quality | not started |
@@ -42,7 +42,8 @@ All engineering evidence lives in [`docs/`](docs/). Files appear as their phase 
 |---|---|
 | `docs/01-requirements.md` | audience, scope, FR / NFR, user stories, acceptance criteria, backlog |
 | `docs/02-content-privacy-ethics.md` | content inventory, privacy classification, risk assessment |
-| `docs/03-design.md`, `docs/diagrams/`, `docs/adr/` | sitemap, wireframes, UML, design decisions |
+| `docs/03-design.md`, `docs/diagrams/`, `docs/wireframes/`, `docs/adr/` | architecture, sitemap, UML, wireframes, design decisions |
+| `docs/design/` | reference shortlist, design brief, later the prototypes' rationale |
 | `docs/04-implementation-notes.md` | initial generation prompt and first usable output |
 | `docs/05-i18n-review.md` | side-by-side string table for translation review |
 | `docs/06-testing.md` | traceability matrix, test log, defects |

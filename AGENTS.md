@@ -60,7 +60,7 @@ Items marked *(planned)* do not exist yet. Remove the mark when the item is crea
 AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
 .claude/commands/             shared Claude Code commands (log-exchange)
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
-package.json                  (planned) dev-time tooling only
+package.json                  dev-time tooling only (Playwright, Mermaid); no site dependency
 content/{en,ru,kk}.json       (planned) every text string: content, UI labels, validation, metadata
 templates/                    (planned) HTML partials, no hard-coded visible text
 src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
@@ -71,27 +71,38 @@ scripts/redact-transcript.mjs redacts private values from transcripts and logs; 
 scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
 scripts/export-transcript.mjs writes a readable phase transcript from the Claude Code session file
 scripts/private-list.mjs      reads the git-ignored list of literal private values
+scripts/screenshot.mjs        takes a screenshot of a page at a given width with Playwright
+scripts/render-diagrams.mjs   renders docs/diagrams/*.mmd to SVG with Mermaid
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
 prototypes/                   (planned) design variants, kept as design history
+probe/                        throwaway files and a checklist for testing the real host; run by
+                              the author, never deployed with the site
 dist/                         (planned) build output, git-ignored, uploaded to htdocs/
 report/                       (planned) sources and build script for the submission PDFs
 docs/
   01-requirements.md          FR, NFR, user stories, ACs, backlog, checkpoint log
   02-content-privacy-ethics.md content inventory, privacy classification, risks
-  03-design.md, diagrams/, wireframes/, adr/, design/   (planned)
-  04-implementation-notes.md … 08-launch.md, reflection.md, licenses.md   (planned)
+  03-design.md                architecture, structure, navigation, language switching, storage
+  diagrams/                   Mermaid sources (.mmd) and the SVG rendered from them
+  wireframes/                 low-fidelity wireframes (SVG)
+  adr/                        architecture decision records; adr/README.md is the index
+  design/                     brief.md, references/sources.md; (planned) variants/
+  licenses.md                 licence of every tool, typeface and reused item
+  04-implementation-notes.md … 08-launch.md, reflection.md   (planned)
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored)
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
                               located stays in evidence/private/
+  evidence/hosting/           research on what the host allows, and the probe results
   evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
 ```
 
 ## 5. Commands
 
 There is no site code before the design phase is approved, so there is no build yet.
-Build, i18n check, test and preview commands are added when `package.json` is created.
+`package.json` holds dev tooling only. Build, i18n check, test and preview commands are
+added in Phase 3.
 
 Available now:
 
@@ -102,6 +113,9 @@ node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private v
 node scripts/embed-prompt.mjs <session.jsonl> <entry.md> "<text in the prompt>"   # copy an exact prompt into an AI-log entry
 node scripts/export-transcript.mjs <session.jsonl> docs/ai-log/transcripts/phase-N.txt [from] [until]   # phase transcript; redact it afterwards
 gitleaks dir .                                           # scan the working tree for secrets
+npm install                                              # dev tooling; then once: npx playwright install chromium
+npm run diagrams                                         # render docs/diagrams/*.mmd to SVG
+npm run screenshot -- <url> <output.png> [width] [height] [full]   # screenshot of a page
 ```
 
 Commits are made as `Yergali Ussibaliyev` with the GitHub no-reply address of the account
