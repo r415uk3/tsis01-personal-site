@@ -80,11 +80,14 @@ scripts/render-diagrams.mjs   renders docs/diagrams/*.mmd to SVG with Mermaid
 scripts/serve.mjs             serves a folder on localhost for previews (no dependency)
 scripts/check-fonts.mjs       checks in a real browser that a typeface has the Kazakh and Russian letters
 scripts/capture-variants.mjs  screenshots and motion captures of the design prototypes
+scripts/check-prototypes.mjs  measures the prototypes against the rules of the prototype brief
+scripts/embed-agent-prompts.mjs copies the exact prompts given to subagents into an AI-log entry
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
 prototypes/a … e/             the five design variants (Home, Education, type specimen), kept as
-                              design history; prototypes/shared/ holds their content, typefaces
-                              and the portrait placeholder; prototypes/captures/ the motion captures
+                              design history; prototypes/index.html compares them;
+                              prototypes/shared/ holds their content, typefaces and the portrait
+                              placeholder; prototypes/captures/ the motion captures
 probe/                        throwaway files and a checklist for testing the real host; run by
                               the author, never deployed with the site
 dist/                         (planned) build output, git-ignored, uploaded to htdocs/
@@ -106,6 +109,7 @@ docs/
                               located stays in evidence/private/
   evidence/hosting/           research on what the host allows, and the probe results
   evidence/fonts/             raw output of the typeface coverage check
+  evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004
   evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
 ```
@@ -131,6 +135,8 @@ npm run screenshot -- <url> <output.png> [width] [height] [full] [still]   # scr
 npm run prototypes                                       # serve prototypes/ at http://localhost:4173/
 npm run check:fonts -- prototypes/shared/fonts/*.css     # do the typefaces contain the Kazakh letters?
 npm run capture                                          # screenshots and motion captures of the variants
+npm run check:prototypes -- [letters]                    # measure the prototypes (needs npm run prototypes in another terminal)
+node scripts/embed-agent-prompts.mjs <session.jsonl> <entry.md>   # copy exact subagent prompts into an AI-log entry
 ```
 
 Commits are made as `Yergali Ussibaliyev` with the GitHub no-reply address of the account
