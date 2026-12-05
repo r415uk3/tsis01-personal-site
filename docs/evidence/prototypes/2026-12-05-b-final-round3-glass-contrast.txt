@@ -1,0 +1,91 @@
+Text on glass of prototypes/b-final/ after the author's review (round 3), raw output.
+Tool: scripts/check-glass.mjs, headless Chromium of Playwright. Contrast is computed from the pixels of a screenshot.
+
+===== node scripts/check-glass.mjs =====
+run 2026-12-05 16:36
+Text on glass, measured from pixels: http://localhost:4173/b-final/
+
+light theme, window 1440 x 900
+  ok   light .nav-pill only ink (#000000): lowest 7.84:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only ink (#000000): lowest 6.58:1 (behind "English")
+  ok   light .nav-pill only red (#e30613): lowest 10.65:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only red (#e30613): lowest 8.84:1 (behind "English")
+  ok   light .nav-pill only paper (#ffffff): lowest 21.00:1 (behind "")
+  ok   light .lang-switch only paper (#ffffff): lowest 17.14:1 (behind "English")
+  ok   light .nav-pill only closing paper (#000000): lowest 7.84:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only closing paper (#000000): lowest 6.58:1 (behind "English")
+  ok   light .nav-pill only closing type (#ffffff): lowest 21.00:1 (behind "")
+  ok   light .lang-switch only closing type (#ffffff): lowest 17.14:1 (behind "English")
+  ok   light .nav-pill red numeral 2026 behind it: lowest 10.68:1 (behind "Projects")
+  --   light .lang-switch red numeral 2026: never behind this control at this width
+  ok   light .nav-pill solid numeral 2024 behind it: lowest 8.42:1 (behind "Projects")
+  --   light .lang-switch solid numeral 2024: never behind this control at this width
+  ok   light .nav-pill outlined numeral 2028 behind it: lowest 8.42:1 (behind "Projects")
+  --   light .lang-switch outlined numeral 2028: never behind this control at this width
+
+light theme, window 390 x 844
+  ok   light .nav-pill only ink (#000000): lowest 7.84:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only ink (#000000): lowest 6.41:1 (behind "English")
+  ok   light .site-menu (open) only ink (#000000): lowest 7.84:1 (behind "Home")
+  ok   light .nav-pill only red (#e30613): lowest 10.65:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only red (#e30613): lowest 8.57:1 (behind "English")
+  ok   light .site-menu (open) only red (#e30613): lowest 10.65:1 (behind "Home")
+  ok   light .nav-pill only paper (#ffffff): lowest 21.00:1 (behind "")
+  ok   light .lang-switch only paper (#ffffff): lowest 16.52:1 (behind "English")
+  ok   light .site-menu (open) only paper (#ffffff): lowest 20.65:1 (behind "Home")
+  ok   light .nav-pill only closing paper (#000000): lowest 7.84:1 (behind "Yergali Ussibaliyev")
+  ok   light .lang-switch only closing paper (#000000): lowest 6.41:1 (behind "English")
+  ok   light .site-menu (open) only closing paper (#000000): lowest 7.84:1 (behind "Home")
+  ok   light .nav-pill only closing type (#ffffff): lowest 21.00:1 (behind "")
+  ok   light .lang-switch only closing type (#ffffff): lowest 16.52:1 (behind "English")
+  ok   light .site-menu (open) only closing type (#ffffff): lowest 20.65:1 (behind "Home")
+  ok   light .nav-pill red numeral 2026 behind it: lowest 11.46:1 (behind "Yergali Ussibaliyev")
+  --   light .lang-switch red numeral 2026: never behind this control at this width
+  ok   light .nav-pill solid numeral 2024 behind it: lowest 9.36:1 (behind "Yergali Ussibaliyev")
+  --   light .lang-switch solid numeral 2024: never behind this control at this width
+  ok   light .nav-pill outlined numeral 2028 behind it: lowest 19.60:1 (behind "Yergali Ussibaliyev")
+  --   light .lang-switch outlined numeral 2028: never behind this control at this width
+
+dark theme, window 1440 x 900
+  ok   dark .nav-pill only ink (#ecebe7): lowest 7.28:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only ink (#ecebe7): lowest 5.34:1 (behind "English")
+  ok   dark .nav-pill only red (#e30613): lowest 12.58:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only red (#e30613): lowest 9.52:1 (behind "English")
+  ok   dark .nav-pill only paper (#0e0e10): lowest 16.16:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only paper (#0e0e10): lowest 12.17:1 (behind "English")
+  ok   dark .nav-pill only closing paper (#000000): lowest 16.48:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only closing paper (#000000): lowest 12.52:1 (behind "English")
+  ok   dark .nav-pill only closing type (#ffffff): lowest 6.64:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only closing type (#ffffff): lowest 4.96:1 (behind "English")
+  ok   dark .nav-pill red numeral 2026 behind it: lowest 12.58:1 (behind "Yergali Ussibaliyev")
+  --   dark .lang-switch red numeral 2026: never behind this control at this width
+  ok   dark .nav-pill solid numeral 2024 behind it: lowest 7.67:1 (behind "Projects")
+  --   dark .lang-switch solid numeral 2024: never behind this control at this width
+  ok   dark .nav-pill outlined numeral 2028 behind it: lowest 7.67:1 (behind "Projects")
+  --   dark .lang-switch outlined numeral 2028: never behind this control at this width
+
+dark theme, window 390 x 844
+  ok   dark .nav-pill only ink (#ecebe7): lowest 7.28:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only ink (#ecebe7): lowest 5.34:1 (behind "English")
+  ok   dark .site-menu (open) only ink (#ecebe7): lowest 7.28:1 (behind "About")
+  ok   dark .nav-pill only red (#e30613): lowest 12.58:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only red (#e30613): lowest 9.52:1 (behind "English")
+  ok   dark .site-menu (open) only red (#e30613): lowest 12.58:1 (behind "Home")
+  ok   dark .nav-pill only paper (#0e0e10): lowest 16.16:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only paper (#0e0e10): lowest 12.17:1 (behind "English")
+  ok   dark .site-menu (open) only paper (#0e0e10): lowest 16.16:1 (behind "Home")
+  ok   dark .nav-pill only closing paper (#000000): lowest 16.48:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only closing paper (#000000): lowest 12.67:1 (behind "English")
+  ok   dark .site-menu (open) only closing paper (#000000): lowest 16.57:1 (behind "Home")
+  ok   dark .nav-pill only closing type (#ffffff): lowest 6.64:1 (behind "Yergali Ussibaliyev")
+  ok   dark .lang-switch only closing type (#ffffff): lowest 4.96:1 (behind "English")
+  ok   dark .site-menu (open) only closing type (#ffffff): lowest 6.64:1 (behind "Home")
+  ok   dark .nav-pill red numeral 2026 behind it: lowest 12.58:1 (behind "Yergali Ussibaliyev")
+  --   dark .lang-switch red numeral 2026: never behind this control at this width
+  ok   dark .nav-pill solid numeral 2024 behind it: lowest 8.39:1 (behind "Yergali Ussibaliyev")
+  --   dark .lang-switch solid numeral 2024: never behind this control at this width
+  ok   dark .nav-pill outlined numeral 2028 behind it: lowest 15.56:1 (behind "Yergali Ussibaliyev")
+  --   dark .lang-switch outlined numeral 2028: never behind this control at this width
+
+No text on glass below 4.5:1.
+exit 0

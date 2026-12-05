@@ -1,0 +1,49 @@
+# Manual cross-browser check of the refined design (b-final)
+
+| Field | Value |
+|---|---|
+| Status | **Not run yet.** Prepared by Claude Code on 2026-12-05 for the author. A cell is filled in only by the person who looked. |
+| Why by hand | Claude Code verified the design in Chromium only. The Firefox and WebKit builds of the test tool do not draw the glass (`docs/evidence/prototypes/2026-12-05-b-final-browsers.txt`), and the author asked that no other application is opened without his word. |
+| Requirements | `NFR-08` (Chromium, Firefox, WebKit, Safari on iOS, a browser on Windows), `FR-14`, `FR-15`, `FR-19`, `FR-20`, `FR-21`, `FR-22`, `AC-39` |
+| Tested by | *name or "tester 1"* |
+| Date | |
+
+## How to open it
+
+- **On this Mac (Firefox, Safari, Chrome):** `npm run prototypes`, then
+  <http://localhost:4173/b-final/>.
+- **On another device in the same network (Windows laptop, iPhone):** in a second terminal
+  `node scripts/serve.mjs prototypes 4174 lan`, then on the device
+  `http://<address of the Mac>:4174/b-final/`. The address of the Mac is shown under
+  System Settings, Wi-Fi, Details. macOS may ask whether Node may accept connections.
+  Stop the server with Ctrl+C after the test: while it runs, every device in the network
+  can read the folder `prototypes/`.
+
+Write the browser and its version in the head of the column (Firefox: menu, Help, About).
+
+## The checks
+
+Write `ok`, or what you saw instead. Leave a cell empty if you did not look.
+
+| # | What to do | What is right | Firefox, macOS | Safari, macOS | Windows: … | iPhone Safari |
+|---|---|---|---|---|---|---|
+| 1 | Open Home. Look at the name, the two other spellings and the language switcher. | One typeface for everything except the small grey lines; the letters ғ and қ look like their neighbours, not thinner or wider. | | | | |
+| 2 | Scroll until the red 2026 passes behind the navigation. | The navigation is frosted glass: the numeral behind it is blurred and pale, the words on it stay easy to read. The outer 5 px (the rim) is tinted like the rest, no sharp page text shows in it. Note whether the page bends at the rim (expected in Chrome and Edge only). | | | | |
+| 3 | Press the round button in the navigation three times. Then choose dark and reload. | System, light, dark, back to system; the colours cross-fade. After the reload the page is dark at once, without a white flash. | | | | |
+| 4 | Reload, then press Tab several times. Then scroll with Space, Page Down and the arrow keys. | "Skip to content" appears first; every stop shows a red outline; the keys scroll the page. | | | | |
+| 5 | On a wide window, scroll slowly from the top of Home. | The top block stays in place and blurs a little while "In short" slides over it. Nothing of the top block is cut off before it is covered. | | | | |
+| 5a | Wide window: scroll down to "Where to go next", click into its text, then press Shift+Tab until the focus leaves that block upwards. | When the focus reaches "Show the original photo" (which lies under the bands by then), the page goes back to the top and the button shows its outline. | | | | – |
+| 6 | Keep scrolling through "In short". | Each large line arrives as black blots and sharpens into letters, the upper line before the lower. In a browser without scroll-linked animation the lines set once, when the block comes into view. At rest every line is sharp. | | | | |
+| 7 | Select two of those lines with the mouse and copy them; search the page for "NestJS". | The text can be selected, pasted and found: it is text, not a picture. | | | | |
+| 8 | Scroll on to "Now". | The four digits of each year fall into place one after another. | | | | |
+| 9 | Scroll to the end. | A black sheet with white type closes the page; its two large lines set like the lines above; the name drifts in outline behind it; the links work; the last line is `GET /en/ 200`. | | | | |
+| 10 | Click "Education" in the navigation, then "Home". | The next page is pulled over the old one from below while the old one dims and blurs; the navigation stands still. Without that feature (expected in Firefox) the next page fades in. | | | | |
+| 11 | On Home, move the pointer over the portrait. Press "Show the original photo". | A small round lens shows the photo through the print and follows the pointer; it has no grey ring and no shadow, and in the dark theme a thin bright edge at the upper left. Note whether the photo bends at the rim of the lens (expected in Chrome and Edge only). The button shows the plain photo and back. | | | | |
+| 12 | Make the window narrower than 1200 px (or use the phone). Press "Menu", then Escape or the button again. Repeat in the dark theme. | The six links open as a glass sheet and are easy to read in both themes; along its edge the page behind is blurred, not squeezed or shifted; it closes again. | | | | |
+| 13 | Switch "reduce motion" on in the system settings and reload. | Nothing moves or fades: every line and year is there at once, sharp; pages change at once. | | | | |
+| 14 | Zoom the page to 200 %. | No sideways scrolling; nothing overlaps or is cut off. | | | | |
+| 15 | iPhone only: scroll to the end and back while the address bar hides and returns. | The closing sheet fills the screen without a gap or a jump. | – | – | – | |
+
+## Anything else you noticed
+
+*(free text: what looked wrong, slow or different between the browsers)*

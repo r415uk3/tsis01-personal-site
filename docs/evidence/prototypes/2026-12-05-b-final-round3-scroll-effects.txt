@@ -1,0 +1,28 @@
+Keyboard on the held hero and the fallback paths of prototypes/b-final/ (round 3), raw output.
+Tool: scripts/check-scroll-effects.mjs, headless Chromium of Playwright.
+Part 2 hides scroll-linked animation and page transitions from the page: a simulation in Chromium, not a run in Firefox or Safari.
+
+===== node scripts/check-scroll-effects.mjs =====
+run 2026-12-05 16:37
+Keyboard and the held hero of http://localhost:4173/b-final/
+  ok   at the top: hero held true, opacity 1.00
+  ok   scrolled to 1500 px: the covered hero is not drawn (opacity 0.00)
+  ok   Shift+Tab 1 time(s): focus on "Rubik 900" inside the hero, page at 0 px, hero opacity 1.00
+  ok   a click with the pointer at 200 px: the page stays at 200 px
+
+Fallback paths of http://localhost:4173/b-final/ (Chromium with two features hidden)
+  ok   the page sees: scroll-linked animation false, page transitions false
+  ok   classes on <html>: "js holding io" (io = the one-time version is on)
+  ok   before the statement is in the window: its lines are held back (opacity 0), no filter runs
+  ok   80 ms after it entered: threshold filter [ink ink ink ink ink], blur in px [15.9 20.2 20.2 20.2 20.2]
+  ok   630 ms: the upper line is ahead of the lower one: threshold filter [ink ink ink ink ink], blur in px [0.4 1.0 2.5 6.1 16.8]
+  ok   2.1 s: every line is plain text again: threshold filter [none none none none none], blur in px [0.0 0.0 0.0 0.0 0.0]
+  ok   year digits 150 ms after they entered: opacity [0.76 0.20 0.00 0.00] (the first is ahead)
+  ok   year digits after 2 s: opacity [1.00 1.00 1.00 1.00]
+  ok   held hero: position sticky, blur animation none (held, but not blurred)
+  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+  ok   600 ms later: opacity 1.00
+  ok   script errors: 0
+
+The keyboard reaches the held hero, and both fallback paths work.
+exit 0

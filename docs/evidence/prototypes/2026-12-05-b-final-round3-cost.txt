@@ -1,0 +1,83 @@
+Cost of the scroll effects of prototypes/b-final/ per frame (round 3), raw output.
+Tool: scripts/measure-cost.mjs frames, Chromium of Playwright on this Mac (Apple M1 Pro).
+Three measurements, in the order they were taken. Read the README of the design page, section 14.9.
+
+===== 1. First measurement, BEFORE the fix: the held hero stayed blurred under the bands to the end of the page =====
+===== node scripts/measure-cost.mjs frames http://localhost:4173/b-final/   (drawing in software) =====
+Cost of scrolling http://localhost:4173/b-final/: 240 frames per run, three runs, the median run is shown
+(processor time in milliseconds per frame, all processes of the browser; drawing done in software)
+  phone 390 x 844, light, as built: processor 5.11 ms per frame (page 1.63, drawing 3.46); three runs: 5.11, 5.32, 5.02; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, glass switched off: processor 4.47 ms per frame (page 2.01, drawing 2.45); three runs: 4.49, 4.47, 4.20; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, scroll effects switched off: processor 4.70 ms per frame (page 1.46, drawing 3.23); three runs: 4.81, 4.70, 4.69; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.64 ms of processor time per frame here (4 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.41 ms of processor time per frame here (2 % of one frame at 60 frames a second)
+  phone 390 x 844, dark, as built: processor 5.19 ms per frame (page 1.69, drawing 3.49); three runs: 5.23, 5.19, 4.92; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, glass switched off: processor 4.22 ms per frame (page 1.86, drawing 2.35); three runs: 4.22, 4.20, 4.75; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, scroll effects switched off: processor 4.65 ms per frame (page 1.43, drawing 3.20); three runs: 4.57, 4.96, 4.65; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.97 ms of processor time per frame here (6 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.55 ms of processor time per frame here (3 % of one frame at 60 frames a second)
+  desktop 1440 x 900, light, as built: processor 27.70 ms per frame (page 5.22, drawing 22.47); three runs: 27.70, 27.48, 28.49; time between frames 23.3 ms on average, longest 33.4, 95 of 239 over 25 ms
+  desktop 1440 x 900, light, glass switched off: processor 24.13 ms per frame (page 4.78, drawing 19.34); three runs: 24.13, 24.40, 23.96; time between frames 21.0 ms on average, longest 33.4, 62 of 239 over 25 ms
+  desktop 1440 x 900, light, scroll effects switched off: processor 11.25 ms per frame (page 5.19, drawing 6.06); three runs: 10.94, 11.25, 12.05; time between frames 16.8 ms on average, longest 50.1, 1 of 239 over 25 ms
+    -> the glass: 3.58 ms of processor time per frame here (21 % of one frame at 60 frames a second)
+    -> the scroll effects: 16.45 ms of processor time per frame here (99 % of one frame at 60 frames a second)
+  desktop 1440 x 900, dark, as built: processor 27.71 ms per frame (page 5.08, drawing 22.62); three runs: 28.12, 27.71, 27.45; time between frames 23.4 ms on average, longest 49.9, 95 of 239 over 25 ms
+  desktop 1440 x 900, dark, glass switched off: processor 24.27 ms per frame (page 4.99, drawing 19.27); three runs: 24.27, 24.79, 24.25; time between frames 21.1 ms on average, longest 33.4, 64 of 239 over 25 ms
+  desktop 1440 x 900, dark, scroll effects switched off: processor 11.57 ms per frame (page 5.42, drawing 6.13); three runs: 11.74, 11.54, 11.57; time between frames 16.8 ms on average, longest 50.0, 1 of 239 over 25 ms
+    -> the glass: 3.44 ms of processor time per frame here (21 % of one frame at 60 frames a second)
+    -> the scroll effects: 16.14 ms of processor time per frame here (97 % of one frame at 60 frames a second)
+exit 0
+
+===== 2. Final state, drawing in software (the headless default; the expensive case) =====
+===== node scripts/measure-cost.mjs frames http://localhost:4173/b-final/ =====
+run 2026-12-05 16:27
+Cost of scrolling http://localhost:4173/b-final/: 240 frames per run, three runs, the median run is shown
+(processor time in milliseconds per frame, all processes of the browser; drawing done in software)
+  phone 390 x 844, light, as built: processor 5.34 ms per frame (page 1.69, drawing 3.64); three runs: 5.34, 5.38, 5.32; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, glass switched off: processor 4.51 ms per frame (page 2.02, drawing 2.48); three runs: 4.51, 5.13, 3.96; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, scroll effects switched off: processor 4.64 ms per frame (page 1.37, drawing 3.27); three runs: 4.64, 4.34, 4.72; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.83 ms of processor time per frame here (5 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.70 ms of processor time per frame here (4 % of one frame at 60 frames a second)
+  phone 390 x 844, dark, as built: processor 4.98 ms per frame (page 1.59, drawing 3.38); three runs: 5.16, 4.98, 4.91; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, glass switched off: processor 4.19 ms per frame (page 1.90, drawing 2.28); three runs: 4.38, 3.69, 4.19; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, scroll effects switched off: processor 4.33 ms per frame (page 1.32, drawing 3.00); three runs: 4.37, 4.31, 4.33; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.79 ms of processor time per frame here (5 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.65 ms of processor time per frame here (4 % of one frame at 60 frames a second)
+  desktop 1440 x 900, light, as built: processor 19.40 ms per frame (page 5.45, drawing 13.94); three runs: 18.92, 19.40, 19.48; time between frames 19.4 ms on average, longest 50.0, 38 of 239 over 25 ms
+  desktop 1440 x 900, light, glass switched off: processor 15.69 ms per frame (page 4.69, drawing 10.99); three runs: 14.94, 15.69, 15.88; time between frames 18.6 ms on average, longest 33.4, 28 of 239 over 25 ms
+  desktop 1440 x 900, light, scroll effects switched off: processor 11.76 ms per frame (page 5.65, drawing 6.10); three runs: 11.42, 11.76, 11.87; time between frames 16.8 ms on average, longest 50.0, 1 of 239 over 25 ms
+    -> the glass: 3.71 ms of processor time per frame here (22 % of one frame at 60 frames a second)
+    -> the scroll effects: 7.64 ms of processor time per frame here (46 % of one frame at 60 frames a second)
+  desktop 1440 x 900, dark, as built: processor 19.22 ms per frame (page 4.87, drawing 14.34); three runs: 19.34, 19.22, 19.05; time between frames 19.5 ms on average, longest 33.4, 40 of 239 over 25 ms
+  desktop 1440 x 900, dark, glass switched off: processor 16.06 ms per frame (page 4.94, drawing 11.10); three runs: 16.06, 16.41, 15.72; time between frames 18.7 ms on average, longest 33.4, 29 of 239 over 25 ms
+  desktop 1440 x 900, dark, scroll effects switched off: processor 11.59 ms per frame (page 5.39, drawing 6.19); three runs: 11.59, 11.44, 11.83; time between frames 16.8 ms on average, longest 50.0, 1 of 239 over 25 ms
+    -> the glass: 3.16 ms of processor time per frame here (19 % of one frame at 60 frames a second)
+    -> the scroll effects: 7.63 ms of processor time per frame here (46 % of one frame at 60 frames a second)
+exit 0
+
+===== 3. Final state, drawing by the graphics chip =====
+===== node scripts/measure-cost.mjs frames http://localhost:4173/b-final/ gpu =====
+run 2026-12-05 16:32
+Cost of scrolling http://localhost:4173/b-final/: 240 frames per run, three runs, the median run is shown
+(processor time in milliseconds per frame, all processes of the browser; drawing done by the graphics chip (ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Version 27.0 (Build 26A428))))
+  phone 390 x 844, light, as built: processor 4.84 ms per frame (page 1.75, drawing 2.96); three runs: 4.84, 6.30, 4.68; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, glass switched off: processor 4.69 ms per frame (page 2.40, drawing 2.22); three runs: 3.69, 5.26, 4.69; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, scroll effects switched off: processor 5.09 ms per frame (page 2.13, drawing 2.89); three runs: 5.09, 4.27, 5.38; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.15 ms of processor time per frame here (1 % of one frame at 60 frames a second)
+    -> the scroll effects: -0.25 ms of processor time per frame here (-1 % of one frame at 60 frames a second)
+  phone 390 x 844, dark, as built: processor 5.41 ms per frame (page 2.32, drawing 3.01); three runs: 5.74, 5.41, 5.16; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, glass switched off: processor 3.79 ms per frame (page 1.76, drawing 1.96); three runs: 3.76, 3.79, 4.24; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, scroll effects switched off: processor 4.15 ms per frame (page 1.64, drawing 2.40); three runs: 4.19, 3.75, 4.15; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 1.62 ms of processor time per frame here (10 % of one frame at 60 frames a second)
+    -> the scroll effects: 1.26 ms of processor time per frame here (8 % of one frame at 60 frames a second)
+  desktop 1440 x 900, light, as built: processor 5.53 ms per frame (page 2.17, drawing 3.31); three runs: 6.72, 5.53, 5.51; time between frames 16.7 ms on average, longest 33.3, 1 of 239 over 25 ms
+  desktop 1440 x 900, light, glass switched off: processor 5.25 ms per frame (page 2.48, drawing 2.71); three runs: 5.41, 5.25, 4.83; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  desktop 1440 x 900, light, scroll effects switched off: processor 4.64 ms per frame (page 1.90, drawing 2.67); three runs: 4.34, 4.64, 5.10; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.28 ms of processor time per frame here (2 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.89 ms of processor time per frame here (5 % of one frame at 60 frames a second)
+  desktop 1440 x 900, dark, as built: processor 5.81 ms per frame (page 2.35, drawing 3.40); three runs: 5.69, 5.81, 7.07; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  desktop 1440 x 900, dark, glass switched off: processor 5.80 ms per frame (page 2.67, drawing 3.07); three runs: 5.41, 5.80, 6.18; time between frames 16.7 ms on average, longest 33.2, 1 of 239 over 25 ms
+  desktop 1440 x 900, dark, scroll effects switched off: processor 4.94 ms per frame (page 2.07, drawing 2.82); three runs: 4.84, 4.94, 5.53; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass: 0.01 ms of processor time per frame here (0 % of one frame at 60 frames a second)
+    -> the scroll effects: 0.86 ms of processor time per frame here (5 % of one frame at 60 frames a second)
+exit 0
