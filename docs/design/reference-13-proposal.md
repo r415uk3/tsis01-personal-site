@@ -165,9 +165,9 @@ site wants from a recruiter.
 
 ## Not verified
 
-- The demos were looked at in Chromium only (screenshots at 1440 and 390 px in both
-  themes: no horizontal overflow, no console error). The fallback script, WebKit and
-  Firefox were not run.
+- The demos were looked at in Chromium only: at 1440 px, the type, scroll and footer demos
+  also at 390 px, and the scroll and footer demos also in the dark theme (no horizontal
+  overflow, no console error). The fallback script, Safari and Firefox were not run.
 - No performance measurement of the demos. Their cost should be measured after they are
   applied, with `scripts/measure-cost.mjs`.
 - The browser versions above are from memory of the release notes, not from a test.
