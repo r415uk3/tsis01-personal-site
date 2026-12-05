@@ -1,8 +1,10 @@
 # Design variants A to E (T3)
 
 Five visual directions for the same content, built as clickable prototypes so that the
-author can choose one. **Status: waiting for the author's choice.** The choice is recorded
-in `docs/adr/ADR-003-visual-direction.md` (not written yet).
+author can choose one. **Status: the author chose B (Swiss grid) as the base on 2026-12-05**
+and asked for one refined design, which is described in [`b-final/README.md`](b-final/README.md).
+The choice will be recorded in ADR-003 (`docs/adr/`), which is committed after the author's
+review of the refined design. This page is kept as it was written for the choice.
 
 | Field | Value |
 |---|---|

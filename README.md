@@ -14,7 +14,7 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 | Phase | Task | State |
 |---|---|---|
 | 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | approved by the author on 2026-12-04 (self-review CP-1) |
-| 2 | T3 design and UML | in progress: design document, diagrams, wireframes and ADRs are written; five design prototypes are built ([`docs/design/variants/`](docs/design/variants/README.md)); waiting for the author to choose the visual direction |
+| 2 | T3 design and UML | in progress: design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design with two themes, glass on the floating controls and three portrait options is built and measured ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)); four ideas from a thirteenth reference are demos ([`docs/design/reference-13-proposal.md`](docs/design/reference-13-proposal.md)); waiting for the author's review |
 | 3 | T4 implementation | not started |
 | 4 | T5 three-language experience | not started |
 | 5 | T6 testing, security and quality | not started |
@@ -43,7 +43,7 @@ All engineering evidence lives in [`docs/`](docs/). Files appear as their phase 
 | `docs/01-requirements.md` | audience, scope, FR / NFR, user stories, acceptance criteria, backlog |
 | `docs/02-content-privacy-ethics.md` | content inventory, privacy classification, risk assessment |
 | `docs/03-design.md`, `docs/diagrams/`, `docs/wireframes/`, `docs/adr/` | architecture, sitemap, UML, wireframes, design decisions |
-| `docs/design/` | reference shortlist, design brief, the brief for the prototypes, and the five variants with rationale, screenshots and checks (`variants/`) |
+| `docs/design/` | reference shortlist, design brief, the briefs for the prototypes and for the refined design, the five variants and the refined design with rationale, screenshots and checks (`variants/`), and the proposal from reference 13 |
 | `docs/04-implementation-notes.md` | initial generation prompt and first usable output |
 | `docs/05-i18n-review.md` | side-by-side string table for translation review |
 | `docs/06-testing.md` | traceability matrix, test log, defects |

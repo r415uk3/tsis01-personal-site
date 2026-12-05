@@ -268,10 +268,18 @@ What the wireframes decide:
 ## 12. Visual direction (in progress)
 
 1. References: 12 sites studied in the author's browser, with what to borrow and what not,
-   in `docs/design/references/sources.md`. **Waiting for the author to edit the list.**
-2. Design brief: `docs/design/brief.md`, a draft that turns those notes into principles.
-3. Five or more clickable prototypes in `prototypes/`, then the author's choice, recorded as
-   `ADR-003-visual-direction.md`. Not started; they follow the reference review.
+   in `docs/design/references/sources.md`. The author approved the list on 2026-12-05.
+2. Design brief: `docs/design/brief.md`, which turns those notes into principles; final for
+   the prototypes since 2026-12-05.
+3. Five clickable prototypes in `prototypes/a` to `e`, measured and described in
+   `docs/design/variants/README.md`. The author chose B (Swiss grid) as the base on
+   2026-12-05 and asked for one refined design with a dark theme, glass on the floating
+   controls and a stylised portrait: `prototypes/b-final/`, built from
+   `docs/design/b-final-brief.md` and described in `docs/design/variants/b-final/README.md`.
+   The decision record, ADR-003, is a draft that is committed after the author's review.
+4. A thirteenth reference, named by the author after he chose B, with four ideas shown as
+   demos in `prototypes/ideas/`: `docs/design/reference-13-proposal.md`. None is applied
+   before the author answers.
 
 ## 13. Probe on the real host
 

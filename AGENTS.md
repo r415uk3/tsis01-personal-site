@@ -63,7 +63,7 @@ Items marked *(planned)* do not exist yet. Remove the mark when the item is crea
 AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
 .claude/commands/             shared Claude Code commands (log-exchange)
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
-package.json                  dev-time tooling only (Playwright, Mermaid); no site dependency
+package.json                  dev-time tooling only (Playwright, Mermaid, sharp, Lighthouse); no site dependency
 content/{en,ru,kk}.json       (planned) every text string: content, UI labels, validation, metadata
 content/site.json             (planned) values that are the same in every language: site address,
                               profile links, address and public key of the form service
@@ -82,8 +82,20 @@ scripts/check-fonts.mjs       checks in a real browser that a typeface has the K
 scripts/capture-variants.mjs  screenshots and motion captures of the design prototypes
 scripts/check-prototypes.mjs  measures the prototypes against the rules of the prototype brief
 scripts/embed-agent-prompts.mjs copies the exact prompts given to subagents into an AI-log entry
+scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
+                              halftone screens and the ASCII portrait; not part of the site build
+scripts/check-glass.mjs       measures the contrast of text on the glass controls from pixels (AC-38)
+scripts/measure-cost.mjs      frame times while scrolling with and without the glass; Lighthouse mobile
+scripts/capture-b-final.mjs   screenshots, browser comparison and films of prototypes/b-final/
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
+prototypes/b-final/           the refined design the author asked for after choosing B: two themes,
+                              glass on the floating controls, three temporary portrait options
+                              (portrait/; the stand-in picture files are git-ignored and are
+                              recreated with scripts/render-portrait.mjs)
+prototypes/ideas/             demos of four ideas from reference 13 (typeface candidates, scroll,
+                              page transition, closing contact sheet); not applied to b-final
+                              until the author answers docs/design/reference-13-proposal.md
 prototypes/a … e/             the five design variants (Home, Education, type specimen), kept as
                               design history; prototypes/index.html compares them;
                               prototypes/shared/ holds their content, typefaces and the portrait
@@ -98,9 +110,14 @@ docs/
   03-design.md                architecture, structure, navigation, language switching, storage
   diagrams/                   Mermaid sources (.mmd) and the SVG rendered from them
   wireframes/                 low-fidelity wireframes (SVG)
-  adr/                        architecture decision records; adr/README.md is the index
+  adr/                        architecture decision records; adr/README.md is the index.
+                              ADR-003 (visual direction) is a local draft: it is committed only
+                              after the author has filled in his reasons
   design/                     brief.md, references/sources.md, prototype-brief.md (the brief the
-                              prototypes were built from), variants/ (screenshots and rationale)
+                              prototypes were built from), b-final-brief.md (the brief of the
+                              refined design), variants/ (screenshots and rationale; b-final/
+                              is the refined design), reference-13-proposal.md (ideas that
+                              wait for the author's answer)
   licenses.md                 licence of every tool, typeface and reused item
   04-implementation-notes.md … 08-launch.md, reflection.md   (planned)
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
@@ -111,7 +128,8 @@ docs/
   evidence/fonts/             raw output of the typeface coverage check
   evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004
-  evidence/{lighthouse,axe,playwright,validator}/   (planned) raw test evidence
+  evidence/lighthouse/        Lighthouse reports (JSON, without screenshots); so far of the prototypes
+  evidence/{axe,playwright,validator}/   (planned) raw test evidence
 ```
 
 ## 5. Commands
@@ -135,7 +153,12 @@ npm run screenshot -- <url> <output.png> [width] [height] [full] [still]   # scr
 npm run prototypes                                       # serve prototypes/ at http://localhost:4173/
 npm run check:fonts -- prototypes/shared/fonts/*.css     # do the typefaces contain the Kazakh letters?
 npm run capture                                          # screenshots and motion captures of the variants
-npm run check:prototypes -- [letters]                    # measure the prototypes (needs npm run prototypes in another terminal)
+npm run check:prototypes -- [folders] [--dark]           # measure the prototypes (needs npm run prototypes in another terminal)
+node scripts/check-glass.mjs                             # contrast of text on glass, from pixels, both themes
+node scripts/measure-cost.mjs frames <url>               # frame times while scrolling, glass on and off
+node scripts/measure-cost.mjs lighthouse <folder> <name>=<url>...   # Lighthouse mobile performance
+node scripts/capture-b-final.mjs [shots] [glass] [films] # screenshots, browser comparison and films of b-final
+node scripts/render-portrait.mjs <photo|stand-in> <folder>   # portrait images, halftone screens, ASCII portrait
 node scripts/embed-agent-prompts.mjs <session.jsonl> <entry.md>   # copy exact subagent prompts into an AI-log entry
 ```
 

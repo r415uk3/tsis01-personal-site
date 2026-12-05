@@ -10,36 +10,49 @@ list is part of the deployed site unless the last column says so.
 | Node.js | 26.13.1 | Runs the build and helper scripts | MIT and others (Node.js licence) | No |
 | `@playwright/test` | 1.65.2 | Screenshots, browser tests, rendering diagrams | Apache-2.0 | No |
 | `mermaid` | 12.4.1 | Draws the diagrams in `docs/diagrams/` from their `.mmd` sources | MIT | No |
+| `sharp` | 0.35.6 | Prepares the portrait once: crops it, removes its metadata, writes AVIF, WebP and JPEG, and draws the halftone screens (`scripts/render-portrait.mjs`); reads screenshots in `scripts/check-glass.mjs` | Apache-2.0; it brings the image library libvips as a ready-made binary (`@img/sharp-libvips-…`, LGPL-3.0-or-later) | No. Only the image files it writes are deployed. |
+| `lighthouse` | 13.7.0 | Measures the performance score of `NFR-06` (`scripts/measure-cost.mjs`) | Apache-2.0 | No |
 | gitleaks | 8.30.1 | Secret scans | MIT | No |
 | ffmpeg | 9.0.2 | Redacting screenshots, preparing images | LGPL-2.1-or-later (the Homebrew build also contains GPL parts) | No |
 | Git, GitHub | | Version control, backup | GPL-2.0 (Git) | No |
 
-The two npm packages bring 117 further packages with them (for example the D3 libraries
-that Mermaid draws with). They are installed only by `npm install` on the development
+The four npm packages bring 194 further packages with them (for example the D3 libraries
+that Mermaid draws with, and the many parts of Lighthouse). They are installed only by
+`npm install` on the development
 machine and are pinned in `package-lock.json`. Their licences are summarised below; the
 summary is produced from the installed packages with the command under the table.
 
 | Licence | Packages |
 |---|---|
-| MIT | 67 |
-| ISC | 33 |
-| Apache-2.0 | 9 |
-| BSD-3-Clause | 6 |
+| MIT | 118 |
+| ISC | 38 |
+| Apache-2.0 | 22 |
+| BSD-3-Clause | 11 |
+| LGPL-3.0-or-later (libvips, the image library inside `sharp`, used unchanged as a separate binary) | 1 |
+| MPL-2.0 | 1 |
+| BSD-2-Clause | 1 |
 | (MPL-2.0 OR Apache-2.0) | 1 |
+| (MIT OR CC0-1.0) | 1 |
 | EPL-2.0 OR GPL-3.0-or-later | 1 |
+| BlueOak-1.0.0 | 1 |
 | MIT, stated in the package's licence file but not in its `package.json` (`khroma`) | 1 |
 | Unlicense | 1 |
 
 ```sh
-node -e 'const fs=require("fs");const c={};for(const [p,v] of Object.entries(JSON.parse(fs.readFileSync("package-lock.json")).packages)){if(!p)continue;const l=JSON.parse(fs.readFileSync(p+"/package.json")).license||"unknown";c[l]=(c[l]||0)+1}console.log(c)'
+node -e 'const fs=require("fs");const c={};for(const [p,v] of Object.entries(JSON.parse(fs.readFileSync("package-lock.json")).packages)){if(!p||!fs.existsSync(p+"/package.json"))continue;const l=JSON.parse(fs.readFileSync(p+"/package.json")).license||"unknown";c[l]=(c[l]||0)+1}console.log(c)'
 ```
 
-`npm audit` on 2026-12-04: 0 vulnerabilities.
+The lock file also lists 26 packages that `sharp` offers for other operating systems; they
+are not installed here and are not counted. 198 packages are installed in all (2026-12-05).
+
+`npm audit` on 2026-12-04 and again on 2026-12-05, after `sharp` and `lighthouse` were
+added: 0 vulnerabilities.
 
 ## Typefaces
 
 Nine typefaces are in the repository for the five design prototypes
-(`prototypes/shared/fonts/`). All are under the SIL Open Font License 1.1, which allows
+(`prototypes/shared/fonts/`); the refined design `prototypes/b-final/` uses two of them, Golos
+Text and IBM Plex Mono. All are under the SIL Open Font License 1.1, which allows
 self-hosting, and each licence text is committed next to the files
 (`prototypes/shared/fonts/licenses/`). The files were copied from the npm packages of the
 Fontsource project, which repackage the Google Fonts builds; only the Latin, Latin Extended,
@@ -66,6 +79,21 @@ For Fira Sans Extra Condensed and Source Serif 4 the packaged licence file does 
 the copyright notice of the original project. If direction D is chosen, the notice is taken
 from the project's own repository and added before the site is published.
 
+### Candidates for a round display face (reference 13)
+
+Three more families were copied the same way for the demo `prototypes/ideas/type.html`
+(`docs/design/reference-13-proposal.md`, idea 1). They are candidates only: none is part of
+the design until the author chooses one, and the ones not chosen are removed again. The
+typefaces of the reference itself are commercial or free for personal use only; none of
+their files was copied. Three other free candidates failed the Kazakh check (Unbounded,
+Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidates.txt`.
+
+| Typeface | Used in | Source package and version | Licence | Copyright notice in the packaged licence file |
+|---|---|---|---|---|
+| Rubik | `prototypes/ideas/type.html` | `@fontsource-variable/rubik` 5.3.0 | OFL-1.1 | 2015 The Rubik Project Authors |
+| Nunito | `prototypes/ideas/type.html` | `@fontsource-variable/nunito` 5.3.0 | OFL-1.1 | 2014 The Nunito Project Authors |
+| M PLUS Rounded 1c (weight 900 only) | `prototypes/ideas/type.html` | `@fontsource/m-plus-rounded-1c` 5.3.0 | OFL-1.1 | 2016 The Rounded M+ Project Authors |
+
 Only the typefaces of the chosen direction go into the site (`src/fonts/`). The table is
 then reduced to those, with the weights actually shipped.
 
@@ -75,6 +103,7 @@ then reduced to those, with the weights actually shipped.
 |---|---|---|
 | Portrait | Graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 | No written licence; risk accepted by the author (`docs/02-content-privacy-ethics.md`, E-2) |
 | Icons and graphics | Drawn for this project | Own work |
+| Portrait stand-in (until the photo is added) | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. The generated files are git-ignored, as the author asked | Own work |
 | Text | The author's interview answers; translations drafted by Claude Code and reviewed by the author | All rights reserved (`LICENSE`) |
 
 ## Design references
