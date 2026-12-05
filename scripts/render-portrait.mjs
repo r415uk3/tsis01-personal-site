@@ -29,12 +29,23 @@ const WIDTH = 768;   // the largest width that is served: a 384 px box on a 2x s
 const HEIGHT = 960;  // 4:5
 const CROP = "centre"; // which part of the photo is kept; "top" keeps more of the head
 
+// The part of the photo that is used, in fractions of its width and height: where the
+// region starts (left, top) and how wide it is. Its height follows from the 4:5 shape.
+// Chosen by eye for src/img/originals/photo.jpg, a seated full-figure photo with empty
+// wall above the head: the region holds the head, the hand and the shoulders.
+// null uses the whole photo and cuts it to 4:5 around CROP.
+const REGION = { left: 0.10, top: 0.16, width: 0.74 };
+
 // The halftone screens. "cell" is the distance between two dots in pixels of the mask
 // (768 px wide), so the coarse screen has 32 dots across the portrait and the fine one 77.
 // The two inks stand at different angles, as in print: dots that sat exactly on top of
 // each other would hide the red ink, and angles 30 degrees apart show no moiré pattern.
 const SCREENS = { coarse: 24, fine: 10 };
 const ANGLE = { ink: 45, red: 75 };
+
+// Dark theme: over which share of the way from the middle to the edge the light ink fades
+// out (see "spotlight" below). 0.45 keeps the face at full strength.
+const SPOTLIGHT_EDGE = 0.45;
 
 // How much ink a tone gets. d is the darkness of the photo at that point: 0 is white,
 // 1 is black. Red carries the whole picture; black ink is added only in the darker half.
@@ -203,9 +214,21 @@ async function readSource(input) {
   if (input === "stand-in") {
     return sharp(Buffer.from(standInSvg())).resize(WIDTH, HEIGHT).png().toBuffer();
   }
-  return sharp(input)
-    .autoOrient() // a phone stores "this photo is turned" in the EXIF data: turn it first
-    .resize(WIDTH, HEIGHT, { fit: "cover", position: CROP })
+  // A phone stores "this photo is turned" in the EXIF data: turn it first.
+  const upright = await sharp(input).autoOrient().png().toBuffer();
+  if (!REGION) {
+    return sharp(upright).resize(WIDTH, HEIGHT, { fit: "cover", position: CROP }).png().toBuffer();
+  }
+  const { width, height } = await sharp(upright).metadata();
+  const regionWidth = Math.round(REGION.width * width);
+  return sharp(upright)
+    .extract({
+      left: Math.round(REGION.left * width),
+      top: Math.round(REGION.top * height),
+      width: regionWidth,
+      height: Math.round((regionWidth * HEIGHT) / WIDTH),
+    })
+    .resize(WIDTH, HEIGHT)
     .png()
     .toBuffer();
 }
@@ -281,7 +304,7 @@ function halftoneSvg(darkness, cell, angle, cover, negative) {
       const px = Math.min(WIDTH - 1, Math.max(0, Math.round(x)));
       const py = Math.min(HEIGHT - 1, Math.max(0, Math.round(y)));
       const d = darkness[py * WIDTH + px];
-      const amount = cover(negative ? 1 - d : d);
+      const amount = negative ? cover(1 - d) * spotlight(x, y) : cover(d);
       // The area of a dot grows with the amount of ink, so its radius grows with the
       // square root. At 0.72 of a cell the dots have closed every gap between them.
       const radius = cell * 0.72 * Math.sqrt(amount);
@@ -292,6 +315,15 @@ function halftoneSvg(darkness, cell, angle, cover, negative) {
   // "crispEdges" switches the soft edge of the circles off: every pixel is either fully
   // inside a dot or fully outside, which is what the 1-bit PNG below needs.
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" shape-rendering="crispEdges">${circles.join("")}</svg>`;
+}
+
+// Dark theme only. A photo taken against a white wall would print there as a solid light
+// rectangle with a hard edge on the dark page. So the light ink is strongest in an oval
+// around the middle of the picture and its dots shrink to nothing towards the edge, like
+// a lamp behind the figure. Returns 1 in the middle and 0 at the edge.
+function spotlight(x, y) {
+  const fromMiddle = Math.hypot((x - WIDTH / 2) / (WIDTH / 2), (y - HEIGHT * 0.45) / (HEIGHT / 2));
+  return clamp((1 - fromMiddle) / SPOTLIGHT_EDGE);
 }
 
 async function writeMasks(darkness, folder, prefix) {
