@@ -56,6 +56,103 @@ closest genre to this site.
 | loganliffick.com | Land-book | Minimal neutral sans on black: the generic look we want to avoid. |
 | nevflynn.com, gilhuybrecht.com, pacomepertant.com | Awwwards, Land-book | Did not load (server error or stuck on a loading screen), so they could not be studied. |
 
+## Reference 13, named by the author after he chose direction B
+
+| # | Site | Found through | What it is | Borrow (principle) | Do not borrow |
+|---|---|---|---|---|---|
+| 13 | [artemartemartem.com](https://artemartemartem.com/) | Named by the author on 2026-12-05 | Portfolio of a film director. White page, one very heavy rounded display face, green hand-drawn doodles, film clips. Built as a single-page application (Next.js). | **Type that reacts to the scroll**, one line at a time. **One shape for every change of scene**: the same rounded "window" opens the film, the footer and the next page. **Sticky layers** instead of sections that simply follow each other. **The page ends in a contact scene**, not in a strip of links. | The typefaces (commercial, trial and personal-use files). The smooth-scroll library (keyboard scrolling does not work). The loading screen. The custom cursor. The doodles, the wording, the melting-letter effect itself. |
+
+The author named what he likes: the typeface and what it does while scrolling, the scrolling
+mechanics, the animations, the transitions between pages and sections, and the footer idea.
+Each is analysed below. How the principles could enter this site, in its own way, is in
+`docs/design/reference-13-proposal.md`.
+
+**How it was studied (2026-12-05).** In the author's Chrome, read-only, in a tab of its own
+that was closed afterwards: scrolled with the mouse wheel from top to bottom, pointer moved
+over the links, both pages opened through the header links, keyboard scrolling tried. The
+Chrome window could not be made 390 px wide, so the phone view was taken with Playwright's
+Chromium in phone emulation (16 frames from top to bottom). The typeface names, style rules
+and requests were read with Playwright from what the page itself reports. Captures are local
+only (`docs/design/references/screenshots/13-artemartemartem/`, git-ignored). No file of the
+site was copied into this repository.
+
+### 13.1 Typefaces
+
+| Role | What the page uses | Whose it is | May this site use it? |
+|---|---|---|---|
+| Display (name, statements, project titles): weight 900, 88 px to 136 px at 1440 px wide, 54 px to 58 px at 390 px, letters set 8 % tighter | Its styles call the family "EaseDouble"; the files are named `EaseDoubleRounded-Black`, `EaseDoubleRounded-Regular`, `EaseRoundedTRIAL-Semibold` and `EaseRoundedTRIAL-Medium` | Ease, a commercial type system by Studio Feixen Fonts in which the corners of the letters can be rounded by degrees. Two of the four files are trial files by their own name. | **No.** Commercial; the trial files are for testing only. |
+| Text and navigation: 24 px (18.7 px at 390 px), navigation 32 px bold | "Arial Narrow", served from the site | Monotype, commercial | **No.** |
+| One-word hand-written tags in green over titles | "Great Rebellion" | Jonathan S. Harris (JSH creates); listed as free for personal use only | **No.** |
+
+The author's rule decides this without a coverage test: only a typeface that is free for the
+web and has every Kazakh letter may be used. The files were not downloaded, so their Kazakh
+coverage was not tested. Free alternatives were tested instead
+(`docs/evidence/fonts/2026-12-05-rounded-candidates.txt`).
+
+What makes the display face work there, and is the part worth keeping: it is **very heavy
+and round**, so a few words fill the width like a shape; it is set **tight**; and it is the
+**only** loud element on a white page.
+
+### 13.2 What the type does while the page scrolls
+
+- **Large statements "melt in".** Each line of display type first shows as a few black
+  drops and resolves into letters while it rises into the window. The lines above are
+  already sharp while the last visible line is still liquid, so the paragraph seems to set
+  from top to bottom as one scrolls.
+- **Running text** enters line by line, from blurred and transparent to sharp.
+- **In the list of projects** the current title is shown in the melted state, in white,
+  with a green hand-written tag across it; the other titles are half transparent.
+- **Under the pointer** a word melts (the filter words of the works page) and the header
+  links break into a scribble.
+- **How it is made** (from the page's own styles): the text is cut into lines, words and
+  letters by script; each piece is blurred and its opacity changed (`will-change: filter,
+  opacity`), and the melted look is a blur pushed through a hard contrast step, which a
+  heavy round face makes convincing. The progress is tied to the scroll position by script.
+  Its style sheets contain no `animation-timeline`: it is not a CSS scroll-driven animation.
+
+### 13.3 How it scrolls
+
+- **A smooth-scroll library (Lenis) on an inner container.** The document is exactly one
+  window tall and never scrolls (`window.scrollY` stays 0). All the travel, 5 825 px in a
+  1456 x 902 window, happens inside one `div` that the library controls.
+- **Keyboard scrolling does not work.** Measured in the author's Chrome with the focus on
+  the page: Page Down, Space and five presses of Arrow Down moved the position by 0 px.
+  The mouse wheel works.
+- **Inside the container the layout is plain CSS** with `position: sticky`: the hero stays
+  in place for one window while a film "window" in its middle grows from a pill to the
+  whole screen; the list of projects scrolls over the film, which stays put; then the window
+  shrinks back to a pill. Later a black pill grows in the same way and becomes the footer.
+- **Verdict.** This is the kind of scrolling the author excluded: it replaces the scroll of
+  the document and breaks the keyboard. **Rejected.** The sticky layering is native and
+  can be had without the library.
+
+### 13.4 Animations and transitions
+
+| What | What happens | How (from the page) |
+|---|---|---|
+| Loading screen | A counter runs to 100 on a white page; the content behind is blurred until it ends. About ten seconds in the author's Chrome. | Script; `filter: blur(34px)` on the content |
+| The "window" | One rounded rectangle is the film in the hero, the door to the footer and the page transition. It always grows from the middle of the screen until it fills it, and its corners straighten on the way. | `clip-path` with rounded corners, driven by the scroll position |
+| Between pages | The content fades; a rounded rectangle in the colour of the next page grows from the middle until it covers the screen; the next page appears. **No new document is loaded**: the site is one application and swaps its content. | A fixed full-screen layer, `clip-path: inset(... round ...)`, animated by script |
+| Doodles | Green line drawings that redraw themselves a few times a second, some out of focus | Drawn frames |
+| Header | Stays readable over white, film and black | `mix-blend-mode: difference` |
+| Pointer | The system pointer is replaced by a drawn one | A fixed element that follows the pointer |
+
+### 13.5 The footer idea
+
+There is no footer strip. **The page ends in a contact scene that fills the window.** A
+black pill opens in the middle of the white page and grows until everything is black.
+Inside: one display line, the contact details as a small centred column of label and
+value, animated doodles on a layer that stays put while the content moves over it, and one
+small credit line at the very bottom. The idea underneath the look: the end of the page is
+a destination with one job, entered through a change of room, instead of a list of
+leftovers.
+
+### 13.6 At 390 px
+
+The same mechanics, stacked: name, film pill, introduction. Display type 54 px to 58 px,
+text 18.7 px, navigation 20.8 px in three corners of the header. No horizontal overflow.
+The hint under the hero says "swipe" instead of "scroll".
+
 ## What repeats across the shortlist
 
 | Pattern | Seen in | Use for this site |
@@ -72,6 +169,10 @@ closest genre to this site.
 - The Chrome tools could not narrow the window to a phone width (the page width did not
   change), so phone-width views were taken with Playwright at 390 px, not in the author's
   browser.
+- Reference 13: on the first attempt (night of 2026-12-05) the Chrome extension was not
+  connected, and in Playwright's headless Chromium the page did not react to the mouse wheel,
+  so only its first screen could be seen. It was studied in the author's Chrome the next
+  day. In headless Chromium without a graphics card its loading screen took about 30 seconds.
 - Gallery detail pages put an advertisement before the link to the listed site; links were
   filtered by the gallery's own referral parameter.
 - Several shortlisted sites show a consent banner at phone width, which hides part of the
