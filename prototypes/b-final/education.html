@@ -26,8 +26,11 @@
       } catch (error) {
         // Storage is blocked (private mode, strict settings): the system theme is used.
       }
-      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
-      // choice is kept for the other pages of this tab ("?display=golos" goes back).
+      // DEV-ONLY: "?display=rubik" shows the second display face of the comparison. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back). The
+      // author chose a pairing on 2026-12-05 (ADR-003): Rubik 900 for the name and the
+      // year numerals, Golos Text 800 for the statements. It is built in the site itself;
+      // this prototype keeps the switch so that the comparison pictures can be made again.
       try {                                                              // DEV-ONLY
         var display = /[?&]display=([a-z]+)/.exec(location.search);      // DEV-ONLY
         if (display) {                                                   // DEV-ONLY
@@ -54,7 +57,7 @@
   </script>
   <link rel="stylesheet" href="../shared/fonts/golos-text.css">
   <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
-  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second candidate for the display face -->
+  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second display face of the comparison -->
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
 </head>

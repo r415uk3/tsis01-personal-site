@@ -26,8 +26,11 @@
       } catch (error) {
         // Storage is blocked (private mode, strict settings): the system theme is used.
       }
-      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
-      // choice is kept for the other pages of this tab ("?display=golos" goes back).
+      // DEV-ONLY: "?display=rubik" shows the second display face of the comparison. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back). The
+      // author chose a pairing on 2026-12-05 (ADR-003): Rubik 900 for the name and the
+      // year numerals, Golos Text 800 for the statements. It is built in the site itself;
+      // this prototype keeps the switch so that the comparison pictures can be made again.
       try {                                                              // DEV-ONLY
         var display = /[?&]display=([a-z]+)/.exec(location.search);      // DEV-ONLY
         if (display) {                                                   // DEV-ONLY
@@ -54,7 +57,7 @@
   </script>
   <link rel="stylesheet" href="../shared/fonts/golos-text.css">
   <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
-  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second candidate for the display face -->
+  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second display face of the comparison -->
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portrait/portrait.css">
   <script src="motion.js" defer></script>
@@ -140,11 +143,9 @@
       <p class="hero__names reveal"><span lang="ru">Ергали Усибалиев</span> · <span lang="kk">Ерғали Усибалиев</span></p>
       <p class="hero__role statement reveal">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
       <!-- The portrait: the photo itself, a stylised treatment over it, and a button that
-           shows the photo without the treatment. The markup below is portrait/snippet.html
-           (three temporary options; the lines marked DEV-ONLY go when one is chosen). It is
-           not indented, because inside the two <pre> elements every space is part of the
-           picture. Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->
-      <figure class="portrait reveal" id="portrait" data-portrait="tritone">
+           shows the photo without the treatment. The markup below is portrait/snippet.html.
+           Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->
+      <figure class="portrait reveal" id="portrait">
 <div class="portrait__frame">
   <!-- The photo: always in the page, in three formats and two widths. On a wide screen
        the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
@@ -158,145 +159,22 @@
   <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
        readers; they get the alternative text of the photo. -->
   <div class="portrait__treatment" aria-hidden="true">
-    <!-- Options 1 and 2: the fine halftone screen (red dots, then ink dots). -->
-    <div class="portrait__screen portrait__screen--fine">
+    <!-- The halftone screen: a sheet of paper with red dots, then ink dots. -->
+    <div class="portrait__screen">
       <div class="portrait__dots portrait__dots--red"></div>
       <div class="portrait__dots portrait__dots--ink"></div>
     </div>
-    <!-- Option 2: the coarse halftone screen, on top of the fine one. -->
-    <div class="portrait__screen portrait__screen--coarse">
-      <div class="portrait__dots portrait__dots--red"></div>
-      <div class="portrait__dots portrait__dots--ink"></div>
-    </div>
-    <!-- Option 3: the portrait in the letters of the name. The text is the content of
-         portrait-ascii-en.txt (light theme) and portrait-ascii-en-dark.txt (dark theme).
-         Inside these two elements every space counts: the lines of text must stay at
-         the left edge of the file, however deep the figure is indented. -->
-    <pre class="portrait__ascii portrait__ascii--light">
-
-
-
-                       v           v  v        v   v   v   v   v
-       v   v   v   v       vvagggggggggggbvv
-     v                    Ubggggggggggggggggb
-                         vgggggggggggggggggggg        v       v
-                        vbgggggggggggggggUUyyaU    v       v
-                        bgggbUabUyaUUUUyvlvvvlgv
-              v   v    vrvgabUraUrrlyyrrrlaUgggl
-     v      v            gbUUbbbgbgggbggggggggb           v
-           v          l igbyyabgbbaagabgbbbagg           v
-          v           v  ggggbggbba v vyabggg         v
-                        YggYvUagbvvavv gbvvvv        v
-                        bgv  vvvv     vv vvvv       v
-      v                 aUv  vyv  v  v  vvv
-                         gagl gavv vv  av          v
-                      vvvybgrvvav v   ra
-           v      vvggggUUlUY v    vvivvgUbyv                  v
-      v         agbgggggrgarv  vvyalvv  gUggggggv
-            vYggggggggggvvrvlggbav v  v beyabggggggUv         v
-         Ygggggggggggggvv   lyvvv v ra  gaaUgggbUabgbgUv
-         gggggggggggggrvay v    ylvei  ggaaabggbUaayaUggv
-      v   gggggggggggUvvvrY  v v v     ggiaUgggUUaaabUbg
-         vggggbgggggbvvvvry     vv    gggUbbgbUbggUUUbbgv
-         bgggbgggggUvvvvvvYvvviavvUU vbgbbUUbbbbggUUagUbU      v
-         gggggggggvvv vvvv ybUUgvvv vUgggbUUbggbggbabbUgg
-        vggggggggvvvv v vvgggivgyv   ggbggbgggbbggbbgbUag
-        ggggggggvvaa v ggggbgUagg v vgggbgbgbgbgbgbbgbbggv
-        gggggggvvlavv gggbbgbgggbUv bgbggbgbgUbbggbgggbUgl
-       vggggggvvvvv  gggggbUgbgbUU vggggbgUgbbggbgggbbUygb
-        ggggbgUvvv vvbggggbbgbgbabvbgggbgbgbgggbgggbggggbge
-       gggggbggv v  gggggggbbggUUirgggbggbbUabbggggggbbUygg
-      vggggbggggv vvgggggggggbggaybggggggggbgggggrggggggbUgv
-      gggggggggggv gggbgggggbggbayggggggbgggggggb gggUbUaaga
-     vggbggbggggggagggggbggbggbgUegggbggggggggggv ggggbaabbgv
-     bgggggggggggggggggbggggggggeUggbgggggbgggbUvvggbbgbbbbgg
-    vgggbgbggbggbgggggbgggggggggabggggggbgggbbbavUgggggbbaUgv
-    gggbgggggggbgggbggggggbgggggbggggggbgggggggggggggggggbgga
-   Uggggggggbgbggggggggggbgggbgggggbggbgggggggbgayibgggbgbaggl
-   ggggbgggbgggbggggggggbggggggggbgggbgggggbggggblraggggggbUagb
-   gggggggbgggbgggggggggggggggggggggggggggggggggggbgggbgbUbgggv
-   Uggggbgggggbgbgggbgbggggggggbgbbbbgbgggbggbgggggggarabbbagg
-    gggggggggUbbbUUbggggggggbggggbgbbUbbbbgbgggggbUUbgaabggggg
-     ggggggbbbbbgbUUUbggggbgggggggggggggggggggggbbbUUbgbbUggU
-  vbgggggbbbbgbgUggbbbbbgbggggbgggggggggggggggbaUUUUUgUggbbg
- ggggggbUbbbbUbbgbbgggggbggggbggggggggggggggggUaUUUUyaUabggggev
-ggggbgbbgbgbgbgbbbgbgbgbgbgbgggggggbgggggUv  UUUUaUUbbbggggggggb</pre>
-    <pre class="portrait__ascii portrait__ascii--dark">
-bbgbbbbgbbbbgbbbbbbbbbbbbbbbgUbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-gbbgbgbbbgbgUbbgbgbgbgbgbgbgUbbgbbgbbgbbgbbgbbgbbgbbbgbbbgbbbbbg
-bgbbgbgbgbgUbgbbgbgUbbgUbbgUbggggggggggggggbbgUbgUbbgUbbgUbbgbgU
-bbgbbbbgbbbbgbgbbbbbgbbbgbgggggUUUbUaaarUggggbbgUbbgUbbgUUbgUbbb
-gbbgbgbbgbgbbgUbgbgbbgbgbggav             vvUggbbbgUbbgUUbbbbbbb
-bgbbgbgbbgbgbbbgbgbgbbgbgg                   aggbgUbbgUbbgbbgbgb
-bbggbgUbgbbbgbgbgbbbggbggv                    bggUbbgUbbgUbgUbbg
-gbbbgbbgbgbgbgbgUbgbgUbgU                    v ggbbgbbbgUbbbbgbb
-bgbgbbgbgbgbgbbbgbbgbbgg                v vv   vbgbbgbgUbgbgbbgb
-gbgbgbgbbgbgbbggUgbgbggb v    v  vv v v  v      gbgbbgbbgUbbgbbg
-bgbgbgbggbgbbgbbgbgbgggge                      gggbgbbgbbbgbbgbb
-gUbbgbgbbgbbgbggbbbgbUvav   v                 bggbgbgbbgbgbgbbgb
-bgbgbgbgbbgbgbgUbggbgbvgv         virrv v    aggbgUbbgbbgbgUgbbg
-gUgbgbgbggbgbgbgbgbbggbg    v    Y  vvv  vv vgggbbgbgbgbbgUbbgbb
-bgbgbgbgbbgbgbgbgbggbggb  vaavvvvvebUevvvv vvbgbgbbgbgbgbbgbgbgb
-gbgbgbgbgbbgbgbbgbbbgbggv vrar  lYaUyrvvi vvUgbgbgbgbbgbgbbgbgUg
-bgbgbgbgbggbgbgbbgggggggY   vv  vvvvviy vgUbgbgbgbgbgbbgbgbgbbbb
-gbgbbbgbgbbgbgUggggggUvvv    v  vvvvrlv Ugggggggbgbgbgbbgbgbgbgg
-bgbbggbgbgbbgbggggY         vvYaaervv vv    vvbgggggbbgbbgbbbgbb
-gbgbgbgbgbgggggav          v eavv   vvvl        vegggggggbbggbgb
-bgbgbgbggggUv           v v v    vlyvvra            vbgggbgbbgUg
-gbgbgbgbg              v ayU  v vvvv  gr  v            vUgbgbbgb
-bgbgbgbgg             v  viUbbyb v  vgg  v       v  v   vgbgbgbg
-gbgbgbbggY             vv  Ualiae Ybggr         v  v    iggbgbgb
-bgbgbbgggi           v v  vvbaUavvaggg         v        vgbgbgUb
-gbgbbgbgb           v v v  rvv  v   Ue     v             ggbgUbg
-bgbbgbgga         vv rv vvr     v lvi                    bgbbgbg
-gbbgbgbgY        v  vvvv v    v  vUba                 v  bggbbgb
-bggbgbgg        v   iYv          vvav                    vgbgbgb
-gbbgbggg       v  vvvv            vi           v          ggbgbb
-bgbgbbgg      v v vvr           v vv                  v   gggbbg
-gbgbgggi       v vvrv             v                       vbggbb
-bgbbggb         Yvvr             v          v           v  Ugbgb
-gUbgbgl         vvvv            v                v         vgbbg
-bgbggg           vr                              U          gggb
-bbgbgl                          v               ri     v    vgbg
-gbggg                                           v         v  ggb
-bgbgl                                          v         v   ggb
-bggg                                                         ggg
-gbg                                              v           vbg
-bgg                                               v         v  g
-bgg                                                            g
-gbg                                                   v   v   gg
-bggb                                v                  v      bg
-ggggy           v  v                               v         agg
-gbv            v                               v  v         aggg
-U           v                                 v              vvU
-                                          iaa</pre>
-    <!-- Option 1: the lens. portrait.js puts a copy of the photo into it and shows it. -->
+    <!-- The lens. portrait.js puts a copy of the photo into it and shows it. -->
     <div class="portrait__lens" hidden></div>
-    <!-- Option 1: the two filters of the lens. A filter bends the picture along the rim of
-         the lens, as a drop of glass does; portrait/lens-map.svg says where and how far
-         (its head explains how). "scale" is the strength: the furthest fetch, at the very
-         edge, is a quarter of it in pixels. Only Chromium browsers draw a filter like this
-         behind an element; the others leave it out. -->
+    <!-- The filter of the lens. It bends the picture along the rim of the lens, as a drop
+         of glass does; portrait/lens-map.svg says where and how far (its head explains
+         how). "scale" is the strength: the furthest fetch, at the very edge, is a quarter
+         of it in pixels. Only Chromium browsers draw a filter like this behind an element;
+         the others leave it out. -->
     <svg class="portrait__lens-filter" width="0" height="0" aria-hidden="true" focusable="false">
       <filter id="portrait-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feImage href="portrait/lens-map.svg" preserveAspectRatio="none" result="map"/>
         <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <!-- The same bend with a colour fringe (data-lens-fringe="on" on the figure). The
-           picture is bent three times: a little more for red, as above for green, a little
-           less for blue. Each time a colour matrix keeps one colour only, and the two
-           blends add the three colours up again. In the middle of the lens nothing is
-           bent, so the three are the same picture; at the rim they part by about a pixel. -->
-      <filter id="portrait-lens-fringe" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feImage href="portrait/lens-map.svg" preserveAspectRatio="none" result="map"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
-        <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G"/>
-        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
-        <feBlend mode="screen" in="red" in2="green" result="red-and-green"/>
-        <feBlend mode="screen" in="red-and-green" in2="blue"/>
       </filter>
     </svg>
   </div>
@@ -304,19 +182,6 @@ U           v                                 v              vvU
 
 <!-- Shown by portrait.js. The two texts are here so that the script holds no words. -->
 <button class="portrait__toggle" type="button" hidden data-label-original="Show the original photo" data-label-stylised="Show the stylised portrait">Show the original photo</button>
-
-<div class="portrait-dev" hidden> <!-- DEV-ONLY -->
-  <p>Temporary: portrait option</p> <!-- DEV-ONLY -->
-  <button type="button" data-set-portrait="tritone" aria-pressed="true">1 Tritone, lens</button> <!-- DEV-ONLY -->
-  <button type="button" data-set-portrait="resolve" aria-pressed="false">2 Resolve</button> <!-- DEV-ONLY -->
-  <button type="button" data-set-portrait="ascii" aria-pressed="false">3 Letters</button> <!-- DEV-ONLY -->
-  <p>Lens edge</p> <!-- DEV-ONLY -->
-  <button type="button" data-set-fringe="off" aria-pressed="true">plain</button> <!-- DEV-ONLY -->
-  <button type="button" data-set-fringe="on" aria-pressed="false">fringe</button> <!-- DEV-ONLY -->
-  <p>Display face (name, years, statements)</p> <!-- DEV-ONLY -->
-  <button type="button" data-set-display="golos" aria-pressed="true">Golos Text 800</button> <!-- DEV-ONLY -->
-  <button type="button" data-set-display="rubik" aria-pressed="false">Rubik 900</button> <!-- DEV-ONLY -->
-</div> <!-- DEV-ONLY -->
 
 <!-- The caption is the last element on purpose: HTML allows a figcaption only as the first
      or the last child of a figure. -->

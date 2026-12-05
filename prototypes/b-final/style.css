@@ -104,9 +104,11 @@
   --glass-thumb: rgb(236 235 231 / 0.12);
 }
 
-/* DEV-ONLY: the second candidate for the display face, shown with "?display=rubik" so
-   that the author can compare. A digit of Rubik 900 is 0.70 em wide. This block and the
-   line that loads rubik.css go when the face is chosen. */
+/* DEV-ONLY: the second display face of the comparison, shown with "?display=rubik". A
+   digit of Rubik 900 is 0.70 em wide. The author chose a pairing (ADR-003): Rubik 900 for
+   the name and the year numerals, Golos Text 800 for the statements; the site itself is
+   built that way. This prototype keeps both whole sets, so that the comparison pictures
+   can be made again. */
 :root[data-display="rubik"] {
   --font-display: 'Rubik Variable', sans-serif;
   --weight-display: 900;
