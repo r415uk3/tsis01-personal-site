@@ -1,0 +1,12 @@
+Lighthouse mobile of prototypes/b-final/ as frozen on 2026-12-05: one portrait treatment (halftone with lens), plain lens edge, no temporary control.
+Run 2026-12-05 18:37 with: node scripts/measure-cost.mjs lighthouse docs/evidence/lighthouse/2026-12-05-b-final-frozen <name>=<address> ...
+home-rubik is a temporary copy of Home with the second display face of the comparison written into the markup (data-display="rubik" on <html>).
+
+Lighthouse, mobile settings, performance only
+  home  http://localhost:4173/b-final/
+    performance 98: first contentful paint 1.7 s, largest contentful paint 2.2 s, total blocking time 10 ms, layout shift 0, speed index 1.7 s, page weight Total size was 239 KiB
+  home-rubik  http://localhost:4173/b-final/_m-rubik.html
+    performance 98: first contentful paint 1.5 s, largest contentful paint 2.3 s, total blocking time 0 ms, layout shift 0.007, speed index 1.5 s, page weight Total size was 301 KiB
+  education  http://localhost:4173/b-final/education.html
+    performance 99: first contentful paint 1.5 s, largest contentful paint 2.1 s, total blocking time 0 ms, layout shift 0.001, speed index 1.5 s, page weight Total size was 168 KiB
+exit 0

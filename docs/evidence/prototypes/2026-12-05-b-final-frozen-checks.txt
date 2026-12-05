@@ -1,0 +1,86 @@
+Structural checks of prototypes/b-final/ as frozen on 2026-12-05 (one portrait treatment, plain lens edge, no temporary control), raw output.
+Tool: scripts/check-prototypes.mjs, headless Chromium of Playwright. Server: npm run prototypes.
+
+===== node scripts/check-prototypes.mjs b-final =====
+run 2026-12-05 18:28
+
+B-FINAL home (light)  http://localhost:4173/b-final/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 2757, IBM Plex Mono 476
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL education (light)  http://localhost:4173/b-final/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 7.00:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 3630, IBM Plex Mono 296
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL type (light)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 9129, IBM Plex Mono 820
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found.
+exit 0
+
+===== node scripts/check-prototypes.mjs b-final --dark =====
+run 2026-12-05 18:28
+
+B-FINAL home (dark)  http://localhost:4173/b-final/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 3.95:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 2757, IBM Plex Mono 476
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL education (dark)  http://localhost:4173/b-final/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 7.73:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 3630, IBM Plex Mono 296
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL type (dark)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 3.95:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 9129, IBM Plex Mono 820
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found.
+exit 0

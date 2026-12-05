@@ -1,0 +1,57 @@
+Keyboard on the held hero and the fallback paths of prototypes/b-final/ as frozen on 2026-12-05, raw output.
+Tool: scripts/check-scroll-effects.mjs, headless Chromium of Playwright.
+Part 2 hides scroll-linked animation and page transitions from the page: a simulation in Chromium, not a run in Firefox or Safari.
+
+The first run after the temporary box was removed failed at the pointer click, and one run failed once at the fade between pages.
+Both outputs are kept below, before the run that passed. What they mean is said in docs/ai-log/09-design-freeze.md.
+
+===== 1. node scripts/check-scroll-effects.mjs, before the check was corrected (run 2026-12-05 about 18:30; copied from the terminal) =====
+Keyboard and the held hero of http://localhost:4173/b-final/
+  ok   at the top: hero held true, opacity 1.00
+  ok   scrolled to 1500 px: the covered hero is not drawn (opacity 0.00)
+  ok   Shift+Tab 1 time(s): focus on "Show the original photo" inside the hero, page at 0 px, hero opacity 1.00
+  FAIL a click with the pointer at 200 px: the page stays at 4 px
+
+Fallback paths of http://localhost:4173/b-final/ (Chromium with two features hidden)
+  ok   the page sees: scroll-linked animation false, page transitions false
+  ok   classes on <html>: "js holding io" (io = the one-time version is on)
+  ok   before the statement is in the window: its lines are held back (opacity 0), no filter runs
+  ok   80 ms after it entered: threshold filter [ink ink ink ink ink], blur in px [14.4 20.2 20.2 20.2 20.2]
+  ok   630 ms: the upper line is ahead of the lower one: threshold filter [ink ink ink ink ink], blur in px [0.3 0.9 2.2 5.4 15.3]
+  ok   2.1 s: every line is plain text again: threshold filter [none none none none none], blur in px [0.0 0.0 0.0 0.0 0.0]
+  ok   year digits 150 ms after they entered: opacity [0.76 0.20 0.00 0.00] (the first is ahead)
+  ok   year digits after 2 s: opacity [1.00 1.00 1.00 1.00]
+  ok   held hero: position sticky, blur animation none (held, but not blurred)
+  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+  ok   600 ms later: opacity 1.00
+  ok   script errors: 0
+
+Something does not work.
+
+===== 2. The one line that failed once in the very first run (2026-12-05 18:28) and passed in the five runs after it =====
+  FAIL 60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 1.00
+
+===== 3. node scripts/check-scroll-effects.mjs, after the check was corrected =====
+run 2026-12-05 18:31
+Keyboard and the held hero of http://localhost:4173/b-final/
+  ok   at the top: hero held true, opacity 1.00
+  ok   scrolled to 1500 px: the covered hero is not drawn (opacity 0.00)
+  ok   Shift+Tab 1 time(s): focus on "Show the original photo" inside the hero, page at 0 px, hero opacity 1.00
+  ok   a click with the pointer at 60 px: button uncovered true, its text changed to "Show the stylised portrait", the page stays at 60 px
+
+Fallback paths of http://localhost:4173/b-final/ (Chromium with two features hidden)
+  ok   the page sees: scroll-linked animation false, page transitions false
+  ok   classes on <html>: "js holding io" (io = the one-time version is on)
+  ok   before the statement is in the window: its lines are held back (opacity 0), no filter runs
+  ok   80 ms after it entered: threshold filter [ink ink ink ink ink], blur in px [14.4 20.2 20.2 20.2 20.2]
+  ok   630 ms: the upper line is ahead of the lower one: threshold filter [ink ink ink ink ink], blur in px [0.3 0.9 2.2 5.4 15.3]
+  ok   2.1 s: every line is plain text again: threshold filter [none none none none none], blur in px [0.0 0.0 0.0 0.0 0.0]
+  ok   year digits 150 ms after they entered: opacity [0.80 0.34 0.00 0.00] (the first is ahead)
+  ok   year digits after 2 s: opacity [1.00 1.00 1.00 1.00]
+  ok   held hero: position sticky, blur animation none (held, but not blurred)
+  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+  ok   600 ms later: opacity 1.00
+  ok   script errors: 0
+
+The keyboard reaches the held hero, and both fallback paths work.
+exit 0
