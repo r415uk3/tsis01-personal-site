@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.3. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction waits for the author's final review (section 12). |
+| Version | 0.4. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction is decided and frozen (ADR-003, self-review CP-5; section 12). |
 | Date | 2026-12-04, updated 2026-12-05 |
 | Inputs | `docs/01-requirements.md` (0.3), `docs/02-content-privacy-ethics.md` (0.3), the hosting research in `docs/evidence/hosting/2026-12-04-infinityfree-research.md`, the form service research in `docs/evidence/forms/` |
 | Written before code | Yes. The repository contains no page, style sheet or script of the site at this commit. |
@@ -272,7 +272,7 @@ What the wireframes decide:
   width, because the descriptions are the content.
 - Contact shows the links first, so the page is useful even if the form is unavailable.
 
-## 12. Visual direction (in progress)
+## 12. Visual direction (decided and frozen on 2026-12-05)
 
 1. References: 12 sites studied in the author's browser, with what to borrow and what not,
    in `docs/design/references/sources.md`. The author approved the list on 2026-12-05.
@@ -283,7 +283,7 @@ What the wireframes decide:
    2026-12-05 and asked for one refined design with a dark theme, glass on the floating
    controls and a stylised portrait: `prototypes/b-final/`, built from
    `docs/design/b-final-brief.md` and described in `docs/design/variants/b-final/README.md`.
-   The decision record, ADR-003, is a draft that is committed after the author's review.
+   The decision record is ADR-003.
 4. A thirteenth reference, named by the author after he chose B, with four ideas shown as
    demos in `prototypes/ideas/`: `docs/design/reference-13-proposal.md`.
 5. The author accepted the refined design with changes on 2026-12-05 (self-review CP-4)
@@ -291,7 +291,16 @@ What the wireframes decide:
    (`FR-21`), year digits that land, a held hero on wide windows, the sheet between pages
    and the closing sheet on every page (`FR-22`). They are built into `prototypes/b-final/`
    with his photo and measured (`docs/design/variants/b-final/README.md`, section 14).
-   Open: his final review, the portrait option, the display face.
+6. The author approved the design on 2026-12-05 (self-review CP-5) and froze it: further
+   changes only as small polish in Iteration 2. His choices: the portrait as a halftone
+   with a glass lens (the two other options and the lens with a colour fringe are removed
+   from the prototype); Rubik 900 for the name and the year numerals, Golos Text 800 for
+   the large statements, Golos Text for reading; the crop of the photo and the band "In
+   short" stay. His reason for direction B, the points where what was built differs from
+   his words (all accepted by him), the measurements and what is not verified are in
+   **ADR-003** (`docs/adr/ADR-003-visual-direction.md`). One limitation is accepted and
+   recorded in `docs/08-launch.md`: late frames while scrolling in a desktop window that
+   is drawn without graphics acceleration.
 
 ## 13. Probe on the real host
 
@@ -327,3 +336,4 @@ it, and the typefaces once chosen, are listed with their licences in `docs/licen
 | 0.1 | 2026-12-04 | First version: hosting facts, architecture, sitemap, components, navigation, language switching, storage, form, security, diagrams, wireframes. Visual direction pending. |
 | 0.2 | 2026-12-05 | After the author's decisions (CP-2): no PHP and no MySQL; the form goes through a form service (sections 1, 2, 4, 7, 8, 9, diagrams, contact wireframe); `AC-25` reworded; section 14 now lists applied changes. |
 | 0.3 | 2026-12-05 | After the author's review of the refined design (CP-4): the footer is the closing sheet (sections 4, 5), the page transition is described (section 5), section 12 records what was applied. No change to architecture, storage, form or security. |
+| 0.4 | 2026-12-05 | After the author's approval of the design (CP-5): section 12 records his choices and the freeze and points to ADR-003, which is accepted and committed. No structure, page, component or diagram changed. |

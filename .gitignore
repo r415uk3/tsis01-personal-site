@@ -33,9 +33,10 @@ Thumbs.db
 docs/design/references/screenshots/
 docs/design/references/private/
 
-# The portrait stand-in: a bust that scripts/render-portrait.mjs can draw when no photo is
-# given. It was used until the author added his photo on 2026-12-05 and is on no page now.
-# The author asked that it is never committed.
+# The portrait stand-in: a bust that scripts/render-portrait.mjs drew while there was no
+# photo. It was used until the author added his photo on 2026-12-05 and is on no page now;
+# the script no longer draws it. The author asked that it is never committed again, so the
+# line stays for any file that is left over.
 prototypes/b-final/portrait/stand-in-*
 # Scratch files of builders and one-off checks
 .scratch/

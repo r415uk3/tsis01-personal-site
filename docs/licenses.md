@@ -52,7 +52,10 @@ added: 0 vulnerabilities.
 
 Nine typefaces are in the repository for the five design prototypes
 (`prototypes/shared/fonts/`); the refined design `prototypes/b-final/` uses two of them, Golos
-Text and IBM Plex Mono. All are under the SIL Open Font License 1.1, which allows
+Text and IBM Plex Mono, and Rubik from the table further down. **The site itself will
+load these three** (ADR-003, accepted on 2026-12-05): Golos Text for reading and for the
+large statements, Rubik for the name and the year numerals, IBM Plex Mono for the small
+mono lines. All are under the SIL Open Font License 1.1, which allows
 self-hosting, and each licence text is committed next to the files
 (`prototypes/shared/fonts/licenses/`). The files were copied from the npm packages of the
 Fontsource project, which repackage the Google Fonts builds; only the Latin, Latin Extended,
@@ -82,15 +85,16 @@ from the project's own repository and added before the site is published.
 ### Candidates for a round display face (reference 13)
 
 Three more families were copied the same way for the demo `prototypes/ideas/type.html`
-(`docs/design/reference-13-proposal.md`, idea 1). They are candidates only: none is part of
-the design until the author chooses one, and the ones not chosen are removed again. The
+(`docs/design/reference-13-proposal.md`, idea 1). The author chose Rubik on
+2026-12-05 (ADR-003). The other two stay with that demo as design history and are not
+part of the site. The
 typefaces of the reference itself are commercial or free for personal use only; none of
 their files was copied. Three other free candidates failed the Kazakh check (Unbounded,
 Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidates.txt`.
 
 | Typeface | Used in | Source package and version | Licence | Copyright notice in the packaged licence file |
 |---|---|---|---|---|
-| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second candidate for the display face (name, year numerals, large statements), shown with `?display=rubik` and marked `DEV-ONLY` until he decides | `@fontsource-variable/rubik` 5.3.0 | OFL-1.1 | 2015 The Rubik Project Authors |
+| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second display face of the comparison (shown with `?display=rubik`, marked `DEV-ONLY`). **Chosen by the author on 2026-12-05 for the name and the year numerals, in weight 900** (ADR-003); the large statements and the reading text stay in Golos Text | `@fontsource-variable/rubik` 5.3.0 | OFL-1.1 | 2015 The Rubik Project Authors |
 | Nunito | `prototypes/ideas/type.html` | `@fontsource-variable/nunito` 5.3.0 | OFL-1.1 | 2014 The Nunito Project Authors |
 | M PLUS Rounded 1c (weight 900 only) | `prototypes/ideas/type.html` | `@fontsource/m-plus-rounded-1c` 5.3.0 | OFL-1.1 | 2016 The Rounded M+ Project Authors |
 
@@ -103,8 +107,8 @@ then reduced to those, with the weights actually shipped.
 |---|---|---|
 | Portrait | Graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 | No written licence; risk accepted by the author (`docs/02-content-privacy-ethics.md`, E-2) |
 | Icons and graphics | Drawn for this project | Own work |
-| Portrait of the author | His photo from the graduation photo session (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats, the halftone screens and the letter portrait, all made from it by `scripts/render-portrait.mjs` | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
-| Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the current tree (the script can still draw it). Its generated files are git-ignored | Own work |
+| Portrait of the author | His photo from the graduation photo session (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats and the halftone masks, all made from it by `scripts/render-portrait.mjs`. Until the author chose the portrait treatment on 2026-12-05, a coarse screen and a portrait in letters were published too; they are removed from the current tree and remain in earlier commits | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
+| Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the current tree, and since the same day the script no longer draws it. Pictures of it remain in earlier commits; the author decided to leave them there ("a drawn render, not a real person") | Own work |
 | Text | The author's interview answers; translations drafted by Claude Code and reviewed by the author | All rights reserved (`LICENSE`) |
 
 ## Design references

@@ -59,6 +59,14 @@ service (ADR-004); the engineering evidence for assessed tasks T1 to T8.
    2026-12-05). The headless Chromium of this repository's own Playwright and the local
    preview server need no question. What only a real Safari, Firefox or phone can show
    goes into a manual checklist under `docs/evidence/manual/`.
+10. **The design is frozen** (Yergali's decision of 2026-12-05, ADR-003). The site is built
+    from `prototypes/b-final/` as it is: Swiss grid, two themes, glass on the floating
+    controls, the portrait as a halftone with a glass lens, Rubik 900 for the name and the
+    year numerals, Golos Text 800 for the large statements, Golos Text for reading, IBM
+    Plex Mono for the small mono lines. No agent redesigns, adds an effect or swaps a
+    typeface. A change to the look is small polish in Iteration 2 only, and Yergali decides
+    it. What was built differently from his words, and why, is listed in ADR-003; the known
+    limitations are in `docs/08-launch.md`.
 
 ## 4. Repository map
 
@@ -88,8 +96,8 @@ scripts/check-fonts.mjs       checks in a real browser that a typeface has the K
 scripts/capture-variants.mjs  screenshots and motion captures of the design prototypes
 scripts/check-prototypes.mjs  measures the prototypes against the rules of the prototype brief
 scripts/embed-agent-prompts.mjs copies the exact prompts given to subagents into an AI-log entry
-scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
-                              halftone screens and the ASCII portrait; not part of the site build.
+scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG
+                              and the halftone masks for both themes; not part of the site build.
                               Its input is src/img/originals/photo.jpg (git-ignored: the photo as
                               supplied is never published)
 scripts/check-glass.mjs       measures the contrast of text on the glass controls from pixels (AC-38)
@@ -101,12 +109,13 @@ scripts/check-scroll-effects.mjs  checks the keyboard on the held hero of b-fina
                               (Chromium with both features hidden)
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
-prototypes/b-final/           the refined design the author asked for after choosing B: two themes,
-                              glass on the floating controls, three temporary portrait options made
-                              from his photo (portrait/), large lines that set like ink, year digits
-                              that land, a held hero, the sheet between pages, the closing sheet;
-                              lines marked DEV-ONLY (portrait options, second display face) go when
-                              the author has chosen
+prototypes/b-final/           the design the site is built from, approved and frozen by the author on
+                              2026-12-05 (ADR-003): two themes, glass on the floating controls, the
+                              portrait as a halftone with a glass lens made from his photo
+                              (portrait/), large lines that set like ink, year digits that land, a
+                              held hero, the sheet between pages, the closing sheet. Lines marked
+                              DEV-ONLY switch the display face for the comparison pictures
+                              (?display=rubik); they are not taken over into the site
 prototypes/ideas/             demos of four ideas from reference 13 (typeface candidates, scroll,
                               page transition, closing contact sheet), kept as design history; the
                               author chose what to apply on 2026-12-05 (CP-4)
@@ -125,15 +134,17 @@ docs/
   diagrams/                   Mermaid sources (.mmd) and the SVG rendered from them
   wireframes/                 low-fidelity wireframes (SVG)
   adr/                        architecture decision records; adr/README.md is the index.
-                              ADR-003 (visual direction) is a local draft: it is committed only
-                              after the author has filled in his reasons
+                              ADR-003 is the visual direction: the author's choices and reasons,
+                              the accepted deviations, what was measured and what is not verified
   design/                     brief.md, references/sources.md, prototype-brief.md (the brief the
                               prototypes were built from), b-final-brief.md (the brief of the
                               refined design), variants/ (screenshots and rationale; b-final/
                               is the refined design), reference-13-proposal.md (the ideas from
                               reference 13 and the author's answer)
   licenses.md                 licence of every tool, typeface and reused item
-  04-implementation-notes.md … 08-launch.md, reflection.md   (planned)
+  04-implementation-notes.md … 07-agentic-review.md, reflection.md   (planned)
+  08-launch.md                known limitations (started; L-01, L-02); the deployment record is
+                              written in Phase 7
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored)
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
@@ -175,7 +186,7 @@ node scripts/measure-cost.mjs frames <url>               # frame times while scr
 node scripts/measure-cost.mjs lighthouse <folder> <name>=<url>...   # Lighthouse mobile performance
 node scripts/capture-b-final.mjs [shots] [glass] [films] # screenshots, browser comparison and films of b-final
 node scripts/check-scroll-effects.mjs                    # keyboard on the held hero; the one-time version of the scroll effects and the fade between pages
-node scripts/render-portrait.mjs <photo|stand-in> <folder>   # portrait images, halftone screens, ASCII portrait
+node scripts/render-portrait.mjs <photo> <folder>        # portrait images without metadata and the halftone masks
 node scripts/serve.mjs prototypes 4174 lan               # preview for other devices on the same network (manual tests); stop it afterwards
 node scripts/embed-agent-prompts.mjs <session.jsonl> <entry.md>   # copy exact subagent prompts into an AI-log entry
 ```

@@ -14,7 +14,7 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 | Phase | Task | State |
 |---|---|---|
 | 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | approved by the author on 2026-12-04 (self-review CP-1) |
-| 2 | T3 design and UML | in progress: design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design with two themes, glass on the floating controls and three portrait options is built and measured ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)); the author accepted it with changes and chose which ideas from a thirteenth reference to apply ([`docs/design/reference-13-proposal.md`](docs/design/reference-13-proposal.md)): large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page, shown with his photo; waiting for the author's final review, his choice of portrait option and display face, and a manual cross-browser check ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |
+| 2 | T3 design and UML | approved by the author on 2026-12-05 (self-review CP-5); **the design is frozen**. Design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design has two themes, glass on the floating controls, the portrait as a halftone with a glass lens made from his photo, large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)). His choices, his reasons and the points where what was built differs from his words are in [ADR-003](docs/adr/ADR-003-visual-direction.md). Open: a manual check in Safari (by the author), Firefox, Windows and on a phone ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |
 | 3 | T4 implementation | not started |
 | 4 | T5 three-language experience | not started |
 | 5 | T6 testing, security and quality | not started |
@@ -48,7 +48,7 @@ All engineering evidence lives in [`docs/`](docs/). Files appear as their phase 
 | `docs/05-i18n-review.md` | side-by-side string table for translation review |
 | `docs/06-testing.md` | traceability matrix, test log, defects |
 | `docs/07-agentic-review.md` | agent code review and triage of its findings |
-| `docs/08-launch.md` | deployment record and hosting limitations |
+| `docs/08-launch.md` | known limitations (started) and, from Phase 7, the deployment record |
 | `docs/ai-log/` | log of AI exchanges (prompts, responses, evaluation) |
 | `docs/evidence/` | raw evidence: screenshots, scan and test reports |
 | `docs/licenses.md` | licence of every dependency, font and reused component |
