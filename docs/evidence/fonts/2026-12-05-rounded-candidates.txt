@@ -1,0 +1,3 @@
+M PLUS Rounded 1c (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Nunito Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)
+Rubik Variable (normal): all 146 test letters present (Kazakh 18, Russian 66, Latin and digits 62)

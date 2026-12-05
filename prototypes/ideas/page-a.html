@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" class="wipe">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Idea 3: page transition (Home)</title>
+  <!-- The same lines as in b-final: put back the theme that was chosen with its toggle. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked: the system theme is used.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../b-final/style.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <div class="idea-bar mono">
+    <span>Idea 3 of 4 · the next page is pulled over the current one</span>
+    <a href="index.html">All four ideas</a>
+  </div>
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <main id="main">
+    <section class="grid tall">
+      <h1 class="display page-title">Home</h1>
+      <a class="page-go" href="page-b.html">Education</a>
+      <p class="full mono">/en/education/</p>
+      <p class="idea-note">Follow the link above. Where the browser can, the next page comes up from below over this one and the bar at the top stands still; elsewhere the next page simply opens. Chrome, Edge and Safari 18.2 or newer can; Firefox cannot yet.</p>
+    </section>
+  </main>
+</body>
+</html>

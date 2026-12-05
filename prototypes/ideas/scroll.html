@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Idea 2: scroll feel with native scrolling</title>
+  <!-- The same lines as in b-final: put back the theme that was chosen with its toggle. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked: the system theme is used.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../b-final/style.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <div class="idea-bar mono">
+    <span>Idea 2 of 4 · native scrolling: a held hero, sheets, type that sets</span>
+    <label class="snap-switch"><input type="checkbox" id="snap"> Snap to the top of each band (to try)</label>
+    <a href="index.html">All four ideas</a>
+  </div>
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <main id="main">
+    <!-- Held in place on a wide and tall window, while the next band is pulled over it. -->
+    <section class="hero grid hold">
+      <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+      <h1 class="hero__name display">Yergali Ussibaliyev</h1>
+      <p class="hero__names"><span lang="ru">Ергали Усибалиев</span> · <span lang="kk">Ерғали Усибалиев</span></p>
+      <p class="hero__role statement">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+      <p class="hero__intro">Scroll with the wheel, the trackpad, Space, Page Down or the arrow keys: it is the browser's own scrolling.</p>
+    </section>
+
+    <section class="now grid ruled sheet band" aria-labelledby="now-title">
+      <h2 class="section-title" id="now-title">Now</h2>
+      <ul class="subgrid" role="list">
+        <li class="fact subgrid">
+          <span class="word">Since January</span>
+          <time class="year year--now land" datetime="2026"><span class="sr-only">2026</span><span aria-hidden="true"><span class="d">2</span><span class="d">0</span><span class="d">2</span><span class="d">6</span></span></time>
+          <p class="fact__what">junior backend developer at Invictus, a fitness club network.</p>
+        </li>
+        <li class="fact fact--range subgrid">
+          <time class="year land" datetime="2024"><span class="sr-only">2024</span><span aria-hidden="true"><span class="d">2</span><span class="d">0</span><span class="d">2</span><span class="d">4</span></span></time>
+          <span class="word">to</span>
+          <time class="year year--expected land" datetime="2028"><span class="sr-only">2028</span><span aria-hidden="true"><span class="d">2</span><span class="d">0</span><span class="d">2</span><span class="d">8</span></span></time>
+          <span class="word word--after">(expected)</span>
+          <p class="fact__what">Computer Systems and Software at KBTU, now in the third year.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="grid ruled sheet band" aria-labelledby="about-title">
+      <h2 class="section-title" id="about-title">About</h2>
+      <p class="statement set"><span class="w">I</span> <span class="w">build</span> <span class="w">backend</span> <span class="w">services</span> <span class="w">with</span> <span class="w">Node.js</span> <span class="w">and</span> <span class="w">NestJS,</span> <span class="w">and</span> <span class="w">I</span> <span class="w">enjoy</span> <span class="w">learning</span> <span class="w">new</span> <span class="w">technologies</span> <span class="w">early,</span> <span class="w">especially</span> <span class="w">breakthroughs</span> <span class="w">in</span> <span class="w">AI.</span></p>
+    </section>
+
+    <section class="grid ruled sheet band" aria-labelledby="about-title-2">
+      <h2 class="section-title" id="about-title-2">Outside of work</h2>
+      <p class="statement set"><span class="w">Outside</span> <span class="w">of</span> <span class="w">work</span> <span class="w">I</span> <span class="w">build</span> <span class="w">side</span> <span class="w">projects,</span> <span class="w">train</span> <span class="w">at</span> <span class="w">the</span> <span class="w">gym,</span> <span class="w">play</span> <span class="w">competitive</span> <span class="w">games</span> <span class="w">(CS2</span> <span class="w">on</span> <span class="w">FACEIT,</span> <span class="w">PUBG,</span> <span class="w">Dota</span> <span class="w">2),</span> <span class="w">and</span> <span class="w">watch</span> <span class="w">and</span> <span class="w">edit</span> <span class="w">anime.</span></p>
+    </section>
+  </main>
+  <script src="ideas.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Ideas from reference 13</title>
+  <!-- The same lines as in b-final: put back the theme that was chosen with its toggle. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked: the system theme is used.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../b-final/style.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <div class="idea-bar mono">
+    <span>Ideas from reference 13 · demos, not yet part of b-final</span>
+    <a href="../b-final/index.html">The refined design b-final</a>
+  </div>
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <main id="main">
+    <section class="grid">
+      <h1 class="display page-title">Four ideas</h1>
+      <p class="idea-note">Each demo takes one principle from artemartemartem.com and rebuilds it for this site: flat Swiss grid, native scrolling, only movement and fading, nothing that needs JavaScript. They follow the theme chosen in b-final. The analysis is in docs/design/references/sources.md, the proposal in docs/design/reference-13-proposal.md.</p>
+    </section>
+    <section class="grid ruled band">
+      <h2 class="section-title">1. Typeface</h2>
+      <a class="page-go" href="type.html">The name and the years in three free round faces</a>
+      <p class="idea-note">The reference's faces are commercial. Rubik, Nunito and M PLUS Rounded 1c are free, self-hosted and contain every Kazakh letter.</p>
+    </section>
+    <section class="grid ruled band">
+      <h2 class="section-title">2. Scroll feel</h2>
+      <a class="page-go" href="scroll.html">A held hero, sheets, and type that sets while it scrolls</a>
+      <p class="idea-note">The reference replaces the browser's scrolling; its keyboard scrolling does not work. Here the scrolling is the browser's own.</p>
+    </section>
+    <section class="grid ruled band">
+      <h2 class="section-title">3. Page transition</h2>
+      <a class="page-go" href="page-a.html">The next page is pulled over the current one</a>
+      <p class="idea-note">Real pages and real links; the browser animates between them where it can.</p>
+    </section>
+    <section class="grid ruled band">
+      <h2 class="section-title">4. Footer</h2>
+      <a class="page-go" href="footer.html">The page ends in a contact sheet</a>
+      <p class="idea-note">The contact links over a layer that stays in place: the name in the three scripts, moved by the scroll.</p>
+    </section>
+  </main>
+</body>
+</html>

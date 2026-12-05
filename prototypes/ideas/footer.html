@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Idea 4: the closing sheet</title>
+  <!-- The same lines as in b-final: put back the theme that was chosen with its toggle. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked: the system theme is used.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../b-final/style.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <div class="idea-bar mono">
+    <span>Idea 4 of 4 · the page ends in a contact sheet</span>
+    <a href="index.html">All four ideas</a>
+  </div>
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <main id="main">
+    <section class="grid tall">
+      <h1 class="section-title">The end of a page</h1>
+      <p class="statement full">Scroll down. The last band of every page would be this sheet instead of the small footer.</p>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <!-- The back layer: decoration, so hidden from screen readers. -->
+    <div class="closing__back" aria-hidden="true">
+      <p class="closing__row" lang="en">Yergali Ussibaliyev Yergali Ussibaliyev</p>
+      <p class="closing__row" lang="ru">Ергали Усибалиев Ергали Усибалиев Ергали</p>
+      <p class="closing__row" lang="kk">Ерғали Усибалиев Ерғали Усибалиев</p>
+    </div>
+    <div class="closing__front grid">
+      <h2 class="display">Contact</h2>
+      <p class="statement">GitHub, LinkedIn, Telegram, or a short form.</p>
+      <ul class="closing__links subgrid" role="list">
+        <li><a href="https://github.com/r415uk3"><span class="where">GitHub</span><span class="host mono">github.com/r415uk3</span></a></li>
+        <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/"><span class="where">LinkedIn</span><span class="host mono">linkedin.com/in/yergali-ussibaliyev</span></a></li>
+        <li><a href="https://t.me/sleepiswhenidie"><span class="where">Telegram</span><span class="host mono">t.me/sleepiswhenidie</span></a></li>
+      </ul>
+      <p class="mono">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+      <p class="mono">GET /en/ 200</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Idea 1: typeface candidates</title>
+  <!-- The same lines as in b-final: put back the theme that was chosen with its toggle. -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked: the system theme is used.
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../shared/fonts/rubik.css">
+  <link rel="stylesheet" href="../shared/fonts/nunito.css">
+  <link rel="stylesheet" href="../shared/fonts/m-plus-rounded-1c.css">
+  <link rel="stylesheet" href="../b-final/style.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <div class="idea-bar mono">
+    <span>Idea 1 of 4 · a heavy round face for the name and the years</span>
+    <a href="index.html">All four ideas</a>
+  </div>
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <main id="main">
+    <section class="grid">
+      <h1 class="section-title">The name and the years in the current typeface and in three free candidates</h1>
+      <p class="idea-note">Each block is the top of the Home page: the name as it stands on the English, Russian and Kazakh page, the eighteen Kazakh letters, and two year numerals on the grid. Everything that is read stays in Golos Text. All four faces contain every Kazakh and Russian letter (checked in a browser).</p>
+    </section>
+
+    <section class="cand grid ruled" style="--face: 'Golos Text Variable'; --heavy: 800; --digit: 0.65;">
+      <p class="cand__label mono">Current: Golos Text, weight 800 (numerals 900)<br>OFL-1.1 · 400 to 900 in one file per script · 97 kB for the four scripts · a grotesk with square stroke ends, drawn for Cyrillic first</p>
+      <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+      <p class="cand__name display" lang="en">Yergali Ussibaliyev</p>
+      <p class="cand__name display" lang="ru">Ергали Усибалиев</p>
+      <p class="cand__name display" lang="kk">Ерғали Усибалиев</p>
+      <p class="cand__letters" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І · ә ғ қ ң ө ұ ү һ і</p>
+      <div style="--heavy: 900;">
+        <time class="year year--now" datetime="2026">2026</time>
+        <time class="year year--expected" datetime="2028">2028</time>
+      </div>
+    </section>
+
+    <section class="cand grid ruled" style="--face: 'Rubik Variable'; --heavy: 900; --digit: 0.7;">
+      <p class="cand__label mono">Candidate 1: Rubik, weight 900<br>OFL-1.1 · 300 to 900 in one file per script · 82 kB for the four scripts · square shapes with softly rounded corners</p>
+      <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+      <p class="cand__name display" lang="en">Yergali Ussibaliyev</p>
+      <p class="cand__name display" lang="ru">Ергали Усибалиев</p>
+      <p class="cand__name display" lang="kk">Ерғали Усибалиев</p>
+      <p class="cand__letters" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І · ә ғ қ ң ө ұ ү һ і</p>
+      <div style="--heavy: 900;">
+        <time class="year year--now" datetime="2026">2026</time>
+        <time class="year year--expected" datetime="2028">2028</time>
+      </div>
+    </section>
+
+    <section class="cand grid ruled" style="--face: 'Nunito Variable'; --heavy: 1000; --digit: 0.6;">
+      <p class="cand__label mono">Candidate 2: Nunito, weight 1000<br>OFL-1.1 · 200 to 1000 in one file per script · 124 kB for the four scripts · round stroke ends, the friendliest of the three</p>
+      <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+      <p class="cand__name display" lang="en">Yergali Ussibaliyev</p>
+      <p class="cand__name display" lang="ru">Ергали Усибалиев</p>
+      <p class="cand__name display" lang="kk">Ерғали Усибалиев</p>
+      <p class="cand__letters" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І · ә ғ қ ң ө ұ ү һ і</p>
+      <div style="--heavy: 1000;">
+        <time class="year year--now" datetime="2026">2026</time>
+        <time class="year year--expected" datetime="2028">2028</time>
+      </div>
+    </section>
+
+    <section class="cand grid ruled" style="--face: 'M PLUS Rounded 1c'; --heavy: 900; --digit: 0.66;">
+      <p class="cand__label mono">Candidate 3: M PLUS Rounded 1c, weight 900<br>OFL-1.1 · one weight copied (900) · 74 kB for the four scripts · fully round strokes, the closest in shape to the reference</p>
+      <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+      <p class="cand__name display" lang="en">Yergali Ussibaliyev</p>
+      <p class="cand__name display" lang="ru">Ергали Усибалиев</p>
+      <p class="cand__name display" lang="kk">Ерғали Усибалиев</p>
+      <p class="cand__letters" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І · ә ғ қ ң ө ұ ү һ і</p>
+      <div style="--heavy: 900;">
+        <time class="year year--now" datetime="2026">2026</time>
+        <time class="year year--expected" datetime="2028">2028</time>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

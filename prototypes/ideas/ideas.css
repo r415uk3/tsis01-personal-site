@@ -1,0 +1,391 @@
+/* Demos of four ideas taken, as principles, from reference 13 (docs/design/references/sources.md,
+   section "Reference 13"). They wait for the author's answer: nothing here is part of
+   prototypes/b-final/ yet. Every page links b-final's style sheet first, so the colours,
+   the two themes, the grid and the type roles are the real ones; this file only adds what
+   an idea needs. Rules kept: native scrolling, only transform and opacity animate, nothing
+   moves under reduced motion (b-final's style sheet switches every animation off), and
+   every page is complete without JavaScript. */
+
+/* ---------- Shared by the demo pages ---------- */
+
+/* The line at the top of a demo: what it is, and the way back. Not part of the design. */
+.idea-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-2) var(--margin);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.idea-bar a {
+  color: var(--color-ink);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.idea-note {
+  grid-column: 1 / -1;
+  max-width: 44rem;
+  padding-block: var(--space-2);
+}
+
+/* ---------- 1. Typeface candidates (type.html) ---------- */
+
+/* One candidate: --face is its family, --heavy its heaviest weight, --digit the width of
+   one of its digits in em (measured), which the year numerals need to stand one digit on
+   one column. */
+.cand {
+  padding-bottom: var(--space-4);
+}
+
+.cand > * {
+  grid-column: 1 / -1;
+}
+
+.cand__label {
+  padding-block: var(--space-2);
+}
+
+.cand__name {
+  font-family: var(--face), sans-serif;
+  font-weight: var(--heavy);
+  margin-top: var(--space-2);
+}
+
+.cand__letters {
+  margin-top: var(--space-3);
+  font-family: var(--face), sans-serif;
+  font-size: var(--size-statement);
+  font-weight: var(--heavy);
+  line-height: 1.3;
+}
+
+.cand .year {
+  display: inline-block;
+  margin-top: var(--space-3);
+  font-family: var(--face), sans-serif;
+  font-size: calc((var(--module) - var(--gutter)) / var(--digit));
+  font-weight: var(--heavy);
+}
+
+/* ---------- 2. Scroll feel (scroll.html) ---------- */
+
+/* 2a. A band that is a sheet of paper: it has its own background, so it can cover what
+   lies under it, and it draws the column lines again on itself. The first picture is the
+   closing line on the right, the second the line at the left edge of every column. */
+.sheet {
+  position: relative;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-line), var(--color-line)),
+    repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px calc((100% + var(--gutter)) / var(--cols)));
+  background-size: 1px 100%, calc(100% - 2 * var(--margin)) 100%;
+  background-position: calc(100% - var(--margin)) 0, var(--margin) 0;
+  background-repeat: no-repeat;
+}
+
+/* 2b. The hero stays where it is while the next band is pulled over it. Only where the
+   window is wide and tall enough to show the whole hero; otherwise its lower part could
+   never be read. No animation is involved: "sticky" is ordinary layout. */
+@media (min-width: 75em) and (min-height: 46em) {
+  .hold {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* 2c. Type that sets while it scrolls into the window. Each word, and each digit of a
+   year, has its own timeline: its way through the window. It starts pale and a little
+   low and is in place before it reaches the middle. Browsers that do not know
+   "animation-timeline" skip this block; ideas.js then gives them a simpler version. */
+@supports (animation-timeline: view()) {
+  .set .w {
+    animation: set-word linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 32%;
+  }
+
+  .land .d {
+    animation: land-digit linear both;
+    animation-timeline: view();
+  }
+
+  /* One digit after another, like the grid lines that fall when the page loads. */
+  .land .d:nth-child(1) { animation-range: entry 10% entry 70%; }
+  .land .d:nth-child(2) { animation-range: entry 30% entry 90%; }
+  .land .d:nth-child(3) { animation-range: entry 50% cover 22%; }
+  .land .d:nth-child(4) { animation-range: entry 70% cover 28%; }
+}
+
+@keyframes set-word {
+  from {
+    opacity: 0.14;
+    transform: translateY(0.28em);
+  }
+}
+
+@keyframes land-digit {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3em);
+  }
+}
+
+.set .w,
+.land .d {
+  display: inline-block; /* an inline box cannot be moved with transform */
+}
+
+/* The fallback (class "io" is set by ideas.js): the same two states, started once when the
+   block enters the window, each piece a little later than the one before (--n). */
+.io .set .w,
+.io .land .d {
+  opacity: 0.14;
+  transform: translateY(0.28em);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  transition-delay: calc(var(--n, 0) * 30ms);
+}
+
+.io .is-in .w,
+.io .is-in .d {
+  opacity: 1;
+  transform: none;
+}
+
+/* The full year for screen readers; the four moving digits are hidden from them. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 2d. Snap points, to try: the tick box at the top of scroll.html switches them on. */
+html:has(#snap:checked) {
+  scroll-snap-type: y proximity;
+}
+
+html:has(#snap:checked) .sheet,
+html:has(#snap:checked) .hold {
+  scroll-snap-align: start;
+}
+
+.snap-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+}
+
+.band {
+  padding-bottom: var(--space-5);
+}
+
+.band .statement {
+  grid-column: 1 / -1;
+  max-width: 28em;
+}
+
+.band .fact {
+  padding-bottom: var(--space-4);
+}
+
+/* ---------- 3. Page transition (page-a.html, page-b.html) ---------- */
+
+/* A link to another page of the site: the old page stays and dims a little, and the new
+   page is pulled over it from below, like the sheets in scroll.html. The browser takes a
+   picture of each page and moves the pictures; a browser without this feature simply
+   opens the next page. The bar at the top has a name of its own, so it stands still. */
+.wipe .idea-bar {
+  view-transition-name: idea-bar;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wipe::view-transition-old(root) {
+    animation: 520ms var(--ease) both sheet-under;
+  }
+
+  .wipe::view-transition-new(root) {
+    animation: 520ms var(--ease) both sheet-over;
+  }
+}
+
+@keyframes sheet-over {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-under {
+  to {
+    opacity: 0.35;
+    transform: translateY(-6%);
+  }
+}
+
+.page-title {
+  grid-column: 1 / -1;
+  padding-block: var(--space-4) var(--space-3);
+}
+
+.page-go {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: var(--size-title);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.tall {
+  min-height: 80svh;
+}
+
+/* ---------- 4. The closing sheet (footer.html) ---------- */
+
+/* The page ends in one window-high sheet in the opposite colours, with one job: how to
+   reach the author. It is pulled over the last band like the other sheets. Its colours are
+   its own, the same in both themes: black, white type, one red. */
+.closing {
+  --closing-paper: #000000;
+  --closing-ink: #ffffff;
+  --closing-soft: #b3b3b3; /* 9.9:1 on black */
+  --closing-line: #262626;
+  position: relative;
+  background: var(--closing-paper);
+  color: var(--closing-ink);
+  view-timeline-name: --closing; /* its way through the window drives the rows below */
+}
+
+/* The back layer stays in the window while the front scrolls over it: the name in the
+   three scripts of the site, in outline, as wide as the window. Decoration only. */
+.closing__back {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.06em;
+  font-size: 15vw;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--closing-paper);
+  -webkit-text-stroke: 1px var(--closing-line);
+}
+
+.closing__row {
+  margin: 0;
+}
+
+/* While the sheet crosses the window the rows drift sideways, the middle one the other
+   way. Tied to the scroll position, so it stops when the visitor stops. */
+@supports (animation-timeline: view()) {
+  .closing__row {
+    animation: drift-left linear both;
+    animation-timeline: --closing;
+  }
+
+  .closing__row:nth-child(2) {
+    animation-name: drift-right;
+  }
+}
+
+@keyframes drift-left {
+  from { transform: translateX(4%); }
+  to { transform: translateX(-22%); }
+}
+
+@keyframes drift-right {
+  from { transform: translateX(-26%); }
+  to { transform: translateX(0%); }
+}
+
+/* The front: pulled up by one window, so it starts on top of the back layer. */
+.closing__front {
+  position: relative;
+  margin-top: -100svh;
+  min-height: 100svh;
+  align-content: end;
+  row-gap: var(--space-2);
+  padding-block: 28svh var(--space-4);
+}
+
+.closing__front > * {
+  grid-column: 1 / -1;
+}
+
+.closing__front::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-red);
+}
+
+.closing .mono {
+  color: var(--closing-soft);
+}
+
+.closing__links {
+  margin-block: var(--space-3);
+}
+
+.closing__links a {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  min-height: 3.5rem;
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--closing-line);
+  color: var(--closing-ink);
+  text-decoration: none;
+}
+
+.closing__links li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.closing__links .where {
+  grid-column: 1 / -1;
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.closing__links .host {
+  grid-column: 1 / -1;
+}
+
+.closing__links a:hover .where,
+.closing__links a:focus-visible .where {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.closing a:focus-visible {
+  outline: 2px solid var(--closing-ink);
+  outline-offset: 2px;
+}
+
+@media (min-width: 43.75em) {
+  .closing__links .where {
+    grid-column: 1 / span 5;
+  }
+
+  .closing__links .host {
+    grid-column: 7 / -1;
+  }
+}
