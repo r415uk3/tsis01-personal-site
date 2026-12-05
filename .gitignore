@@ -30,3 +30,10 @@ Thumbs.db
 
 # Screenshots of other people's websites (design references): studied locally, not republished
 docs/design/references/screenshots/
+
+# The portrait stand-in: a bust that scripts/render-portrait.mjs draws until the author adds
+# his photo. The author asked that the stand-in is not committed. Recreate the files with
+#   node scripts/render-portrait.mjs stand-in prototypes/b-final/portrait
+prototypes/b-final/portrait/stand-in-*
+# Scratch files of builders and one-off checks
+.scratch/
