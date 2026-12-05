@@ -6,18 +6,23 @@
 // The preview server must be running: node scripts/serve.mjs prototypes 4173
 //
 // shots   Home and Education in the light and the dark theme at 1440 and 390 px, whole page,
-//         with reduced motion (the resting state); the three portrait options in both
-//         themes and the plain photo; the lens close up, with and without the colour
-//         fringe; the top of Home, the lines that set like ink and the closing sheet with
-//         each of the two display faces; the menu sheet on a phone; the test sheet "the
-//         two other spellings as language links"
+//         with reduced motion (the resting state); the portrait in both themes and the
+//         plain photo; the lens close up; the top of Home, the lines that set like ink and
+//         the closing sheet with each of the two display faces of the comparison; the menu
+//         sheet on a phone; the test sheet "the two other spellings as language links"
 //                                                            -> docs/design/variants/b-final/
 // glass   the navigation over a year numeral in Chromium, in both themes, and with reduced
 //         transparency                                       -> docs/design/variants/b-final/
-// films   glass over the numerals while scrolling (light, dark), a theme switch, one film
-//         per portrait option, and a tour of Home with each display face in each theme:
-//         the lens, the held hero, the lines that set like ink, the years that land, the
-//         closing sheet, a change of page   -> prototypes/captures/b-final-*.mp4 (and .gif)
+// films   glass over the numerals while scrolling (light, dark), a theme switch, the
+//         portrait, and a tour of Home with each display face in each theme: the lens, the
+//         held hero, the lines that set like ink, the years that land, the closing sheet,
+//         a change of page                  -> prototypes/captures/b-final-*.mp4 (and .gif)
+//
+// The author chose the portrait and the lens edge on 2026-12-05 (ADR-003). The pictures and
+// films of the two portrait options that were not chosen (portrait-resolve-*,
+// portrait-ascii-*) and of the lens with a colour fringe (lens-fringe-*) stay in the
+// repository as the record of the choice. This script no longer makes them, because the
+// prototype no longer contains those options.
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
@@ -35,7 +40,6 @@ async function ready(page, wait = 600) {
   await page.waitForTimeout(wait);
 }
 
-// Scrolls like a person with a mouse wheel: small steps, so what moves behind the glass is visible.
 // Stops the run if the page does not show the display face that the file name will claim.
 async function shows(page, face) {
   const family = await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily);
@@ -44,6 +48,7 @@ async function shows(page, face) {
   }
 }
 
+// Scrolls like a person with a mouse wheel: small steps, so what moves behind the glass is visible.
 async function scrollBy(page, pixels, step = 16, pause = 16) {
   const direction = Math.sign(pixels);
   for (let done = 0; done < Math.abs(pixels); done += step) {
@@ -70,9 +75,6 @@ if (parts.includes("shots")) {
         const page = await browser.newPage({ viewport: { width, height }, colorScheme: theme, reducedMotion: "reduce" });
         await page.goto(`${BASE}/${file}`, { waitUntil: "load" });
         await ready(page);
-        // The temporary box for choosing a portrait option is fixed to the window and would
-        // land in the middle of a picture of the whole page.
-        await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         await page.screenshot({ path: `${SHOTS}/${name}-${theme}-${width}.png`, fullPage: true });
         console.log(`${name} ${theme} ${width}: saved${overflow > 0 ? `, WARNING page is ${overflow}px too wide` : ""}`);
@@ -80,41 +82,34 @@ if (parts.includes("shots")) {
       }
     }
   }
-  // The three portrait options in both themes, and once the plain photo behind them. Only
-  // the top of Home is in the picture; the temporary box for choosing an option is hidden.
-  for (const option of ["tritone", "resolve", "ascii"]) {
-    for (const theme of ["light", "dark"]) {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
-      await page.goto(`${BASE}/?portrait=${option}`, { waitUntil: "load" });
-      await ready(page);
-      await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
-      await page.screenshot({ path: `${SHOTS}/portrait-${option}-${theme}.png`, clip: { x: 0, y: 0, width: 1440, height: 820 } });
-      if (option === "tritone") {
-        await page.locator("#portrait .portrait__toggle").click();
-        await page.waitForTimeout(600);
-        await page.screenshot({ path: `${SHOTS}/portrait-original-${theme}.png`, clip: { x: 0, y: 0, width: 1440, height: 820 } });
-      }
-      console.log(`portrait ${option} ${theme}: saved`);
-      await page.close();
-    }
-  }
-
-  // The lens of option 1 close up (three times the pixel density), with and without the
-  // colour fringe at its rim.
+  // The portrait in both themes, and the plain photo behind it. Only the top of Home is in
+  // the picture. The file name keeps "tritone", the working name of the treatment the
+  // author chose, so that the pictures of the comparison keep their names.
   for (const theme of ["light", "dark"]) {
-    for (const fringe of ["off", "on"]) {
-      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, deviceScaleFactor: 3 });
-      await page.goto(`${BASE}/?fringe=${fringe}`, { waitUntil: "load" });
-      await ready(page, 2600);
-      const lens = await page.locator("#portrait .portrait__lens").boundingBox();
-      await page.screenshot({ path: `${SHOTS}/lens-${fringe === "on" ? "fringe-" : ""}${theme}.png`,
-        clip: { x: lens.x - 60, y: lens.y - 60, width: lens.width + 120, height: lens.height + 120 } });
-      console.log(`lens ${theme}, fringe ${fringe}: ${Math.round(lens.width)} px across, saved`);
-      await page.close();
-    }
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
+    await page.goto(`${BASE}/`, { waitUntil: "load" });
+    await ready(page);
+    await page.screenshot({ path: `${SHOTS}/portrait-tritone-${theme}.png`, clip: { x: 0, y: 0, width: 1440, height: 820 } });
+    await page.locator("#portrait .portrait__toggle").click();
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: `${SHOTS}/portrait-original-${theme}.png`, clip: { x: 0, y: 0, width: 1440, height: 820 } });
+    console.log(`portrait ${theme}: saved`);
+    await page.close();
   }
 
-  // The two candidates for the display face, side by side in file names: the top of Home,
+  // The lens close up (three times the pixel density).
+  for (const theme of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, deviceScaleFactor: 3 });
+    await page.goto(`${BASE}/`, { waitUntil: "load" });
+    await ready(page, 2600);
+    const lens = await page.locator("#portrait .portrait__lens").boundingBox();
+    await page.screenshot({ path: `${SHOTS}/lens-${theme}.png`,
+      clip: { x: lens.x - 60, y: lens.y - 60, width: lens.width + 120, height: lens.height + 120 } });
+    console.log(`lens ${theme}: ${Math.round(lens.width)} px across, saved`);
+    await page.close();
+  }
+
+  // The two display faces of the comparison, side by side in file names: the top of Home,
   // the introduction while its lines set, and the closing sheet while its lines set.
   for (const face of ["golos", "rubik"]) {
     for (const theme of ["light", "dark"]) {
@@ -122,7 +117,6 @@ if (parts.includes("shots")) {
       await page.goto(`${BASE}/?display=${face}`, { waitUntil: "load" });
       await shows(page, face);
       await ready(page, 2600);
-      await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
       await page.screenshot({ path: `${SHOTS}/hero-${face}-${theme}.png` });
       // The introduction: its sixth line is about to enter, so the lines above are in every state.
       await page.evaluate(() => {
@@ -179,7 +173,6 @@ if (parts.includes("shots")) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 2 });
     await page.goto(`${BASE}/`, { waitUntil: "load" });
     await ready(page, 2600);
-    await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
     await page.locator(".menu-button").click();
     await page.waitForTimeout(500);
     await page.screenshot({ path: `${SHOTS}/menu-sheet-${theme}-390.png`, clip: { x: 0, y: 0, width: 390, height: 520 } });
@@ -278,36 +271,35 @@ if (parts.includes("films")) {
     await page.waitForTimeout(1500);
   });
 
-  // 3. One film per portrait option: load, pointer over the portrait, scroll, the plain photo, dark theme.
-  for (const option of ["tritone", "resolve", "ascii"]) {
-    await film(browser, `portrait-${option}`, { colorScheme: "light" }, async (page) => {
-      await page.goto(`${BASE}/?portrait=${option}`, { waitUntil: "load" });
-      await page.waitForTimeout(2600);
-      const box = await page.locator("#portrait").boundingBox();
-      // The pointer crosses the portrait in three sweeps.
-      for (let sweep = 0; sweep < 3; sweep += 1) {
-        const y = box.y + box.height * (0.25 + 0.22 * sweep);
-        const [from, to] = sweep % 2 === 0 ? [0.15, 0.85] : [0.85, 0.15];
-        for (let step = 0; step <= 20; step += 1) {
-          await page.mouse.move(box.x + box.width * (from + ((to - from) * step) / 20), y);
-          await page.waitForTimeout(35);
-        }
+  // 3. The portrait: load, pointer over the portrait, scroll, the plain photo, dark theme.
+  //    The file name keeps "tritone" (see the stills above).
+  await film(browser, "portrait-tritone", { colorScheme: "light" }, async (page) => {
+    await page.goto(`${BASE}/`, { waitUntil: "load" });
+    await page.waitForTimeout(2600);
+    const box = await page.locator("#portrait").boundingBox();
+    // The pointer crosses the portrait in three sweeps.
+    for (let sweep = 0; sweep < 3; sweep += 1) {
+      const y = box.y + box.height * (0.25 + 0.22 * sweep);
+      const [from, to] = sweep % 2 === 0 ? [0.15, 0.85] : [0.85, 0.15];
+      for (let step = 0; step <= 20; step += 1) {
+        await page.mouse.move(box.x + box.width * (from + ((to - from) * step) / 20), y);
+        await page.waitForTimeout(35);
       }
-      await page.mouse.move(40, 400); // away from the portrait
-      await page.waitForTimeout(500);
-      await scrollBy(page, 420, 8, 16); // what the scroll does to the treatment
-      await page.waitForTimeout(600);
-      await scrollBy(page, -420, 8, 16);
-      await page.waitForTimeout(500);
-      const original = page.locator("#portrait .portrait__toggle");
-      await original.click(); // the plain photo
-      await page.waitForTimeout(1300);
-      await original.click(); // the treatment again
-      await page.waitForTimeout(900);
-      await page.emulateMedia({ colorScheme: "dark" }); // the same treatment in the dark theme
-      await page.waitForTimeout(1600);
-    });
-  }
+    }
+    await page.mouse.move(40, 400); // away from the portrait
+    await page.waitForTimeout(500);
+    await scrollBy(page, 420, 8, 16); // the lens slides down the face
+    await page.waitForTimeout(600);
+    await scrollBy(page, -420, 8, 16);
+    await page.waitForTimeout(500);
+    const original = page.locator("#portrait .portrait__toggle");
+    await original.click(); // the plain photo
+    await page.waitForTimeout(1300);
+    await original.click(); // the print again
+    await page.waitForTimeout(900);
+    await page.emulateMedia({ colorScheme: "dark" }); // the same print in the dark theme
+    await page.waitForTimeout(1600);
+  });
 
   // 4. A tour of Home with each display face in each theme: the lens under the pointer, the
   //    held hero that blurs while the next band covers it, the lines that set like ink, the
@@ -320,7 +312,6 @@ if (parts.includes("films")) {
         await page.goto(`${BASE}/?display=${face}`, { waitUntil: "load" });
         await shows(page, face);
         await page.waitForTimeout(2600);
-        await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
         const box = await page.locator("#portrait .portrait__frame").boundingBox();
         for (let step = 0; step <= 30; step += 1) { // the pointer draws a slow arc over the face
           const along = step / 30;

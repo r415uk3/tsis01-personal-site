@@ -65,13 +65,24 @@ const browser = await chromium.launch();
   } while (!state.focusInHero && presses < 10);
   report(state.focusInHero && state.scrollY === 0 && state.opacity === 1,
     `Shift+Tab ${presses} time(s): focus on "${state.focus}" inside the hero, page at ${state.scrollY} px, hero opacity ${state.opacity.toFixed(2)}`);
-  // A click with the pointer on the same kind of control must not move the page.
-  await page.evaluate(() => window.scrollTo(0, 200));
+  // A click with the pointer on the same control must not move the page. The page is
+  // scrolled by 60 px only: further down the next band already covers the button, and a
+  // visitor cannot click what is covered. The click goes to the coordinates of the button
+  // (page.mouse), because locator.click() would scroll the page itself to reach it.
+  await page.evaluate(() => window.scrollTo(0, 60));
   await page.waitForTimeout(200);
-  await page.locator("#portrait button").first().click();
+  const button = page.locator("#portrait .portrait__toggle");
+  const uncovered = await button.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === element;
+  });
+  const labelBefore = await button.textContent();
+  const box = await button.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForTimeout(200);
   state = await look();
-  report(state.scrollY === 200, `a click with the pointer at 200 px: the page stays at ${state.scrollY} px`);
+  report(uncovered && state.scrollY === 60 && (await button.textContent()) !== labelBefore,
+    `a click with the pointer at 60 px: button uncovered ${uncovered}, its text changed to "${await button.textContent()}", the page stays at ${state.scrollY} px`);
   await page.close();
 }
 
