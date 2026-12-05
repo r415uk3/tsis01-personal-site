@@ -1,7 +1,13 @@
 #!/usr/bin/env node
-// Serves a folder over HTTP on this machine only, for previews and tests.
+// Serves a folder over HTTP for previews and tests: on this machine only, unless the word
+// "lan" is given.
 //
-//   node scripts/serve.mjs [folder] [port]      default: prototypes 4173
+//   node scripts/serve.mjs [folder] [port]        default: prototypes 4173
+//   node scripts/serve.mjs prototypes 4174 lan    also for other devices on the same
+//                                                 network (a phone, a second laptop)
+//
+// With "lan" every device on the same network can read the folder while the server runs.
+// Use it for a manual test on a trusted network and stop it afterwards.
 //
 // No dependency: Node's own http and file modules.
 import { createServer } from "node:http";
@@ -10,6 +16,7 @@ import { extname, join, normalize, resolve, sep } from "node:path";
 
 const folder = resolve(process.argv[2] ?? "prototypes");
 const port = Number(process.argv[3] ?? 4173);
+const host = process.argv[4] === "lan" ? "0.0.0.0" : "127.0.0.1";
 
 const TYPES = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
@@ -48,6 +55,9 @@ const server = createServer(async (request, response) => {
   }
 });
 
-server.listen(port, "127.0.0.1", () => {
+server.listen(port, host, () => {
   console.log(`Serving ${folder} at http://localhost:${port}/  (Ctrl+C stops it)`);
+  if (host === "0.0.0.0") {
+    console.log(`Other devices on this network: http://<address of this computer>:${port}/`);
+  }
 });

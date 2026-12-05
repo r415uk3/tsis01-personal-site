@@ -23,8 +23,12 @@
 //               never ends is not. The check cannot tell the two apart, so it prints
 //               "look" and a person decides (docs/design/variants/README.md).
 //   reduced     animations still running when reduced motion is asked for (must be none)
-//   motion      properties that the style sheets animate (only transform and opacity allowed)
-//   contrast    the lowest text contrast found, and every text below WCAG AA (NFR-03)
+//   motion      properties that the style sheets animate. Only transform and opacity are
+//               allowed, with one exception that the author asked for on 2026-12-05: a
+//               blur (filter) in the keyframes listed in FILTER_ALLOWED below.
+//   contrast    the lowest text contrast found, and every text below WCAG AA (NFR-03).
+//               Lettering that is pure decoration (DECORATION below) is left out, as
+//               WCAG 1.4.3 does.
 //   fonts       text drawn by a system font instead of the prototype's own typefaces
 //   focus       whether the first five Tab stops show a focus outline
 // Limits: contrast is computed from background colours only, so text on an image, on a
@@ -54,7 +58,7 @@ function look(label, detail) {
 }
 
 // Runs in the page: finds text that a person cannot see, and measures text contrast.
-function inspectText() {
+function inspectText(decoration = []) {
   const parse = (value) => {
     const parts = value.match(/[\d.]+/g).map(Number);
     return { r: parts[0], g: parts[1], b: parts[2], a: parts.length > 3 ? parts[3] : 1 };
@@ -97,6 +101,7 @@ function inspectText() {
     // The "hidden" attribute says that an element is switched off on purpose (a button that
     // only a script can serve, for example), even where CSS keeps its place in the layout.
     if (element.closest("[hidden]")) continue;
+    if (decoration.some((selector) => element.closest(selector))) continue;
     const box = element.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) continue; // not drawn at all, on purpose
     let opacity = 1;
@@ -127,17 +132,19 @@ function inspectText() {
   return { invisible, lowContrast, lowest: lowest.toFixed(2) };
 }
 
-// Runs in the page: lists every property that a transition or a keyframe animation changes.
+// Runs in the page: lists every property that a transition or a keyframe animation changes,
+// and for each property where: the names of the keyframes, or "transition".
 function animatedProperties() {
-  const found = new Set();
+  const found = new Map();
+  const add = (name, where) => found.set(name, [...(found.get(name) || []), where]);
   const visit = (rules) => {
     for (const rule of rules) {
       if (rule instanceof CSSKeyframesRule) {
-        for (const frame of rule.cssRules) for (const name of frame.style) found.add(name);
+        for (const frame of rule.cssRules) for (const name of frame.style) add(name, rule.name);
       } else if (rule instanceof CSSStyleRule) {
         const duration = rule.style.transitionDuration;
         if (duration && !/^(0s|0ms)(, (0s|0ms))*$/.test(duration)) {
-          for (const name of (rule.style.transitionProperty || "all").split(",")) found.add(name.trim());
+          for (const name of (rule.style.transitionProperty || "all").split(",")) add(name.trim(), "transition");
         }
         if (rule.cssRules?.length) visit(rule.cssRules);
       } else if (rule.cssRules) {
@@ -147,8 +154,16 @@ function animatedProperties() {
   };
   for (const sheet of document.styleSheets) visit(sheet.cssRules);
   const ignore = /^(animation|transition)-|^view-transition-name$/;
-  return [...found].filter((name) => !ignore.test(name)).sort();
+  return [...found].filter(([name]) => !ignore.test(name)).sort().map(([name, where]) => ({ name, where: [...new Set(where)].sort() }));
 }
+
+// The keyframes in which a blur may be animated: the large lines that set like ink, the
+// held hero while it is covered, and the old page under the sheet of the next page.
+const FILTER_ALLOWED = ["hero-under", "ink-edge", "ink-set", "sheet-under"];
+
+// Lettering that is a pattern, not text to read: the name in outline behind the closing
+// sheet. It is hidden from screen readers and repeats what the page says elsewhere.
+const DECORATION = [".closing__back"];
 
 const browser = await chromium.launch();
 
@@ -187,10 +202,12 @@ for (const letter of letters) {
     report(foreign.length === 0, "requests", foreign.length ? foreign.join(", ") : "none to another origin");
 
     const properties = await page.evaluate(animatedProperties);
-    const notAllowed = properties.filter((name) => name !== "transform" && name !== "opacity");
-    report(notAllowed.length === 0, "motion", `animated: ${properties.join(", ") || "nothing"}`);
+    const notAllowed = properties.filter(({ name, where }) => name !== "transform" && name !== "opacity"
+      && !(name === "filter" && where.every((keyframes) => FILTER_ALLOWED.includes(keyframes))));
+    const animated = properties.map(({ name, where }) => (name === "filter" ? `filter (in ${where.join(", ")})` : name));
+    report(notAllowed.length === 0, "motion", `animated: ${animated.join(", ") || "nothing"}`);
 
-    const text = await page.evaluate(inspectText);
+    const text = await page.evaluate(inspectText, DECORATION);
     report(text.lowContrast.length === 0, "contrast", `lowest ${text.lowest}:1${text.lowContrast.length ? `; below AA: ${text.lowContrast.slice(0, 6).join("; ")}` : ""}`);
     if (text.invisible.length === 0) report(true, "after load", "all text visible");
     else look("after load", `${text.invisible.length} text(s) hidden until hover, focus or scroll: ${text.invisible.slice(0, 6).join("; ")}`);

@@ -7,14 +7,21 @@
 //
 // shots   Home and Education in the light and the dark theme at 1440 and 390 px, whole page,
 //         with reduced motion (the resting state); the three portrait options in both
-//         themes and the plain photo                         -> docs/design/variants/b-final/
+//         themes and the plain photo; the lens close up, with and without the colour
+//         fringe; the top of Home, the lines that set like ink and the closing sheet with
+//         each of the two display faces; the menu sheet on a phone; the test sheet "the
+//         two other spellings as language links"
+//                                                            -> docs/design/variants/b-final/
 // glass   the navigation over a year numeral in Chromium, in both themes, and with reduced
 //         transparency                                       -> docs/design/variants/b-final/
-// films   glass over the numerals while scrolling (light, dark), a theme switch, and one
-//         film per portrait option                           -> prototypes/captures/b-final-*.mp4 and .gif
+// films   glass over the numerals while scrolling (light, dark), a theme switch, one film
+//         per portrait option, and a tour of Home with each display face in each theme:
+//         the lens, the held hero, the lines that set like ink, the years that land, the
+//         closing sheet, a change of page   -> prototypes/captures/b-final-*.mp4 (and .gif)
 import { mkdirSync, readdirSync, rmSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { chromium } from "@playwright/test";
+import sharp from "sharp";
 
 const BASE = "http://localhost:4173/b-final";
 const SHOTS = "docs/design/variants/b-final";
@@ -29,6 +36,14 @@ async function ready(page, wait = 600) {
 }
 
 // Scrolls like a person with a mouse wheel: small steps, so what moves behind the glass is visible.
+// Stops the run if the page does not show the display face that the file name will claim.
+async function shows(page, face) {
+  const family = await page.evaluate(() => getComputedStyle(document.querySelector("h1")).fontFamily);
+  if (family.includes("Rubik") !== (face === "rubik")) {
+    throw new Error(`The page should show the display face "${face}", but its h1 is set in ${family}`);
+  }
+}
+
 async function scrollBy(page, pixels, step = 16, pause = 16) {
   const direction = Math.sign(pixels);
   for (let done = 0; done < Math.abs(pixels); done += step) {
@@ -83,6 +98,98 @@ if (parts.includes("shots")) {
       await page.close();
     }
   }
+
+  // The lens of option 1 close up (three times the pixel density), with and without the
+  // colour fringe at its rim.
+  for (const theme of ["light", "dark"]) {
+    for (const fringe of ["off", "on"]) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, deviceScaleFactor: 3 });
+      await page.goto(`${BASE}/?fringe=${fringe}`, { waitUntil: "load" });
+      await ready(page, 2600);
+      const lens = await page.locator("#portrait .portrait__lens").boundingBox();
+      await page.screenshot({ path: `${SHOTS}/lens-${fringe === "on" ? "fringe-" : ""}${theme}.png`,
+        clip: { x: lens.x - 60, y: lens.y - 60, width: lens.width + 120, height: lens.height + 120 } });
+      console.log(`lens ${theme}, fringe ${fringe}: ${Math.round(lens.width)} px across, saved`);
+      await page.close();
+    }
+  }
+
+  // The two candidates for the display face, side by side in file names: the top of Home,
+  // the introduction while its lines set, and the closing sheet while its lines set.
+  for (const face of ["golos", "rubik"]) {
+    for (const theme of ["light", "dark"]) {
+      const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme });
+      await page.goto(`${BASE}/?display=${face}`, { waitUntil: "load" });
+      await shows(page, face);
+      await ready(page, 2600);
+      await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+      await page.screenshot({ path: `${SHOTS}/hero-${face}-${theme}.png` });
+      // The introduction: its sixth line is about to enter, so the lines above are in every state.
+      await page.evaluate(() => {
+        const line = document.querySelectorAll(".intro .ink__line")[6].getBoundingClientRect();
+        window.scrollTo(0, window.scrollY + line.top - window.innerHeight * 0.78);
+      });
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `${SHOTS}/ink-${face}-${theme}.png` });
+      // The closing sheet, 320 px before the end of the page: its title has nearly set,
+      // its two lines are still blots.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight - window.innerHeight - 320));
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `${SHOTS}/closing-setting-${face}-${theme}.png` });
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `${SHOTS}/closing-${face}-${theme}.png` });
+      console.log(`display face ${face} ${theme}: saved`);
+      await page.close();
+    }
+  }
+
+  // The test "the two other spellings as language links" (section 9 of the design page):
+  // the top of Home as it is and with the two names turned into links, at both widths,
+  // on one sheet.
+  const tiles = [];
+  for (const [width, height, left] of [[1440, 480, 0], [390, 520, 1450]]) {
+    for (const asLinks of [false, true]) {
+      const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: "light", reducedMotion: "reduce" });
+      await page.goto(`${BASE}/`, { waitUntil: "load" });
+      await ready(page);
+      if (asLinks) {
+        await page.evaluate(() => {
+          for (const name of document.querySelectorAll(".hero__names span")) {
+            const link = document.createElement("a");
+            link.href = "#";
+            link.lang = name.lang;
+            link.textContent = name.textContent;
+            link.style.textDecoration = "underline";
+            name.replaceWith(link);
+          }
+        });
+      }
+      const top = width === 1440 && asLinks ? 490 : 0;
+      tiles.push({ input: await page.screenshot({ clip: { x: 0, y: 0, width, height } }), left: left + (width === 390 && asLinks ? 400 : 0), top });
+      await page.close();
+    }
+  }
+  await sharp({ create: { width: 2240, height: 970, channels: 3, background: "#ff00ff" } })
+    .composite(tiles).png().toFile(`${SHOTS}/names-as-links-test.png`);
+  console.log("names as links: test sheet saved");
+
+  // The closing sheet and the open menu sheet on a phone.
+  for (const theme of ["light", "dark"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, colorScheme: theme, deviceScaleFactor: 2 });
+    await page.goto(`${BASE}/`, { waitUntil: "load" });
+    await ready(page, 2600);
+    await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+    await page.locator(".menu-button").click();
+    await page.waitForTimeout(500);
+    await page.screenshot({ path: `${SHOTS}/menu-sheet-${theme}-390.png`, clip: { x: 0, y: 0, width: 390, height: 520 } });
+    await page.locator(".menu-button").click();
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: `${SHOTS}/closing-${theme}-390.png` });
+    console.log(`phone ${theme}: menu sheet and closing sheet saved`);
+    await page.close();
+  }
   await browser.close();
 }
 
@@ -119,8 +226,9 @@ if (parts.includes("glass")) {
   await browser.close();
 }
 
-// Records what `act` does in a 1280 x 720 window and converts the film to MP4 and to a small GIF.
-async function film(browser, name, options, act) {
+// Records what `act` does in a 1280 x 720 window and converts the film to MP4 and, unless
+// "gif" is false, to a small GIF (a long film would make a GIF of several megabytes).
+async function film(browser, name, options, act, gif = true) {
   const tmp = `${FILMS}/tmp-${name}`;
   const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: tmp, size: { width: 1280, height: 720 } }, ...options });
   const page = await context.newPage();
@@ -129,9 +237,11 @@ async function film(browser, name, options, act) {
   const webm = `${tmp}/${readdirSync(tmp).find((file) => file.endsWith(".webm"))}`;
   execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", webm, "-an", "-vf", "fps=30", "-c:v", "libx264",
     "-crf", "27", "-pix_fmt", "yuv420p", "-movflags", "+faststart", `${FILMS}/b-final-${name}.mp4`]);
-  execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", webm, "-vf",
-    "fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
-    `${FILMS}/b-final-${name}.gif`]);
+  if (gif) {
+    execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-i", webm, "-vf",
+      "fps=8,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=48[p];[b][p]paletteuse=dither=bayer:bayer_scale=4",
+      `${FILMS}/b-final-${name}.gif`]);
+  }
   rmSync(tmp, { recursive: true });
   console.log(`film ${name}: saved`);
 }
@@ -197,6 +307,37 @@ if (parts.includes("films")) {
       await page.emulateMedia({ colorScheme: "dark" }); // the same treatment in the dark theme
       await page.waitForTimeout(1600);
     });
+  }
+
+  // 4. A tour of Home with each display face in each theme: the lens under the pointer, the
+  //    held hero that blurs while the next band covers it, the lines that set like ink, the
+  //    years that land, the closing sheet, then a change of page to Education and back.
+  for (const face of ["golos", "rubik"]) {
+    for (const theme of ["light", "dark"]) {
+      await film(browser, `tour-${face}-${theme}`, { colorScheme: theme }, async (page) => {
+        // The address parameter sets the face, and the page keeps it for the other pages
+        // of the tab (head script, DEV-ONLY), so Education is filmed in the same face.
+        await page.goto(`${BASE}/?display=${face}`, { waitUntil: "load" });
+        await shows(page, face);
+        await page.waitForTimeout(2600);
+        await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+        const box = await page.locator("#portrait .portrait__frame").boundingBox();
+        for (let step = 0; step <= 30; step += 1) { // the pointer draws a slow arc over the face
+          const along = step / 30;
+          await page.mouse.move(box.x + box.width * (0.2 + 0.6 * along), box.y + box.height * (0.3 + 0.12 * Math.sin(along * Math.PI)));
+          await page.waitForTimeout(40);
+        }
+        await page.mouse.move(520, 420);
+        await page.waitForTimeout(500);
+        const distance = await page.evaluate(() => document.documentElement.scrollHeight - window.innerHeight);
+        await scrollBy(page, distance, 6, 16); // slowly, to the end of the page
+        await page.waitForTimeout(1500);
+        await page.locator(".nav-pill a[href='education.html']").click(); // the sheet
+        await page.waitForTimeout(1800);
+        await page.locator(".nav-pill a[href='index.html']").first().click(); // and back
+        await page.waitForTimeout(1800);
+      }, false);
+    }
   }
   await browser.close();
 }

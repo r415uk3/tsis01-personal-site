@@ -16,6 +16,10 @@
 //   only ink / red / paper   everything but the control is hidden and the page is painted in
 //                            that one colour of the theme. Nothing on the page is darker than
 //                            its ink or lighter than its paper, so these are the worst cases.
+//   only closing paper / closing type
+//                            the same with the two colours of the closing sheet, which are
+//                            black and white in both themes
+// On a window that shows the menu button, the open menu sheet is measured in the same way.
 //   numeral behind it        the real page, scrolled until a year numeral lies behind the
 //                            control (only where the numeral really passes behind it)
 //
@@ -126,7 +130,14 @@ for (const theme of ["light", "dark"]) {
     await page.mouse.move(width - 2, height - 2); // away from the controls
     const colours = await page.evaluate(() => {
       const style = getComputedStyle(document.documentElement);
-      return Object.fromEntries(["ink", "red", "paper"].map((name) => [name, style.getPropertyValue(`--color-${name}`).trim()]));
+      const found = Object.fromEntries(["ink", "red", "paper"].map((name) => [name, style.getPropertyValue(`--color-${name}`).trim()]));
+      // The closing sheet has colours of its own, the same in both themes.
+      const closing = document.querySelector(".closing");
+      if (closing) {
+        found["closing paper"] = getComputedStyle(closing).getPropertyValue("--closing-paper").trim();
+        found["closing type"] = getComputedStyle(closing).getPropertyValue("--closing-ink").trim();
+      }
+      return found;
     });
 
     // 1. The worst cases: the page in one colour, everything but the glass hidden.
@@ -138,6 +149,15 @@ for (const theme of ["light", "dark"]) {
       });
       await page.waitForTimeout(300);
       for (const selector of controls) report(theme, selector, `only ${name} (${colour})`, await measure(page, selector));
+      // The menu sheet, where the window is narrow enough to show the menu button: opened,
+      // measured, closed again.
+      if (await page.locator(".menu-button").isVisible()) {
+        await page.evaluate(() => document.getElementById("site-menu").showPopover());
+        await page.waitForTimeout(400);
+        report(theme, ".site-menu (open)", `only ${name} (${colour})`, await measure(page, ".site-menu"));
+        await page.evaluate(() => document.getElementById("site-menu").hidePopover());
+        await page.waitForTimeout(200);
+      }
       await sheet.evaluate((element) => element.remove());
     }
 
@@ -155,7 +175,9 @@ for (const theme of ["light", "dark"]) {
         const kind = parseFloat(style.webkitTextStrokeWidth) > 0 ? "outlined" : style.color === redComputed ? "red" : "solid";
         const box = year.getBoundingClientRect();
         if (!kinds.has(kind) && box.width > 0) {
-          kinds.set(kind, { kind, text: year.textContent.trim(), left: box.left, right: box.right, middle: box.top + window.scrollY + box.height / 2 });
+          // A year whose digits land holds its number twice: once for screen readers, once as digit boxes.
+          const text = (year.querySelector(".sr-only") ?? year).textContent.trim();
+          kinds.set(kind, { kind, text, left: box.left, right: box.right, middle: box.top + window.scrollY + box.height / 2 });
         }
       }
       return [...kinds.values()];
