@@ -2,7 +2,11 @@
 // Checks the design prototypes against the rules of docs/design/prototype-brief.md and
 // prints one report. It measures; it does not judge taste.
 //
-//   node scripts/check-prototypes.mjs [letters]      default: a b c d e
+//   node scripts/check-prototypes.mjs [folders] [--dark]      default: a b c d e
+//
+// A folder is a prototype under prototypes/, for example b or b-final. With --dark the
+// browser reports a dark system theme, so a prototype with two themes is measured in its
+// dark one.
 //
 // The preview server must be running: node scripts/serve.mjs prototypes 4173
 //
@@ -12,7 +16,8 @@
 //   requests    requests to another origin (must be none, NFR-04)
 //   no script   text that is invisible when JavaScript is off (must be none)
 //               Text inside aria-hidden="true" is decoration, such as a label that shows
-//               on hover, and is not counted as invisible content.
+//               on hover, and is not counted as invisible content. Neither is text inside
+//               an element with the "hidden" attribute: it is switched off on purpose.
 //   after load  text that is still invisible three seconds after a normal load. A label
 //               that waits for hover, focus or scroll is allowed; a load sequence that
 //               never ends is not. The check cannot tell the two apart, so it prints
@@ -29,7 +34,9 @@
 import { chromium } from "@playwright/test";
 
 const BASE = "http://localhost:4173";
-const letters = process.argv.slice(2).length ? process.argv.slice(2) : ["a", "b", "c", "d", "e"];
+const named = process.argv.slice(2).filter((argument) => !argument.startsWith("--"));
+const letters = named.length ? named : ["a", "b", "c", "d", "e"];
+const colorScheme = process.argv.includes("--dark") ? "dark" : "light";
 const pages = [["home", ""], ["education", "education.html"], ["type", "type.html"]];
 const widths = [1440, 768, 390, 320];
 let problems = 0;
@@ -87,6 +94,9 @@ function inspectText() {
     const element = walker.currentNode.parentElement;
     if (!text || seen.has(element) || element.closest("script, style, noscript")) continue;
     seen.add(element);
+    // The "hidden" attribute says that an element is switched off on purpose (a button that
+    // only a script can serve, for example), even where CSS keeps its place in the layout.
+    if (element.closest("[hidden]")) continue;
     const box = element.getBoundingClientRect();
     if (box.width === 0 || box.height === 0) continue; // not drawn at all, on purpose
     let opacity = 1;
@@ -145,10 +155,10 @@ const browser = await chromium.launch();
 for (const letter of letters) {
   for (const [name, file] of pages) {
     const url = `${BASE}/${letter}/${file}`;
-    console.log(`\n${letter.toUpperCase()} ${name}  ${url}`);
+    console.log(`\n${letter.toUpperCase()} ${name} (${colorScheme})  ${url}`);
 
     // Normal visit: structure, requests, motion properties, contrast, fonts, focus.
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme });
     const page = await context.newPage();
     const foreign = [];
     page.on("request", (request) => {
@@ -219,7 +229,7 @@ for (const letter of letters) {
     // Width at four window sizes, with reduced motion so everything is in place.
     const overflow = [];
     for (const width of widths) {
-      const sized = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const sized = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce", colorScheme });
       await sized.goto(url, { waitUntil: "load" });
       const extra = await sized.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       overflow.push(`${width}: ${extra}`);
@@ -235,7 +245,7 @@ for (const letter of letters) {
     report(overflow.every((entry) => entry.endsWith(": 0")), "width", overflow.join(", "));
 
     // JavaScript off: everything must be readable.
-    const plain = await browser.newPage({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false });
+    const plain = await browser.newPage({ viewport: { width: 1440, height: 900 }, javaScriptEnabled: false, colorScheme });
     await plain.goto(url, { waitUntil: "load" });
     await plain.waitForTimeout(3000); // a load sequence written in CSS still runs without JavaScript
     const without = await plain.evaluate(inspectText);
