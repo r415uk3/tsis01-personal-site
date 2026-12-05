@@ -90,7 +90,7 @@ Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidat
 
 | Typeface | Used in | Source package and version | Licence | Copyright notice in the packaged licence file |
 |---|---|---|---|---|
-| Rubik | `prototypes/ideas/type.html` | `@fontsource-variable/rubik` 5.3.0 | OFL-1.1 | 2015 The Rubik Project Authors |
+| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second candidate for the display face (name, year numerals, large statements), shown with `?display=rubik` and marked `DEV-ONLY` until he decides | `@fontsource-variable/rubik` 5.3.0 | OFL-1.1 | 2015 The Rubik Project Authors |
 | Nunito | `prototypes/ideas/type.html` | `@fontsource-variable/nunito` 5.3.0 | OFL-1.1 | 2014 The Nunito Project Authors |
 | M PLUS Rounded 1c (weight 900 only) | `prototypes/ideas/type.html` | `@fontsource/m-plus-rounded-1c` 5.3.0 | OFL-1.1 | 2016 The Rounded M+ Project Authors |
 
@@ -103,7 +103,8 @@ then reduced to those, with the weights actually shipped.
 |---|---|---|
 | Portrait | Graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 | No written licence; risk accepted by the author (`docs/02-content-privacy-ethics.md`, E-2) |
 | Icons and graphics | Drawn for this project | Own work |
-| Portrait stand-in (until the photo is added) | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. The generated files are git-ignored, as the author asked | Own work |
+| Portrait of the author | His photo from the graduation photo session (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats, the halftone screens and the letter portrait, all made from it by `scripts/render-portrait.mjs` | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
+| Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the current tree (the script can still draw it). Its generated files are git-ignored | Own work |
 | Text | The author's interview answers; translations drafted by Claude Code and reviewed by the author | All rights reserved (`LICENSE`) |
 
 ## Design references

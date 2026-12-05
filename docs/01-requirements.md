@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.4. Approved by the author at the Phase 1 gate with one condition (self-review CP-1); changed after the author's review of the design on 2026-12-05 (self-review CP-2) and after his choice of the visual direction on the same day (self-review CP-3, section 14) |
+| Version | 0.5. Approved by the author at the Phase 1 gate with one condition (self-review CP-1); changed after the author's review of the design on 2026-12-05 (self-review CP-2), after his choice of the visual direction (self-review CP-3) and after his review of the refined design (self-review CP-4, section 14) |
 | Date | 2026-12-04, updated 2026-12-05 |
 | Written before code | Yes. At the commit that adds this file the repository contains no HTML, CSS, JavaScript or PHP of the site. `git log` shows the order. |
 | Sources | The assignment brief (reproduced in `docs/ai-log/01-planning-kickoff-interview.md`), the author's interview answers (`docs/ai-log/02-planning-requirements-content.md`) the author's decisions at the Phase 1 gate (`docs/ai-log/03-planning-phase1-approval.md`) and the author's decisions on the design of 2026-12-05 (`docs/ai-log/05-design-prototypes-and-form-service.md`) |
@@ -131,6 +131,7 @@ Likelihood (L) and impact (I): low, medium, high.
 | R-11 | A security header set for the subdomain affects a parent domain that is not the author's. | L | M | HSTS with a modest `max-age`, no `includeSubDomains`, no `preload`. | Remove the header. |
 | R-12 | The third-party form service refuses messages from this free subdomain, changes or ends its free plan, is unavailable, or keeps visitors' messages longer than stated. | M | M | A test from the real host before the form is built (probe check 10). The form fails gracefully and the contact links always work (`AC-19`). The privacy statement names the service. The shortest retention is set. The service can be replaced by changing the form's address, its hidden fields and two CSP entries (ADR-004). | The second service compared in ADR-004; if that fails too, links only, and `FR-10` becomes Could. |
 | R-13 | The glass effect lowers the contrast of the navigation over some backgrounds, costs frames on a phone, or looks wrong in a browser that draws it differently. | M | M | The tint is set for the worst background and measured from pixels in both themes (`AC-38`); the effect is one layer that browsers without support never get; its cost is measured before the design is accepted. | Remove the backdrop filter in one rule: the controls become solid and everything else stays. |
+| R-14 | The lines that set like ink cost frames on a slow phone, or are drawn wrongly by a browser that treats a filter on text differently. | M | L | The filters lie on a few large lines only and are taken off when a line has set; the cost is measured on the prototype (`NFR-06`; frame times and Lighthouse in `docs/design/variants/b-final/README.md`, section 14.9: cheap in a phone-sized window and when the graphics chip draws, still late frames in a desktop window drawn in software); a browser without scroll-linked animation gets a one-time version, and the finished state is plain text; checked by hand in Firefox and Safari (`NFR-08`). | Remove two keyframes: the lines stand still and sharp, as they already do without JavaScript and under reduced motion. |
 
 ## 8. Functional requirements
 
@@ -158,6 +159,8 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould.
 | FR-18 | The footer shows the date of the last update, generated at build time. | C |
 | FR-19 | The navigation bar and the language switcher float over the page as glass: the page behind them is blurred, tinted and, where the browser can, refracted at the edges. Glass is used on these floating controls only, never on content. A browser that cannot draw it, and a visitor who asks for less transparency, get a solid surface; a visitor who asks for less motion gets no refraction. | S |
 | FR-20 | The portrait on the home page is shown in a stylised treatment that is drawn in advance by a script, so it needs no JavaScript. The photo itself is always in the page with an alternative text in the language of the page, and one control shows it without the treatment. Under reduced motion the treatment does not move. | S |
+| FR-21 | Large statements (the introduction on the home page and the two lines on the closing sheet) set like ink: each line arrives as a blot and sharpens into letters while it scrolls into view, one line after the other. The text stays ordinary text that can be selected and is read by a screen reader. It is sharp from the start without JavaScript and under reduced motion, and the filter lies on these lines only. | S |
+| FR-22 | Every page ends in a closing sheet in its own colours (black paper, white type, in both themes) with the links to GitHub, LinkedIn and Telegram, a link to the contact form, the date of the last update (`FR-18`) and the request line of the page. The Contact page itself holds the form, the links and the short privacy statement. | S |
 
 ## 9. Non-functional requirements
 
@@ -302,6 +305,18 @@ in `docs/06-testing.md`.
 
 - **AC-40** Given the home page, then the photo is an image with an alternative text in the language of the page; the stylised treatment is visible with JavaScript switched off and does not move under reduced motion; and a button, reachable by keyboard, shows the plain photo and says which state is active.
 
+### US-17 Read the introduction as it sets (Should)
+
+*As a visitor, I want the large statements to arrive in a way that shows care, without ever being in my way.* Covers `FR-21`.
+
+- **AC-41** Given a large statement, when it scrolls into view, then each of its lines sharpens from a blot into letters and ends as plain text without a filter. Given JavaScript is switched off, or my system asks for reduced motion, then every line is sharp from the start and nothing moves. At any time the text can be selected, and a screen reader reads it as one ordinary sentence.
+
+### US-18 Find how to reach the author at the end of every page (Should)
+
+*As a visitor who has read a page, I want the ways to reach the author right where the page ends.* Covers `FR-22`.
+
+- **AC-42** Given any page, then it ends in the closing sheet with the three profile links, a link to the contact form, the date of the last update and the request line of that page; its text keeps a contrast of at least 4.5:1 in both themes; and the decorative layer behind it is hidden from screen readers.
+
 ### Coverage check
 
 | Requirement | Acceptance criteria |
@@ -326,6 +341,8 @@ in `docs/06-testing.md`.
 | FR-18 | AC-33 |
 | FR-19 | AC-38, AC-39 |
 | FR-20 | AC-40 |
+| FR-21 | AC-41 |
+| FR-22 | AC-42 |
 | NFR-01 | AC-20, AC-21 |
 | NFR-02 | AC-03, manual user test |
 | NFR-03 | AC-22, AC-23, AC-24, AC-30, AC-35, AC-38, AC-39 |
@@ -389,6 +406,8 @@ confirmed in Phase 2 and the test IDs (`T-01`…) are assigned in `docs/06-testi
 | AC-38 | A script scrolls each glass element over paper, a solid numeral and a red numeral in both themes, hides the text, and measures from the pixels behind the text the contrast against the text colour; the lowest value must be at least 4.5:1. | A | build |
 | AC-39 | Playwright emulates reduced transparency and expects no backdrop filter and an opaque background on the glass elements; it emulates reduced motion and expects no refraction filter; the fallback in Firefox and WebKit is looked at in screenshots. | A + M | build |
 | AC-40 | Playwright reads the image and its alternative text in each language, disables JavaScript and expects the treatment to be visible, emulates reduced motion and expects no running animation, and operates the button by keyboard and reads its pressed state. | A | build |
+| AC-41 | Playwright scrolls a statement into view and reads the filter of a line while it sets and after it has set (none); it disables JavaScript, and separately emulates reduced motion, and expects no filter and no running animation; it selects the text of the statement and compares it with the content file; axe checks the page. | A | build |
+| AC-42 | Playwright reads the closing sheet on every page in each language: four links, the date, the request line of that page, `aria-hidden` on the back layer; axe checks its contrast in both themes. | A | build |
 
 **Rule for an AC that cannot be tested in time.** If the check for an AC cannot be run by
 Sunday 6 December, the backlog item that delivers it is downgraded to **Could**, and the AC
@@ -480,6 +499,8 @@ Size is the expected effort including review: **S** under 1 hour, **M** 1 to 3 h
 | B-28 | "Last updated" date in the footer | C | S | FR-18, AC-33 |
 | B-35 | Glass navigation bar and language switcher, with the solid and the blur-only fallback | S | M | FR-19, AC-38, AC-39 |
 | B-36 | Portrait treatment chosen by the author, drawn in advance by a script, with the plain photo one press away | S | M | FR-20, AC-40, NFR-04 |
+| B-37 | Large statements that set like ink, with the one-time fallback and the plain state | S | M | FR-21, AC-41, NFR-06 |
+| B-38 | Closing sheet at the end of every page; the Contact page with the form, the links and the privacy statement | S | M | FR-22, AC-42, FR-10 |
 
 ### Release
 
@@ -516,6 +537,7 @@ actually decides at the gate.
 | CP-1 | 2026-12-04 | Self-review, no teacher checkpoint held | Phase 1: this document, the content inventory, the privacy classification, `AGENTS.md` | Approved by the author with one condition: every AC must be checkable by an automated test or a short manual step, and if an AC cannot be tested by Sunday its backlog item is downgraded to Could rather than leaving a gap in traceability. | Added the verification plan and the downgrade rule (section 10, version 0.2). Recorded the author's decisions on the linked repositories, the portrait, the test scores, message retention, account security and official names in `docs/02-content-privacy-ethics.md` (version 0.2). Before the first push, moved the detailed secret-scan findings to private evidence and extended the redaction to teammates' handles. |
 | CP-2 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, first part: the design document, the diagrams and wireframes, ADR-001, ADR-002 and the proposed ADR-004, the hosting research, the probe, the reference shortlist and the draft design brief | Approved, with one proposal rejected: the author refused the recommended MySQL storage, because it would put the hosting account password on the host, and decided on a form sent through a third-party form service with no PHP, no MySQL and no secret on the host. The reference shortlist was approved as it is. The rewording of `AC-25` was approved. The probe keeps all its checks. Reference screenshots stay unpublished. Five prototypes with motion were ordered. | Version 0.3 of this document: `FR-10`, `NFR-04`, `NFR-05`, `NFR-08`, `NFR-09`, `AC-17`, `AC-18`, `AC-19`, `AC-25`, `AC-28`, their verification rows, `B-16`, `C-02`, `C-11`, `R-06`, new risk `R-12`, the scope and the exclusions, and the results of the assumptions `AS-1` to `AS-4`. ADR-004 rewritten after research on two form services. `docs/02-content-privacy-ethics.md` version 0.3 (third-party processor). `docs/03-design.md` version 0.2, three diagrams and the contact wireframe redrawn. A tenth probe check for the form service. No requirement was removed and no ID was reused. |
 | CP-3 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, second part: the five design prototypes A to E with their rationale, measurements and films (`docs/design/variants/README.md`) | Direction B (Swiss grid) chosen as the base, not yet as the final design. The author asked for one refined design with elements of C, E and A, a dark theme, glass on the floating controls and three options for the portrait, and answered the open questions: all six subjects are KBTU subjects; "UTC+5" is dropped; the Russian and Kazakh spellings of the name are confirmed. | Version 0.4 of this document: `FR-14` raised to Must and made exact, with `AC-34` to `AC-37`; new `FR-19` (glass) and `FR-20` (portrait treatment) with `US-15`, `US-16`, `AC-38` to `AC-40`, `B-35`, `B-36` and `R-13`. ADR-003 drafted; it is committed after the author's review. The refined design built in `prototypes/b-final/` and measured (`docs/design/variants/b-final/README.md`). A thirteenth reference analysed, with four ideas as demos that wait for the author's answer (`docs/design/reference-13-proposal.md`). |
+| CP-4 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, third part: the refined design `prototypes/b-final/` with its measurements, the three portrait options, and the proposal for reference 13 (`docs/design/reference-13-proposal.md`) | Accepted with changes. The author supplied his photo and will choose the portrait option when he has seen all three with it (leaning towards option 1, whose lens he asked to restyle as glass). The rim of the glass is tinted. The inline navigation from 1200 px is accepted. From reference 13 he took: lines that set like ink on a large statement of Home and on the closing sheet, a light blur while a page or a band is covered, year digits that land, a held hero on wide windows without snap points, the sheet as page transition, and the closing sheet on every page. He asked to see Rubik 900 beside Golos Text before he decides on the display face. The drawn stand-in is removed from everything committed. From now on no application is opened, nothing is installed and no file outside the repository is touched without his word. | Version 0.5 of this document: `FR-21`, `FR-22`, `US-17`, `US-18`, `AC-41`, `AC-42`, `B-37`, `B-38`, `R-14`. `prototypes/b-final/` changed accordingly and measured again; a manual cross-browser checklist prepared (`docs/evidence/manual/`). The result waits for the author's final review; nothing of it is committed before that. |
 
 Further self-reviews are planned at the end of Phase 2 (the author's review of the refined design), Iteration 1,
 Iteration 2 (after the user test) and Phase 6 (agentic review). A row is added when each
@@ -529,3 +551,4 @@ one has taken place.
 | 0.2 | 2026-12-04 | Approved at the Phase 1 gate (CP-1). Added the verification plan for every AC and the rule for an AC that cannot be tested in time. No requirement, story or criterion was changed. |
 | 0.3 | 2026-12-05 | After the author's review of the design (CP-2). The contact form is sent through a third-party form service, and the site has no server-side code and no secret on the host (ADR-004): `FR-10`, `NFR-04`, `NFR-05`, `NFR-09`, `AC-17` to `AC-19`, `AC-28`, `B-16`, `C-02`, `C-11`, `R-06`, new `R-12`, scope and exclusions. `AC-25` and `NFR-08` now state the hosting limitation: the host's own browser check needs JavaScript. The assumptions table gained a result column. The server-side half of `AC-17` was removed with the server; nothing else was removed, and no ID was renumbered. |
 | 0.4 | 2026-12-05 | After the author's choice of the visual direction (CP-3). The theme was already required (`FR-14`, `US-12`, `AC-30`, `B-21`), so no second requirement was created for it: `FR-14` was raised from Should to Must and made exact, and `AC-34` (no flash), `AC-35` (accessible toggle), `AC-36` (without JavaScript) and `AC-37` (storage refused) were added. New: `FR-19` glass on the floating controls, `FR-20` portrait treatment, `US-15`, `US-16`, `AC-38` to `AC-40`, `B-35`, `B-36`, `R-13`. Nothing was removed and no ID was renumbered. |
+| 0.5 | 2026-12-05 | After the author's review of the refined design (CP-4). New: `FR-21` (statements that set like ink) and `FR-22` (closing sheet on every page) with `US-17`, `US-18`, `AC-41`, `AC-42`, `B-37`, `B-38` and risk `R-14`. The sheet as page transition, the held hero and the landing year digits are motion under `FR-15` and add no requirement. The author allowed one more animated property, a blur, in four named places; the rule "only transform and opacity" holds everywhere else. No requirement was removed and no ID renumbered. |

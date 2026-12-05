@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Waiting for the author's answer.** Nothing in this document has been applied to `prototypes/b-final/`. Each idea is a separate demo page. |
+| Status | **Answered by the author on 2026-12-05** (self-review CP-4; his answer is the last section). What he chose is applied to `prototypes/b-final/`; the demo pages stay as they were, as design history. |
 | Date | 2026-12-05 |
 | Reference | [artemartemartem.com](https://artemartemartem.com/), analysed in `docs/design/references/sources.md`, section "Reference 13" |
 | Demos | `prototypes/ideas/` (served at `http://localhost:4173/ideas/` by `npm run prototypes`) |
@@ -171,3 +171,20 @@ site wants from a recruiter.
 - No performance measurement of the demos. Their cost should be measured after they are
   applied, with `scripts/measure-cost.mjs`.
 - The browser versions above are from memory of the release notes, not from a test.
+
+## The author's answer (2026-12-05)
+
+Given after he had seen the demos; his words are in `docs/ai-log/08-design-ink-sheet-lens-photo.md`.
+
+| Idea | His answer | Applied to `prototypes/b-final/` |
+|---|---|---|
+| 1 Typeface | "Leaning towards Rubik 900 for the name and year numerals, Golos for reading." He asked to see the hero with Rubik 900 beside the current one first. | Both can be seen: `?display=rubik` and `?display=golos` (temporary). Not decided. |
+| 2 Scroll | Held hero only on wide windows, no snap points; the year digits land one by one. Instead of words that set, he asked for the effect he liked most in the reference: each line of a large statement starts as a melted blot and sharpens into letters, made with a blur and an alpha threshold. A soft blur on page and section transitions as well. | Applied: the introduction of Home as a large statement and the two lines of the closing sheet set like ink (`FR-21`); the held hero blurs while it is covered; digits land. |
+| 3 Page transition | "The sheet, with the cross-fade as the fallback where cross-document View Transitions aren't supported, and instant under reduced motion." | Applied. The fallback is a fade-in of the new page: without the feature a browser never holds two pages at once, so a true cross-fade between pages is not possible there. |
+| 4 Closing sheet | "The contact sheet ends every page. The Contact page itself holds the form (Web3Forms, localized validation), the links and the short privacy statement." White on black in both themes. | Applied to the three prototype pages (`FR-22`). The Contact page is built in Phase 3. |
+
+What changed against this proposal: the proposal animated `transform` and `opacity` only,
+as the author's rules above demanded. With his answer he allowed one more property, a blur
+(`filter`), in four named places: the lines that set, the held hero while it is covered,
+and the old page under the sheet. The measurements are in
+`docs/design/variants/b-final/README.md`.

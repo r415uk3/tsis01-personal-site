@@ -216,7 +216,7 @@ fallback is the three links alone, with no form and nothing to state about it (`
 
 | # | Item | Blocks | Status |
 |---|---|---|---|
-| 1 | Put the original portrait file into `src/img/originals/` (git-ignored). | Design variants, home page | **Open** |
+| 1 | Put the original portrait file into `src/img/originals/` (git-ignored). | Design variants, home page | Done on 2026-12-05: the author put `photo.jpg` there; no camera, date or position field was found in it (`sips -g all`), and the published files are written without metadata (checked by `scripts/render-portrait.mjs`). |
 | 2 | Confirm the official Russian and Kazakh names of the KBTU school and of the lyceum. | Education page | Names supplied on 2026-12-04 (CI-04, CI-06). **Open:** the author confirms them before Phase 3, otherwise they are marked `TODO(Yergali)`. The full university name in Russian and Kazakh is confirmed in the review table. |
 | 3 | Confirm the two secret-scan findings in section 5. | Links to two projects | Closed 2026-12-04: reviewed and accepted, all three repositories are linked. |
 | 4 | Decide the retention period for form messages. | Privacy statement | Closed 2026-12-04: after the reply, 90 days at most (D-8). |

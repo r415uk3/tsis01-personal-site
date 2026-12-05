@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.2. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`). The visual direction is not chosen yet (section 12). |
+| Version | 0.3. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction waits for the author's final review (section 12). |
 | Date | 2026-12-04, updated 2026-12-05 |
 | Inputs | `docs/01-requirements.md` (0.3), `docs/02-content-privacy-ethics.md` (0.3), the hosting research in `docs/evidence/hosting/2026-12-04-infinityfree-research.md`, the form service research in `docs/evidence/forms/` |
 | Written before code | Yes. The repository contains no page, style sheet or script of the site at this commit. |
@@ -101,7 +101,8 @@ layout
 │   ├── language switcher   three links to the same page, each with lang and hreflang
 │   └── theme toggle        added by script; without script the system theme is used
 ├── main            one h1; the content of the page
-└── footer          the three professional links, the date of the last update
+└── footer          the closing sheet (FR-22): the three professional links, a link to the
+                    contact form, the date of the last update, the request line of the page
 ```
 
 | Template | Used by | Notes |
@@ -134,7 +135,13 @@ Scripts (all optional for reading the site):
 - The home page repeats the five sections as links with one line of real content each, so a
   visitor in a hurry can choose from the page itself.
 - Inner pages end with a link to the next page in the order above.
-- The footer repeats the three professional links.
+- Every page ends in the closing sheet: the three professional links, a link to the contact
+  form, the date of the last update (`FR-22`). The Contact page itself holds the form, the
+  links and the short privacy statement.
+- Between two pages the browser draws the new page as a sheet that slides over the old one
+  (a cross-document view transition, CSS only). The pages stay separate documents with
+  their own addresses; a browser without the feature shows the new page with a short
+  fade-in, and under reduced motion the change is instant (`FR-15`).
 
 Wireframes: section 11.
 
@@ -278,8 +285,13 @@ What the wireframes decide:
    `docs/design/b-final-brief.md` and described in `docs/design/variants/b-final/README.md`.
    The decision record, ADR-003, is a draft that is committed after the author's review.
 4. A thirteenth reference, named by the author after he chose B, with four ideas shown as
-   demos in `prototypes/ideas/`: `docs/design/reference-13-proposal.md`. None is applied
-   before the author answers.
+   demos in `prototypes/ideas/`: `docs/design/reference-13-proposal.md`.
+5. The author accepted the refined design with changes on 2026-12-05 (self-review CP-4)
+   and said which ideas of the thirteenth reference to apply: large lines that set like ink
+   (`FR-21`), year digits that land, a held hero on wide windows, the sheet between pages
+   and the closing sheet on every page (`FR-22`). They are built into `prototypes/b-final/`
+   with his photo and measured (`docs/design/variants/b-final/README.md`, section 14).
+   Open: his final review, the portrait option, the display face.
 
 ## 13. Probe on the real host
 
@@ -314,3 +326,4 @@ it, and the typefaces once chosen, are listed with their licences in `docs/licen
 |---|---|---|
 | 0.1 | 2026-12-04 | First version: hosting facts, architecture, sitemap, components, navigation, language switching, storage, form, security, diagrams, wireframes. Visual direction pending. |
 | 0.2 | 2026-12-05 | After the author's decisions (CP-2): no PHP and no MySQL; the form goes through a form service (sections 1, 2, 4, 7, 8, 9, diagrams, contact wireframe); `AC-25` reworded; section 14 now lists applied changes. |
+| 0.3 | 2026-12-05 | After the author's review of the refined design (CP-4): the footer is the closing sheet (sections 4, 5), the page transition is described (section 5), section 12 records what was applied. No change to architecture, storage, form or security. |

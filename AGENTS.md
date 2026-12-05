@@ -54,6 +54,11 @@ service (ADR-004); the engineering evidence for assessed tasks T1 to T8.
 7. **Minimal dependencies.** Dev-time tooling only. Every dependency, font and reused
    component is recorded with its licence in `docs/licenses.md`.
 8. **Originality.** Design references are studied for principles only and never copied.
+9. **Stay inside the repository.** No agent opens an application, installs software or
+   touches a file outside this repository without asking Yergali first (his rule of
+   2026-12-05). The headless Chromium of this repository's own Playwright and the local
+   preview server need no question. What only a real Safari, Firefox or phone can show
+   goes into a manual checklist under `docs/evidence/manual/`.
 
 ## 4. Repository map
 
@@ -77,25 +82,34 @@ scripts/export-transcript.mjs writes a readable phase transcript from the Claude
 scripts/private-list.mjs      reads the git-ignored list of literal private values
 scripts/screenshot.mjs        takes a screenshot of a page at a given width with Playwright
 scripts/render-diagrams.mjs   renders docs/diagrams/*.mmd to SVG with Mermaid
-scripts/serve.mjs             serves a folder on localhost for previews (no dependency)
+scripts/serve.mjs             serves a folder on localhost for previews (no dependency); with the
+                              word "lan" also for other devices on the same network
 scripts/check-fonts.mjs       checks in a real browser that a typeface has the Kazakh and Russian letters
 scripts/capture-variants.mjs  screenshots and motion captures of the design prototypes
 scripts/check-prototypes.mjs  measures the prototypes against the rules of the prototype brief
 scripts/embed-agent-prompts.mjs copies the exact prompts given to subagents into an AI-log entry
 scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
-                              halftone screens and the ASCII portrait; not part of the site build
+                              halftone screens and the ASCII portrait; not part of the site build.
+                              Its input is src/img/originals/photo.jpg (git-ignored: the photo as
+                              supplied is never published)
 scripts/check-glass.mjs       measures the contrast of text on the glass controls from pixels (AC-38)
-scripts/measure-cost.mjs      frame times while scrolling with and without the glass; Lighthouse mobile
+scripts/measure-cost.mjs      frame times while scrolling with and without the glass and the scroll
+                              effects; Lighthouse mobile
 scripts/capture-b-final.mjs   screenshots, browser comparison and films of prototypes/b-final/
+scripts/check-scroll-effects.mjs  checks the keyboard on the held hero of b-final, and what a
+                              browser without scroll-linked animation and page transitions gets
+                              (Chromium with both features hidden)
 scripts/                      (planned) build.mjs, check-i18n.mjs
 tests/                        (planned) Playwright specs
 prototypes/b-final/           the refined design the author asked for after choosing B: two themes,
-                              glass on the floating controls, three temporary portrait options
-                              (portrait/; the stand-in picture files are git-ignored and are
-                              recreated with scripts/render-portrait.mjs)
+                              glass on the floating controls, three temporary portrait options made
+                              from his photo (portrait/), large lines that set like ink, year digits
+                              that land, a held hero, the sheet between pages, the closing sheet;
+                              lines marked DEV-ONLY (portrait options, second display face) go when
+                              the author has chosen
 prototypes/ideas/             demos of four ideas from reference 13 (typeface candidates, scroll,
-                              page transition, closing contact sheet); not applied to b-final
-                              until the author answers docs/design/reference-13-proposal.md
+                              page transition, closing contact sheet), kept as design history; the
+                              author chose what to apply on 2026-12-05 (CP-4)
 prototypes/a … e/             the five design variants (Home, Education, type specimen), kept as
                               design history; prototypes/index.html compares them;
                               prototypes/shared/ holds their content, typefaces and the portrait
@@ -116,8 +130,8 @@ docs/
   design/                     brief.md, references/sources.md, prototype-brief.md (the brief the
                               prototypes were built from), b-final-brief.md (the brief of the
                               refined design), variants/ (screenshots and rationale; b-final/
-                              is the refined design), reference-13-proposal.md (ideas that
-                              wait for the author's answer)
+                              is the refined design), reference-13-proposal.md (the ideas from
+                              reference 13 and the author's answer)
   licenses.md                 licence of every tool, typeface and reused item
   04-implementation-notes.md … 08-launch.md, reflection.md   (planned)
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
@@ -129,6 +143,8 @@ docs/
   evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004
   evidence/lighthouse/        Lighthouse reports (JSON, without screenshots); so far of the prototypes
+  evidence/manual/            checklists for what only a person can check (real Safari, Firefox,
+                              Windows, a phone); a cell is filled in by the person who looked
   evidence/{axe,playwright,validator}/   (planned) raw test evidence
 ```
 
@@ -158,7 +174,9 @@ node scripts/check-glass.mjs                             # contrast of text on g
 node scripts/measure-cost.mjs frames <url>               # frame times while scrolling, glass on and off
 node scripts/measure-cost.mjs lighthouse <folder> <name>=<url>...   # Lighthouse mobile performance
 node scripts/capture-b-final.mjs [shots] [glass] [films] # screenshots, browser comparison and films of b-final
+node scripts/check-scroll-effects.mjs                    # keyboard on the held hero; the one-time version of the scroll effects and the fade between pages
 node scripts/render-portrait.mjs <photo|stand-in> <folder>   # portrait images, halftone screens, ASCII portrait
+node scripts/serve.mjs prototypes 4174 lan               # preview for other devices on the same network (manual tests); stop it afterwards
 node scripts/embed-agent-prompts.mjs <session.jsonl> <entry.md>   # copy exact subagent prompts into an AI-log entry
 ```
 
