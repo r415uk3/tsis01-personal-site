@@ -3,8 +3,9 @@
 Five visual directions for the same content, built as clickable prototypes so that the
 author can choose one. **Status: the author chose B (Swiss grid) as the base on 2026-12-05**
 and asked for one refined design, which is described in [`b-final/README.md`](b-final/README.md).
-The choice will be recorded in ADR-003 (`docs/adr/`), which is committed after the author's
-review of the refined design. This page is kept as it was written for the choice.
+The choice, his reason for it and the design that came out of it are recorded in
+[ADR-003](../../adr/ADR-003-visual-direction.md), accepted on 2026-12-05. This page is kept
+as it was written for the choice.
 
 | Field | Value |
 |---|---|

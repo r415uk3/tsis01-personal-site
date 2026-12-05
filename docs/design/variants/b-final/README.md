@@ -2,19 +2,23 @@
 
 Direction B (Swiss grid), tailored as the author asked on 2026-12-05: elements of C, E and
 A, a dark theme, glass on the floating controls, and three options for the portrait.
-**Status: accepted by the author "with changes" on 2026-12-05 (self-review CP-4); the
-changed design waits for his final review.** Not chosen yet: the portrait option and the
-display face. Sections 1 to 13 describe the design as he first saw it and are corrected
-where a statement no longer holds; **section 14 describes what changed after his review**
-(his photo, the tinted rim, the restyled lens, the lines that set like ink, the landing
-digits, the held hero, the sheet between pages, the closing sheet).
+**Status: approved by the author on 2026-12-05 (self-review CP-5). The design is frozen:
+further changes only as small polish in Iteration 2.** The decision record is
+[ADR-003](../../../adr/ADR-003-visual-direction.md). Sections 1 to 13 describe the design
+as he first saw it and are corrected where a statement no longer holds; section 14
+describes what changed after his review at CP-4 (his photo, the tinted rim, the restyled
+lens, the lines that set like ink, the landing digits, the held hero, the sheet between
+pages, the closing sheet); **section 15 records his final choices** and what was removed
+from the prototype with them. Sections 7 and 14 still describe the three portrait
+options, the lens with a colour fringe and the temporary box of buttons: they are the
+record of what he chose from and are no longer in the prototype.
 
 | Field | Value |
 |---|---|
 | Date | 2026-12-05 |
 | Built from | `docs/design/b-final-brief.md` (the author's two messages and the rules for the builders), `prototypes/shared/content.md` |
 | Prototype | `prototypes/b-final/`: `index.html` (Home), `education.html`, `type.html` (type specimen in three languages), `style.css`, `motion.js`, `glass-map.svg`, `portrait/` |
-| Preview | `npm run prototypes`, then <http://localhost:4173/b-final/>. The box "Temporary" under the portrait switches the portrait option, the edge of the lens and the display face; the same by address: `?portrait=tritone`, `?portrait=resolve`, `?portrait=ascii`, `?fringe=on`, `?display=rubik`, `?display=golos`. |
+| Preview | `npm run prototypes`, then <http://localhost:4173/b-final/>. `?display=rubik` and `?display=golos` switch between the two display faces of the comparison. Until the author's choice (section 15) a box "Temporary" under the portrait and the addresses `?portrait=…` and `?fringe=on` also switched the portrait option and the edge of the lens; they are removed. |
 | Requirements | FR-03, FR-04, FR-06, FR-11, FR-14, FR-15, FR-19, FR-20, FR-21, FR-22; NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11; AC-30, AC-34 to AC-42; R-13, R-14 |
 | Built by | Two subagents of Claude Code (layout, themes and glass; portrait), then reviewed, joined and measured by Claude Code. After the author's review: the changes of section 14 by Claude Code, the restyle of the lens by a third subagent. Their own notes: `prototypes/b-final/README.md` and `prototypes/b-final/portrait/README.md`. |
 
@@ -48,7 +52,13 @@ years that land, the closing sheet, then the sheet to Education and back.
 Every picture and film was made again on 2026-12-05 with the author's photo. Until then
 the portrait was a stand-in drawn by the build script; it is in no picture of the current
 tree. (The history of the repository still holds the earlier pictures; history is never
-rewritten.)
+rewritten. The author decided on 2026-12-05 to leave them there: "They're a drawn render,
+not a real person.")
+
+**After the author's choice** (section 15): the pictures `portrait-resolve-*`,
+`portrait-ascii-*` and `lens-fringe-*` and the films `b-final-portrait-resolve` and
+`b-final-portrait-ascii` show what was not chosen. They are the ones he reviewed and can
+no longer be made again, because the prototype no longer contains those options.
 
 ## 2. What was changed from B, and where it came from
 
@@ -207,6 +217,9 @@ blur in four named places (section 14.4 to 14.6); everything else still animates
 motion every animation and transition is off and the scroll listener is not started.
 
 ## 7. The portrait: three options (`FR-20`, `AC-40`)
+
+*The author chose option 1 on 2026-12-05 (section 15). Options 2 and 3 are no longer in
+the prototype; this section stays as the record of the comparison.*
 
 The photo is always in the page (`<picture>` with AVIF, WebP and JPEG, two widths,
 alternative text). A treatment lies over it and is hidden from screen readers. Everything
@@ -636,7 +649,8 @@ paint was not measured.
 
 ### 14.10 Decisions by Claude Code in this round
 
-Each can be reversed.
+Each can be reversed. **The author accepted all of them on 2026-12-05** ("Your deviations
+are all accepted"); ADR-003 lists them next to what he had asked.
 
 1. The crop of the photo and the fade of the light ink in the dark theme (14.1).
 2. The introduction left the hero and became the statement band "In short" (14.4).
@@ -673,6 +687,8 @@ Each can be reversed.
 
 ### 14.12 Questions for the author
 
+*Answered by the author on 2026-12-05: section 15.*
+
 1. Is the changed design accepted, so that ADR-003 can become final? It needs your
    reasons in your words (the draft marks the places).
 2. Portrait: option 1, 2 or 3?
@@ -685,3 +701,75 @@ Each can be reversed.
    Windows and the phone. For Safari, either you look, or you allow Claude Code to open
    Safari again.
 
+## 15. The author's approval (2026-12-05, self-review CP-5): the design is frozen
+
+The author's message is reproduced in `docs/ai-log/09-design-freeze.md`. "Approved." And:
+"The design is now frozen. Further changes only as small polish in Iteration 2."
+
+### 15.1 His choices, and what was done
+
+| Question of 14.12 | His answer | What was done |
+|---|---|---|
+| 1. Is the changed design accepted? His reason for B | "Approved." Reason: "B felt the most confident and the least like a template. The bold year numerals tell my timeline at a glance, and the grid gives the liquid glass something real to refract." | ADR-003 is accepted and committed with his reasons |
+| 2. Portrait | "option 1 (halftone with lens). Remove options 2 and 3 and the temporary control." | Removed from the markup, the style sheet, the script and the build script: the coarse screen, the letter portraits, the attribute `data-portrait`, the box of buttons and the addresses `?portrait=` and `?fringe=`. `prototypes/b-final/portrait/README.md`, section 7 |
+| 3. Lens edge; photo or print bends | "plain, no colour fringe." The deviation (the photo bends, not the print) is accepted with the others | The second filter and `data-lens-fringe` are removed |
+| 4. Display face | "Rubik 900 for the name and year numerals, Golos 800 for statements, Golos for reading. Build it as one page in Phase 3." | Nothing in the prototype: it still switches the name, the numerals and the statements together. The pairing is built in the site itself and needs one more token (14.8). No picture shows it yet |
+| 5. Crop of the photo | "Keep the crop" | Nothing to do |
+| 6. The band "In short" | Keep it. "Write the RU/KK versions of the new words in Phase 4 with the rest of the translations, flagged for my review." | Nothing in the prototype. The new words are listed in `prototypes/b-final/README.md`, section 9 |
+| 7. Other browsers | "Safari: I'll check it myself now and tell you." | Safari was not opened. Firefox, Windows and a phone: the checklist `docs/evidence/manual/2026-12-05-cross-browser-checklist.md`, not run yet |
+
+Two more decisions in the same message:
+
+- **The cost in a desktop window drawn in software** (38 to 40 late frames of 239, section
+  14.9): "accept it as a known limitation and record it in docs/08-launch.md's limitations
+  list. Don't spend more time on it now." Recorded as L-01 in `docs/08-launch.md`.
+- **The stand-in pictures in the git history:** "leave them. They're a drawn render, not a
+  real person".
+
+### 15.2 The prototype after the removals, measured again
+
+Headless Chromium of the repository's Playwright, 2026-12-05, 18:28 to 18:38.
+
+| Check | Result | Raw output |
+|---|---|---|
+| `check-prototypes.mjs b-final`, light and `--dark` | No problems found; the same lowest contrasts as in 14.9 | `docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt` |
+| `check-glass.mjs` | 62 measurements, no text on glass below 4.5:1, lowest 4.96:1 | `…-b-final-frozen-glass-contrast.txt` |
+| `check-scroll-effects.mjs` | All 16 checks passed, **after one step of the check was corrected** (below) | `…-b-final-frozen-scroll-effects.txt` |
+| Lighthouse mobile, performance | Home 98 (239 KiB; 257 KiB before the removals), Home with Rubik as display face 98 (301 KiB), Education 99 (168 KiB) | `docs/evidence/lighthouse/2026-12-05-b-final-frozen/` |
+| `render-portrait.mjs` on the photo, into an empty folder | Nine files, byte-identical to the ones in the prototype | Compared with `cmp`; not saved as a file |
+| The stills of `capture-b-final.mjs shots glass` | 31 of 39 came out byte-identical to the ones the author reviewed; 8 differ (15.3) | Compared with `git status` |
+
+**What failed on the way.** The first run of `check-scroll-effects.mjs` after the removals
+failed at "a click with the pointer at 200 px: the page stays at 4 px". Cause: without
+the temporary box the hero is shorter (831 px in a 1440 × 900 window), so at 200 px the
+band "In short" already covers the button "Show the original photo"; the test tool then
+scrolled the page itself to reach the button. Measured: the button is uncovered down to
+100 px and covered from 150 px. A visitor cannot click a covered button, so the old
+position tested nothing real. The check now clicks 60 px down the page at the coordinates
+of the button, and also expects the button to be uncovered and its text to change. The
+behaviour of the page did not change. In the very first run one other line failed once
+(the fade between pages measured at 1.00 instead of below 1) and passed in the five runs
+after it; it is a matter of timing in the check, and the output is kept.
+
+### 15.3 Pictures and films
+
+- **Unchanged, byte for byte:** the whole pages, the portrait, the plain photo, the lens,
+  the top of Home and the closing sheet with both display faces, the phone pictures, the
+  test sheet of section 9. So the removals changed nothing that is drawn at rest.
+- **Replaced (8 stills):** `glass-chromium-*` and `glass-reduced-transparency-*` (the text
+  behind the pill sits a few pixels differently: about 2.3 % of the pixels differ), and
+  `ink-golos-*`, `ink-rubik-*` (4 to 6 % of the pixels, all in the top 134 px: the held
+  hero above the band has faded further at the moment of the still, because the hero is
+  shorter without the box).
+- **Films:** every film that the capture script still makes was recorded again, so that
+  none shows the temporary box: `b-final-glass-*`, `b-final-theme-switch`,
+  `b-final-portrait-tritone`, the four tours. The films of options 2 and 3 are the ones
+  the author reviewed.
+
+### 15.4 Still not verified
+
+Unchanged from 14.11: Safari (the author checks it himself), Firefox, Windows, a real
+phone, a screen reader, zoom to 200 %, the cost on a real phone or an old laptop, the HTML
+against a validator, the Russian and Kazakh versions of the new words, the widths 768 and
+1024 px by eye. New: the pairing of the two display faces as one page, which is first
+built in Phase 3.

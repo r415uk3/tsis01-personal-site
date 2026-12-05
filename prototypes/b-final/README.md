@@ -2,9 +2,13 @@
 
 Pages: `index.html` (Home), `education.html`, `type.html` (type specimen).
 Styles: `style.css`. Script: `motion.js`, plus one small script in the `<head>` of every
-page. Lens map: `glass-map.svg`. The portrait options live in `portrait/` and belong to
-another builder; this README covers the layout only. No build step, no package, no request
-to another origin.
+page. Lens map: `glass-map.svg`. The portrait lives in `portrait/` and has a README of its
+own; this README covers the layout only. No build step, no package, no request to another
+origin.
+
+**The design is frozen.** The author approved it on 2026-12-05 (self-review CP-5,
+ADR-003): "Further changes only as small polish in Iteration 2." Section 10 records his
+choices, the deviations he accepted and what was removed from this folder.
 
 Brief: `docs/design/b-final-brief.md`. Requirements touched: FR-03, FR-04, FR-06, FR-11,
 FR-14, FR-15, FR-21, FR-22, NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.
@@ -12,8 +16,8 @@ FR-14, FR-15, FR-21, FR-22, NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-
 **Sections 1 to 8 are the builder's notes of the first build and describe the state before
 the author's review.** What the author changed on 2026-12-05 (the tinted rim, the lines
 that set like ink, the landing digits, the held hero, the sheet between pages, the closing
-sheet, the second display face to compare) is in section 9, which wins where the two
-disagree.
+sheet, the second display face to compare) is in section 9, and his final choices are in
+section 10. The later section wins where two disagree.
 
 ## 1. Rationale
 
@@ -294,3 +298,52 @@ Kazakh versions are not written.
 closing sheet); "the clear rim is not tinted"; "between pages 2024 and 2028 keep their
 `view-transition-name`"; "only `transform` and `opacity` are animated"; "the dark menu
 sheet was not looked at" (measured and looked at, section 14 of the design page).
+
+## 10. The author's approval (2026-12-05, self-review CP-5)
+
+His words are in `docs/ai-log/09-design-freeze.md`; the decision record is
+`docs/adr/ADR-003-visual-direction.md`.
+
+**His choices.**
+
+| Choice | In this folder |
+|---|---|
+| Portrait: "option 1 (halftone with lens). Remove options 2 and 3 and the temporary control." | Done. `index.html` holds one treatment; the box of buttons under the portrait and the addresses `?portrait=` and `?fringe=` are gone. Details: `portrait/README.md`, section 7 |
+| Lens edge: "plain, no colour fringe." | Done. The second filter is removed |
+| Display face: "Rubik 900 for the name and year numerals, Golos 800 for statements, Golos for reading. Build it as one page in Phase 3." | **Not built here.** `--font-display` still sets the name, the numerals and the statements together, and `?display=rubik` / `?display=golos` still switch all three (marked `DEV-ONLY` in the three pages and in `style.css`), so that the pictures of the comparison can be made again. The site needs one more token: the name and the numerals take Rubik 900, the statements keep Golos Text 800 |
+| "Keep the crop and the "In short" band." | Nothing to do |
+| The Russian and Kazakh versions of the new words | Written in Phase 4 with the other translations, flagged for his review. The words are listed in section 9 |
+
+**Deviations from his words, all accepted by him** ("Your deviations are all accepted").
+What he asked and why each was built differently is in ADR-003, "Decisions by Claude Code
+inside the author's request". In this folder they are:
+
+1. The photo inside the lens bends at the rim, not the print (`portrait/`).
+2. The open menu sheet has no lens in its rim; the rim is tinted and lightly blurred
+   (`.site-menu:popover-open::before`).
+3. The introduction left the hero and is the band "In short".
+4. The two years at the top of Education do not land, and the years no longer travel
+   between Home and Education.
+5. The hero is held from 1200 px and needs `motion.js`; once covered it is not drawn; the
+   keyboard focus inside the covered hero brings the page back to the top.
+6. Without cross-document view transitions the next page fades in; it is not a cross-fade.
+7. The crop of the photo, and the fade of the light ink in the dark theme.
+8. The words of the closing sheet.
+9. The six links stand in the pill from 1200 px; the button of the portrait has no pressed
+   state; the years of Education stay stacked; `GET /en/ 200` stands in the closing sheet.
+
+**Known limitation, accepted.** In a desktop-sized window drawn without graphics
+acceleration, 38 to 40 of 239 frames were late while Home was scrolled
+(`docs/08-launch.md`, L-01).
+
+**Measured again after the removals** (Chromium of Playwright): the structural checks in
+both themes, the text on glass, the keyboard on the held hero with the fallback paths, and
+Lighthouse mobile (Home 98, Education 99). Raw outputs:
+`docs/evidence/prototypes/2026-12-05-b-final-frozen-*.txt` and
+`docs/evidence/lighthouse/2026-12-05-b-final-frozen/`; the reading of them, and one step
+of a check that had to be corrected, in `docs/design/variants/b-final/README.md`, section
+15.
+
+**What sections 1 to 9 say that no longer holds:** the portrait "options", the temporary
+box, `?portrait=` and `?fringe=`. Rubik is no longer only a candidate: it is chosen for the
+name and the numerals, and its `DEV-ONLY` switch stays in the prototype for the comparison.
