@@ -20109,3 +20109,2815 @@ prototypes/captures/b-final-tour-rubik-dark.mp4: 29.433333 s -> .scratch/main/ro
 
 [tool call: Bash] Export the Phase 2 transcript again, redact it, check it, and list the author's blocks of this afternoon
 $ S=~/.claude-sandyq/projects/-Users-[REDACTED-USER]-tsis01-personal-site/92bbc7b8-c4bf-48a3-b8b3-fd9795084f6e.jsonl && node scripts/export-transcript.mjs "$S" docs/ai-log/transcripts/phase-2.txt 2026-12-04T15:32:38.442Z 2>&1 | grep -v compdef | cut -c1-200; node scripts/redact-transcript.mjs docs/ai-log/transcripts/phase-2.txt 2>&1 | grep -v compdef | cut -c1-120 | tail -12; node scripts/redact-transcript.mjs --check docs/ai-log/transcripts/phase-2.txt docs/ai-log/08-design-ink-sheet-lens-photo.md 2>&1 | grep -v compdef | tail -2; wc -l docs/ai-log/transcripts/phase-2.txt | awk '{print $1 " lines"}'; grep -n "^=== AUTHOR, 2026-12-05 1[3-9]" docs/ai-log/transcripts/phase-2.txt | cut -c1-60
+
+[tool result]
+Wrote 2019 blocks to docs/ai-log/transcripts/phase-2.txt.
+docs/ai-log/transcripts/phase-2.txt: 2 x hosting account username (also the FTP login)
+docs/ai-log/transcripts/phase-2.txt: 1 x email address
+docs/ai-log/transcripts/phase-2.txt: 323 x local user name in a home-directory path
+docs/ai-log/transcripts/phase-2.txt: 3 x patronymic after the Cyrillic surname and first name
+docs/ai-log/transcripts/phase-2.txt: 18 x value from the private list (TOOL-NOTE)
+docs/ai-log/transcripts/phase-2.txt: 1 x value from the private list (HANDLE)
+Done: 348 value(s) redacted.
+OK: no private values found.
+20111 lines
+8310:=== AUTHOR, 2026-12-05 13:54 ===
+12215:=== AUTHOR, 2026-12-05 15:16 ===
+
+[tool call: Bash] Final look at the working tree: stray files, leftover tokens, last commit
+$ git status --short | grep -v "docs/design/variants/b-final/.*png\|prototypes/captures/\|prototypes/b-final/portrait/portrait-" | cut -c1-100; echo "---"; ls prototypes/b-final | grep -c "_m-"; ls prototypes/captures | grep -c "tmp"; grep -rc "@@" docs/design/variants/b-final/README.md docs/ai-log/08-design-ink-sheet-lens-photo.md; git log --oneline -1; git status -sb | head -1
+
+[tool result]
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M docs/01-requirements.md
+ M docs/02-content-privacy-ethics.md
+ M docs/03-design.md
+ M docs/ai-log/transcripts/phase-2.txt
+ M docs/design/reference-13-proposal.md
+ M docs/design/variants/b-final/README.md
+ M docs/licenses.md
+ M prototypes/b-final/README.md
+ M prototypes/b-final/education.html
+ M prototypes/b-final/index.html
+ M prototypes/b-final/motion.js
+ M prototypes/b-final/portrait/README.md
+ M prototypes/b-final/portrait/demo.css
+ M prototypes/b-final/portrait/demo.html
+ M prototypes/b-final/portrait/portrait.css
+ M prototypes/b-final/portrait/portrait.js
+ M prototypes/b-final/portrait/snippet.html
+ M prototypes/b-final/style.css
+ M prototypes/b-final/type.html
+ M prototypes/shared/content.md
+ M scripts/capture-b-final.mjs
+ M scripts/check-glass.mjs
+[… 832 more characters not shown]
+
+=== CLAUDE CODE, 2026-12-05 16:45 ===
+The changed design is ready for your final review. Nothing is committed or pushed.
+
+You have six review sheets and four 30-second tour films above, all made with your real photo. To try it live, the preview is running at `http://localhost:4173/b-final/`; the "Temporary" box under the portrait switches portrait option, lens edge and display face.
+
+Everything in your message is built in the prototype. The Contact page itself (form, links, privacy statement) comes in Phase 3.
+
+## Decisions I need from you
+
+| # | Question | My recommendation |
+|---|---|---|
+| 1 | Portrait option (sheet 5) | Option 1, halftone with lens |
+| 2 | Lens edge (sheet 1) | Plain; the colour fringe is barely visible at real size |
+| 3 | Display face (sheets 2–4) | Rubik 900 for name and year numerals, Golos 800 for the statements. This split is not built as one page; picture it as sheet 2 right plus sheet 3 left |
+| 4 | Photo crop, and the new "In short" band | Keep both |
+| 5 | Safari on this Mac | You look, or you allow me to open it |
+| 6 | ADR-003 | One sentence from you on why direction B; it stays uncommitted until then |
+
+## Where I deviated or decided myself
+
+- **Lens:** the photo bends at the rim inside the lens, not the print around it. Bending the print produced a band that read as the ring you asked to remove.
+- **Open menu sheet:** its rim is tinted and blurred but does not bend the page. In the dark 390 px test the bend squeezed page text along the edge.
+- **Introduction:** it moved out of the hero into the "In short" band. The Russian and Kazakh versions of the new words are not written.
+- **Years:** they no longer travel between Home and Education, and the two at the top of Education do not land.
+- **Held hero:** it needs JavaScript; without it the hero scrolls away normally.
+- **Page transition fallback:** it is a fade-in, not a cross-fade, because a browser without the feature never holds two pages at once.
+- **Photo:** I chose the crop and the dark-theme fade of the white wall by eye. The original is only 1000 × 1500 px.
+
+## Measured, in Chromium only
+
+- **Structure checks:** no problems in either theme.
+- **Text on glass:** lowest contrast 4.96 : 1, including the dark menu sheet at 390 px.
+- **Lighthouse mobile performance:** Home 98, 98 and 96 for portrait options 1, 2 and 3; 98 with Rubik; Education 99.
+- **Scroll cost:** no late frames in a phone-sized window, and 0–1 of 239 on desktop with the graphics chip. On desktop drawn in software, 38–40 of 239 frames are still late (95 before a fix). That is the remaining weak point.
+
+## Not verified
+
+- Safari, Firefox, Windows, a real phone, a screen reader and 200 % zoom are all unchecked. The fallbacks were only simulated in Chromium.
+- Your checklist is `docs/evidence/manual/2026-12-05-cross-browser-checklist.md`.
+- Earlier commits in the git history still contain the stand-in pictures; removing them would mean rewriting history, which I did not do.
+
+About 31 hours remain until the deadline. Once you approve I commit, push and start Phase 3 with the generation prompt. Meanwhile you could create the Web3Forms access key and confirm the Russian and Kazakh school names. Details are in section 14 of `docs/design/variants/b-final/README.md` and in `docs/ai-log/08-design-ink-sheet-lens-photo.md`, where "My evaluation" is left empty for you.
+
+=== AUTHOR, 2026-12-05 18:19 ===
+Approved. Decisions:
+1. Portrait: option 1 (halftone with lens). Remove options 2 and 3 and the temporary control.
+2. Lens edge: plain, no colour fringe.
+3. Display face: Rubik 900 for the name and year numerals, Golos 800 for statements, Golos for reading. Build it as one page in Phase 3.
+4. Keep the crop and the "In short" band. Write the RU/KK versions of the new words in Phase 4 with the rest of the translations, flagged for my review.
+5. Safari: I'll check it myself now and tell you. Don't open it.
+6. ADR-003 reason, in my words: B felt the most confident and the least like a template. The bold year numerals tell my timeline at a glance, and the grid gives the liquid glass something real to refract.
+
+Your deviations are all accepted. Record them in ADR-003 and the b-final README.
+- Desktop software rendering (38–40 of 239 late frames): accept it as a known limitation and record it in docs/08-launch.md's limitations list. Don't spend more time on it now.
+- Stand-in images in the git history: leave them. They're a drawn render, not a real person; note it in the AI log.
+
+The design is now frozen. Further changes only as small polish in Iteration 2.
+Commit, push, run /log-exchange, and tell me when it's done so I can /export and /clear. Then I'll start Phase 3 in a fresh session.
+
+[tool call: Bash] Check the commit identity, the hook path and the state of the branch before committing
+$ git config core.hooksPath; git config user.name; git config user.email | sed 's/[0-9]\{4,\}/N/'; git status -sb | head -1; git status --short | wc -l; cat .githooks/pre-commit | head -20 | cut -c1-140
+
+[tool result]
+.githooks
+Yergali Ussibaliyev
+N+r415uk3@users.noreply.github.com
+## main...origin/main
+     119
+#!/bin/sh
+# Blocks a commit when a staged file under docs/ still contains a private value
+# (hosting account username, personal email address, local user name, patronymic).
+# docs/ is where conversation text and tool output are saved, so that is what is checked.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+# Fix a blocked commit:    node scripts/redact-transcript.mjs <the files it lists>, then stage them again
+
+git diff --cached --name-only --diff-filter=ACM -z -- docs/ |
+  xargs -0 -r node scripts/redact-transcript.mjs --check
+
+=== CLAUDE CODE, 2026-12-05 18:21 ===
+Approval received. First I'm committing the state you reviewed, in small commits; then I apply your decisions as separate commits, so the history shows what you chose from.
+
+[tool call: Bash] Commit the portrait script and the portrait files made from the author's photo
+$ cat > .scratch/main/commit.sh <<'EOF'
+#!/bin/sh
+# sh .scratch/main/commit.sh <message file>   : commits what is staged, with the trailers.
+cd /Users/[REDACTED-USER]/tsis01-personal-site
+{ cat "$1"; printf '\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01F4z8s2sWHvYpbqigpLDqd2\n'; } > .scratch/main/commit-msg.txt
+git commit -q -F .scratch/main/commit-msg.txt && git log --oneline -1
+EOF
+chmod +x .scratch/main/commit.sh
+git add scripts/render-portrait.mjs .gitignore prototypes/b-final/portrait/portrait-384.avif prototypes/b-final/portrait/portrait-384.webp prototypes/b-final/portrait/portrait-768.avif prototypes/b-final/portrait/portrait-768.jpg prototypes/b-final/portrait/portrait-768.webp prototypes/b-final/portrait/portrait-ascii-*.txt prototypes/b-final/portrait/portrait-coarse-*.png prototypes/b-final/portrait/portrait-fine-*.png
+git status --short | grep "^[AM] " | wc -l
+cat > .scratch/main/m.txt <<'EOF'
+feat(scripts): render the portrait from the author's photo
+
+The author supplied his photo on 2026-12-05. render-portrait.mjs crops it
+(head, shoulders, the hand at the chin), writes it without metadata as AVIF,
+WebP and JPEG, and makes the halftone masks and the letter portraits of the
+three portrait options from it. In the dark theme the light ink fades out
+towards the edge of the picture, because the white studio wall printed as a
+bright slab.
+
+The photo as supplied stays outside the repository (src/img/originals/ is
+git-ignored). The author's recording of reference 13 is ignored as well.
+
+Refs: FR-20, AC-40
+EOF
+[… 70 more characters not shown]
+
+[tool result]
+      21
+6b605eb feat(scripts): render the portrait from the author's photo
+
+[tool call: Bash] Commit the restyled lens, then the changed prototype pages
+$ git add prototypes/b-final/portrait/portrait.css prototypes/b-final/portrait/portrait.js prototypes/b-final/portrait/snippet.html prototypes/b-final/portrait/lens-map.svg prototypes/b-final/portrait/demo.css prototypes/b-final/portrait/demo.html prototypes/b-final/portrait/README.md
+cat > .scratch/main/m.txt <<'EOF'
+feat(prototypes): restyle the portrait lens as glass
+
+Asked by the author in his review of the refined design: no grey ring, no
+drop shadow, no halo; a thin rim light from the upper left; a slight bend at
+the edge where the browser can draw it (SVG displacement, lens-map.svg);
+100 to 120 px; a very subtle tint; an optional colour fringe to compare; the
+temporary box moved off the caption.
+
+The photo inside the lens bends at the rim, not the print around it: with
+the print bending in a ring, the lens got the band that the author asked to
+remove. Built by a subagent of Claude Code, reviewed by Claude Code; the
+exact prompt is in docs/ai-log/08-design-ink-sheet-lens-photo.md.
+
+The temporary box also switches the display face (Golos Text 800 or
+Rubik 900) until the author has chosen.
+
+Refs: FR-20, AC-40
+EOF
+sh .scratch/main/commit.sh .scratch/main/m.txt 2>&1 | grep -v compdef
+git add prototypes/b-final/index.html prototypes/b-final/education.html prototypes/b-final/type.html prototypes/b-final/style.css prototypes/b-final/motion.js prototypes/b-final/README.md prototypes/shared/content.md
+cat > .scratch/main/m.txt <<'EOF'
+feat(prototypes): ink lines, held hero, sheet between pages, closing sheet
+
+[… 1396 more characters not shown]
+
+[tool result]
+c46efd1 feat(prototypes): restyle the portrait lens as glass
+1a2de1e feat(prototypes): ink lines, held hero, sheet between pages, closing sheet
+
+[tool call: Bash] Commit the check scripts, then the raw evidence
+$ git add scripts/check-prototypes.mjs scripts/check-glass.mjs scripts/measure-cost.mjs scripts/check-scroll-effects.mjs scripts/capture-b-final.mjs scripts/serve.mjs
+cat > .scratch/main/m.txt <<'EOF'
+test(scripts): check the scroll effects, the closing sheet and their cost
+
+- check-prototypes: filter may be animated in four named keyframes only;
+  decoration that is hidden from screen readers is left out of the contrast
+- check-glass: also over the two colours of the closing sheet, and on the
+  open menu sheet at 390 px
+- measure-cost: a third variant without the scroll effects; the word "gpu"
+  lets the graphics chip draw, to tell it from drawing in software
+- check-scroll-effects (new): keyboard focus on the held hero, and what a
+  browser without scroll-linked animation and page transitions gets
+  (both features hidden from the page in Chromium: a simulation)
+- capture-b-final: lens stills, both display faces, the phone stills, four
+  tour films; it stops if a page does not show the face its file name claims
+- serve: the word "lan" serves the folder to other devices in the network,
+  for the author's manual test on a Windows laptop and a phone
+
+Refs: NFR-06, NFR-08, AC-38, AC-41, AC-42
+EOF
+sh .scratch/main/commit.sh .scratch/main/m.txt 2>&1 | grep -v compdef
+git add docs/evidence/prototypes/2026-12-05-b-final-round3-checks.txt docs/evidence/prototypes/2026-12-05-b-final-round3-cost.txt docs/evidence/prototypes/2026-12-05-b-final-round3-glass-contrast.txt docs/evidence/prototypes/2026-12-05-b-final-round3-scroll-effects.txt docs/evidence/lighthouse/2026-12-05-b-final-round3 docs/evidence/manual
+cat > .scratch/main/m.txt <<'EOF'
+docs(evidence): measurements of the refined design after the review
+
+[… 622 more characters not shown]
+
+[tool result]
+00cd87b test(scripts): check the scroll effects, the closing sheet and their cost
+OK: no private values found.
+12d218b docs(evidence): measurements of the refined design after the review
+
+[tool call: Bash] Commit the pictures and films, the documents, and log entry 08 with the transcript
+$ git add docs/design/variants/b-final prototypes/captures
+cat > .scratch/main/m.txt <<'EOF'
+docs(design): pictures and films of the refined design with the real photo
+
+Every picture and film of the refined design was made again with the
+author's photo; none shows the drawn stand-in any more. New: the lens with
+and without the colour fringe, the hero, the ink lines and the closing sheet
+in Golos Text 800 and in Rubik 900, the menu sheet and the closing sheet at
+390 px, four tour films of Home. Section 14 of the design page describes
+what changed after the author's review, what was measured, what Claude Code
+decided on its own, and what was not verified (Safari, Firefox, Windows, a
+phone).
+
+Refs: FR-19, FR-20, FR-21, FR-22, AC-38 to AC-42
+EOF
+sh .scratch/main/commit.sh .scratch/main/m.txt 2>&1 | grep -v compdef
+git add docs/01-requirements.md docs/03-design.md docs/licenses.md docs/02-content-privacy-ethics.md docs/design/reference-13-proposal.md AGENTS.md README.md
+cat > .scratch/main/m.txt <<'EOF'
+docs: requirements 0.5, design 0.3 and rule 9 after the author's review
+
+- requirements 0.5: FR-21 (statements that set like ink) and FR-22 (closing
+  sheet) with US-17, US-18, AC-41, AC-42, B-37, B-38, risk R-14 and the
+  checkpoint row CP-4; no ID renumbered
+- design 0.3: the footer is the closing sheet; the sheet between pages
+- the answer of the author to the proposal for reference 13
+[… 891 more characters not shown]
+
+[tool result]
+OK: no private values found.
+bd85677 docs(design): pictures and films of the refined design with the real photo
+OK: no private values found.
+6bd7e44 docs: requirements 0.5, design 0.3 and rule 9 after the author's review
+OK: no private values found.
+9205084 docs(ai-log): entry 08 and the Phase 2 transcript up to the final review
+?? docs/adr/ADR-003-visual-direction.md
+
+[tool call: Bash] Scan the working tree for secrets and print only the number and kind of findings
+$ ls docs/evidence/secret-scan/ | head; (gitleaks dir . --no-banner --redact --report-format json --report-path .scratch/main/gitleaks-now.json >/dev/null 2>&1; echo "gitleaks exit $?"); python3 -c "
+import json
+d = json.load(open('.scratch/main/gitleaks-now.json'))
+print('findings:', len(d))
+import collections
+print(collections.Counter(f['RuleID'] for f in d))
+print('in new or changed areas:', sum(1 for f in d if 'b-final' in f['File'] or 'round3' in f['File'] or 'ai-log/08' in f['File'] or 'phase-2' in f['File']))
+" 2>&1 | grep -v compdef
+
+[tool result]
+2026-12-04-linked-repos.md
+gitleaks-lost-and-found.json
+gitleaks-oop-project.json
+gitleaks-Tether.json
+gitleaks-this-repo-working-tree.json
+gitleaks exit 0
+findings: 0
+Counter()
+in new or changed areas: 0
+
+=== CLAUDE CODE, 2026-12-05 18:22 ===
+The reviewed state is committed in eight small commits and the secret scan is clean (0 findings). Pushing, then applying your decisions.
+
+[tool call: Bash] Push the eight commits and confirm the branch is in step with the remote
+$ git push -q origin main 2>&1 | grep -v compdef | tail -3; git status -sb | head -1; git log --oneline -9 | cut -c1-90
+
+[tool result]
+## main...origin/main
+9205084 docs(ai-log): entry 08 and the Phase 2 transcript up to the final review
+6bd7e44 docs: requirements 0.5, design 0.3 and rule 9 after the author's review
+bd85677 docs(design): pictures and films of the refined design with the real photo
+12d218b docs(evidence): measurements of the refined design after the review
+00cd87b test(scripts): check the scroll effects, the closing sheet and their cost
+1a2de1e feat(prototypes): ink lines, held hero, sheet between pages, closing sheet
+c46efd1 feat(prototypes): restyle the portrait lens as glass
+6b605eb feat(scripts): render the portrait from the author's photo
+315ec19 docs(ai-log): add entries 06 and 07 and extend the Phase 2 transcript
+
+[tool call: Bash] Size of the portrait component files and the portrait markup
+$ wc -l prototypes/b-final/portrait/* scripts/render-portrait.mjs | grep -v "\.png\|\.avif\|\.webp\|\.jpg"; cat prototypes/b-final/portrait/snippet.html
+
+[tool result]
+     200 prototypes/b-final/portrait/demo.css
+     532 prototypes/b-final/portrait/demo.html
+      24 prototypes/b-final/portrait/demo.js
+      35 prototypes/b-final/portrait/lens-map.svg
+      48 prototypes/b-final/portrait/portrait-ascii-en-dark.txt
+      48 prototypes/b-final/portrait/portrait-ascii-en.txt
+      48 prototypes/b-final/portrait/portrait-ascii-kk-dark.txt
+      48 prototypes/b-final/portrait/portrait-ascii-kk.txt
+      48 prototypes/b-final/portrait/portrait-ascii-ru-dark.txt
+      48 prototypes/b-final/portrait/portrait-ascii-ru.txt
+     449 prototypes/b-final/portrait/portrait.css
+     137 prototypes/b-final/portrait/portrait.js
+     387 prototypes/b-final/portrait/README.md
+     182 prototypes/b-final/portrait/snippet.html
+     448 scripts/render-portrait.mjs
+    3513 total
+<!-- Inner markup of <figure class="portrait" id="portrait" data-portrait="tritone"> on Home.
+     Paths are written from prototypes/b-final/. Styles: portrait/portrait.css.
+     Behaviour: portrait/portrait.js (defer). -->
+
+<div class="portrait__frame">
+  <!-- The photo: always in the page, in three formats and two widths. On a wide screen
+       the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
+       width less the two margins. -->
+  <picture>
+[… 11389 more characters not shown]
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait/portrait.css
+
+[tool result]
+1	/* The portrait on Home, in three temporary options. The author picks one; then the other
+2	   two are removed, and with them the control that switches between them (section 8).
+3	
+4	   How it is built, from back to front, inside .portrait__frame:
+5	     1. the real photo (<picture>), always in the page, with its alternative text;
+6	     2. the treatment (.portrait__treatment, aria-hidden), which lies over the photo:
+7	        halftone screens, or the portrait as text, made at build time by
+8	        scripts/render-portrait.mjs, so they show without JavaScript;
+9	     3. the lens of option 1, which shows the photo again through a round glass.
+10	
+11	   The option is chosen by data-portrait="tritone | resolve | ascii" on the figure.
+12	   Every var() has a fallback value, so this file also works without style.css. */
+13	
+14	/* ---------- 1. Files and sizes ---------- */
+15	
+16	.portrait {
+17	  /* The halftone masks, made from the photo by scripts/render-portrait.mjs. */
+18	  --portrait-coarse-ink: url("portrait-coarse-ink.png");
+19	  --portrait-coarse-red: url("portrait-coarse-red.png");
+20	  --portrait-fine-ink: url("portrait-fine-ink.png");
+21	  --portrait-fine-red: url("portrait-fine-red.png");
+22	
+23	  /* The lens: its width, and where its centre rests while no pointer is on the portrait.
+24	     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom.
+25	     The width is 27% of the frame, but never under 100 px and never over 120 px. */
+[… 18048 more characters not shown]
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait/portrait.js
+
+[tool result]
+1	// The interactive layer of the portrait. The picture itself (photo, halftone, text) is
+2	// plain HTML and CSS and shows without this file. This file adds three things:
+3	//   1. the button "Show the original photo";
+4	//   2. --scroll on the figure: how far the page has moved past the portrait, from 0 to 1.
+5	//      portrait.css turns it into the cross-fade of option 2, the fade of option 3 and
+6	//      the slide of the lens of option 1;
+7	//   3. the lens of option 1 following a mouse or a pen.
+8	// Loaded with "defer", so the page is already parsed when it runs.
+9	
+10	const figure = document.getElementById("portrait");
+11	// The frame is the first element of snippet.html. A page that has the figure but not yet
+12	// the snippet (only a placeholder image) is left alone.
+13	const frame = figure ? figure.querySelector(".portrait__frame") : null;
+14	
+15	if (frame) {
+16	  const photo = figure.querySelector(".portrait__photo");
+17	  const lens = figure.querySelector(".portrait__lens");
+18	  const toggle = figure.querySelector(".portrait__toggle");
+19	
+20	  // Visitors who asked for reduced motion get the still picture and the button only.
+21	  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+22	
+23	  // ---------- 1. The button ----------
+24	
+25	  // Its two texts are in the page (data-label-original, data-label-stylised), so this
+[… 6089 more characters not shown]
+
+[tool call: Bash] Find every script reference to the portrait options, the fringe, the temporary box and the demo page; outline the portrait script
+$ grep -n "portrait-dev\|portrait=\|fringe\|resolve\|ascii\|coarse\|demo\.\|stand-in\|standIn" scripts/*.mjs package.json | grep -v "^scripts/render-portrait.mjs" | cut -c1-170; echo "--- render-portrait structure"; grep -n "^function\|^async function\|^const [A-Z_]* =\|^// ----\|^await\|^if \|^for " scripts/render-portrait.mjs | cut -c1-150
+
+[tool result]
+scripts/check-fonts.mjs:11:import { resolve } from "node:path";
+scripts/check-fonts.mjs:39:    await page.goto(pathToFileURL(resolve(sheet)).href); // gives the page a file:// address next to the fonts
+scripts/check-fonts.mjs:41:      `<link rel="stylesheet" href="${pathToFileURL(resolve(sheet)).href}">` +
+scripts/check-glass.mjs:91:  const { data, info } = await sharp(picture).raw().toBuffer({ resolveWithObject: true });
+scripts/capture-b-final.mjs:11://         fringe; the top of Home, the lines that set like ink and the closing sheet with
+scripts/capture-b-final.mjs:75:        await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+scripts/capture-b-final.mjs:85:  for (const option of ["tritone", "resolve", "ascii"]) {
+scripts/capture-b-final.mjs:88:      await page.goto(`${BASE}/?portrait=${option}`, { waitUntil: "load" });
+scripts/capture-b-final.mjs:90:      await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+scripts/capture-b-final.mjs:103:  // colour fringe at its rim.
+scripts/capture-b-final.mjs:105:    for (const fringe of ["off", "on"]) {
+scripts/capture-b-final.mjs:107:      await page.goto(`${BASE}/?fringe=${fringe}`, { waitUntil: "load" });
+scripts/capture-b-final.mjs:110:      await page.screenshot({ path: `${SHOTS}/lens-${fringe === "on" ? "fringe-" : ""}${theme}.png`,
+scripts/capture-b-final.mjs:112:      console.log(`lens ${theme}, fringe ${fringe}: ${Math.round(lens.width)} px across, saved`);
+scripts/capture-b-final.mjs:125:      await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+scripts/capture-b-final.mjs:182:    await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+scripts/capture-b-final.mjs:282:  for (const option of ["tritone", "resolve", "ascii"]) {
+scripts/capture-b-final.mjs:284:      await page.goto(`${BASE}/?portrait=${option}`, { waitUntil: "load" });
+scripts/capture-b-final.mjs:323:        await page.addStyleTag({ content: ".portrait-dev { display: none !important; }" });
+scripts/measure-cost.mjs:51:  return new Promise((resolve) => {
+scripts/measure-cost.mjs:62:      else resolve(times.slice(1)); // the first interval includes the wait for the first frame
+scripts/serve.mjs:15:import { extname, join, normalize, resolve, sep } from "node:path";
+scripts/serve.mjs:17:const folder = resolve(process.argv[2] ?? "prototypes");
+--- render-portrait structure
+26:// ---------- Settings ----------
+[… 1626 more characters not shown]
+
+=== CLAUDE CODE, 2026-12-05 18:23 ===
+Applying your decisions to the prototype now: removing portrait options 2 and 3, the colour fringe and the temporary box from the markup, styles, script and the portrait generator.
+
+[tool call: Bash] Read the head, the source reading, the mask writing and the run part of the portrait script
+$ sed -n '1,93p;213,235p;326,346p;423,448p' scripts/render-portrait.mjs
+
+[tool result]
+#!/usr/bin/env node
+// Builds every file of the portrait from one photo, at build time, so that the page needs
+// no JavaScript to show it.
+//
+//   node scripts/render-portrait.mjs <photo | stand-in> <output folder>
+//
+//   node scripts/render-portrait.mjs stand-in prototypes/b-final/portrait
+//   node scripts/render-portrait.mjs src/img/originals/portrait.jpg prototypes/b-final/portrait
+//
+// With the word "stand-in" the script draws its own bust (an SVG drawing, no real person)
+// and uses it as the photo. The file names then start with "stand-in-", otherwise with
+// "portrait-".
+//
+// It writes:
+//   1. the photo, cropped to 4:5, without metadata: AVIF and WebP at 384 and 768 px, one JPEG;
+//   2. halftone masks (transparent PNG): a coarse and a fine screen, each with an ink layer
+//      and a red layer, each for the light and for the dark theme;
+//   3. the portrait as text, built from the letters of the name in English, Russian and
+//      Kazakh, each for the light and for the dark theme.
+//
+// The only dependency is sharp (image reading, resizing and writing).
+import sharp from "sharp";
+import { mkdir, stat, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+
+[… 5918 more characters not shown]
+
+[tool call: Bash] Read the boundaries of the parts of the portrait script that will be removed
+$ sed -n '88,96p' scripts/render-portrait.mjs; echo ...; sed -n '206,214p' scripts/render-portrait.mjs; echo ...; sed -n '236,292p' scripts/render-portrait.mjs; echo ...; sed -n '318,328p' scripts/render-portrait.mjs; echo ...; sed -n '344,352p' scripts/render-portrait.mjs; echo ...; sed -n '407,424p' scripts/render-portrait.mjs
+
+[tool result]
+// ---------- 1. The source picture ----------
+
+// The stand-in: a bust drawn with SVG shapes. Light comes from the upper left, so the
+// right side of the face, the neck under the chin and the right shoulder are in shade.
+// The soft shading is made of dark and light shapes that are blurred (filters "soft" and
+// "softer") and cut to the outline of the part they lie on (the three clip paths).
+function standInSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="${WIDTH * 2}" height="${HEIGHT * 2}">
+  <defs>
+...
+    <path d="M300 205 C330 172 380 160 430 168" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" opacity="0.2" filter="url(#softer)"/>
+  </g>
+</svg>`;
+}
+
+// Returns the picture as a PNG of WIDTH x HEIGHT. sharp writes no metadata unless it is
+// asked to, so the EXIF data of a photo (camera, date, GPS position) ends here.
+async function readSource(input) {
+  if (input === "stand-in") {
+...
+// ---------- 2. The photo files ----------
+
+async function writePhotos(source, folder, prefix) {
+  const written = [];
+  for (const width of [WIDTH / 2, WIDTH]) {
+[… 3492 more characters not shown]
+
+=== CLAUDE CODE, 2026-12-05 18:24 ===
+Now the script edit.
+
+[tool call: Bash] Reduce the portrait script to the photo and the one halftone screen of option 1
+$ python3 - <<'EOF'
+import pathlib, re
+p = pathlib.Path("scripts/render-portrait.mjs"); t = p.read_text()
+
+def rep(old, new, count=1):
+    global t
+    assert t.count(old) == count, (t.count(old), old[:70])
+    t = t.replace(old, new)
+
+def cut(start, end, keep_end=True):
+    """Removes from the first occurrence of `start` up to `end` (which is kept)."""
+    global t
+    a = t.index(start); b = t.index(end, a)
+    assert t.count(start) == 1 and a < b
+    t = t[:a] + t[b:]
+
+# Head
+rep("""//   node scripts/render-portrait.mjs <photo | stand-in> <output folder>
+//
+//   node scripts/render-portrait.mjs stand-in prototypes/b-final/portrait
+//   node scripts/render-portrait.mjs src/img/originals/portrait.jpg prototypes/b-final/portrait
+//
+// With the word "stand-in" the script draws its own bust (an SVG drawing, no real person)
+// and uses it as the photo. The file names then start with "stand-in-", otherwise with
+// "portrait-".
+[… 6130 more characters not shown]
+
+[tool result]
+     217 scripts/render-portrait.mjs
+15:// a coarse screen and a portrait in letters for two other options, and could draw a
+16:// stand-in bust in place of the photo. Those parts were removed with the options.
+21:import { join } from "node:path";
+27:const CROP = "centre"; // which part of the photo is kept; "top" keeps more of the head
+33:// null uses the whole photo and cuts it to 4:5 around CROP.
+38:// The two inks stand at different angles, as in print: dots that sat exactly on top of
+69:    return sharp(upright).resize(WIDTH, HEIGHT, { fit: "cover", position: CROP }).png().toBuffer();
+100:  const file = join(folder, name);
+119:// it is blurred a little, so that one dot stands for its neighbourhood, not for one pixel.
+166:  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" shape-rendering="crispEdges">${circles.join("")}</
+
+[tool call: Bash] Run the reduced script on the photo into a scratch folder and compare every file with the committed ones
+$ rm -rf .scratch/main/portrait-check && node scripts/render-portrait.mjs src/img/originals/photo.jpg .scratch/main/portrait-check 2>&1 | grep -v compdef; cd .scratch/main/portrait-check && for f in portrait-384.avif portrait-384.webp portrait-768.avif portrait-768.webp portrait-768.jpg; do cmp -s $f ../../../prototypes/b-final/portrait/$f && echo "same $f" || echo "DIFFERENT $f"; done; for pair in "portrait-ink.png portrait-fine-ink.png" "portrait-red.png portrait-fine-red.png" "portrait-ink-dark.png portrait-fine-ink-dark.png" "portrait-red-dark.png portrait-fine-red-dark.png"; do set -- $pair; cmp -s $1 ../../../prototypes/b-final/portrait/$2 && echo "same $1 = $2" || echo "DIFFERENT $1 / $2"; done
+
+[tool result]
+    8.5 kB  .scratch/main/portrait-check/portrait-384.avif
+   10.5 kB  .scratch/main/portrait-check/portrait-384.webp
+   19.0 kB  .scratch/main/portrait-check/portrait-768.avif
+   24.0 kB  .scratch/main/portrait-check/portrait-768.webp
+   36.6 kB  .scratch/main/portrait-check/portrait-768.jpg
+    8.5 kB  .scratch/main/portrait-check/portrait-ink.png
+   11.2 kB  .scratch/main/portrait-check/portrait-ink-dark.png
+   20.2 kB  .scratch/main/portrait-check/portrait-red.png
+   20.0 kB  .scratch/main/portrait-check/portrait-red-dark.png
+No metadata in 9 image files (checked with sharp).
+same portrait-384.avif
+same portrait-384.webp
+same portrait-768.avif
+same portrait-768.webp
+same portrait-768.jpg
+DIFFERENT portrait-ink.png portrait-fine-ink.png / 
+DIFFERENT portrait-red.png portrait-fine-red.png / 
+DIFFERENT portrait-ink-dark.png portrait-fine-ink-dark.png / 
+DIFFERENT portrait-red-dark.png portrait-fine-red-dark.png /
+
+[tool call: Bash] Compare the four halftone masks of the reduced script with the committed ones
+$ cd /Users/[REDACTED-USER]/tsis01-personal-site && for ink in ink red ink-dark red-dark; do new=.scratch/main/portrait-check/portrait-$ink.png; case $ink in ink) old=portrait-fine-ink.png;; red) old=portrait-fine-red.png;; ink-dark) old=portrait-fine-ink-dark.png;; red-dark) old=portrait-fine-red-dark.png;; esac; cmp -s "$new" "prototypes/b-final/portrait/$old" && echo "same portrait-$ink.png = $old" || echo "DIFFERENT portrait-$ink.png / $old"; done
+
+[tool result]
+same portrait-ink.png = portrait-fine-ink.png
+same portrait-red.png = portrait-fine-red.png
+same portrait-ink-dark.png = portrait-fine-ink-dark.png
+same portrait-red-dark.png = portrait-fine-red-dark.png
+
+[tool call: Bash] Rename the four masks, delete the files of options 2 and 3 and the demo page, and find what still refers to the demo page
+$ cd /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait && git mv portrait-fine-ink.png portrait-ink.png && git mv portrait-fine-red.png portrait-red.png && git mv portrait-fine-ink-dark.png portrait-ink-dark.png && git mv portrait-fine-red-dark.png portrait-red-dark.png && git rm -q portrait-coarse-ink.png portrait-coarse-red.png portrait-coarse-ink-dark.png portrait-coarse-red-dark.png portrait-ascii-en.txt portrait-ascii-en-dark.txt portrait-ascii-ru.txt portrait-ascii-ru-dark.txt portrait-ascii-kk.txt portrait-ascii-kk-dark.txt demo.html demo.css demo.js && ls; cd /Users/[REDACTED-USER]/tsis01-personal-site && grep -rn "demo\.html\|demo\.css\|demo\.js" --include="*.md" --include="*.mjs" --include="*.html" --include="*.json" . 2>/dev/null | grep -v "node_modules\|\.scratch\|ai-log/transcripts\|ai-log/0[0-8]" | cut -c1-160
+
+[tool result]
+lens-map.svg
+portrait-384.avif
+portrait-384.webp
+portrait-768.avif
+portrait-768.jpg
+portrait-768.webp
+portrait-ink-dark.png
+portrait-ink.png
+portrait-red-dark.png
+portrait-red.png
+portrait.css
+portrait.js
+README.md
+snippet.html
+docs/design/b-final-brief.md:280:| Portrait builder | `scripts/render-portrait.mjs`, everything in `prototypes/b-final/portrait/` (`portrait.css`, `portrait.js`
+docs/design/b-final-brief.md:291:  `portrait/demo.html` works on its own. Claude Code puts the snippet into the pages.
+prototypes/b-final/portrait/README.md:16:See it: `npm run prototypes`, then <http://localhost:4173/b-final/portrait/demo.html>
+prototypes/b-final/portrait/README.md:29:| `demo.html`, `demo.css`, `demo.js` | 41.4, 3.8, 1.0 kB | A working page that shows the figure at the size it has on H
+prototypes/b-final/portrait/README.md:255:Lighthouse, mobile settings, performance, on `demo.html` (not on Home), through
+prototypes/b-final/portrait/README.md:365:7. **Brief: dark fallbacks in `demo.html`.** They are in `demo.css`, and the theme script in
+prototypes/b-final/portrait/README.md:366:   `demo.js`, because the prototype brief forbids inline `<style>` and `<script>`.
+prototypes/b-final/portrait/README.md:373:    `ibm-plex-mono-latin-500-normal.woff2` on Home, as `demo.html` does.
+
+[tool call: Bash] Locate the portrait markup inside Home
+$ grep -n 'id="portrait"\|portrait__screen\|portrait__ascii\|portrait__lens\|portrait-dev\|<!-- Option\|<!-- Options\|</figure>\|figcaption\|portrait-lens-fringe\|The same bend\|<!-- The treatment\|data-portrait' prototypes/b-final/index.html | cut -c1-150
+
+[tool result]
+147:      <figure class="portrait reveal" id="portrait" data-portrait="tritone">
+158:  <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
+161:    <!-- Options 1 and 2: the fine halftone screen (red dots, then ink dots). -->
+162:    <div class="portrait__screen portrait__screen--fine">
+166:    <!-- Option 2: the coarse halftone screen, on top of the fine one. -->
+167:    <div class="portrait__screen portrait__screen--coarse">
+171:    <!-- Option 3: the portrait in the letters of the name. The text is the content of
+175:    <pre class="portrait__ascii portrait__ascii--light">
+224:    <pre class="portrait__ascii portrait__ascii--dark">
+273:    <!-- Option 1: the lens. portrait.js puts a copy of the photo into it and shows it. -->
+274:    <div class="portrait__lens" hidden></div>
+275:    <!-- Option 1: the two filters of the lens. A filter bends the picture along the rim of
+280:    <svg class="portrait__lens-filter" width="0" height="0" aria-hidden="true" focusable="false">
+285:      <!-- The same bend with a colour fringe (data-lens-fringe="on" on the figure). The
+290:      <filter id="portrait-lens-fringe" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+308:<div class="portrait-dev" hidden> <!-- DEV-ONLY -->
+321:<!-- The caption is the last element on purpose: HTML allows a figcaption only as the first
+323:<figcaption>
+325:</figcaption>
+326:      </figure>
+
+[tool call: Bash] Remove options 2 and 3, the colour fringe and the temporary box from the portrait markup in the snippet and in Home
+$ python3 - <<'EOF'
+import pathlib, re
+
+def edit(text):
+    n = {}
+    def rep(old, new):
+        nonlocal text
+        assert text.count(old) == 1, (text.count(old), old[:60])
+        text = text.replace(old, new)
+    def cut(start, end):
+        nonlocal text
+        assert text.count(start) == 1, start[:60]
+        a = text.index(start); b = text.index(end, a)
+        text = text[:a] + text[b:]
+
+    # The one halftone screen
+    rep("""    <!-- Options 1 and 2: the fine halftone screen (red dots, then ink dots). -->
+    <div class="portrait__screen portrait__screen--fine">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+""", """    <!-- The halftone screen: a sheet of paper with red dots, then ink dots. -->
+    <div class="portrait__screen">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+[… 2375 more characters not shown]
+
+[tool result]
+prototypes/b-final/portrait/snippet.html 46 lines
+prototypes/b-final/index.html 307 lines
+<!-- Inner markup of <figure class="portrait" id="portrait"> on Home.
+     Paths are written from prototypes/b-final/. Styles: portrait/portrait.css.
+     Behaviour: portrait/portrait.js (defer). -->
+
+<div class="portrait__frame">
+  <!-- The photo: always in the page, in three formats and two widths. On a wide screen
+       the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
+       width less the two margins. -->
+  <picture>
+    <source type="image/avif" srcset="portrait/portrait-384.avif 384w, portrait/portrait-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <source type="image/webp" srcset="portrait/portrait-384.webp 384w, portrait/portrait-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <img class="portrait__photo" src="portrait/portrait-768.jpg" alt="Portrait of Yergali Ussibaliyev." width="768" height="960">
+  </picture>
+
+  <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
+       readers; they get the alternative text of the photo. -->
+  <div class="portrait__treatment" aria-hidden="true">
+    <!-- The halftone screen: a sheet of paper with red dots, then ink dots. -->
+    <div class="portrait__screen">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+    <!-- The lens. portrait.js puts a copy of the photo into it and shows it. -->
+[… 2715 more characters not shown]
+
+[tool call: Bash] Read the comment above the portrait in Home and list the remaining DEV-ONLY lines of the prototype
+$ sed -n '140,147p' prototypes/b-final/index.html; grep -n "DEV-ONLY" prototypes/b-final/education.html prototypes/b-final/type.html prototypes/b-final/style.css prototypes/b-final/motion.js | cut -c1-170
+
+[tool result]
+      <p class="hero__names reveal"><span lang="ru">Ергали Усибалиев</span> · <span lang="kk">Ерғали Усибалиев</span></p>
+      <p class="hero__role statement reveal">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+      <!-- The portrait: the photo itself, a stylised treatment over it, and a button that
+           shows the photo without the treatment. The markup below is portrait/snippet.html
+           (three temporary options; the lines marked DEV-ONLY go when one is chosen). It is
+           not indented, because inside the two <pre> elements every space is part of the
+           picture. Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->
+      <figure class="portrait reveal" id="portrait">
+prototypes/b-final/type.html:29:      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
+prototypes/b-final/type.html:31:      try {                                                              // DEV-ONLY
+prototypes/b-final/type.html:32:        var display = /[?&]display=([a-z]+)/.exec(location.search);      // DEV-ONLY
+prototypes/b-final/type.html:33:        if (display) {                                                   // DEV-ONLY
+prototypes/b-final/type.html:34:          sessionStorage.setItem('display', display[1]);                 // DEV-ONLY
+prototypes/b-final/type.html:35:        }                                                                // DEV-ONLY
+prototypes/b-final/type.html:36:        if (sessionStorage.getItem('display')) {                         // DEV-ONLY
+prototypes/b-final/type.html:37:          root.setAttribute('data-display', sessionStorage.getItem('display')); // DEV-ONLY
+prototypes/b-final/type.html:38:        }                                                                // DEV-ONLY
+prototypes/b-final/type.html:39:      } catch (error) {                                                  // DEV-ONLY
+prototypes/b-final/type.html:40:        // Storage is blocked: the first display face is used.           // DEV-ONLY
+prototypes/b-final/type.html:41:      }                                                                  // DEV-ONLY
+prototypes/b-final/type.html:57:  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second candidate for the display face -->
+prototypes/b-final/education.html:29:      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
+prototypes/b-final
+[… 1607 more characters not shown]
+
+[tool call: Bash] Read the two comments that describe the display face switch
+$ sed -n '29,30p' prototypes/b-final/index.html; sed -n '104,116p' prototypes/b-final/style.css
+
+[tool result]
+      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back).
+  --glass-thumb: rgb(236 235 231 / 0.12);
+}
+
+/* DEV-ONLY: the second candidate for the display face, shown with "?display=rubik" so
+   that the author can compare. A digit of Rubik 900 is 0.70 em wide. This block and the
+   line that loads rubik.css go when the face is chosen. */
+:root[data-display="rubik"] {
+  --font-display: 'Rubik Variable', sans-serif;
+  --weight-display: 900;
+  --digit-width: 0.7;
+  --headline-spacing: -0.01em; /* its word spaces are narrow: tighter letters close them */
+}
+
+=== CLAUDE CODE, 2026-12-05 18:25 ===
+Markup and generator are reduced (the generator still produces byte-identical files for option 1). Now the styles and script of the portrait, then re-running the checks.
+
+[tool call: Bash] Update the display-face comments in the pages and reduce the portrait style sheet to option 1
+$ python3 - <<'EOF'
+import pathlib
+# --- the three pages: what the display switch is for now
+for name in ["index.html", "education.html", "type.html"]:
+    p = pathlib.Path("prototypes/b-final") / name; t = p.read_text()
+    old = """      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back)."""
+    new = """      // DEV-ONLY: "?display=rubik" shows the second display face of the comparison. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back). The
+      // author chose a pairing on 2026-12-05 (ADR-003): Rubik 900 for the name and the
+      // year numerals, Golos Text 800 for the statements. It is built in the site itself;
+      // this prototype keeps the switch so that the comparison pictures can be made again."""
+    assert t.count(old) == 1, name
+    t = t.replace(old, new)
+    old = """  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second candidate for the display face -->"""
+    new = """  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second display face of the comparison -->"""
+    assert t.count(old) == 1, name
+    t = t.replace(old, new)
+    if name == "index.html":
+        old = """           shows the photo without the treatment. The markup below is portrait/snippet.html
+           (three temporary options; the lines marked DEV-ONLY go when one is chosen). It is
+           not indented, because inside the two <pre> elements every space is part of the
+           picture. Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->"""
+        new = """           shows the photo without the treatment. The markup below is portrait/snippet.html.
+           Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->"""
+[… 7661 more characters not shown]
+
+[tool result]
+Traceback (most recent call last):
+  File "<stdin>", line 182, in <module>
+  File "<stdin>", line 50, in cut
+ValueError: substring not found
+
+[tool call: Bash] Confirm which files the failed step already changed, then reduce the portrait style sheet to option 1
+$ git diff --stat -- prototypes/b-final/index.html prototypes/b-final/education.html prototypes/b-final/type.html prototypes/b-final/style.css prototypes/b-final/portrait/portrait.css | cat; python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("prototypes/b-final/portrait/portrait.css"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:70])
+    t = t.replace(old, new)
+def cut(start, end=None):
+    global t
+    assert t.count(start) == 1, start[:60]
+    a = t.index(start)
+    b = len(t) if end is None else t.index(end, a)
+    t = t[:a] + t[b:]
+
+rep("""/* The portrait on Home, in three temporary options. The author picks one; then the other
+   two are removed, and with them the control that switches between them (section 8).
+
+   How it is built, from back to front, inside .portrait__frame:
+     1. the real photo (<picture>), always in the page, with its alternative text;
+     2. the treatment (.portrait__treatment, aria-hidden), which lies over the photo:
+        halftone screens, or the portrait as text, made at build time by
+        scripts/render-portrait.mjs, so they show without JavaScript;
+     3. the lens of option 1, which shows the photo again through a round glass.
+
+   The option is chosen by data-portrait="tritone | resolve | ascii" on the figure.
+[… 5345 more characters not shown]
+
+[tool result]
+ prototypes/b-final/education.html |   9 +-
+ prototypes/b-final/index.html     | 169 ++++----------------------------------
+ prototypes/b-final/style.css      |   8 +-
+ prototypes/b-final/type.html      |   9 +-
+ 4 files changed, 34 insertions(+), 161 deletions(-)
+288 lines
+6:     2. the treatment (.portrait__treatment, aria-hidden), which lies over the photo: a
+11:   The author chose this treatment from three options on 2026-12-05 (ADR-003); the other
+15:/* ---------- 1. Files and sizes ---------- */
+58:/* ---------- 2. The frame and the photo ---------- */
+63:  overflow: hidden;          /* the lens is cut off at the edge of the picture */
+75:/* ---------- 3. The treatment ---------- */
+116:/* ---------- 4. The lens ---------- */
+127:/* portrait.js removes the attribute "hidden" from the lens when it may be used. Until
+136:  overflow: hidden;
+227:/* ---------- 5. The button "Show the original photo" ---------- */
+229:/* portrait.js removes "hidden" from the button; without JavaScript it is never seen. */
+245:/* While hidden, the button is invisible but keeps its place. Otherwise the text under
+247:.portrait__toggle[hidden] {
+248:  visibility: hidden;
+270:/* ---------- 6. Reduced motion ---------- */
+
+=== Claude Code compacted the conversation here. This transcript is not affected. ===
+
+[tool call: Bash] Read the reduced parts of the portrait style sheet
+$ sed -n '15,57p;75,135p' prototypes/b-final/portrait/portrait.css
+
+[tool result]
+/* ---------- 1. Files and sizes ---------- */
+
+.portrait {
+  /* The halftone masks, made from the photo by scripts/render-portrait.mjs. */
+  --portrait-ink: url("portrait-ink.png");
+  --portrait-red: url("portrait-red.png");
+
+  /* The lens: its width, and where its centre rests while no pointer is on the portrait.
+     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom.
+     The width is 27% of the frame, but never under 100 px and never over 120 px. */
+  --lens-size: clamp(6.25rem, 27cqw, 7.5rem);
+  --lens-home-x: 47cqw;
+  --lens-home-y: 40cqw;
+
+  /* The glass of the lens (section 5). The tint is the tint of the navigation glass
+     (--glass-tint in style.css) in a much thinner coat, so the photo stays clear. The
+     light on the rim is white in both themes: it is the lamp, not the paper. */
+  --lens-tint: rgb(255 255 255 / 0.08);
+  --lens-light: rgb(255 255 255 / 0.9);
+  --lens-light-back: rgb(255 255 255 / 0.22);
+
+  --portrait-ease: var(--ease, cubic-bezier(0.2, 0.7, 0.1, 1));
+}
+
+/* In the dark theme the paper is dark and the ink is light. The same masks would show a
+[… 2565 more characters not shown]
+
+[tool call: Bash] Tidy the style sheet, remove the temporary handlers from the portrait script, and search for leftovers
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("prototypes/b-final/portrait/portrait.css"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:70])
+    t = t.replace(old, new)
+rep(""".portrait__dots--red {
+  background: var(--color-red, #e30613);
+}
+
+.portrait__dots--ink {
+  background: var(--color-ink, #000000);
+}
+
+.portrait__dots--red {
+  -webkit-mask-image: var(--portrait-red);
+  mask-image: var(--portrait-red);
+}
+
+.portrait__dots--ink {
+  -webkit-mask-image: var(--portrait-ink);
+  mask-image: var(--portrait-ink);
+}
+""", """.portrait__dots--red {
+[… 2070 more characters not shown]
+
+[tool result]
+89 lines
+    // When the pointer leaves, the two properties are removed and the values of
+    // portrait.css apply again: the lens goes home.
+    frame.addEventListener("pointerleave", () => {
+      frame.style.removeProperty("--lens-x");
+      frame.style.removeProperty("--lens-y");
+    });
+  }
+}
+prototypes/b-final/style.css:107:/* DEV-ONLY: the second display face of the comparison, shown with "?display=rubik". A
+prototypes/b-final/portrait/portrait.css:11:   The author chose this treatment from three options on 2026-12-05 (ADR-003); the other
+
+[tool call: Bash] Find every remaining mention of the portrait in the prototype pages and the check scripts
+$ grep -n "portrait" prototypes/b-final/style.css prototypes/b-final/motion.js prototypes/b-final/education.html prototypes/b-final/type.html | cut -c1-170; echo "--- scripts"; grep -n "portrait\|fringe\|ascii\|resolve\b\|tritone\|option" scripts/check-prototypes.mjs scripts/check-glass.mjs scripts/check-scroll-effects.mjs scripts/measure-cost.mjs scripts/capture-variants.mjs | cut -c1-170
+
+[tool result]
+prototypes/b-final/motion.js:112:    window.addEventListener('load', checkHold); // the height is final when the portrait has loaded
+prototypes/b-final/style.css:799:/* The portrait: only its place, the 4:5 box of the placeholder and the credit line are
+prototypes/b-final/style.css:800:   styled here. Everything inside belongs to portrait/portrait.css. */
+prototypes/b-final/style.css:801:.portrait {
+prototypes/b-final/style.css:805:.portrait > img {
+prototypes/b-final/style.css:812:.portrait figcaption {
+prototypes/b-final/style.css:1201:     to 8, one under the other, starting right under the floating controls. The portrait
+prototypes/b-final/style.css:1203:     over when the portrait is taller than the text, so the text stays packed at the top. */
+prototypes/b-final/style.css:1212:  .portrait {
+--- scripts
+scripts/check-scroll-effects.mjs:71:  await page.locator("#portrait button").first().click();
+scripts/measure-cost.mjs:51:  return new Promise((resolve) => {
+scripts/measure-cost.mjs:62:      else resolve(times.slice(1)); // the first interval includes the wait for the first frame
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/scripts/capture-b-final.mjs
+
+[tool result]
+1	#!/usr/bin/env node
+2	// Captures the refined design prototypes/b-final/ for the author's review.
+3	//
+4	//   node scripts/capture-b-final.mjs [shots] [glass] [films]      default: all three
+5	//
+6	// The preview server must be running: node scripts/serve.mjs prototypes 4173
+7	//
+8	// shots   Home and Education in the light and the dark theme at 1440 and 390 px, whole page,
+9	//         with reduced motion (the resting state); the three portrait options in both
+10	//         themes and the plain photo; the lens close up, with and without the colour
+11	//         fringe; the top of Home, the lines that set like ink and the closing sheet with
+12	//         each of the two display faces; the menu sheet on a phone; the test sheet "the
+13	//         two other spellings as language links"
+14	//                                                            -> docs/design/variants/b-final/
+15	// glass   the navigation over a year numeral in Chromium, in both themes, and with reduced
+16	//         transparency                                       -> docs/design/variants/b-final/
+17	// films   glass over the numerals while scrolling (light, dark), a theme switch, one film
+18	//         per portrait option, and a tour of Home with each display face in each theme:
+19	//         the lens, the held hero, the lines that set like ink, the years that land, the
+20	//         closing sheet, a change of page   -> prototypes/captures/b-final-*.mp4 (and .gif)
+21	import { mkdirSync, readdirSync, rmSync } from "node:fs";
+22	import { execFileSync } from "node:child_process";
+23	import { chromium } from "@playwright/test";
+24	import sharp from "sharp";
+25	
+[… 18113 more characters not shown]
+
+[tool call: Bash] Trim the capture script to the chosen portrait and the plain lens
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("scripts/capture-b-final.mjs"); t = p.read_text()
+def rep(old, new, count=1):
+    global t
+    assert t.count(old) == count, (t.count(old), old[:70])
+    t = t.replace(old, new)
+
+rep("""// shots   Home and Education in the light and the dark theme at 1440 and 390 px, whole page,
+//         with reduced motion (the resting state); the three portrait options in both
+//         themes and the plain photo; the lens close up, with and without the colour
+//         fringe; the top of Home, the lines that set like ink and the closing sheet with
+//         each of the two display faces; the menu sheet on a phone; the test sheet "the
+//         two other spellings as language links"
+//                                                            -> docs/design/variants/b-final/
+// glass   the navigation over a year numeral in Chromium, in both themes, and with reduced
+//         transparency                                       -> docs/design/variants/b-final/
+// films   glass over the numerals while scrolling (light, dark), a theme switch, one film
+//         per portrait option, and a tour of Home with each display face in each theme:
+//         the lens, the held hero, the lines that set like ink, the years that land, the
+//         closing sheet, a change of page   -> prototypes/captures/b-final-*.mp4 (and .gif)
+""", """// shots   Home and Education in the light and the dark theme at 1440 and 390 px, whole page,
+//         with reduced motion (the resting state); the portrait in both themes and the
+//         plain photo; the lens close up; the top of Home, the lines that set like ink and
+//         the closing sheet with each of the two display faces of the comparison; the menu
+[… 10362 more characters not shown]
+
+[tool result]
+22:// films of the two portrait options that were not chosen (portrait-resolve-*,
+23:// portrait-ascii-*) and of the lens with a colour fringe (lens-fringe-*) stay in the
+25:// prototype no longer contains those options.
+224:async function film(browser, name, options, act, gif = true) {
+226:  const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: tmp, size: { width: 1280, height: 720 } }
+
+=== CLAUDE CODE, 2026-12-05 18:28 ===
+The options, the fringe and the temporary box are out of the markup, styles, script, generator and capture script. Now running the checks on the reduced prototype.
+
+[tool call: Bash] Read the scratch helpers that re-run the checks and save the evidence
+$ cat .scratch/main/rerun.sh; echo ---; cat .scratch/main/save-evidence.sh 2>/dev/null | head -40; echo ---; cat .scratch/main/lighthouse-round3.sh 2>/dev/null
+
+[tool result]
+#!/bin/sh
+# The quick checks again on the final style sheet, and the stills.
+cd /Users/[REDACTED-USER]/tsis01-personal-site
+OUT=.scratch/main/round3/final2
+mkdir -p "$OUT"
+step() { echo "$(date '+%H:%M:%S') $1" >> "$OUT/progress.txt"; }
+step "checks light"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/check-prototypes.mjs b-final; echo "exit $?"; } > "$OUT/checks-light.txt" 2>&1
+step "checks dark"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/check-prototypes.mjs b-final --dark; echo "exit $?"; } > "$OUT/checks-dark.txt" 2>&1
+step "glass"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/check-glass.mjs; echo "exit $?"; } > "$OUT/glass.txt" 2>&1
+step "scroll effects"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/check-scroll-effects.mjs; echo "exit $?"; } > "$OUT/scroll-effects.txt" 2>&1
+step "lighthouse"
+sh .scratch/main/lighthouse-round3.sh > "$OUT/lighthouse.txt" 2>&1; echo "exit $?" >> "$OUT/lighthouse.txt"
+step "shots"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/capture-b-final.mjs shots glass; echo "exit $?"; } > "$OUT/shots.txt" 2>&1
+step "done"
+---
+#!/bin/sh
+# Copies the raw outputs of the final runs into docs/evidence/ (the compdef line of this
+# shell is dropped; nothing else is changed).
+cd /Users/[REDACTED-USER]/tsis01-personal-site
+F1=.scratch/main/round3/final      # cost runs
+[… 3350 more characters not shown]
+
+[tool call: Bash] Run the structural checks in both themes, the scroll-effects check and the glass contrast check on the reduced prototype
+$ OUT=.scratch/main/frozen && mkdir -p $OUT && { date '+run %Y-%m-%d %H:%M'; node scripts/check-prototypes.mjs b-final; echo "exit $?"; } > $OUT/checks-light.txt 2>&1; { date '+run %Y-%m-%d %H:%M'; node scripts/check-prototypes.mjs b-final --dark; echo "exit $?"; } > $OUT/checks-dark.txt 2>&1; { date '+run %Y-%m-%d %H:%M'; node scripts/check-scroll-effects.mjs; echo "exit $?"; } > $OUT/scroll-effects.txt 2>&1; { date '+run %Y-%m-%d %H:%M'; node scripts/check-glass.mjs; echo "exit $?"; } > $OUT/glass.txt 2>&1; for f in checks-light checks-dark scroll-effects glass; do echo "===== $f"; grep -v compdef $OUT/$f.txt | tail -14 | cut -c1-200; done
+
+[tool result]
+===== checks-light
+B-FINAL type (light)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 9129, IBM Plex Mono 820
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found.
+exit 0
+===== checks-dark
+B-FINAL type (dark)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: filter (in hero-under, ink-edge, ink-set, sheet-under), opacity, transform
+  ok   contrast: lowest 3.95:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 9129, IBM Plex Mono 820
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+[… 2154 more characters not shown]
+
+=== CLAUDE CODE, 2026-12-05 18:30 ===
+Three of four checks pass; the scroll-effects check reports one failure in the fade between pages. Looking at whether my change caused it or it is a timing flake.
+
+[tool call: Bash] Read how the check measures the fade between pages and what the saved run of the reviewed state showed
+$ grep -n "faded\|page-fade\|60 ms\|600 ms\|Education" scripts/check-scroll-effects.mjs | cut -c1-200; echo; grep -v compdef docs/evidence/prototypes/2026-12-05-b-final-round3-scroll-effects.txt | grep -n "click on\|600 ms"
+
+[tool result]
+169:report(arrived.classes.split(" ").includes("faded") && arrived.animation === "page-fade" && arrived.opacity < 1,
+170:  `60 ms after a click on "Education": classes "${arrived.classes}", animation ${arrived.animation}, opacity ${arrived.opacity.toFixed(2)}`);
+173:report(settled === 1, `600 ms later: opacity ${settled.toFixed(2)}`);
+
+23:  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+24:  ok   600 ms later: opacity 1.00
+
+[tool call: Bash] Read the fade measurement and run the scroll-effects check three more times
+$ sed -n '150,175p' scripts/check-scroll-effects.mjs; grep -n "page-fade" -A6 prototypes/b-final/style.css | head -30; for i in 1 2 3; do node scripts/check-scroll-effects.mjs 2>&1 | grep -v compdef | grep "click on\|600 ms\|problems\|not work"; done
+
+[tool result]
+report(digits.late.every((value) => value === 1), `year digits after 2 s: opacity [${digits.late.map((value) => value.toFixed(2)).join(" ")}]`);
+
+// The hero is held by position: sticky, which needs neither feature; its blur does.
+const hero = await page.evaluate(() => {
+  const style = getComputedStyle(document.querySelector(".hero"));
+  return { position: style.position, animation: style.animationName };
+});
+report(hero.position === "sticky" && hero.animation === "none", `held hero: position ${hero.position}, blur animation ${hero.animation} (held, but not blurred)`);
+
+// A change of page: the head script of the next page asks for the fade-in.
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(300);
+await Promise.all([page.waitForURL("**/education.html"), page.locator(".nav-pill a[href='education.html']").click()]);
+await page.waitForTimeout(60);
+const arrived = await page.evaluate(() => ({
+  classes: document.documentElement.className,
+  animation: getComputedStyle(document.body).animationName,
+  opacity: Number(getComputedStyle(document.body).opacity),
+}));
+report(arrived.classes.split(" ").includes("faded") && arrived.animation === "page-fade" && arrived.opacity < 1,
+  `60 ms after a click on "Education": classes "${arrived.classes}", animation ${arrived.animation}, opacity ${arrived.opacity.toFixed(2)}`);
+await page.waitForTimeout(600);
+const settled = await page.evaluate(() => Number(getComputedStyle(document.body).opacity));
+report(settled === 1, `600 ms later: opacity ${settled.toFixed(2)}`);
+report(errors.length === 0, `script errors: ${errors.length}${errors.length ? ` (${errors[0]})` : ""}`);
+[… 736 more characters not shown]
+
+[tool call: Bash] Run the scroll-effects check once more and read the whole output
+$ node scripts/check-scroll-effects.mjs 2>&1 | grep -v compdef | cut -c1-230
+
+[tool result]
+Keyboard and the held hero of http://localhost:4173/b-final/
+  ok   at the top: hero held true, opacity 1.00
+  ok   scrolled to 1500 px: the covered hero is not drawn (opacity 0.00)
+  ok   Shift+Tab 1 time(s): focus on "Show the original photo" inside the hero, page at 0 px, hero opacity 1.00
+  FAIL a click with the pointer at 200 px: the page stays at 4 px
+
+Fallback paths of http://localhost:4173/b-final/ (Chromium with two features hidden)
+  ok   the page sees: scroll-linked animation false, page transitions false
+  ok   classes on <html>: "js holding io" (io = the one-time version is on)
+  ok   before the statement is in the window: its lines are held back (opacity 0), no filter runs
+  ok   80 ms after it entered: threshold filter [ink ink ink ink ink], blur in px [14.4 20.2 20.2 20.2 20.2]
+  ok   630 ms: the upper line is ahead of the lower one: threshold filter [ink ink ink ink ink], blur in px [0.3 0.9 2.2 5.4 15.3]
+  ok   2.1 s: every line is plain text again: threshold filter [none none none none none], blur in px [0.0 0.0 0.0 0.0 0.0]
+  ok   year digits 150 ms after they entered: opacity [0.76 0.20 0.00 0.00] (the first is ahead)
+  ok   year digits after 2 s: opacity [1.00 1.00 1.00 1.00]
+  ok   held hero: position sticky, blur animation none (held, but not blurred)
+  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+  ok   600 ms later: opacity 1.00
+  ok   script errors: 0
+
+Something does not work.
+
+=== CLAUDE CODE, 2026-12-05 18:31 ===
+The fade is fine (it was one slow run), but the check now fails repeatably at another step: a pointer click on the held hero. Reading that step.
+
+[tool call: Bash] Read the pointer-click step of the check and the saved output of the reviewed state
+$ sed -n '40,90p' scripts/check-scroll-effects.mjs; grep -v compdef docs/evidence/prototypes/2026-12-05-b-final-round3-scroll-effects.txt | sed -n '1,14p' | cut -c1-200
+
+[tool result]
+  await page.goto(url, { waitUntil: "load" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(2600); // the page-load sequence
+  console.log(`Keyboard and the held hero of ${url}`);
+  const look = () => page.evaluate(() => ({
+    scrollY: Math.round(window.scrollY),
+    opacity: Number(getComputedStyle(document.querySelector(".hero")).opacity),
+    held: document.documentElement.classList.contains("holding"),
+    focusInHero: document.querySelector(".hero").contains(document.activeElement),
+    focus: document.activeElement.textContent.trim().replace(/\s+/g, " ").slice(0, 40),
+  }));
+  let state = await look();
+  report(state.held && state.opacity === 1, `at the top: hero held ${state.held}, opacity ${state.opacity.toFixed(2)}`);
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(200);
+  state = await look();
+  report(state.opacity === 0, `scrolled to 1500 px: the covered hero is not drawn (opacity ${state.opacity.toFixed(2)})`);
+  // From the first link of "Where to go next" back with Shift+Tab until the focus is in the hero.
+  await page.locator(".next a").first().focus();
+  let presses = 0;
+  do {
+    await page.keyboard.press("Shift+Tab");
+    await page.waitForTimeout(150);
+    presses += 1;
+    state = await look();
+[… 2313 more characters not shown]
+
+[tool call: Bash] Read the focus handler of the held hero and measure where the photo button is while the page scrolls
+$ grep -n "focusin" -B6 -A22 prototypes/b-final/motion.js | sed -n '1,60p'; cat > .scratch/main/click-probe.mjs <<'EOF'
+// Where is "Show the original photo" at several scroll positions, and what lies on top of it?
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto("http://localhost:4173/b-final/", { waitUntil: "load" });
+await page.evaluate(() => document.fonts.ready);
+await page.waitForTimeout(2600);
+for (const y of [0, 60, 100, 150, 200]) {
+  await page.evaluate((to) => window.scrollTo(0, to), y);
+  await page.waitForTimeout(200);
+  console.log(JSON.stringify(await page.evaluate(() => {
+    const button = document.querySelector("#portrait .portrait__toggle").getBoundingClientRect();
+    const hero = document.querySelector(".hero").getBoundingClientRect();
+    const top = document.elementFromPoint(button.left + button.width / 2, button.top + button.height / 2);
+    return { scrollY: Math.round(window.scrollY), buttonTop: Math.round(button.top), buttonBottom: Math.round(button.bottom),
+      heroBottom: Math.round(hero.bottom), heroHeight: Math.round(hero.height),
+      onTop: top ? `${top.tagName.toLowerCase()}.${top.className}`.slice(0, 60) : null };
+  })));
+}
+// A real pointer click (coordinates, no scrolling by the test tool) at a position where the button is uncovered.
+await page.evaluate(() => window.scrollTo(0, 60));
+await page.waitForTimeout(200);
+const box = await page.locator("#portrait .portrait__toggle").boundingBox();
+await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+[… 364 more characters not shown]
+
+[tool result]
+112-    window.addEventListener('load', checkHold); // the height is final when the portrait has loaded
+113-
+114-    // A held hero lies under the next bands while the page is scrolled, and the browser
+115-    // does not scroll to a control inside it, because by its position it is in the window.
+116-    // So when the keyboard reaches a control in the covered hero, the page goes back to
+117-    // the top, where the hero is in full view. A click with the pointer changes nothing.
+118:    hero.addEventListener('focusin', function (event) {
+119-      if (root.classList.contains('holding') && window.scrollY > 0 && event.target.matches(':focus-visible')) {
+120-        window.scrollTo(0, 0);
+121-      }
+122-    });
+123-  }
+124-
+125-  // ---------- 4. Fallback for type that sets while it scrolls in ----------
+126-  // The large lines that set like ink and the year digits that land are tied to the scroll
+127-  // position in the style sheet (sections 14 and 15). Browsers that cannot do that get a
+128-  // simpler version from here: the class "io" on <html>, and the class "is-in" on a block
+129-  // once, when it enters the window. The style sheet then plays the effect one time.
+130-  // Without this script, and under reduced motion, the text is simply there.
+131-  var scrollDriven = window.CSS && CSS.supports('animation-timeline: view()');
+132-
+133-  if (!scrollDriven && !reducedMotion.matches && 'IntersectionObserver' in window) {
+134-    root.classList.add('io');
+135-
+136-    var observer = new IntersectionObserver(function (entries) {
+[… 903 more characters not shown]
+
+[tool call: Bash] Correct the pointer-click step of the scroll-effects check and run it again
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("scripts/check-scroll-effects.mjs"); t = p.read_text()
+old = """  // A click with the pointer on the same kind of control must not move the page.
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await page.waitForTimeout(200);
+  await page.locator("#portrait button").first().click();
+  await page.waitForTimeout(200);
+  state = await look();
+  report(state.scrollY === 200, `a click with the pointer at 200 px: the page stays at ${state.scrollY} px`);
+"""
+new = """  // A click with the pointer on the same control must not move the page. The page is
+  // scrolled by 60 px only: further down the next band already covers the button, and a
+  // visitor cannot click what is covered. The click goes to the coordinates of the button
+  // (page.mouse), because locator.click() would scroll the page itself to reach it.
+  await page.evaluate(() => window.scrollTo(0, 60));
+  await page.waitForTimeout(200);
+  const button = page.locator("#portrait .portrait__toggle");
+  const uncovered = await button.evaluate((element) => {
+    const box = element.getBoundingClientRect();
+    return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2) === element;
+  });
+  const labelBefore = await button.textContent();
+  const box = await button.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+[… 657 more characters not shown]
+
+[tool result]
+run 2026-12-05 18:31
+Keyboard and the held hero of http://localhost:4173/b-final/
+  ok   at the top: hero held true, opacity 1.00
+  ok   scrolled to 1500 px: the covered hero is not drawn (opacity 0.00)
+  ok   Shift+Tab 1 time(s): focus on "Show the original photo" inside the hero, page at 0 px, hero opacity 1.00
+  ok   a click with the pointer at 60 px: button uncovered true, its text changed to "Show the stylised portrait", the page stays at 60 px
+
+Fallback paths of http://localhost:4173/b-final/ (Chromium with two features hidden)
+  ok   the page sees: scroll-linked animation false, page transitions false
+  ok   classes on <html>: "js holding io" (io = the one-time version is on)
+  ok   before the statement is in the window: its lines are held back (opacity 0), no filter runs
+  ok   80 ms after it entered: threshold filter [ink ink ink ink ink], blur in px [14.4 20.2 20.2 20.2 20.2]
+  ok   630 ms: the upper line is ahead of the lower one: threshold filter [ink ink ink ink ink], blur in px [0.3 0.9 2.2 5.4 15.3]
+  ok   2.1 s: every line is plain text again: threshold filter [none none none none none], blur in px [0.0 0.0 0.0 0.0 0.0]
+  ok   year digits 150 ms after they entered: opacity [0.80 0.34 0.00 0.00] (the first is ahead)
+  ok   year digits after 2 s: opacity [1.00 1.00 1.00 1.00]
+  ok   held hero: position sticky, blur animation none (held, but not blurred)
+  ok   60 ms after a click on "Education": classes "js arrived faded io", animation page-fade, opacity 0.74
+  ok   600 ms later: opacity 1.00
+  ok   script errors: 0
+
+The keyboard reaches the held hero, and both fallback paths work.
+exit 0
+
+[tool call: Bash] Take the stills of the reduced prototype again and list which pictures differ from the committed ones
+$ { date '+run %Y-%m-%d %H:%M'; node scripts/capture-b-final.mjs shots glass; echo "exit $?"; } > .scratch/main/frozen/shots.txt 2>&1; grep -v compdef .scratch/main/frozen/shots.txt | tail -5; echo "--- pictures that differ from the committed ones:"; git status --short -- docs/design/variants/b-final/ | cat
+
+[tool result]
+glass chromium light: saved
+glass chromium dark: saved
+glass with reduced transparency light: saved
+glass with reduced transparency dark: saved
+exit 0
+--- pictures that differ from the committed ones:
+ M docs/design/variants/b-final/glass-chromium-dark.png
+ M docs/design/variants/b-final/glass-chromium-light.png
+ M docs/design/variants/b-final/glass-reduced-transparency-dark.png
+ M docs/design/variants/b-final/glass-reduced-transparency-light.png
+ M docs/design/variants/b-final/ink-golos-dark.png
+ M docs/design/variants/b-final/ink-golos-light.png
+ M docs/design/variants/b-final/ink-rubik-dark.png
+ M docs/design/variants/b-final/ink-rubik-light.png
+
+=== CLAUDE CODE, 2026-12-05 18:33 ===
+All full-page, portrait, lens, hero, closing and menu pictures came out byte-identical to the reviewed ones. Eight differ (four glass stills, four ink stills); measuring how much.
+
+[tool call: Bash] Measure the pixel difference of the eight pictures against the committed versions
+$ cat > .scratch/main/picture-diff.mjs <<'EOF'
+// How much do the pictures in the working tree differ from the committed ones?
+import sharp from "sharp";
+import { execFileSync } from "node:child_process";
+const files = process.argv.slice(2);
+for (const file of files) {
+  const before = execFileSync("git", ["show", `HEAD:${file}`], { maxBuffer: 1 << 28 });
+  const a = await sharp(before).raw().toBuffer({ resolveWithObject: true });
+  const b = await sharp(file).raw().toBuffer({ resolveWithObject: true });
+  if (a.info.width !== b.info.width || a.info.height !== b.info.height) {
+    console.log(`${file}: size ${a.info.width}x${a.info.height} -> ${b.info.width}x${b.info.height}`);
+    continue;
+  }
+  let changed = 0, largest = 0, top = Infinity, bottom = -1, left = Infinity, right = -1;
+  const channels = a.info.channels;
+  for (let i = 0; i < a.data.length; i += channels) {
+    const d = Math.max(Math.abs(a.data[i] - b.data[i]), Math.abs(a.data[i + 1] - b.data[i + 1]), Math.abs(a.data[i + 2] - b.data[i + 2]));
+    if (d > 8) {
+      changed += 1; largest = Math.max(largest, d);
+      const pixel = i / channels, x = pixel % a.info.width, y = Math.floor(pixel / a.info.width);
+      top = Math.min(top, y); bottom = Math.max(bottom, y); left = Math.min(left, x); right = Math.max(right, x);
+    }
+  }
+  const share = (100 * changed) / (a.info.width * a.info.height);
+  console.log(`${file.split("/").pop()}: ${changed} pixels differ by more than 8 (${share.toFixed(2)} %), largest ${largest}` + (changed ? `, in x ${left}-${right}, y ${top}-${bottom} of ${a.info.width}x${a.info.height}` : ""));
+[… 139 more characters not shown]
+
+[tool result]
+glass-chromium-dark.png: 34180 pixels differ by more than 8 (2.28 %), largest 222, in x 96-2783, y 32-519 of 2880x520
+glass-chromium-light.png: 34854 pixels differ by more than 8 (2.33 %), largest 255, in x 96-2783, y 32-519 of 2880x520
+glass-reduced-transparency-dark.png: 33485 pixels differ by more than 8 (2.24 %), largest 222, in x 96-2783, y 38-519 of 2880x520
+glass-reduced-transparency-light.png: 34077 pixels differ by more than 8 (2.28 %), largest 255, in x 96-2783, y 38-519 of 2880x520
+ink-golos-dark.png: 69155 pixels differ by more than 8 (5.34 %), largest 142, in x 45-1372, y 0-133 of 1440x900
+ink-golos-light.png: 50308 pixels differ by more than 8 (3.88 %), largest 163, in x 45-1302, y 0-133 of 1440x900
+ink-rubik-dark.png: 74457 pixels differ by more than 8 (5.75 %), largest 142, in x 44-1372, y 0-133 of 1440x900
+ink-rubik-light.png: 56317 pixels differ by more than 8 (4.35 %), largest 163, in x 44-1302, y 0-133 of 1440x900
+
+[tool call: Bash] Put the old and the new version of one ink still and one glass still on comparison sheets
+$ mkdir -p .scratch/main/frozen/cmp && git show HEAD:docs/design/variants/b-final/ink-golos-light.png > .scratch/main/frozen/cmp/ink-old.png && git show HEAD:docs/design/variants/b-final/glass-chromium-light.png > .scratch/main/frozen/cmp/glass-old.png && node -e '
+const sharp = require("sharp");
+(async () => {
+  const strip = async (file, h, w) => sharp(file).extract({ left: 0, top: 0, width: w, height: h }).toBuffer();
+  const a = await strip(".scratch/main/frozen/cmp/ink-old.png", 260, 1440);
+  const b = await strip("docs/design/variants/b-final/ink-golos-light.png", 260, 1440);
+  await sharp({ create: { width: 1440, height: 530, channels: 3, background: "#ff00ff" } }).composite([{ input: a, left: 0, top: 0 }, { input: b, left: 0, top: 270 }]).jpeg({ quality: 80 }).toFile(".scratch/main/frozen/cmp/ink.jpg");
+  const c = await sharp(".scratch/main/frozen/cmp/glass-old.png").resize(1440).toBuffer();
+  const d = await sharp("docs/design/variants/b-final/glass-chromium-light.png").resize(1440).toBuffer();
+  await sharp({ create: { width: 1440, height: 530, channels: 3, background: "#ff00ff" } }).composite([{ input: c, left: 0, top: 0 }, { input: d, left: 0, top: 270 }]).jpeg({ quality: 80 }).toFile(".scratch/main/frozen/cmp/glass.jpg");
+})();' 2>&1 | grep -v compdef; ls -la .scratch/main/frozen/cmp/
+
+[tool result]
+total 872
+drwxr-xr-x@ 6 esbolusibaliev  staff     192 Dec  5 18:33 .
+drwxr-xr-x@ 8 esbolusibaliev  staff     256 Dec  5 18:33 ..
+-rw-r--r--@ 1 esbolusibaliev  staff  152982 Dec  5 18:33 glass-old.png
+-rw-r--r--@ 1 esbolusibaliev  staff   91068 Dec  5 18:33 glass.jpg
+-rw-r--r--@ 1 esbolusibaliev  staff  130412 Dec  5 18:33 ink-old.png
+-rw-r--r--@ 1 esbolusibaliev  staff   63498 Dec  5 18:33 ink.jpg
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/.scratch/main/frozen/cmp/ink.jpg
+
+[tool result]
+
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/.scratch/main/frozen/cmp/glass.jpg
+
+[tool result]
+
+
+[tool call: Bash] Write a scratch script that re-films the prototype and then runs Lighthouse on the frozen state
+$ cat > .scratch/main/frozen.sh <<'EOF'
+#!/bin/sh
+# After the author's decisions: the films again (the temporary box is gone), then Lighthouse
+# mobile of the frozen prototype. One after the other, so the films do not disturb the timing.
+cd /Users/[REDACTED-USER]/tsis01-personal-site
+OUT=.scratch/main/frozen
+step() { echo "$(date '+%H:%M:%S') $1" >> "$OUT/progress.txt"; }
+step "films"
+{ date '+run %Y-%m-%d %H:%M'; node scripts/capture-b-final.mjs films; echo "exit $?"; } > "$OUT/films.txt" 2>&1
+step "lighthouse"
+python3 - <<'PY'
+import pathlib
+base = pathlib.Path("prototypes/b-final")
+home = (base / "index.html").read_text()
+assert home.count('<html lang="en">') == 1
+(base / "_m-rubik.html").write_text(home.replace('<html lang="en">', '<html lang="en" data-display="rubik">'))
+PY
+LH=docs/evidence/lighthouse/2026-12-05-b-final-frozen
+mkdir -p "$LH"
+B=http://localhost:4173/b-final
+{
+  echo "Lighthouse mobile of prototypes/b-final/ as frozen on 2026-12-05: one portrait treatment (halftone with lens), plain lens edge, no temporary control."
+  echo "Run $(date '+%Y-%m-%d %H:%M') with: node scripts/measure-cost.mjs lighthouse $LH <name>=<address> ..."
+  echo "home-rubik is a temporary copy of Home with the second display face of the comparison written into the markup (data-display=\"rubik\" on <html>)."
+  echo
+[… 229 more characters not shown]
+
+[tool result]
+written
+
+[tool call: Bash] Re-film the prototype without the temporary box, then run Lighthouse mobile on the frozen state
+$ NODE_DIR=$(node -e 'console.log(require("path").dirname(process.execPath))' 2>/dev/null | grep -v compdef) && PATH="$NODE_DIR:$PATH" sh .scratch/main/frozen.sh
+
+[tool result]
+Command running in background with ID: bd9ccxfum. Output is being written to: /private/tmp/claude-501/-Users-[REDACTED-USER]-tsis01-personal-site/92bbc7b8-c4bf-48a3-b8b3-fd9795084f6e/tasks/bd9ccxfum.output. You will be notified when it completes — do not poll that file or sleep while waiting. Read the file only if the user asks for progress, or if you need a line it prints before you can go on, such as a server's ready line or port.
+
+=== CLAUDE CODE, 2026-12-05 18:34 ===
+While the films and Lighthouse run in the background, updating the portrait component's README.
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait/README.md
+
+[tool result]
+1	# The portrait of `b-final`: three temporary options
+2	
+3	Written by the portrait builder (Claude Code subagent) on 2026-12-05, from
+4	`docs/design/b-final-brief.md`, sections 4.5 and 6. Requirements: FR-04, FR-14, FR-15,
+5	NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.
+6	
+7	The author asked for three treatments of the portrait on Home, to compare them and keep
+8	one. All three are in this folder, behind one attribute on the figure:
+9	`data-portrait="tritone"`, `"resolve"` or `"ascii"`.
+10	
+11	**The picture is the author's photo** since 2026-12-05 (`CI-23` in
+12	`docs/02-content-privacy-ethics.md`). The photo as he supplied it is not in the repository
+13	(`src/img/originals/`, git-ignored); every file here is made from it by the build script
+14	and carries no metadata. Until that day a drawn stand-in was used; it is on no page now.
+15	
+16	See it: `npm run prototypes`, then <http://localhost:4173/b-final/portrait/demo.html>
+17	(add `?portrait=resolve` or `?portrait=ascii`, `&theme=dark` or `&theme=light`, and
+18	`&fringe=on` for the lens with a colour fringe).
+19	
+20	## 1. Files
+21	
+22	| File | Size | What it is |
+23	|---|---|---|
+24	| `../../../scripts/render-portrait.mjs` | 19.7 kB | The build-time script. Only dependency: `sharp`. |
+25	| `portrait.css` | 17.4 kB (5.0 kB gzip) | Every style of the figure. Each `var()` of a token of the site has a fallback. |
+[… 24945 more characters not shown]
+
+[tool call: Bash] Measure the sizes of the portrait files and of Home before and after the removal
+$ cd /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait && for f in portrait.css portrait.js snippet.html lens-map.svg portrait-384.avif portrait-768.avif portrait-384.webp portrait-768.webp portrait-768.jpg portrait-ink.png portrait-red.png portrait-ink-dark.png portrait-red-dark.png ../../../scripts/render-portrait.mjs; do printf "%-44s %6.1f kB" "$f" "$(echo "$(wc -c < $f) / 1000" | bc -l)"; case $f in *.css|*.js|*.html|*.svg) printf "  (%.1f kB gzip)" "$(echo "$(gzip -9 -c $f | wc -c) / 1000" | bc -l)";; esac; echo; done; cd /Users/[REDACTED-USER]/tsis01-personal-site; wc -c prototypes/b-final/index.html; git show HEAD:prototypes/b-final/index.html | wc -c; grep -c "" prototypes/b-final/portrait/portrait.css prototypes/b-final/portrait/portrait.js prototypes/b-final/portrait/snippet.html
+
+[tool result]
+portrait.css                                   10.4 kB  (3.8 kB gzip)
+portrait.js                                     4.1 kB  (1.7 kB gzip)
+snippet.html                                    2.9 kB  (1.3 kB gzip)
+lens-map.svg                                    2.2 kB  (1.0 kB gzip)
+portrait-384.avif                               8.7 kB
+portrait-768.avif                              19.4 kB
+portrait-384.webp                              10.7 kB
+portrait-768.webp                              24.6 kB
+portrait-768.jpg                               37.5 kB
+portrait-ink.png                                8.7 kB
+portrait-red.png                               20.6 kB
+portrait-ink-dark.png                          11.4 kB
+portrait-red-dark.png                          20.5 kB
+../../../scripts/render-portrait.mjs            9.6 kB
+   18613 prototypes/b-final/index.html
+   27514
+prototypes/b-final/portrait/snippet.html:46
+prototypes/b-final/portrait/portrait.js:89
+prototypes/b-final/portrait/portrait.css:282
+
+[tool call: Write] /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait/README.md
+
+[tool result]
+The file /Users/[REDACTED-USER]/tsis01-personal-site/prototypes/b-final/portrait/README.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] Save the raw outputs of the checks, including the two failed runs, as evidence files
+$ F=.scratch/main/frozen && E=docs/evidence/prototypes && clean() { grep -v compdef "$1"; } && {
+  echo "Structural checks of prototypes/b-final/ as frozen on 2026-12-05 (one portrait treatment, plain lens edge, no temporary control), raw output."
+  echo "Tool: scripts/check-prototypes.mjs, headless Chromium of Playwright. Server: npm run prototypes."
+  echo
+  echo "===== node scripts/check-prototypes.mjs b-final ====="
+  clean $F/checks-light.txt
+  echo
+  echo "===== node scripts/check-prototypes.mjs b-final --dark ====="
+  clean $F/checks-dark.txt
+} > $E/2026-12-05-b-final-frozen-checks.txt && {
+  echo "Text on glass of prototypes/b-final/ as frozen on 2026-12-05, raw output."
+  echo "Tool: scripts/check-glass.mjs, headless Chromium of Playwright. Contrast is computed from the pixels of a screenshot."
+  echo
+  echo "===== node scripts/check-glass.mjs ====="
+  clean $F/glass.txt
+} > $E/2026-12-05-b-final-frozen-glass-contrast.txt && {
+  echo "Keyboard on the held hero and the fallback paths of prototypes/b-final/ as frozen on 2026-12-05, raw output."
+  echo "Tool: scripts/check-scroll-effects.mjs, headless Chromium of Playwright."
+  echo "Part 2 hides scroll-linked animation and page transitions from the page: a simulation in Chromium, not a run in Firefox or Safari."
+  echo
+  echo "The first run after the temporary box was removed failed at the pointer click, and one run failed once at the fade between pages."
+  echo "Both outputs are kept below, before the run that passed. What they mean is said in docs/ai-log/09-design-freeze.md."
+  echo
+  echo "===== 1. node scripts/check-scroll-effects.mjs, before the check was corrected (run 2026-12-05 about 18:25; copied from the terminal) ====="
+  cat <<'OLD'
+[… 2117 more characters not shown]
+
+[tool result]
+docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt:86
+docs/evidence/prototypes/2026-12-05-b-final-frozen-scroll-effects.txt:57
+docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt:91
+docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt:90:No text on glass below 4.5:1.
+docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt:43:No problems found.
+docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt:85:No problems found.
+
+=== CLAUDE CODE, 2026-12-05 18:36 ===
+Evidence files for the frozen state are saved. Checking their timestamps and the lowest contrast values before writing them into the documents.
+
+[tool call: Bash] Read the run times, the lowest contrast values and the progress of the background job
+$ grep -h "^run " .scratch/main/frozen/*.txt docs/evidence/prototypes/2026-12-05-b-final-frozen-*.txt | sort | uniq -c; grep -o "lowest [0-9.]*:1" docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt | sort -t' ' -k2 -n | head -3; grep -c "  ok  " docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt; grep "contrast" docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt | cut -c1-80; cat .scratch/main/frozen/progress.txt
+
+[tool result]
+   4 run 2026-12-05 18:28
+   2 run 2026-12-05 18:29
+   2 run 2026-12-05 18:31
+   1 run 2026-12-05 18:32
+   1 run 2026-12-05 18:34
+lowest 4.96:1
+lowest 4.96:1
+lowest 5.34:1
+62
+  ok   contrast: lowest 4.88:1
+  ok   contrast: lowest 7.00:1
+  ok   contrast: lowest 4.88:1
+  ok   contrast: lowest 3.95:1
+  ok   contrast: lowest 7.73:1
+  ok   contrast: lowest 3.95:1
+18:34:34 films
+
+[tool call: Bash] Correct the run times in the evidence file and list the working tree
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/evidence/prototypes/2026-12-05-b-final-frozen-scroll-effects.txt"); t = p.read_text()
+for old, new in [
+  ("before the check was corrected (run 2026-12-05 about 18:25; copied from the terminal)", "before the check was corrected (run 2026-12-05 about 18:30; copied from the terminal)"),
+  ("in the very first run (about 18:22) and passed in the five runs after it", "in the very first run (2026-12-05 18:28) and passed in the five runs after it"),
+]:
+    assert t.count(old) == 1, old
+    t = t.replace(old, new)
+p.write_text(t)
+EOF
+git status --short | cat
+
+[tool result]
+ M docs/design/variants/b-final/glass-chromium-dark.png
+ M docs/design/variants/b-final/glass-chromium-light.png
+ M docs/design/variants/b-final/glass-reduced-transparency-dark.png
+ M docs/design/variants/b-final/glass-reduced-transparency-light.png
+ M docs/design/variants/b-final/ink-golos-dark.png
+ M docs/design/variants/b-final/ink-golos-light.png
+ M docs/design/variants/b-final/ink-rubik-dark.png
+ M docs/design/variants/b-final/ink-rubik-light.png
+ M prototypes/b-final/education.html
+ M prototypes/b-final/index.html
+ M prototypes/b-final/portrait/README.md
+D  prototypes/b-final/portrait/demo.css
+D  prototypes/b-final/portrait/demo.html
+D  prototypes/b-final/portrait/demo.js
+D  prototypes/b-final/portrait/portrait-ascii-en-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-en.txt
+D  prototypes/b-final/portrait/portrait-ascii-kk-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-kk.txt
+D  prototypes/b-final/portrait/portrait-ascii-ru-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-ru.txt
+D  prototypes/b-final/portrait/portrait-coarse-ink-dark.png
+D  prototypes/b-final/portrait/portrait-coarse-ink.png
+D  prototypes/b-final/portrait/portrait-coarse-red-dark.png
+D  prototypes/b-final/portrait/portrait-coarse-red.png
+R  prototypes/b-final/portrait/portrait-fine-ink-dark.png -> prototypes/b-final/portrait/portrait-ink-dark.png
+[… 1340 more characters not shown]
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/docs/adr/ADR-003-visual-direction.md
+
+[tool result]
+1	# ADR-003: Visual direction: Swiss grid, tailored, with a dark theme and glass on the floating controls
+2	
+3	| Field | Value |
+4	|---|---|
+5	| Status | **Proposed.** The base was chosen by the author on 2026-12-05 (self-review CP-3). He accepted the refined design in `prototypes/b-final/` "with changes" on the same day (self-review CP-4); the changed design waits for his final review. Not chosen yet: the portrait option (he leans towards option 1) and the display face (Golos Text or Rubik 900). This record becomes "Accepted" when the author approves the changed design. |
+6	| Requirements | FR-03, FR-04, FR-06, FR-11, FR-14, FR-15, FR-19, FR-20, FR-21, FR-22; NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11; AC-30, AC-34 to AC-42; R-13, R-14 |
+7	
+8	## Context
+9	
+10	Five visual directions were built as clickable prototypes with the same content
+11	(`docs/design/variants/README.md`): A "Paper and index", B "Swiss grid", C "Schematic",
+12	D "Condensed poster", E "Plain chapters". Each was measured, and none was judged to read as
+13	a generic generated page. The author's design brief lists what the site must not look like;
+14	one point of that list is glass panels (backdrop blur).
+15	
+16	## Options
+17	
+18	| | What it is | What the author took from it |
+19	|---|---|---|
+20	| A | A serif and a mono on buff paper, an index column, a status line of small facts | The status line: one mono line of facts above the name |
+21	| **B** | One grotesk on twelve visible column lines; the years as numerals in three states (solid past, red current, outlined expected) | **The base**: grid, typeface, numerals, motion |
+22	| C | The site drawn as a request that travels to a page | The mono voice for addresses: route labels on the link rows, and the request detail `GET /en/ 200` |
+23	| D | The name as large as the screen allows on a yellow field | Nothing |
+24	| E | An identity column with the name in three scripts as the language switcher | The name in three scripts: the Russian and Kazakh spellings under the Latin name |
+25	
+[… 6209 more characters not shown]
+
+[tool call: Bash] Read the index of decision records and find every mention of ADR-003
+$ cat docs/adr/README.md; echo ----; grep -n "ADR-003" -r docs AGENTS.md README.md prototypes --include="*.md" | grep -v "ai-log/transcripts\|ai-log/0[0-8]\|^docs/adr/ADR-003" | cut -c1-220
+
+[tool result]
+# Architecture decision records
+
+One file per decision that had a real alternative. Each record gives the context, the
+options, the decision, and what it costs.
+
+| ADR | Decision | Status |
+|---|---|---|
+| [ADR-001](ADR-001-prerendered-pages-per-language.md) | Pages are written once per language at build time, not translated in the browser | Accepted in the brief; confirmed 2026-12-04 |
+| [ADR-002](ADR-002-hand-written-build-script.md) | The build is a small hand-written Node script, not a static site generator | Accepted in the brief; confirmed 2026-12-04 |
+| ADR-003 (`ADR-003-visual-direction.md`, not committed yet) | Visual direction: prototype B (Swiss grid), tailored with elements of C, E and A, with a dark theme and glass on the floating controls | Draft: base chosen by the author on 2026-12-05. The record is committed when the author has reviewed the refined design, chosen the portrait treatment and added his reasons. Until then the material is `docs/design/b-final-brief.md`, `docs/design/variants/b-final/README.md` and `docs/design/reference-13-proposal.md` |
+| [ADR-004](ADR-004-contact-form-service.md) | The contact form sends its message through a third-party form service (Web3Forms); no PHP, no MySQL and no secret on the host | Accepted: approach decided by the author on 2026-12-05; the service holds only if probe check 10 passes. Replaces the proposal of 2026-12-04 to store messages in MySQL |
+----
+docs/03-design.md:286:   The decision record, ADR-003, is a draft that is committed after the author's review.
+docs/design/b-final-brief.md:12:instructions on committing, logging and ADR-003. The complete messages are in
+docs/design/b-final-brief.md:40:Liquid glass (my taste: a deliberate exception to the "no glassmorphism" anti-pattern; record the reason in ADR-003):
+docs/01-requirements.md:539:| CP-3 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, second part: the five design prototypes A to E with their rationale, measurements and films (`docs/design/variants/READ
+docs/design/brief.md:5:| Status | **Final for the prototypes.** The author approved the reference shortlist and the five directions on 2026-12-05 and added the motion requirements. The working brief that the prototypes w
+docs/design/brief.md:62:risks), and a local preview. The author chooses; the choice and its reasons become ADR-003.
+docs/design/prototype-brief.md:8:| What happens next | The author looks at all five, in the browser and in the captures, and chooses one.
+[… 1051 more characters not shown]
+
+[tool call: Bash] Outline the design page of the refined design and read its head
+$ grep -n "^## \|^### " docs/design/variants/b-final/README.md | cut -c1-140; sed -n '1,16p' docs/design/variants/b-final/README.md | cut -c1-900
+
+[tool result]
+21:## 1. What to look at
+53:## 2. What was changed from B, and where it came from
+68:## 3. Tokens and contrast
+111:## 4. Themes (`FR-14`, `AC-34` to `AC-37`)
+131:## 5. Glass (`FR-19`, `AC-38`, `AC-39`)
+170:### What the glass costs (`NFR-06`, `R-13`)
+192:## 6. Motion (`FR-15`)
+209:## 7. The portrait: three options (`FR-20`, `AC-40`)
+245:## 8. Other measurements
+266:## 9. The names as language links: tried, and not kept
+284:## 10. Self-check against the anti-pattern list of the design brief
+302:## 11. Decisions by Claude Code inside the author's request
+325:## 12. Not verified (before the author's review)
+329:## 13. Questions for the author (answered)
+337:## 14. After the author's review (2026-12-05, self-review CP-4)
+344:### 14.1 The author's photo
+376:### 14.2 The rim of the glass is tinted
+415:### 14.3 The lens of portrait option 1
+449:### 14.4 Lines that set like ink (`FR-21`, `AC-41`)
+480:### 14.5 Year digits that land, and the held hero
+497:### 14.6 The sheet between pages
+516:### 14.7 The closing sheet (`FR-22`, `AC-42`)
+532:### 14.8 The display face: Golos Text 800 or Rubik 900
+557:### 14.9 Measurements
+637:### 14.10 Decisions by Claude Code in this round
+[… 1155 more characters not shown]
+
+[tool call: Bash] Read sections 14.8 to 14.12 of the design page
+$ sed -n '532,700p' docs/design/variants/b-final/README.md
+
+[tool result]
+### 14.8 The display face: Golos Text 800 or Rubik 900
+
+The author leans towards Rubik 900 for the name and the year numerals, with Golos Text
+for reading, and asked to see both. The name, the numerals and the large statements take
+their face from one token, so the difference is four values (`--font-display`,
+`--weight-display`, `--digit-width`, `--headline-spacing`). Switch: "Display face" in the
+temporary box, or `?display=rubik` / `?display=golos`; the choice is kept for the other
+pages of the tab.
+
+| | Golos Text 800 | Rubik 900 |
+|---|---|---|
+| Pictures | `hero-golos-*.png`, `ink-golos-*.png`, `closing-golos-*.png` | `hero-rubik-*.png`, `ink-rubik-*.png`, `closing-rubik-*.png` |
+| Films | `b-final-tour-golos-light`, `-dark` | `b-final-tour-rubik-light`, `-dark` |
+| Width of a digit | 0.65 em | 0.70 em (the numerals are sized by it, so they stay on the columns) |
+| Kazakh and Russian letters | All drawn by the face | All drawn by the face (`docs/evidence/fonts/2026-12-05-rounded-candidates.txt`) |
+| Extra files for a visitor | None: the reading face is already loaded | The Latin file (35 kB) and the Cyrillic file (15 kB) of Rubik when a page shows both scripts |
+| Lighthouse mobile on Home, performance | 98, largest paint 2.1 s, 257 KiB | 98, largest paint 2.3 s, 319 KiB |
+
+**Opinion of Claude Code, to be weighed by the author.** Rubik 900 gives the name and the
+numerals more character: heavier, wider, with slightly rounded corners. In the
+statements, five and six lines of it are heavy to read, and its longest line nearly fills
+the width at 1440 px; Golos Text 800 reads more easily there. A split is possible and matches his own words ("Rubik 900 for the name and year
+numerals, Golos for reading"): Rubik for the name and the numerals, Golos Text 800 for the
+statements. It needs one more token and is not shown in the pictures.
+
+[… 7984 more characters not shown]
+
+[tool call: Bash] List the glass elements of Home and read sections 11 and 12 of the design page
+$ grep -n 'class="[^"]*glass' prototypes/b-final/index.html | cut -c1-170; sed -n '302,328p' docs/design/variants/b-final/README.md; sed -n '337,343p' docs/design/variants/b-final/README.md; cat .scratch/main/frozen/progress.txt
+
+[tool result]
+72:  <svg class="glass-filter" width="0" height="0" aria-hidden="true" focusable="false">
+93:    <nav class="nav-pill glass" aria-label="Main">
+98:      <ul class="site-menu glass" id="site-menu" popover>
+128:      <div class="lang-switch glass" data-current="3">
+## 11. Decisions by Claude Code inside the author's request
+
+Each can be reversed.
+
+1. `GET /en/ 200` in the footer, not in the hero.
+2. The lens on a layer of its own (section 5).
+3. The six links stand in the pill from 1200 px, not from about 900 px: with the Russian
+   labels the pill is 705 px wide and with the Kazakh ones 726 px, measured on the type
+   specimen. Below 1200 px they are in the menu.
+4. On Education the years stay stacked beside their entries and pinned while the entries
+   scroll, instead of one line.
+5. The pad of the language switcher follows the pointer and returns; the current language
+   stays bolder.
+6. Until the author's photo arrived, the portrait was a stand-in drawn by the script, so
+   that no photo of another person was used. It is gone from every page and picture.
+7. The button "Show the original photo" changes its text and has no pressed state: "Show
+   the stylised portrait, pressed" would contradict itself.
+
+Interface words that are not in `content.md` yet: "Skip to content", "Now", "Where to go
+next", "Completed subjects", "Next page", "Show the original photo", "Show the stylised
+portrait". The Russian and Kazakh status lines on the type specimen are drafts by a builder
+[… 514 more characters not shown]
+
+[tool call: Bash] Outline the README of the refined prototype and find what mentions the removed parts
+$ wc -l prototypes/b-final/README.md && grep -n "^## \|^### " prototypes/b-final/README.md && grep -n "option\|fringe\|DEV-ONLY\|temporary\|demo\|stand-in\|portrait-dev\|display=" prototypes/b-final/README.md | cut -c1-200
+
+[tool result]
+     296 prototypes/b-final/README.md
+18:## 1. Rationale
+46:## 2. Tokens and contrast
+89:## 3. Themes
+111:## 4. Glass
+161:## 5. Motion
+178:## 6. What was run
+202:## 7. Self-check against the anti-pattern list
+225:## 8. Known weak points and open decisions
+267:## 9. Changes after the author's review (2026-12-05, self-review CP-4)
+5:page. Lens map: `glass-map.svg`. The portrait options live in `portrait/` and belong to
+276:| **Display role** | Tokens `--font-display`, `--weight-display`, `--digit-width`, `--headline-spacing` | The name and the year numerals take their face from one token, so the choice between Golos
+
+[tool call: Bash] Read the head and sections 8 and 9 of the prototype README
+$ sed -n '1,17p' prototypes/b-final/README.md; echo ...; sed -n '225,296p' prototypes/b-final/README.md | cut -c1-700
+
+[tool result]
+# Prototype b-final: Swiss grid, two themes, glass on the floating controls
+
+Pages: `index.html` (Home), `education.html`, `type.html` (type specimen).
+Styles: `style.css`. Script: `motion.js`, plus one small script in the `<head>` of every
+page. Lens map: `glass-map.svg`. The portrait options live in `portrait/` and belong to
+another builder; this README covers the layout only. No build step, no package, no request
+to another origin.
+
+Brief: `docs/design/b-final-brief.md`. Requirements touched: FR-03, FR-04, FR-06, FR-11,
+FR-14, FR-15, FR-21, FR-22, NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.
+
+**Sections 1 to 8 are the builder's notes of the first build and describe the state before
+the author's review.** What the author changed on 2026-12-05 (the tinted rim, the lines
+that set like ink, the landing digits, the held hero, the sheet between pages, the closing
+sheet, the second display face to compare) is in section 9, which wins where the two
+disagree.
+
+...
+## 8. Known weak points and open decisions
+
+- **Firefox was not rendered** (section 4). Safari was, afterwards.
+- **The lens is modest on the faint grid lines.** The bend is a small hook in a 5 px rim. On
+  the numerals it is clear. The strength is `scale="64"` in the filter of each page.
+- **One map for every size.** `glass-map.svg` is stretched, so the coloured band is a share
+  of the element (6 % of its height, 0.8 % of its width), not a fixed number of pixels. On
+[… 7676 more characters not shown]
+
+[tool call: Bash] Read sections 14.1 and 14.3 to 14.7 of the design page
+$ sed -n '344,375p;415,531p' docs/design/variants/b-final/README.md
+
+[tool result]
+### 14.1 The author's photo
+
+The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored).
+`scripts/render-portrait.mjs` makes everything that is published from it: a crop of
+768 × 960 px in AVIF, WebP and JPEG without metadata, eight halftone masks and six letter
+portraits. The script checks every image it wrote and reports "No metadata in 13 image
+files".
+
+- **The crop** is head, shoulders and the hand at the chin (`REGION` in the script: from
+  10 % of the width and 16 % of the height, 74 % wide). Chosen by Claude Code by eye.
+- **The photo is small**: 1000 × 1500 px, 66 kB. The 740 px wide part that is used is
+  enlarged a little to 768 px. A larger original would give a sharper plain photo; the
+  halftone hides the difference.
+- **The white studio wall** is paper in the light theme and disappears. In the dark theme
+  it printed as a bright slab, so the light ink of the dark masks now fades out towards
+  the edge of the picture (`SPOTLIGHT_EDGE`). Also a decision of Claude Code.
+
+| | 1 `tritone` | 2 `resolve` | 3 `ascii` |
+|---|---|---|---|
+| Image files loaded, light / dark (with the 768 px photo) | 48.7 kB / 51.3 kB in 3 files | 72.2 kB / 75.1 kB in 5 files | 19.4 kB in 1 file, plus 5.7 kB of text in the page |
+| Lighthouse mobile on Home, performance | 98, largest paint 2.1 s | 98, largest paint 2.2 s | 96, largest paint 2.6 s |
+| Total page weight on Home | 257 KiB | 281 KiB | 241 KiB |
+
+All three stay above the limit of 95; option 3 is the closest to it.
+
+[… 8617 more characters not shown]
+
+[tool call: Bash] Read the licence entries of the typefaces and the progress of the background job
+$ grep -n "Rubik\|Golos\|Plex" docs/licenses.md | cut -c1-260; cat .scratch/main/frozen/progress.txt; grep -v compdef .scratch/main/frozen/films.txt | tail -4
+
+[tool result]
+54:(`prototypes/shared/fonts/`); the refined design `prototypes/b-final/` uses two of them, Golos
+55:Text and IBM Plex Mono. All are under the SIL Open Font License 1.1, which allows
+70:| Golos Text | B | `@fontsource-variable/golos-text` 5.3.0 | OFL-1.1 | 2019 The Golos Text Project Authors |
+71:| IBM Plex Sans | C | `@fontsource-variable/ibm-plex-sans` 5.3.0 | OFL-1.1 | 2019 IBM Corp. |
+72:| IBM Plex Mono | C | `@fontsource/ibm-plex-mono` 5.3.0 | OFL-1.1 | 2017 IBM Corp. |
+93:| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second candidate for the display face (name, year numerals, large statements), shown with `?display=rubik` and marked `DEV-ONLY` until he deci
+18:34:34 films
+18:37:50 lighthouse
+18:38:23 done
+film tour-golos-dark: saved
+film tour-rubik-light: saved
+film tour-rubik-dark: saved
+exit 0
+
+=== CLAUDE CODE, 2026-12-05 18:40 ===
+Films and Lighthouse finished. Reading the Lighthouse result for the frozen state.
+
+[tool call: Bash] Read the Lighthouse summary of the frozen state next to the one of the reviewed state and list the films that changed
+$ grep -v compdef docs/evidence/lighthouse/2026-12-05-b-final-frozen/summary.txt | cut -c1-220; ls -la docs/evidence/lighthouse/2026-12-05-b-final-frozen/ docs/evidence/lighthouse/2026-12-05-b-final-round3/ | cut -c1-120; grep -v compdef docs/evidence/lighthouse/2026-12-05-b-final-round3/summary.txt | cut -c1-200; ls prototypes/b-final/ | head -30; git status --short prototypes/captures | cat
+
+[tool result]
+Lighthouse mobile of prototypes/b-final/ as frozen on 2026-12-05: one portrait treatment (halftone with lens), plain lens edge, no temporary control.
+Run 2026-12-05 18:37 with: node scripts/measure-cost.mjs lighthouse docs/evidence/lighthouse/2026-12-05-b-final-frozen <name>=<address> ...
+home-rubik is a temporary copy of Home with the second display face of the comparison written into the markup (data-display="rubik" on <html>).
+
+Lighthouse, mobile settings, performance only
+  home  http://localhost:4173/b-final/
+    performance 98: first contentful paint 1.7 s, largest contentful paint 2.2 s, total blocking time 10 ms, layout shift 0, speed index 1.7 s, page weight Total size was 239 KiB
+  home-rubik  http://localhost:4173/b-final/_m-rubik.html
+    performance 98: first contentful paint 1.5 s, largest contentful paint 2.3 s, total blocking time 0 ms, layout shift 0.007, speed index 1.5 s, page weight Total size was 301 KiB
+  education  http://localhost:4173/b-final/education.html
+    performance 99: first contentful paint 1.5 s, largest contentful paint 2.1 s, total blocking time 0 ms, layout shift 0.001, speed index 1.5 s, page weight Total size was 168 KiB
+exit 0
+docs/evidence/lighthouse/2026-12-05-b-final-frozen/:
+total 728
+drwxr-xr-x@ 6 esbolusibaliev  staff     192 Dec  5 18:38 .
+drwxr-xr-x@ 5 esbolusibaliev  staff     160 Dec  5 18:37 ..
+-rw-r--r--@ 1 esbolusibaliev  staff  107821 Dec  5 18:38 education.json
+-rw-r--r--@ 1 esbolusibaliev  staff  130199 Dec  5 18:38 home-rubik.json
+-rw-r--r--@ 1 esbolusibaliev  staff  123030 Dec  5 18:38 home.json
+-rw-r--r--@ 1 esbolusibaliev  staff    1201 Dec  5 18:38 summary.txt
+
+docs/evidence/lighthouse/2026-12-05-b-final-round3/:
+total 1232
+drwxr-xr-x@ 8 esbolusibaliev  staff     256 Dec  5 16:38 .
+drwxr-xr-x@ 5 esbolusibaliev  staff     160 Dec  5 18:37 ..
+[… 2766 more characters not shown]
+
+[tool call: Bash] Make a frame sheet of the re-filmed portrait film
+$ sh .scratch/main/film-sheet.sh prototypes/captures/b-final-portrait-tritone.mp4 .scratch/main/frozen/portrait-film.jpg 4x2 2>&1 | grep -v compdef | tail -2; ls -la .scratch/main/frozen/portrait-film.jpg | cut -c20-
+
+[tool result]
+prototypes/captures/b-final-portrait-tritone.mp4: 16.200000 s -> .scratch/main/frozen/portrait-film.jpg
+usibaliev  staff  150221 Dec  5 18:40 .scratch/main/frozen/portrait-film.jpg
+
+[tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/.scratch/main/frozen/portrait-film.jpg
+
+[tool result]
+
+
+[tool call: Bash] Read the commit helper and stage the prototype and the portrait script
+$ cat .scratch/main/commit.sh; git add prototypes/b-final scripts/render-portrait.mjs && git reset -q prototypes/b-final/README.md 2>/dev/null; git status --short | grep -v "^ M\|^??" | cat
+
+[tool result]
+#!/bin/sh
+# sh .scratch/main/commit.sh <message file>   : commits what is staged, with the trailers.
+cd /Users/[REDACTED-USER]/tsis01-personal-site
+{ cat "$1"; printf '\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01F4z8s2sWHvYpbqigpLDqd2\n'; } > .scratch/main/commit-msg.txt
+git commit -q -F .scratch/main/commit-msg.txt && git log --oneline -1
+M  prototypes/b-final/education.html
+M  prototypes/b-final/index.html
+M  prototypes/b-final/portrait/README.md
+D  prototypes/b-final/portrait/demo.css
+D  prototypes/b-final/portrait/demo.html
+D  prototypes/b-final/portrait/demo.js
+D  prototypes/b-final/portrait/portrait-ascii-en-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-en.txt
+D  prototypes/b-final/portrait/portrait-ascii-kk-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-kk.txt
+D  prototypes/b-final/portrait/portrait-ascii-ru-dark.txt
+D  prototypes/b-final/portrait/portrait-ascii-ru.txt
+D  prototypes/b-final/portrait/portrait-coarse-ink-dark.png
+D  prototypes/b-final/portrait/portrait-coarse-ink.png
+D  prototypes/b-final/portrait/portrait-coarse-red-dark.png
+D  prototypes/b-final/portrait/portrait-coarse-red.png
+R  prototypes/b-final/portrait/portrait-fine-ink-dark.png -> prototypes/b-final/portrait/portrait-ink-dark.png
+R  prototypes/b-final/portrait/portrait-fine-ink.png -> prototypes/b-final/portrait/portrait-ink.png
+R  prototypes/b-final/portrait/portrait-fine-red-dark.png -> prototypes/b-final/portrait/portrait-red-dark.png
+R  prototypes/b-final/portrait/portrait-fine-red.png -> prototypes/b-final/portrait/portrait-red.png
+[… 226 more characters not shown]
+
+[tool call: Bash] Commit the reduced prototype and portrait script
+$ cat > .scratch/main/msg-a.txt <<'EOF'
+refactor(prototypes): keep the halftone portrait with the plain lens
+
+The author chose on 2026-12-05: portrait option 1 (halftone with lens),
+lens edge plain, and asked to remove options 2 and 3 and the temporary
+control.
+
+Removed from prototypes/b-final/:
+- option 2 "resolve" (coarse screen) and option 3 "letters" (two <pre>
+  per page, six text files), with their rules and the data-portrait
+  attribute;
+- the second lens filter with the colour fringe (data-lens-fringe);
+- the temporary box of buttons, its styles and handlers, and the
+  address parameters ?portrait= and ?fringe=;
+- portrait/demo.html, demo.css, demo.js (the component on its own).
+
+scripts/render-portrait.mjs now writes the photo files and the four
+masks of the one screen only. The coarse screen, the letter portrait
+and the drawn stand-in bust are gone. Run on the photo into an empty
+folder, it gives the same nine files byte for byte; the four masks
+lost the word "fine" in their names.
+
+The address parameter ?display=rubik stays (DEV-ONLY): the pairing the
+author chose (Rubik 900 for the name and the year numerals, Golos Text
+800 for the statements) is built in the site itself, and the switch
+[… 220 more characters not shown]
+
+[tool result]
+a642f77 refactor(prototypes): keep the halftone portrait with the plain lens
+
+[tool call: Bash] Commit the two scripts and stage the evidence, pictures and films of the frozen prototype
+$ git add scripts/capture-b-final.mjs scripts/check-scroll-effects.mjs && cat > .scratch/main/msg-b.txt <<'EOF'
+test(scripts): capture and check the prototype with one portrait
+
+capture-b-final.mjs no longer takes pictures and films of portrait
+options 2 and 3 or of the lens with a colour fringe, and no longer
+hides the temporary box, because the prototype has none of them any
+more. The pictures and films of what was not chosen stay in the
+repository as the record of the choice.
+
+check-scroll-effects.mjs: the pointer click on "Show the original
+photo" is now made 60 px down the page, at the coordinates of the
+button. Without the temporary box the hero is shorter, so at 200 px
+the next band already covers the button; the test tool then scrolled
+the page itself to reach it, and the check failed. A visitor cannot
+click a covered button, so the earlier position tested nothing real.
+The check now also asserts that the button is uncovered and that the
+click switches its text.
+
+Refs: FR-20, FR-21, AC-40, AC-41
+EOF
+sh .scratch/main/commit.sh .scratch/main/msg-b.txt 2>&1 | grep -v compdef; git add docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt docs/evidence/prototypes/2026-12-05-b-final-frozen-scroll-effects.txt docs/evidence/lighthouse/2026-12-05-b-final-frozen docs/design/variants/b-final/glass-chromium-dark.png docs/design/variants/b-final/glass-chromium-light.png docs/design/variants/b-final/glass-reduced-transparency-dark.png docs/design/variants/b-final/glass-reduced-transparency-light.png docs/design/variants/b-final/ink-golos-dark.png docs/design/variants/b-final/ink-golos-light.png docs/design/variants/b-final/ink-rubik-dark.png docs/design/variants/b-final/ink-rubik-light.png prototypes/captures && git status --short | cat
+
+[tool result]
+ffab9fe test(scripts): capture and check the prototype with one portrait
+M  docs/design/variants/b-final/glass-chromium-dark.png
+M  docs/design/variants/b-final/glass-chromium-light.png
+M  docs/design/variants/b-final/glass-reduced-transparency-dark.png
+M  docs/design/variants/b-final/glass-reduced-transparency-light.png
+M  docs/design/variants/b-final/ink-golos-dark.png
+M  docs/design/variants/b-final/ink-golos-light.png
+M  docs/design/variants/b-final/ink-rubik-dark.png
+M  docs/design/variants/b-final/ink-rubik-light.png
+A  docs/evidence/lighthouse/2026-12-05-b-final-frozen/education.json
+A  docs/evidence/lighthouse/2026-12-05-b-final-frozen/home-rubik.json
+A  docs/evidence/lighthouse/2026-12-05-b-final-frozen/home.json
+A  docs/evidence/lighthouse/2026-12-05-b-final-frozen/summary.txt
+A  docs/evidence/prototypes/2026-12-05-b-final-frozen-checks.txt
+A  docs/evidence/prototypes/2026-12-05-b-final-frozen-glass-contrast.txt
+A  docs/evidence/prototypes/2026-12-05-b-final-frozen-scroll-effects.txt
+M  prototypes/captures/b-final-glass-dark.gif
+M  prototypes/captures/b-final-glass-dark.mp4
+M  prototypes/captures/b-final-glass-light.gif
+M  prototypes/captures/b-final-glass-light.mp4
+M  prototypes/captures/b-final-portrait-tritone.gif
+M  prototypes/captures/b-final-portrait-tritone.mp4
+M  prototypes/captures/b-final-theme-switch.gif
+M  prototypes/captures/b-final-theme-switch.mp4
+M  prototypes/captures/b-final-tour-golos-dark.mp4
+[… 195 more characters not shown]
+
+[tool call: Bash] Commit the evidence, pictures and films of the frozen prototype
+$ cat > .scratch/main/msg-c.txt <<'EOF'
+docs(evidence): checks, Lighthouse, pictures and films of the frozen prototype
+
+Run on prototypes/b-final/ after options 2 and 3, the lens fringe and
+the temporary box were removed (headless Chromium of Playwright only):
+
+- structural checks, light and dark: no problems found;
+- text on glass: 62 measurements, lowest 4.96:1;
+- keyboard on the held hero and the fallback paths: all passed after
+  the pointer-click step of the check was corrected. The two failed
+  runs before that are kept in the same file;
+- Lighthouse mobile, performance: Home 98 (239 KiB, before 257 KiB),
+  Home with the second display face 98, Education 99.
+
+Pictures: the stills of the whole pages, the portrait, the plain photo,
+the lens, the hero and the closing sheet came out byte-identical to the
+ones the author reviewed and are unchanged. Eight stills differ and are
+replaced: four of the glass (a few pixels of text behind the pill) and
+four of the lines that set like ink (the held hero above the band has
+faded further, because the hero is shorter without the box).
+
+Films: all films that the capture script still makes were recorded
+again, so that none shows the temporary box. The films of portrait
+options 2 and 3 are the ones the author reviewed.
+
+[… 133 more characters not shown]
+
+[tool result]
+OK: no private values found.
+70f85b6 docs(evidence): checks, Lighthouse, pictures and films of the frozen prototype
+
+[tool call: Bash] Push the three commits
+$ git push -q origin main 2>&1 | grep -v compdef | tail -3; git status -sb | head -3
+
+[tool result]
+## main...origin/main
+?? docs/adr/ADR-003-visual-direction.md
+
+=== CLAUDE CODE, 2026-12-05 18:41 ===
+Prototype, scripts and evidence are committed and pushed (three commits). Now the decision record ADR-003 with your reason, your decisions and the accepted deviations.
+
+[tool call: Write] /Users/[REDACTED-USER]/tsis01-personal-site/docs/adr/ADR-003-visual-direction.md
+
+[tool result]
+The file /Users/[REDACTED-USER]/tsis01-personal-site/docs/adr/ADR-003-visual-direction.md has been updated successfully. (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] Verify the theme script claim, fix one quotation, and check the record for private values
+$ sed -n '14,28p' prototypes/b-final/index.html; python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/adr/ADR-003-visual-direction.md"); t = p.read_text()
+old = 'request ("restyle it to match the nav liquid glass"). Never on a content block or on'
+new = 'request ("Restyle it to match the nav liquid glass"). Never on a content block or on'
+assert t.count(old) == 1
+p.write_text(t.replace(old, new))
+EOF
+node scripts/redact-transcript.mjs --check docs/adr/ADR-003-visual-direction.md 2>&1 | grep -v compdef
+
+[tool result]
+       2. puts back the theme the visitor chose, so the wrong theme never flashes;
+       3. notes when the page was reached through a page transition, or, in a browser
+          without page transitions, from another page of this site. -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          root.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked (private mode, strict settings): the system theme is used.
+      }
+OK: no private values found.
+
+[tool call: Bash] Find statements in the main documents that the author's final choice makes outdated
+$ grep -n "three options\|three temporary\|portrait option\|not chosen\|Not chosen\|waits for\|final review\|second candidate\|candidate\|DEV-ONLY\|temporary\|fringe\|letter portrait\|coarse\|stand-in\|08-launch\|frozen" docs/01-requirements.md docs/02-content-privacy-ethics.md docs/03-design.md docs/licenses.md docs/design/variants/README.md README.md AGENTS.md | cut -c1-240
+
+[tool result]
+docs/licenses.md:63:in a real browser with `scripts/check-fonts.mjs` (assumption `AS-4`). Six other candidates
+docs/licenses.md:85:(`docs/design/reference-13-proposal.md`, idea 1). They are candidates only: none is part of
+docs/licenses.md:86:the design until the author chooses one, and the ones not chosen are removed again. The
+docs/licenses.md:88:their files was copied. Three other free candidates failed the Kazakh check (Unbounded,
+docs/licenses.md:89:Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidates.txt`.
+docs/licenses.md:93:| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second candidate for the display face (name, year numerals, large statements), shown with `?display=rubik
+docs/licenses.md:106:| Portrait of the author | His photo from the graduation photo session (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published 
+docs/licenses.md:107:| Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the
+docs/03-design.md:6:| Version | 0.3. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual directi
+docs/03-design.md:294:   Open: his final review, the portrait option, the display face.
+docs/01-requirements.md:112:| AS-4 | A typeface exists that is free to self-host, has character, and covers the Kazakh letters ә ғ қ ң ө ұ ү һ і. | Phase 2 | True. Nine free typefaces passed `scripts/check-fonts.mjs` on 2026-12-05 and six c
+docs/01-requirements.md:122:| R-02 | Hosting limits: headers ignored, challenge page blocks tools, control panel outages (one is visible in `t8-01`). | H | M | Verify the assumptions early; test the deployed site with a real browser. | Docu
+docs/01-requirements.md:397:| AC-29 | A script strips tags and placeholders from the templates and expects no words to remain; a build test changes one value in a temporary copy of a content file and expects it on the built page. | A | buil
+docs/01-requirements.md:539:| CP-3 | 2026-12-05 | Self-review, no teacher checkpoint held | Phase 2, second part: the five design prototypes A to E with their rationale, measure
+[… 1178 more characters not shown]
+
+[tool call: Bash] Read the requirement rows for the portrait and the risks, the checkpoint log and the head of the requirements document
+$ grep -n "FR-20\|AC-40\|R-14\|R-13" docs/01-requirements.md | cut -c1-420; echo ----; sed -n '530,545p' docs/01-requirements.md | cut -c1-1200; echo ----; sed -n '1,12p' docs/01-requirements.md | cut -c1-900; echo; grep -n "^## \|^### " docs/01-requirements.md | tail -12
+
+[tool result]
+133:| R-13 | The glass effect lowers the contrast of the navigation over some backgrounds, costs frames on a phone, or looks wrong in a browser that draws it differently. | M | M | The tint is set for the worst background and measured from pixels in both themes (`AC-38`); the effect is one layer that browsers without support never get; its cost is measured before the design is accepted. | Remove the backdrop filter i
+134:| R-14 | The lines that set like ink cost frames on a slow phone, or are drawn wrongly by a browser that treats a filter on text differently. | M | L | The filters lie on a few large lines only and are taken off when a line has set; the cost is measured on the prototype (`NFR-06`; frame times and Lighthouse in `docs/design/variants/b-final/README.md`, section 14.9: cheap in a phone-sized window and when the graph
+154:| FR-13 | An unknown address shows a "page not found" page in the language of the address, with a way back to the home page. | M |
+155:| FR-14 | The site has a light and a dark theme. Without a choice by the visitor it follows the system setting. A toggle in the navigation switches between light, dark and system; the choice is remembered in the browser and applied before the page is first drawn. The toggle has an accessible name in the language of the page and works by keyboard. Without JavaScript the site follows the system setting and shows no
+161:| FR-20 | The portrait on the home page is shown in a stylised treatment that is drawn in advance by a script, so it needs no JavaScript. The photo itself is always in the page with an alternative text in the language of the page, and one control shows it without the treatment. Under reduced motion the treatment does not move. | S |
+259:*As a visitor with JavaScript disabled, on an old link, or on an insecure address, I want the site to still work and stay private, so that I always get the content safely.* Covers `FR-13`, `NFR-04`, `NFR-05`, `NFR-08`.
+274:*As a visitor who prefers a dark screen, I want the site to follow my system theme and let me switch it, so that reading is comfortable.* Covers `FR-14`.
+304:*As a visitor, I want to see the author's portrait in the style of the site and, if I prefer, as the plain photo.* Covers `FR-20`.
+306:- **AC-40** Given the home page, then the photo is an image with an alternative text in the language of the page; the stylised treatment is visible with JavaScript switched off and does not move under reduced motion; and a button, reachable by
+[… 9210 more characters not shown]
+
+[tool call: Bash] Read the risk R-14, the end of the CP-4 row and the last history row in full
+$ sed -n '134p' docs/01-requirements.md; echo; sed -n '540p' docs/01-requirements.md | cut -c1100-2600; echo; sed -n '554p' docs/01-requirements.md | cut -c400-1500; echo; sed -n '501p' docs/01-requirements.md
+
+[tool result]
+| R-14 | The lines that set like ink cost frames on a slow phone, or are drawn wrongly by a browser that treats a filter on text differently. | M | L | The filters lie on a few large lines only and are taken off when a line has set; the cost is measured on the prototype (`NFR-06`; frame times and Lighthouse in `docs/design/variants/b-final/README.md`, section 14.9: cheap in a phone-sized window and when the graphics chip draws, still late frames in a desktop window drawn in software); a browser without scroll-linked animation gets a one-time version, and the finished state is plain text; checked by hand in Firefox and Safari (`NFR-08`). | Remove two keyframes: the lines stand still and sharp, as they already do without JavaScript and under reduced motion. |
+
+ this document: `FR-21`, `FR-22`, `US-17`, `US-18`, `AC-41`, `AC-42`, `B-37`, `B-38`, `R-14`. `prototypes/b-final/` changed accordingly and measured again; a manual cross-browser checklist prepared (`docs/evidence/manual/`). The result waits for the author's final review; nothing of it is committed before that. |
+
+rty, a blur, in four named places; the rule "only transform and opacity" holds everywhere else. No requirement was removed and no ID renumbered. |
+
+| B-36 | Portrait treatment chosen by the author, drawn in advance by a script, with the plain photo one press away | S | M | FR-20, AC-40, NFR-04 |
+
+[tool call: Bash] Add checkpoint CP-5 and the accepted limitation to the requirements document
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/01-requirements.md"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:80])
+    t = t.replace(old, new)
+
+rep("""| Version | 0.5. Approved by the author at the Phase 1 gate with one condition (self-review CP-1); changed after the author's review of the design on 2026-12-05 (self-review CP-2), after his choice of the visual direction (self-review CP-3) and after his review of the refined design (self-review CP-4, section 14) |""",
+"""| Version | 0.6. Approved by the author at the Phase 1 gate with one condition (self-review CP-1); changed after the author's review of the design on 2026-12-05 (self-review CP-2), after his choice of the visual direction (self-review CP-3), after his review of the refined design (self-review CP-4) and after his approval of the design, which froze it (self-review CP-5, section 14) |""")
+
+rep("""still late frames in a desktop window drawn in software); a browser without scroll-linked animation gets a one-time version, and the finished state is plain text; checked by hand in Firefox and Safari (`NFR-08`). | Remove two keyframes: the lines stand still and sharp, as they already do without JavaScript and under reduced motion. |""",
+"""still late frames in a desktop window drawn in software); a browser without scroll-linked animation gets a one-time version, and the finished state is plain text; checked by hand in Firefox and Safari (`NFR-08`). **The late frames in a desktop window drawn in software (38 to 40 of 239) were accepted by the author as a known limitation on 2026-12-05 (CP-5) and are recorded in `docs/08-launch.md`.** | Remove two keyframes: the lines stand still and sharp, as they already do without JavaScript and under reduced motion. |""")
+
+rep("""`prototypes/b-final/` changed accordingly and measured again; a manual cross-browser checklist prepared (`docs/evidence/manual/`). The result waits for the author's final review; nothing of it is committed before that. |
+""", """`prototypes/b-final/` changed accordingly and measured again; a manual cross-browser checklist prepared (`docs/evidence/manual/`). The result waits for the author's final review; nothing of it is committed before that. |
+| CP-5 | 2026-12-05 | Self-review, no teacher checkpoint held | End of Phase 2: the changed design `prototypes/b-final/` with the author's photo, in pictures and films of both themes (the lens, the two display faces, the sheet bet
+[… 1820 more characters not shown]
+
+[tool result]
+## 15. Document history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 2026-12-04 | First version, written from the brief and the interview, before any code. |
+| 0.2 | 2026-12-04 | Approved at the Phase 1 gate (CP-1). Added the verification plan for every AC and the rule for an AC that cannot be tested in time. No requ
+| 0.3 | 2026-12-05 | After the author's review of the design (CP-2). The contact form is sent through a third-party form service, and the site has no server-sid
+| 0.4 | 2026-12-05 | After the author's choice of the visual direction (CP-3). The theme was already required (`FR-14`, `US-12`, `AC-30`, `B-21`), so no second 
+| 0.5 | 2026-12-05 | After the author's review of the refined design (CP-4). New: `FR-21` (statements that set like ink) and `FR-22` (closing sheet on every pag
+
+[tool call: Bash] Add the history row and read the status parts of the design document
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/01-requirements.md"); t = p.read_text()
+assert t.rstrip("\n").splitlines()[-1].startswith("| 0.5 | 2026-12-05 |"), t.rstrip("\n").splitlines()[-1][:60]
+t = t.rstrip("\n") + "\n" + "| 0.6 | 2026-12-05 | After the author's approval of the design (CP-5), which froze it. The checkpoint row CP-5 records his choices (portrait, lens edge, display faces, crop, the band \"In short\") and his acceptance of the deviations. `R-14`: the late frames in a desktop window drawn in software are an accepted, recorded limitation. No requirement and no acceptance criterion changed: `FR-20` and `AC-40` never named a number of portrait options, so the removal of the two that were not chosen changes no text. No ID renumbered. |\n"
+p.write_text(t)
+EOF
+sed -n '1,12p' docs/03-design.md | cut -c1-1300; sed -n '280,298p' docs/03-design.md; grep -n "^## \|^| 0\.[0-9] " docs/03-design.md | tail -8 | cut -c1-200
+
+[tool result]
+# 03. Design and UML (T3)
+
+| Field | Value |
+|---|---|
+| Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
+| Version | 0.3. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction waits for the author's final review (section 12). |
+| Date | 2026-12-04, updated 2026-12-05 |
+| Inputs | `docs/01-requirements.md` (0.3), `docs/02-content-privacy-ethics.md` (0.3), the hosting research in `docs/evidence/hosting/2026-12-04-infinityfree-research.md`, the form service research in `docs/evidence/forms/` |
+| Written before code | Yes. The repository contains no page, style sheet or script of the site at this commit. |
+
+This document explains the structure of the site: its pages, its parts, how navigation and
+language switching work, where data is stored, and why. The decisions with real alternatives
+   the prototypes since 2026-12-05.
+3. Five clickable prototypes in `prototypes/a` to `e`, measured and described in
+   `docs/design/variants/README.md`. The author chose B (Swiss grid) as the base on
+   2026-12-05 and asked for one refined design with a dark theme, glass on the floating
+   controls and a stylised portrait: `prototypes/b-final/`, built from
+   `docs/design/b-final-brief.md` and described in `docs/design/variants/b-final/README.md`.
+   The decision record, ADR-003, is a draft that is committed after the author's review.
+4. A thirteenth reference, named by the author after he chose B, with four ideas shown as
+   demos in `prototypes/ideas/`: `docs/design/reference-13-proposal.md`.
+5. The author accepted the refined design with changes on 2026-12-05 (self-review CP-4)
+   and said which ideas of the thirteenth reference to apply: large lines that set like ink
+   (`FR-21`), year digits that land, a held hero on wide windows, the sheet between pages
+   and the closing sheet on every page (`FR-22`). They are built into `prototypes/b-final/`
+[… 1079 more characters not shown]
+
+[tool call: Bash] Record the approval and the freeze in the design document
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/03-design.md"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:80])
+    t = t.replace(old, new)
+rep("""| Version | 0.3. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction waits for the author's final review (section 12). |""",
+"""| Version | 0.4. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-4). The visual direction is decided and frozen (ADR-003, self-review CP-5; section 12). |""")
+rep("## 12. Visual direction (in progress)", "## 12. Visual direction (decided and frozen on 2026-12-05)")
+rep("""   The decision record, ADR-003, is a draft that is committed after the author's review.""",
+"""   The decision record is ADR-003.""")
+rep("""   with his photo and measured (`docs/design/variants/b-final/README.md`, section 14).
+   Open: his final review, the portrait option, the display face.
+""", """   with his photo and measured (`docs/design/variants/b-final/README.md`, section 14).
+6. The author approved the design on 2026-12-05 (self-review CP-5) and froze it: further
+   changes only as small polish in Iteration 2. His choices: the portrait as a halftone
+   with a glass lens (the two other options and the lens with a colour fringe are removed
+   from the prototype); Rubik 900 for the name and the year numerals, Golos Text 800 for
+   the large statements, Golos Text for reading; the crop of the photo and the band "In
+   short" stay. His reason for direction B, the points where what was built differs from
+   his words (all accepted by him), the measurements and what is not verified are in
+   **ADR-003** (`docs/adr/ADR-003-visual-direction.md`). One limitation is accepted and
+   recorded in `docs/08-launch.md`: late frames while scrolling in a desktop window that
+   is drawn without graphics acceleration.
+[… 394 more characters not shown]
+
+[tool result]
+6:| Version | 0.4. The author's decisions of 2026-12-05 are applied (no server-side code, form through a form service, reworded `AC-25`; then the closing sheet and the page transition, self-review CP-
+14:design brief and five prototypes (section 12).
+275:## 12. Visual direction (decided and frozen on 2026-12-05)
+336:| 0.1 | 2026-12-04 | First version: hosting facts, architecture, sitemap, components, navigation, language switching, storage, form, security, diagrams, wireframes. Visual direction pending. |
+338:| 0.3 | 2026-12-05 | After the author's review of the refined design (CP-4): the footer is the closing sheet (sections 4, 5), the page transition is described (section 5), section 12 records what 
+339:| 0.4 | 2026-12-05 | After the author's approval of the design (CP-5): section 12 records his choices and the freeze and points to ADR-003, which is accepted and committed. No structure, page, com
+| 0.2 | 2026-12-05 | After the author's decisions (CP-2): no PHP and no MySQL; the form goes through a form service (sec
+| 0.3 | 2026-12-05 | After the author's review of the refined design (CP-4): the footer is the closing sheet (sections 4
+| 0.4 | 2026-12-05 | After the author's approval of the design (CP-5): section 12 records his choices and the freeze and
+
+=== CLAUDE CODE, 2026-12-05 18:43 ===
+Requirements (CP-5, version 0.6) and the design document (0.4) are updated. Now the limitations list in `docs/08-launch.md`, the ADR index, licences and the two design READMEs.
+
+[tool call: Bash] Read the parts of the licences file, the variants index and the project README that mention the open design choices, and find existing notes on limitations
+$ sed -n '10,16p' docs/03-design.md; echo ----; sed -n '50,58p;82,94p;104,108p' docs/licenses.md | cut -c1-900; echo ----; sed -n '1,10p' docs/design/variants/README.md; echo ----; sed -n '10,22p;44,54p' README.md | cut -c1-700; grep -n "limitation\|Limitation" -r docs/*.md README.md | cut -c1-200 | head -20
+
+[tool result]
+This document explains the structure of the site: its pages, its parts, how navigation and
+language switching work, where data is stored, and why. The decisions with real alternatives
+are recorded as ADRs in `docs/adr/`. The look of the site is a separate track: references,
+design brief and five prototypes (section 12).
+
+## 1. What the host allows
+----
+
+## Typefaces
+
+Nine typefaces are in the repository for the five design prototypes
+(`prototypes/shared/fonts/`); the refined design `prototypes/b-final/` uses two of them, Golos
+Text and IBM Plex Mono. All are under the SIL Open Font License 1.1, which allows
+self-hosting, and each licence text is committed next to the files
+(`prototypes/shared/fonts/licenses/`). The files were copied from the npm packages of the
+Fontsource project, which repackage the Google Fonts builds; only the Latin, Latin Extended,
+### Candidates for a round display face (reference 13)
+
+Three more families were copied the same way for the demo `prototypes/ideas/type.html`
+(`docs/design/reference-13-proposal.md`, idea 1). They are candidates only: none is part of
+the design until the author chooses one, and the ones not chosen are removed again. The
+typefaces of the reference itself are commercial or free for personal use only; none of
+their files was copied. Three other free candidates failed the Kazakh check (Unbounded,
+Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidates.txt`.
+
+[… 6059 more characters not shown]
+
+[tool call: Bash] Read the limitations that the requirements already record for the deployed site
+$ sed -n '417,424p' docs/01-requirements.md | cut -c1-1100; grep -n "AS-3\|AS-1\|AS-2" docs/01-requirements.md | head -6 | cut -c1-700
+
+[tool result]
+Criteria that depend on something outside the code, and so are watched first:
+
+| AC | Depends on | Backlog item | Decided at |
+|---|---|---|---|
+| AC-18 (real message), AC-25 (form part) | An account at the form service, created by the author, and its public form key | B-16 | Review after Iteration 1 (5 December, evening). Until the key exists, the form is built and tested against a simulated answer. If no key exists at release, `FR-10` becomes Could and the Contact page keeps the links and the privacy statement (`FR-09`). |
+| AC-07, AC-26, AC-27, AC-31 | The deployed site and what the host allows in `.htaccess` | B-14, B-15, B-24, B-33 | First deployment (B-15), again at release. |
+| AC-25 on the deployed site | The host's own browser check, which needs JavaScript (`AS-3`, confirmed by the host's documentation on 2026-12-04) | B-33 | Decided on 2026-12-05: the criterion is reworded and the limitation is recorded. The probe on the real host shows what a visitor without JavaScript sees. |
+
+109:| AS-1 | The host honours `.htaccess` for redirects, custom error pages and response headers. | Phase 2 (design), Phase 7 (deployed site) | True according to the host's documentation (2026-12-04), with a limit: only an allow-list of directives works, and one unsupported line replaces every page with an error page. Not yet tested on the account: the probe in `probe/` does that. |
+110:| AS-2 | PHP can write to the MySQL database on the free plan; PHP `mail()` is restricted. | Phase 2 | True according to the documentation; `mail()` is not available at all. No longer needed: the site uses neither PHP nor MySQL (ADR-004). |
+111:| AS-3 | The host puts a JavaScript and cookie challenge in front of non-browser clients, so command-line checkers may fail and a real browser is needed for deployed-site tests. | Phase 7 | Confirmed by the documentation, and stricter than assumed: the check also stops a person whose browser has JavaScript switched off. `AC-25` was reworded for it on 2026-12-05. |
+261:- **AC-25** Given JavaScript is disabled, when I browse the pages of the site, then all content is visible and navigation, language switching and the contact form work. On InfinityFree this holds once the host's own browser check has been passed: that check needs JavaScript and cannot be switched off (hosting limitation, `AS-3`).
+423:| AC-25 on the deployed site | The host's own browser check, which needs JavaScript (`AS-3`, confirmed by the host's documentation on 2026-12-04) | B-33 |
+[… 857 more characters not shown]
+
+[tool call: Write] /Users/[REDACTED-USER]/tsis01-personal-site/docs/08-launch.md
+
+[tool result]
+File created successfully at: /Users/[REDACTED-USER]/tsis01-personal-site/docs/08-launch.md (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] Update the ADR index, the variants index, the licences file and one wording in the launch file
+$ python3 - <<'EOF'
+import pathlib
+def edit(path, pairs):
+    p = pathlib.Path(path); t = p.read_text()
+    for old, new in pairs:
+        assert t.count(old) == 1, (path, t.count(old), old[:80])
+        t = t.replace(old, new)
+    p.write_text(t)
+
+edit("docs/08-launch.md", [
+  ("the check in front of it belongs to the free hosting plan and cannot be switched off.", "the check in front of it belongs to the host and cannot be switched off."),
+])
+
+edit("docs/adr/README.md", [
+  ("""| ADR-003 (`ADR-003-visual-direction.md`, not committed yet) | Visual direction: prototype B (Swiss grid), tailored with elements of C, E and A, with a dark theme and glass on the floating controls | Draft: base chosen by the author on 2026-12-05. The record is committed when the author has reviewed the refined design, chosen the portrait treatment and added his reasons. Until then the material is `docs/design/b-final-brief.md`, `docs/design/variants/b-final/README.md` and `docs/design/reference-13-proposal.md` |""",
+   """| [ADR-003](ADR-003-visual-direction.md) | Visual direction: prototype B (Swiss grid), tailored with elements of C, E and A, with a dark theme and glass on the floating controls; the portrait as a halftone with a glass lens; Rubik 900 for the name and the year numerals, Golos Text for the rest | Accepted by the author on 2026-12-05 (self-review CP-5). The design is frozen: further changes only as small polish in Iteration 2 |"""),
+])
+
+edit("docs/design/variants/README.md", [
+  ("""The choice will be recorded in ADR-003 (`docs/adr/`), which is committed after the author's
+review of the refined design. This page is kept as it was written for the choice.""",
+   """The choice, his reason for it and the design that came out of it are recorded in
+[ADR-003](../../adr/ADR-003-visual-direction.md), accepted on 2026-12-05. This page is kept
+as it was written for the choice."""),
+])
+[… 2248 more characters not shown]
+
+[tool result]
+the copyright notice of the original project. If direction D is chosen, the notice is taken
+from the project's own repository and added before the site is published.
+
+### Candidates for a round display face (reference 13)
+
+Three more families were copied the same way for the demo `prototypes/ideas/type.html`
+(`docs/design/reference-13-proposal.md`, idea 1). They are candidates only: none is part of
+the design until the author chooses one, and the ones not chosen are removed again. The
+typefaces of the reference itself are commercial or free for personal use only; none of
+
+[tool call: Bash] Update the paragraph on the display face candidates in the licences file
+$ sed -n '96,100p' docs/licenses.md | cut -c1-200; python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/licenses.md"); t = p.read_text()
+old = """They are candidates only: none is part of
+the design until the author chooses one, and the ones not chosen are removed again. The
+typefaces"""
+new = """The author chose Rubik on
+2026-12-05 (ADR-003). The other two stay with that demo as design history and are not
+part of the site. The
+typefaces"""
+assert t.count(old) == 1
+p.write_text(t.replace(old, new))
+EOF
+sed -n '85,93p' docs/licenses.md
+
+[tool result]
+| Rubik | `prototypes/ideas/type.html`; since the author's review of 2026-12-05 also `prototypes/b-final/`, as the second display face of the comparison (shown with `?display=rubik`, marked `DEV-ONLY`
+| Nunito | `prototypes/ideas/type.html` | `@fontsource-variable/nunito` 5.3.0 | OFL-1.1 | 2014 The Nunito Project Authors |
+| M PLUS Rounded 1c (weight 900 only) | `prototypes/ideas/type.html` | `@fontsource/m-plus-rounded-1c` 5.3.0 | OFL-1.1 | 2016 The Rounded M+ Project Authors |
+
+Only the typefaces of the chosen direction go into the site (`src/fonts/`). The table is
+### Candidates for a round display face (reference 13)
+
+Three more families were copied the same way for the demo `prototypes/ideas/type.html`
+(`docs/design/reference-13-proposal.md`, idea 1). The author chose Rubik on
+2026-12-05 (ADR-003). The other two stay with that demo as design history and are not
+part of the site. The
+typefaces of the reference itself are commercial or free for personal use only; none of
+their files was copied. Three other free candidates failed the Kazakh check (Unbounded,
+Manrope, Days One). Raw output: `docs/evidence/fonts/2026-12-05-rounded-candidates.txt`.
+
+[tool call: Bash] Read the head table, section 1 and the start of section 7 of the design page
+$ sed -n '16,52p;209,222p' docs/design/variants/b-final/README.md | cut -c1-600
+
+[tool result]
+| Prototype | `prototypes/b-final/`: `index.html` (Home), `education.html`, `type.html` (type specimen in three languages), `style.css`, `motion.js`, `glass-map.svg`, `portrait/` |
+| Preview | `npm run prototypes`, then <http://localhost:4173/b-final/>. The box "Temporary" under the portrait switches the portrait option, the edge of the lens and the display face; the same by address: `?portrait=tritone`, `?portrait=resolve`, `?portrait=ascii`, `?fringe=on`, `?display=rubik`, `?display=golos`. |
+| Requirements | FR-03, FR-04, FR-06, FR-11, FR-14, FR-15, FR-19, FR-20, FR-21, FR-22; NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11; AC-30, AC-34 to AC-42; R-13, R-14 |
+| Built by | Two subagents of Claude Code (layout, themes and glass; portrait), then reviewed, joined and measured by Claude Code. After the author's review: the changes of section 14 by Claude Code, the restyle of the lens by a third subagent. Their own notes: `prototypes/b-final/README.md` and `prototypes/b-final/portrait/README.md`. |
+
+## 1. What to look at
+
+Pictures in this folder (Chromium, reduced motion, so the resting state):
+
+| File | Shows |
+|---|---|
+| `home-light-1440.png`, `home-dark-1440.png`, `home-light-390.png`, `home-dark-390.png` | Home, whole page, both themes, desktop and phone width |
+| `education-light-1440.png`, `education-dark-1440.png`, `education-light-390.png`, `education-dark-390.png` | Education, the same |
+| `portrait-tritone-light.png`, `-dark.png`; `portrait-resolve-…`; `portrait-ascii-…`; `portrait-original-…` | The three portrait options in both themes, and the plain photo behind them |
+| `lens-light.png`, `lens-dark.png`, `lens-fringe-light.png`, `lens-fringe-dark.png` | The lens of portrait option 1 at three times the pixel density, without and with the colour fringe at its rim |
+| `hero-golos-light.png`, `hero-rubik-light.png`, and `-dark` | The top of Home with each of the two candidates for the display face |
+| `ink-golos-…`, `ink-rubik-…` (light, dark) | The introduction of Home while its lines set like ink: the lower lines are still blots |
+| `closing-setting-golos-…`, `closing-setting-rubik-…`; `closing-golos-…`, `closing-rubik-…` (light, dark) | The closing sheet while its lines set, and at rest |
+| `closing-light-390.png`, `closing-dark-390.png`; `menu-sheet-light-390.png`, `menu-sheet-dark-390.png` | The closing sheet and the open menu sheet at phone width |
+| `glass-chromium-light.png`, `-dark.png` | The navigation over the red numeral in Chrom
+[… 2517 more characters not shown]
+
+[tool call: Bash] Record the approval, the removals and the new measurements on the design page; count pictures and passed checks for the numbers used
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("docs/design/variants/b-final/README.md"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:80])
+    t = t.replace(old, new)
+
+rep("""**Status: accepted by the author "with changes" on 2026-12-05 (self-review CP-4); the
+changed design waits for his final review.** Not chosen yet: the portrait option and the
+display face. Sections 1 to 13 describe the design as he first saw it and are corrected
+where a statement no longer holds; **section 14 describes what changed after his review**
+(his photo, the tinted rim, the restyled lens, the lines that set like ink, the landing
+digits, the held hero, the sheet between pages, the closing sheet).""",
+"""**Status: approved by the author on 2026-12-05 (self-review CP-5). The design is frozen:
+further changes only as small polish in Iteration 2.** The decision record is
+[ADR-003](../../../adr/ADR-003-visual-direction.md). Sections 1 to 13 describe the design
+as he first saw it and are corrected where a statement no longer holds; section 14
+describes what changed after his review at CP-4 (his photo, the tinted rim, the restyled
+lens, the lines that set like ink, the landing digits, the held hero, the sheet between
+pages, the closing sheet); **section 15 records his final choices** and what was removed
+from the prototype with them. Sections 7 and 14 still describe the three portrait
+options, the lens with a colour fringe and the temporary box of buttons: they are the
+record of what he chose from and are no longer in the prototype.""")
+
+[… 8793 more characters not shown]
+
+[tool result]
+      47
+23
+31
+16
+
+=== CLAUDE CODE, 2026-12-05 18:45 ===
+Design page updated with a section on your approval. Correcting one count in it (31 of 39 stills identical, not 36 of 44), then the prototype README, AGENTS.md and README.md.
+
+[tool call: Bash] Correct the count and record the approval, the accepted deviations and the removals in the prototype README
+$ python3 - <<'EOF'
+import pathlib
+def edit(path, pairs):
+    p = pathlib.Path(path); t = p.read_text()
+    for old, new in pairs:
+        assert t.count(old) == 1, (path, t.count(old), old[:80])
+        t = t.replace(old, new)
+    p.write_text(t)
+
+edit("docs/design/variants/b-final/README.md", [
+  ("| 36 of 44 came out byte-identical to the ones the author reviewed; 8 differ (15.3) |",
+   "| 31 of 39 came out byte-identical to the ones the author reviewed; 8 differ (15.3) |"),
+])
+
+edit("prototypes/b-final/README.md", [
+  ("""Styles: `style.css`. Script: `motion.js`, plus one small script in the `<head>` of every
+page. Lens map: `glass-map.svg`. The portrait options live in `portrait/` and belong to
+another builder; this README covers the layout only. No build step, no package, no request
+to another origin.""",
+   """Styles: `style.css`. Script: `motion.js`, plus one small script in the `<head>` of every
+page. Lens map: `glass-map.svg`. The portrait lives in `portrait/` and has a README of its
+own; this README covers the layout only. No build step, no package, no request to another
+origin.
+
+**The design is frozen.** The author approved it on 2026-12-05 (self-review CP-5,
+[… 4625 more characters not shown]
+
+[tool result]
+348:temporary box", `?portrait=`, `?fringe=`, and "everything of Rubik goes when the author has
+
+[tool call: Bash] Fix one sentence and read the parts of AGENTS.md that describe the prototype, ADR-003 and the portrait command
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("prototypes/b-final/README.md"); t = p.read_text()
+old = """**What sections 1 to 9 say that no longer holds:** "three portrait options", "the
+temporary box", `?portrait=`, `?fringe=`, and "everything of Rubik goes when the author has
+chosen" (Rubik is chosen for the name and the numerals; its `DEV-ONLY` switch stays in the
+prototype for the comparison).
+"""
+new = """**What sections 1 to 9 say that no longer holds:** the portrait "options", the temporary
+box, `?portrait=` and `?fringe=`. Rubik is no longer only a candidate: it is chosen for the
+name and the numerals, and its `DEV-ONLY` switch stays in the prototype for the comparison.
+"""
+assert t.count(old) == 1
+p.write_text(t.replace(old, new))
+EOF
+sed -n '96,112p;124,138p;170,182p' AGENTS.md
+
+[tool result]
+scripts/measure-cost.mjs      frame times while scrolling with and without the glass and the scroll
+                              effects; Lighthouse mobile
+scripts/capture-b-final.mjs   screenshots, browser comparison and films of prototypes/b-final/
+scripts/check-scroll-effects.mjs  checks the keyboard on the held hero of b-final, and what a
+                              browser without scroll-linked animation and page transitions gets
+                              (Chromium with both features hidden)
+scripts/                      (planned) build.mjs, check-i18n.mjs
+tests/                        (planned) Playwright specs
+prototypes/b-final/           the refined design the author asked for after choosing B: two themes,
+                              glass on the floating controls, three temporary portrait options made
+                              from his photo (portrait/), large lines that set like ink, year digits
+                              that land, a held hero, the sheet between pages, the closing sheet;
+                              lines marked DEV-ONLY (portrait options, second display face) go when
+                              the author has chosen
+prototypes/ideas/             demos of four ideas from reference 13 (typeface candidates, scroll,
+                              page transition, closing contact sheet), kept as design history; the
+                              author chose what to apply on 2026-12-05 (CP-4)
+  03-design.md                architecture, structure, navigation, language switching, storage
+  diagrams/                   Mermaid sources (.mmd) and the SVG rendered from them
+  wireframes/                 low-fidelity wireframes (SVG)
+  adr/                        architecture decision records; adr/README.md is the index.
+                              ADR-003 (visual direction) is a local draft: it is committed only
+                              after the author has filled in his reasons
+  design/                     brief.md, references/sources.md, prototype-brief.md (the brief the
+                              prototypes were built from), b-final-brief.md (the brief of the
+[… 1883 more characters not shown]
+
+[tool call: Bash] Find the lines of AGENTS.md that describe the portrait script and where a note on the frozen design fits
+$ grep -n "render-portrait.mjs\|halftone screens and the ASCII\|## 2. Scope\|In scope\|Phase gates\|^## 6\|^\*\*Code\.\*\*" AGENTS.md | cut -c1-160; sed -n '78,84p' AGENTS.md
+
+[tool result]
+19:## 2. Scope
+21:**In scope:** a static multi-page site (home, about, education, projects, plans, contact,
+52:6. **Phase gates.** Work in the agreed phases. At the end of each phase: commit, summarize,
+91:scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
+92:                              halftone screens and the ASCII portrait; not part of the site build.
+178:node scripts/render-portrait.mjs <photo|stand-in> <folder>   # portrait images, halftone screens, ASCII portrait
+186:## 6. Conventions
+203:**Code.** The technical design is proposed in the kickoff brief and decided in Phase 2
+                              (other people's handles) come from the git-ignored list
+                              docs/evidence/private/redaction-terms.txt
+scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
+scripts/export-transcript.mjs writes a readable phase transcript from the Claude Code session file
+scripts/private-list.mjs      reads the git-ignored list of literal private values
+scripts/screenshot.mjs        takes a screenshot of a page at a given width with Playwright
+scripts/render-diagrams.mjs   renders docs/diagrams/*.mmd to SVG with Mermaid
+
+[tool call: Bash] Read the hard rules and the portrait script line of AGENTS.md, and update the repository map and the command
+$ sed -n '52,66p;89,93p' AGENTS.md && python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("AGENTS.md"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:80])
+    t = t.replace(old, new)
+
+rep("""prototypes/b-final/           the refined design the author asked for after choosing B: two themes,
+                              glass on the floating controls, three temporary portrait options made
+                              from his photo (portrait/), large lines that set like ink, year digits
+                              that land, a held hero, the sheet between pages, the closing sheet;
+                              lines marked DEV-ONLY (portrait options, second display face) go when
+                              the author has chosen
+""", """prototypes/b-final/           the design the site is built from, approved and frozen by the author on
+                              2026-12-05 (ADR-003): two themes, glass on the floating controls, the
+                              portrait as a halftone with a glass lens made from his photo
+                              (portrait/), large lines that set like ink, year digits that land, a
+                              held hero, the sheet between pages, the closing sheet. Lines marked
+                              DEV-ONLY switch the display face for the comparison pictures
+                              (?display=rubik); they are not taken over into the site
+""")
+rep("""  adr/                        architecture decision records; adr/README.md is the index.
+                              ADR-003 (visual direction) is a local draft: it is committed only
+                              after the author has filled in his reasons
+[… 894 more characters not shown]
+
+[tool result]
+6. **Phase gates.** Work in the agreed phases. At the end of each phase: commit, summarize,
+   list open questions, then stop and wait for approval.
+7. **Minimal dependencies.** Dev-time tooling only. Every dependency, font and reused
+   component is recorded with its licence in `docs/licenses.md`.
+8. **Originality.** Design references are studied for principles only and never copied.
+9. **Stay inside the repository.** No agent opens an application, installs software or
+   touches a file outside this repository without asking Yergali first (his rule of
+   2026-12-05). The headless Chromium of this repository's own Playwright and the local
+   preview server need no question. What only a real Safari, Firefox or phone can show
+   goes into a manual checklist under `docs/evidence/manual/`.
+
+## 4. Repository map
+
+Items marked *(planned)* do not exist yet. Remove the mark when the item is created.
+
+scripts/check-prototypes.mjs  measures the prototypes against the rules of the prototype brief
+scripts/embed-agent-prompts.mjs copies the exact prompts given to subagents into an AI-log entry
+scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
+                              halftone screens and the ASCII portrait; not part of the site build.
+                              Its input is src/img/originals/photo.jpg (git-ignored: the photo as
+edited
+
+[tool call: Bash] Add the frozen-design rule to AGENTS.md and print the Phase 2 status row of the README
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("AGENTS.md"); t = p.read_text()
+def rep(old, new):
+    global t
+    assert t.count(old) == 1, (t.count(old), old[:80])
+    t = t.replace(old, new)
+
+rep("""scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG,
+                              halftone screens and the ASCII portrait; not part of the site build.
+""", """scripts/render-portrait.mjs   prepares the portrait once with sharp: crop, no metadata, AVIF/WebP/JPEG
+                              and the halftone masks for both themes; not part of the site build.
+""")
+rep("""   preview server need no question. What only a real Safari, Firefox or phone can show
+   goes into a manual checklist under `docs/evidence/manual/`.
+""", """   preview server need no question. What only a real Safari, Firefox or phone can show
+   goes into a manual checklist under `docs/evidence/manual/`.
+10. **The design is frozen** (Yergali's decision of 2026-12-05, ADR-003). The site is built
+    from `prototypes/b-final/` as it is: Swiss grid, two themes, glass on the floating
+    controls, the portrait as a halftone with a glass lens, Rubik 900 for the name and the
+    year numerals, Golos Text 800 for the large statements, Golos Text for reading, IBM
+    Plex Mono for the small mono lines. No agent redesigns, adds an effect or swaps a
+    typeface. A change to the look is small polish in Iteration 2 only, and Yergali decides
+    it. What was built differently from his words, and why, is listed in ADR-003; the known
+    limitations are in `docs/08-launch.md`.
+[… 233 more characters not shown]
+
+[tool result]
+| 2 | T3 design and UML | in progress: design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design with two themes, glass on the floating controls and three portrait options is built and measured ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)); the author accepted it with changes and chose which ideas from a thirteenth reference to apply ([`docs/design/reference-13-proposal.md`](docs/design/reference-13-proposal.md)): large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page, shown with his photo; waiting for the author's final review, his choice of portrait option and display face, and a manual cross-browser check ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |
+
+[tool call: Bash] Update the project README status, check the changed documents for private values and list the working tree
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path("README.md"); t = p.read_text()
+lines = t.split("\n")
+idx = [i for i, l in enumerate(lines) if l.startswith("| 2 | T3 design and UML |")][0]
+lines[idx] = "| 2 | T3 design and UML | approved by the author on 2026-12-05 (self-review CP-5); **the design is frozen**. Design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design has two themes, glass on the floating controls, the portrait as a halftone with a glass lens made from his photo, large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)). His choices, his reasons and the points where what was built differs from his words are in [ADR-003](docs/adr/ADR-003-visual-direction.md). Open: a manual check in Safari (by the author), Firefox, Windows and on a phone ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |"
+t = "\n".join(lines)
+old = "| `docs/08-launch.md` | deployment record and hosting limitations |"
+new = "| `docs/08-launch.md` | known limitations (started) and, from Phase 7, the deployment record |"
+assert t.count(old) == 1
+p.write_text(t.replace(old, new))
+EOF
+grep -n "to be written\|08-launch\|planned\|skeleton\|Skeleton" README.md | cut -c1-180; node scripts/redact-transcript.mjs --check docs/08-launch.md docs/adr/ADR-003-visual-direction.md docs/adr/README.md docs/01-requirements.md docs/03-design.md docs/licenses.md docs/design/variants/b-final/README.md docs/design/variants/README.md 2>&1 | grep -v compdef; git status --short | cat
+
+[tool result]
+10:> Skeleton. Sections marked *to be written* are filled in during the phase named next to them.
+51:| `docs/08-launch.md` | known limitations (started) and, from Phase 7, the deployment record |
+OK: no private values found.
+ M AGENTS.md
+ M README.md
+ M docs/01-requirements.md
+ M docs/03-design.md
+ M docs/adr/README.md
+ M docs/design/variants/README.md
+ M docs/design/variants/b-final/README.md
+ M docs/licenses.md
+ M prototypes/b-final/README.md
+?? docs/08-launch.md
+?? docs/adr/ADR-003-visual-direction.md
+
+[tool call: Bash] Search the remaining documents and the ignore file for mentions of the removed parts
+$ grep -n "stand-in\|portrait" .gitignore; grep -n "b-final\|portrait option\|three" prototypes/index.html | cut -c1-200 | head; grep -rn "portrait option\|three portrait\|temporary box\|?portrait=\|fringe" docs/02-content-privacy-ethics.md docs/design/reference-13-proposal.md docs/evidence/manual/*.md prototypes/shared/content.md docs/ai-log/README.md 2>/dev/null | cut -c1-200
+
+[tool result]
+36:# The portrait stand-in: a bust that scripts/render-portrait.mjs can draw when no photo is
+39:prototypes/b-final/portrait/stand-in-*
+48:        <p>An identity column with the name in three scripts, beside chapters of prose.</p>
+
+[tool call: Bash] Read the ignore entries around the stand-in
+$ sed -n '30,42p' .gitignore
+
+[tool result]
+# Screenshots and recordings of other people's websites (design references): studied locally,
+# not republished
+docs/design/references/screenshots/
+docs/design/references/private/
+
+# The portrait stand-in: a bust that scripts/render-portrait.mjs can draw when no photo is
+# given. It was used until the author added his photo on 2026-12-05 and is on no page now.
+# The author asked that it is never committed.
+prototypes/b-final/portrait/stand-in-*
+# Scratch files of builders and one-off checks
+.scratch/
+
+=== CLAUDE CODE, 2026-12-05 18:46 ===
+Documents are nearly done. Fixing one stale comment in `.gitignore`, then committing the decision record and documents, and writing the AI-log entry.
+
+[tool call: Bash] Correct the ignore comment and stage the decision record and the documents
+$ python3 - <<'EOF'
+import pathlib
+p = pathlib.Path(".gitignore"); t = p.read_text()
+old = """# The portrait stand-in: a bust that scripts/render-portrait.mjs can draw when no photo is
+# given. It was used until the author added his photo on 2026-12-05 and is on no page now.
+# The author asked that it is never committed.
+"""
+new = """# The portrait stand-in: a bust that scripts/render-portrait.mjs drew while there was no
+# photo. It was used until the author added his photo on 2026-12-05 and is on no page now;
+# the script no longer draws it. The author asked that it is never committed again, so the
+# line stays for any file that is left over.
+"""
+assert t.count(old) == 1
+p.write_text(t.replace(old, new))
+EOF
+git add .gitignore AGENTS.md README.md docs/01-requirements.md docs/03-design.md docs/adr/README.md docs/adr/ADR-003-visual-direction.md docs/08-launch.md docs/design/variants/README.md docs/design/variants/b-final/README.md docs/licenses.md prototypes/b-final/README.md && git diff --cached --stat | cat
+
+[tool result]
+ .gitignore                             |   7 +-
+ AGENTS.md                              |  35 +++--
+ README.md                              |   4 +-
+ docs/01-requirements.md                |  10 +-
+ docs/03-design.md                      |  18 ++-
+ docs/08-launch.md                      |  28 ++++
+ docs/adr/ADR-003-visual-direction.md   | 258 +++++++++++++++++++++++++++++++++
+ docs/adr/README.md                     |   2 +-
+ docs/design/variants/README.md         |   5 +-
+ docs/design/variants/b-final/README.md | 106 ++++++++++++--
+ docs/licenses.md                       |  16 +-
+ prototypes/b-final/README.md           |  63 +++++++-
+ 12 files changed, 504 insertions(+), 48 deletions(-)
+
+[tool call: Bash] Commit the decision record with the documents, then the design pages, and push
+$ git reset -q docs/design/variants/README.md docs/design/variants/b-final/README.md prototypes/b-final/README.md && cat > .scratch/main/msg-d1.txt <<'EOF'
+docs(adr): ADR-003 visual direction accepted; the design is frozen
+
+The author approved the design on 2026-12-05 (self-review CP-5) and
+froze it: further changes only as small polish in Iteration 2.
+
+- ADR-003 is committed as accepted, with his reason for direction B in
+  his words, his final choices (portrait as a halftone with a glass
+  lens, plain lens edge, Rubik 900 for the name and the year numerals,
+  Golos Text 800 for the statements), the eleven points where what was
+  built differs from his words (all accepted by him), what was
+  measured and what is not verified.
+- docs/08-launch.md is started with the list of known limitations:
+  L-01, late frames while scrolling in a desktop window drawn without
+  graphics acceleration (accepted by the author), and L-02, the host's
+  browser check for visitors without JavaScript (already in AC-25).
+- Requirements 0.6: checkpoint CP-5; R-14 names the accepted
+  limitation. No requirement or acceptance criterion changed, no ID
+  renumbered.
+- Design document 0.4: section 12 records the choices and the freeze.
+- Licences: Rubik is chosen for the name and the numerals; the portrait
+  files that are published now; the stand-in pictures stay in earlier
+  commits by the author's decision.
+- AGENTS.md: rule 10 (the design is frozen), the repository map and
+  the portrait command. README: Phase 2 approved.
+[… 1169 more characters not shown]
+
+[tool result]
+OK: no private values found.
+74a1bc9 docs(adr): ADR-003 visual direction accepted; the design is frozen
+OK: no private values found.
+2ef56ed docs(design): the author's approval and the removals on the design pages
+## main...origin/main
+
+[tool call: Skill] log-exchange
+
+[tool result]
+Launching skill: log-exchange
+
+[tool call: Bash] List the AI log and read the structure and head of the previous entry
+$ ls docs/ai-log/ docs/ai-log/transcripts/ && grep -n "^## \|^### \|^| " docs/ai-log/08-design-ink-sheet-lens-photo.md | cut -c1-170 | head -60 && sed -n '1,30p' docs/ai-log/08-design-ink-sheet-lens-photo.md | cut -c1-600
+
+[tool result]
+docs/ai-log/:
+01-planning-kickoff-interview.md
+02-planning-requirements-content.md
+03-planning-phase1-approval.md
+04-design-architecture-and-references.md
+05-design-prototypes-and-form-service.md
+06-design-refined-b-glass-themes-portrait.md
+07-design-reference-13-proposal.md
+08-design-ink-sheet-lens-photo.md
+README.md
+transcripts
+
+docs/ai-log/transcripts/:
+phase-1.txt
+phase-2.txt
+3:| Field | Value |
+5:| Date and time | 2026-12-05, 15:17 to about 16:50 (Asia/Almaty, UTC+5) |
+6:| Phase | 2, design (T3), fourth part: changes after the author's review of the refined design (self-review CP-4) |
+7:| Exchange type | Review answers by the author, then implementation in the prototype, measurement, documentation |
+8:| Tool | Claude Code, with one subagent (general-purpose) for the restyle of the portrait lens |
+9:| Model | Claude Fable 5.2 (`claude-fable-5-2`), effort xHigh, for the main session and the subagent. Same session as entries 01 to 07. |
+10:| Transcript | `docs/ai-log/transcripts/phase-2.txt`, from the block "AUTHOR, 2026-12-05 15:16" onwards. The last answer of this exchange is added at the next export. 
+12:## Prompt
+18:## Summary of the response
+77:## Output used
+[… 5111 more characters not shown]
+
+[tool call: Bash] Read how the prompt is embedded and find the time of the author's approval message in the session file
+$ sed -n '1,30p' scripts/embed-prompt.mjs; sed -n '183,190p' docs/ai-log/08-design-ink-sheet-lens-photo.md | cut -c1-200; S="$HOME/.claude-sandyq/projects/-Users-[REDACTED-USER]-tsis01-personal-site/92bbc7b8-c4bf-48a3-b8b3-fd9795084f6e.jsonl"; python3 - "$S" <<'EOF'
+import json, sys
+n = 0
+for line in open(sys.argv[1]):
+    try: row = json.loads(line)
+    except Exception: continue
+    if row.get("type") != "user" or row.get("isMeta"): continue
+    msg = row.get("message", {}); c = msg.get("content")
+    text = c if isinstance(c, str) else " ".join(p.get("text", "") for p in c if isinstance(p, dict) and p.get("type") == "text")
+    if text.startswith("Approved. Decisions:"):
+        n += 1
+        print(row.get("timestamp"), len(text), "characters")
+print(n, "matching rows")
+EOF
+
+[tool result]
+#!/usr/bin/env node
+// Copies one prompt from a Claude Code session transcript into an AI-log entry, so that the
+// logged prompt is exactly what was sent (copied, not retyped).
+//
+//   node scripts/embed-prompt.mjs <transcript.jsonl> <entry.md> "<text the prompt contains>"
+//
+// The transcript is the JSONL file Claude Code keeps for the session on the author's machine.
+// The entry must contain a line with the placeholder <<<PROMPT>>>, which is replaced by the
+// prompt inside a fenced block. Run scripts/redact-transcript.mjs on the entry afterwards.
+import { readFileSync, writeFileSync } from "node:fs";
+
+const [transcriptPath, entryPath, searchText] = process.argv.slice(2);
+if (!searchText) {
+  console.error('Usage: node scripts/embed-prompt.mjs <transcript.jsonl> <entry.md> "<text the prompt contains>"');
+  process.exit(2);
+}
+
+// Each line of the transcript is one JSON object. A user message keeps its text either as a
+// string or as a list of parts. A message that the author sends while Claude Code is still
+// working is stored differently: as an "attachment" row of the kind "queued_command", with
+// the text in attachment.prompt.
+function textOf(row) {
+  if (row.type === "attachment") return row.attachment?.type === "queued_command" ? row.attachment.prompt ?? "" : "";
+  const content = row.message?.content;
+  if (typeof content === "string") return content;
+[… 492 more characters not shown]
+
+[tool call: Bash] Read the times of the recent commits and the current time
+$ git log --format='%h %ad %s' --date=format:'%H:%M' -14 | cat; date '+now %Y-%m-%d %H:%M %Z'
+
+[tool result]
+2ef56ed 18:46 docs(design): the author's approval and the removals on the design pages
+74a1bc9 18:46 docs(adr): ADR-003 visual direction accepted; the design is frozen
+70f85b6 18:41 docs(evidence): checks, Lighthouse, pictures and films of the frozen prototype
+ffab9fe 18:40 test(scripts): capture and check the prototype with one portrait
+a642f77 18:40 refactor(prototypes): keep the halftone portrait with the plain lens
+9205084 18:21 docs(ai-log): entry 08 and the Phase 2 transcript up to the final review
+6bd7e44 18:21 docs: requirements 0.5, design 0.3 and rule 9 after the author's review
+bd85677 18:21 docs(design): pictures and films of the refined design with the real photo
+12d218b 18:21 docs(evidence): measurements of the refined design after the review
+00cd87b 18:21 test(scripts): check the scroll effects, the closing sheet and their cost
+1a2de1e 18:21 feat(prototypes): ink lines, held hero, sheet between pages, closing sheet
+c46efd1 18:21 feat(prototypes): restyle the portrait lens as glass
+6b605eb 18:21 feat(scripts): render the portrait from the author's photo
+315ec19 14:42 docs(ai-log): add entries 06 and 07 and extend the Phase 2 transcript
+now 2026-12-05 18:47 +05
+
+[tool call: Bash] See whether the AI log index and other documents list the entries one by one
+$ grep -n "08-design\|07-design\|phase-2" docs/ai-log/README.md | cut -c1-260; grep -n "ai-log/08\|entry 08\|entries 0" README.md docs/*.md | cut -c1-200 | head
+
+[tool result]
+(Bash completed with no output)
+
+=== CLAUDE CODE, 2026-12-05 18:47 ===
+Writing the AI-log entry 09 for this exchange (your approval and the freeze), then the transcript export and the final push.
+
+[tool call: Write] /Users/[REDACTED-USER]/tsis01-personal-site/docs/ai-log/09-design-freeze.md
+
+[tool result]
+File created successfully at: /Users/[REDACTED-USER]/tsis01-personal-site/docs/ai-log/09-design-freeze.md (file state is current in your context — no need to Read it back)
+
+[tool call: Bash] Copy the author's exact prompt into the entry, redact it, show the appendix, and count the secret-scan findings
+$ S="$HOME/.claude-sandyq/projects/-Users-[REDACTED-USER]-tsis01-personal-site/92bbc7b8-c4bf-48a3-b8b3-fd9795084f6e.jsonl" && node scripts/embed-prompt.mjs "$S" docs/ai-log/09-design-freeze.md "Approved. Decisions:" 2>&1 | grep -v compdef; node scripts/redact-transcript.mjs docs/ai-log/09-design-freeze.md 2>&1 | grep -v compdef; sed -n '/^## Appendix A/,$p' docs/ai-log/09-design-freeze.md; gitleaks dir . --no-banner --redact --report-format json --report-path .scratch/main/gitleaks-now.json >/dev/null 2>&1; python3 -c "import json; print('gitleaks findings:', len(json.load(open('.scratch/main/gitleaks-now.json'))))"
+
+[tool result]
+Embedded a prompt of 1301 characters into docs/ai-log/09-design-freeze.md.
+Done: 0 value(s) redacted.
+## Appendix A: exact prompt of the author, 18:19 (verbatim)
+
+`````text
+Approved. Decisions:
+1. Portrait: option 1 (halftone with lens). Remove options 2 and 3 and the temporary control.
+2. Lens edge: plain, no colour fringe.
+3. Display face: Rubik 900 for the name and year numerals, Golos 800 for statements, Golos for reading. Build it as one page in Phase 3.
+4. Keep the crop and the "In short" band. Write the RU/KK versions of the new words in Phase 4 with the rest of the translations, flagged for my review.
+5. Safari: I'll check it myself now and tell you. Don't open it.
+6. ADR-003 reason, in my words: B felt the most confident and the least like a template. The bold year numerals tell my timeline at a glance, and the grid gives the liquid glass something real to refract.
+
+Your deviations are all accepted. Record them in ADR-003 and the b-final README.
+- Desktop software rendering (38–40 of 239 late frames): accept it as a known limitation and record it in docs/08-launch.md's limitations list. Don't spend more time on it now.
+- Stand-in images in the git history: leave them. They're a drawn render, not a real person; note it in the AI log.
+
+The design is now frozen. Further changes only as small polish in Iteration 2.
+Commit, push, run /log-exchange, and tell me when it's done so I can /export and /clear. Then I'll start Phase 3 in a fresh session.
+`````
+gitleaks findings: 0
+
+[tool call: Bash] Export the Phase 2 transcript again, redact it, check it, and find the block of the approval message
+$ S="$HOME/.claude-sandyq/projects/-Users-[REDACTED-USER]-tsis01-personal-site/92bbc7b8-c4bf-48a3-b8b3-fd9795084f6e.jsonl" && node scripts/export-transcript.mjs "$S" docs/ai-log/transcripts/phase-2.txt 2026-12-04T15:32:38.442Z 2>&1 | grep -v compdef | tail -3; node scripts/redact-transcript.mjs docs/ai-log/transcripts/phase-2.txt 2>&1 | grep -v compdef | tail -2; node scripts/redact-transcript.mjs --check docs/ai-log/transcripts/phase-2.txt docs/ai-log/09-design-freeze.md 2>&1 | grep -v compdef | tail -2; grep -n "^=== AUTHOR, 2026-12-05 1[5-9]" docs/ai-log/transcripts/phase-2.txt | tail -4; wc -l docs/ai-log/transcripts/phase-2.txt; git diff --stat -- docs/ai-log/transcripts/phase-2.txt | cat
