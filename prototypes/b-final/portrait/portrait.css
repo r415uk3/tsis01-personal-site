@@ -14,40 +14,50 @@
 /* ---------- 1. Files and sizes ---------- */
 
 .portrait {
-  /* The halftone masks. Changing the photo means changing "stand-in" to "portrait" here
-     and in the <picture>. */
-  --portrait-coarse-ink: url("stand-in-coarse-ink.png");
-  --portrait-coarse-red: url("stand-in-coarse-red.png");
-  --portrait-fine-ink: url("stand-in-fine-ink.png");
-  --portrait-fine-red: url("stand-in-fine-red.png");
+  /* The halftone masks, made from the photo by scripts/render-portrait.mjs. */
+  --portrait-coarse-ink: url("portrait-coarse-ink.png");
+  --portrait-coarse-red: url("portrait-coarse-red.png");
+  --portrait-fine-ink: url("portrait-fine-ink.png");
+  --portrait-fine-red: url("portrait-fine-red.png");
 
   /* The lens: its width, and where its centre rests while no pointer is on the portrait.
-     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom. */
-  --lens-size: 36cqw;
-  --lens-home-x: 60cqw;
-  --lens-home-y: 42cqw;
+     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom.
+     The width is 27% of the frame, but never under 100 px and never over 120 px. */
+  --lens-size: clamp(6.25rem, 27cqw, 7.5rem);
+  --lens-home-x: 47cqw;
+  --lens-home-y: 40cqw;
+
+  /* The glass of the lens (section 5). The tint is the tint of the navigation glass
+     (--glass-tint in style.css) in a much thinner coat, so the photo stays clear. The
+     light on the rim is white in both themes: it is the lamp, not the paper. */
+  --lens-tint: rgb(255 255 255 / 0.08);
+  --lens-light: rgb(255 255 255 / 0.9);
+  --lens-light-back: rgb(255 255 255 / 0.22);
 
   --portrait-ease: var(--ease, cubic-bezier(0.2, 0.7, 0.1, 1));
 }
 
 /* In the dark theme the paper is dark and the ink is light. The same masks would show a
    negative, so the build script makes a second set in which the dots grow where the photo
-   is light. The two blocks below are identical, like the two blocks of dark tokens in
-   style.css: one for "the system is dark", one for "the visitor chose dark". */
+   is light. The tint of the lens turns dark too, like the tint of the navigation glass.
+   The two blocks below are identical, like the two blocks of dark tokens in style.css:
+   one for "the system is dark", one for "the visitor chose dark". */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .portrait {
-    --portrait-coarse-ink: url("stand-in-coarse-ink-dark.png");
-    --portrait-coarse-red: url("stand-in-coarse-red-dark.png");
-    --portrait-fine-ink: url("stand-in-fine-ink-dark.png");
-    --portrait-fine-red: url("stand-in-fine-red-dark.png");
+    --portrait-coarse-ink: url("portrait-coarse-ink-dark.png");
+    --portrait-coarse-red: url("portrait-coarse-red-dark.png");
+    --portrait-fine-ink: url("portrait-fine-ink-dark.png");
+    --portrait-fine-red: url("portrait-fine-red-dark.png");
+    --lens-tint: rgb(14 14 16 / 0.14);
   }
 }
 
 :root[data-theme="dark"] .portrait {
-  --portrait-coarse-ink: url("stand-in-coarse-ink-dark.png");
-  --portrait-coarse-red: url("stand-in-coarse-red-dark.png");
-  --portrait-fine-ink: url("stand-in-fine-ink-dark.png");
-  --portrait-fine-red: url("stand-in-fine-red-dark.png");
+  --portrait-coarse-ink: url("portrait-coarse-ink-dark.png");
+  --portrait-coarse-red: url("portrait-coarse-red-dark.png");
+  --portrait-fine-ink: url("portrait-fine-ink-dark.png");
+  --portrait-fine-red: url("portrait-fine-red-dark.png");
+  --lens-tint: rgb(14 14 16 / 0.14);
 }
 
 /* ---------- 2. The frame and the photo ---------- */
@@ -233,10 +243,7 @@
   transform: translate(var(--lens-x), var(--lens-y)) translate(-50%, -50%);
   transition: transform 200ms var(--portrait-ease);
   animation: portrait-lens-in 400ms var(--portrait-ease) backwards;
-  /* The same glass as the navigation: a light rim and a shadow that lifts it off the page. */
-  box-shadow:
-    0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.85)),
-    0 0.4rem 1.2rem var(--glass-shadow, rgb(0 0 0 / 0.28));
+  /* No ring, no shadow, no glow: nothing is drawn outside the circle. */
 }
 
 @keyframes portrait-lens-in {
@@ -258,19 +265,75 @@
   transition: transform 200ms var(--portrait-ease);
 }
 
-/* The body of the glass, over the photo: a highlight along the upper edge, a faint dark
-   line along the lower edge, a thin ring of the glass tint, and a soft sheen at the upper
-   left where the light falls on it. Nothing here is animated. */
+/* The glass. The lens is the same material as the navigation ("Glass" in style.css): a
+   drop of clear glass that lies on the print. It is built from two layers, both as large
+   as the lens and both over the copy of the photo:
+     ::before  the refraction: bends the picture along the rim (Chromium browsers only);
+     ::after   a thin coat of tint and the light on the rim.
+   Neither layer is animated. */
+.portrait__lens::before,
 .portrait__lens::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1; /* above the copy of the photo; ::after comes later, so it lies on top */
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 22%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 42%);
+}
+
+/* Every browser draws this layer. The light on the rim is two inner shadows without blur.
+   A shadow that is pushed 1 px to the right and 1 px down leaves a thin sickle of its
+   colour along the upper left edge: about 1.4 px wide at the upper left, thinner to both
+   sides, and gone where the edge turns to the upper right and to the lower left. The
+   second shadow is pushed the other way and is much fainter: the light that comes back
+   through the glass at the lower right. */
+.portrait__lens::after {
+  background: var(--lens-tint);
   box-shadow:
-    inset 0 0.1rem 0.05rem var(--glass-edge, rgb(255 255 255 / 0.85)),
-    inset 0 -0.08rem 0.05rem rgb(0 0 0 / 0.3),
-    inset 0 0 0 0.3rem var(--glass-tint, rgb(255 255 255 / 0.6));
+    inset 1px 1px 0 var(--lens-light),
+    inset -1px -1px 0 var(--lens-light-back);
+}
+
+/* The refraction is drawn only where the browser can filter what lies behind an element. */
+.portrait__lens::before {
+  display: none;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  /* The filter #portrait-lens stands in the figure, next to the lens (snippet.html). In
+     the outer fifth of the circle it fetches every pixel from a little nearer to the
+     centre (lens-map.svg says where and how far), so a line of the picture bends where
+     it reaches the rim, as it does under a drop of glass. Only Chromium browsers draw an
+     SVG filter behind an element. Safari and Firefox read this line, draw nothing for it
+     and show the same lens without the bend. That is why the bend has a layer of its
+     own: nothing else depends on it, and no browser has to be detected. */
+  .portrait__lens::before {
+    display: block;
+    backdrop-filter: url(#portrait-lens);
+  }
+
+  /* The optional colour fringe: the second filter bends red a little more and blue a
+     little less, so the colours part slightly at the rim. It is asked for with
+     data-lens-fringe="on" on the figure. */
+  .portrait[data-lens-fringe="on"] .portrait__lens::before {
+    backdrop-filter: url(#portrait-lens-fringe);
+  }
+}
+
+/* A visitor who asked the system for less transparency gets the lens without the bend
+   and without the tint. The light on the rim stays. */
+@media (prefers-reduced-transparency: reduce) {
+  .portrait__lens::before {
+    display: none;
+  }
+
+  .portrait__lens::after {
+    background: none;
+  }
+}
+
+/* The two filters are an <svg> without a picture; it must not take up room. */
+.portrait__lens-filter {
+  position: absolute;
 }
 
 /* ---------- 6. The button "Show the original photo" ---------- */
@@ -319,7 +382,10 @@
 /* ---------- 7. Reduced motion ---------- */
 
 /* Nothing moves and nothing fades: portrait.js does not start the lens or the scroll
-   effect, and the button and the hover of option 3 switch at once. */
+   effect, and the button and the hover of option 3 switch at once. The script decides
+   once, when the page opens. A visitor who switches the setting on while the page is
+   open still has the lens; it then loses its refraction, as the navigation glass does,
+   because a picture that warps while the lens passes over it is movement too. */
 @media (prefers-reduced-motion: reduce) {
   .portrait .portrait__treatment,
   .portrait__lens,
@@ -327,40 +393,43 @@
     transition: none;
     animation: none;
   }
+
+  .portrait__lens::before {
+    display: none;
+  }
 }
 
-/* ---------- 8. DEV-ONLY: the box that switches between the options ---------- */
+/* ---------- 8. DEV-ONLY: the box that switches between the options and the lens edges ---------- */
 
+/* The box stands in the figure, between the button and the credit line. It is part of */ /* DEV-ONLY */
+/* the normal flow of the page: it pushes the credit line down and covers nothing. */ /* DEV-ONLY */
 .portrait-dev {                                             /* DEV-ONLY */
-  position: fixed;                                          /* DEV-ONLY */
-  right: 0.75rem;                                           /* DEV-ONLY */
-  bottom: 0.75rem;                                          /* DEV-ONLY */
-  z-index: 10;                                              /* DEV-ONLY */
   display: flex;                                            /* DEV-ONLY */
   flex-wrap: wrap;                                          /* DEV-ONLY */
   align-items: center;                                      /* DEV-ONLY */
   gap: 0.25rem;                                             /* DEV-ONLY */
-  max-width: calc(100vw - 1.5rem);                          /* DEV-ONLY */
-  padding: 0.5rem;                                          /* DEV-ONLY */
-  border: 2px dashed var(--color-red, #e30613);             /* DEV-ONLY */
-  background: var(--color-paper, #ffffff);                  /* DEV-ONLY */
+  margin-top: var(--space-1, 0.5rem);                       /* DEV-ONLY */
+  padding: 0.375rem;                                        /* DEV-ONLY */
+  border: 1px dashed var(--color-red, #e30613);             /* DEV-ONLY */
   color: var(--color-ink, #000000);                         /* DEV-ONLY */
   font-family: var(--font-mono, 'IBM Plex Mono', monospace); /* DEV-ONLY */
-  font-size: 0.8125rem;                                     /* DEV-ONLY */
+  font-size: 0.75rem;                                       /* DEV-ONLY */
+  line-height: 1.3;                                         /* DEV-ONLY */
 }                                                           /* DEV-ONLY */
 
 .portrait-dev[hidden] {                                     /* DEV-ONLY */
   display: none;                                            /* DEV-ONLY */
 }                                                           /* DEV-ONLY */
 
+/* A label takes a whole line, so its buttons start on the next one. */ /* DEV-ONLY */
 .portrait-dev p {                                           /* DEV-ONLY */
   flex-basis: 100%;                                         /* DEV-ONLY */
   margin: 0;                                                /* DEV-ONLY */
 }                                                           /* DEV-ONLY */
 
 .portrait-dev button {                                      /* DEV-ONLY */
-  min-height: 2.75rem;                                      /* DEV-ONLY */
-  padding: 0 0.6rem;                                        /* DEV-ONLY */
+  min-height: 2rem;                                         /* DEV-ONLY */
+  padding: 0 0.5rem;                                        /* DEV-ONLY */
   border: 1px solid var(--color-ink, #000000);              /* DEV-ONLY */
   border-radius: 0;                                         /* DEV-ONLY */
   background: none;                                         /* DEV-ONLY */

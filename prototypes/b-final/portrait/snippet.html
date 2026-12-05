@@ -7,9 +7,9 @@
        the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
        width less the two margins. -->
   <picture>
-    <source type="image/avif" srcset="portrait/stand-in-384.avif 384w, portrait/stand-in-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
-    <source type="image/webp" srcset="portrait/stand-in-384.webp 384w, portrait/stand-in-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
-    <img class="portrait__photo" src="portrait/stand-in-768.jpg" alt="Portrait of Yergali Ussibaliyev." width="768" height="960">
+    <source type="image/avif" srcset="portrait/portrait-384.avif 384w, portrait/portrait-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <source type="image/webp" srcset="portrait/portrait-384.webp 384w, portrait/portrait-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <img class="portrait__photo" src="portrait/portrait-768.jpg" alt="Portrait of Yergali Ussibaliyev." width="768" height="960">
   </picture>
 
   <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
@@ -26,109 +26,136 @@
       <div class="portrait__dots portrait__dots--ink"></div>
     </div>
     <!-- Option 3: the portrait in the letters of the name. The text is the content of
-         stand-in-ascii-en.txt (light theme) and stand-in-ascii-en-dark.txt (dark theme).
+         portrait-ascii-en.txt (light theme) and portrait-ascii-en-dark.txt (dark theme).
          Inside these two elements every space counts: the lines of text must stay at
          the left edge of the file, however deep the figure is indented. -->
     <pre class="portrait__ascii portrait__ascii--light">
-v v v v v v v v v v v v v v v v v v v v v v v v v vv vv vvvvvvvv
- v v v v v   v v   v   v v   v v   v v v v v v v vv vv vv v v v
-v v   v   v v   v v  vv    v     v    v v v v v vv v vv vv rvv e
- v  vv  vv v v v v  v   v v vvvyavayrv   v v v v v vv vv vvv vvv
-v  v  v v   v v   v  v v vvaUbgbbgbggbgi  v v v v v v v vv vv vv
- v v v v  v    v v v    UUbgbbbgbgbgbggggv v v v v v v vv vv rv
-v v v   v  v v  v    vlggbbbbbbbgUbbbgbgggv  v vv vvv vv vv vv l
- v   v v v  v v   v vvggUUUUUbbbbbgbgUgbgggv  v  v  vv vv vvv rv
-v  v  v   v  v  v   vggggggbbbbgbbbbgggggggb v vv vv  v vv v vv
-  v v  v v v   v v  ggU vagggggggggggggabgggv v  v v vvv vv vv l
-v  v v  v   v v    vgg      vvvvvrvvvv vvUggU  vv v vv  v vvv rv
- v  v v  v v    v  Ugv             v  vvvvbgg v v vv  vv v v vv
-  vv   v  v  v v   gg      v    v v vvvvvvyggv v v  vv vv ivvv r
-v v  v  v   v     vbv     v    v v v  v leYbg  v v v vv vv v vvv
- v  v v  v v  v v  g   raUriyrv  vvlUbabUyUvg v v v v v v vvv v
-v  v   v  v    v   U  vUvvvvvav vvaaayabbUevbv v v v v v vv vv r
-  v  v  v   v v    e  v r bavv  v eivbavayaUa  v v vv vvv vv vvv
- v v  v  v v     v v   v  i    v vv  avvleUyav  v v  vv  v vv v
-v v v  v  v  v v  v v       v v vv vv vvYaUYa vv v vv v vvv vv i
- v   v  v   v   v  v     v v    vvv vvvvyaUUy v v v vv vv vv vvv
-v  v  v  v v  v  v  v  v     v  vvvv vvvYbY v  v v v  v vv vv vv
-  v v v v v  v  v  v      v v v vYlv vvvYgv  vv v v vv v vv vvv
-v v  v v   v   v  v  v  v    vvv gr vv YUa v v v v v vv vv v v r
- v v  v  v  v v  v  v  v  v    vv v v lrUv  v v v v v vv vv lvvv
-v   vv  v v  v  v  v  v  v vvrYvvvvvvvvlv  v v v v vvv vv vvv v
- v v  v  v v  v  v  v  v     vvv vv v vv  v v v v v v v vv v rvv
-v v v  v  v v  v  v  v  v   v  vv vv v  v vv v v v v v v vv rv v
- v v v  vv   v  vv v  v  vvv  v  v vvv v v  v v v vvv vvv vvv iv
-v v   vv  v v v v   v  vv vUiivvvvaigy v v v v v vv  vv vv v ivv
- v  vv  v  v v v  v v v   UUabUaUUUUbU  v v v v vv vvv vv rvvvv
-v v v v  vv v   v v  v v vvaUUaUaUaUbbv v vv v vv v v vv vv vv i
- v v v vv  v  vv v v v  v  vvvvvyleYab v v  v vv v vvv vvv iv lv
-v v v v  v  vv  v v v v v v   v vvvvvav v vv vv v vv vv v ivvvvv
- v v v v  vv  v v  v   v  v vv v vvvrb   v  v v vvv v vvvvv vv v
-v v v v vv  vv v  v  vvvv  vvvvvvvvrrv aav v v v v vvv v v yv ev
- v v v v  v     vvvvbUUbgv     vv v   vggbgbUvv v v  vvvvvvvvvvv
-v v v v  v vvvyUlaeaUaUbbgg          ggggggbgggggblrv v  vv vvvv
- v v v vvvvrrrrvvvvvyaaabUgg        gggbbbbgUUUgggggggUiv vvvv v
-v v v rvvvvvvvvvvvvvveyaUUUgU      gggbgbbgbUUbbbbgbggggggv v yv
-v vvvyrvvvvvvvvvvvvvlaUUaUUUgv    yggbgUbgbbUbbgbgbgbbgbggggvvvv
- vvryYlrrrrrvrrilYeyabUUUUUUbg   vbgbgUbgbgUUbgbbbgbbgbgbggggyv
-vveaeeeeeaeeaaaaUaUaabbUUUUUbgg  ggbgUbbbgbUbbbgbgbbgbgbgbgbggev
-vYeyeyaaaaaaUaUaaUeaUUbUUUUUUbgvvgbgUbgbgbbbbgbbgbggbgbgbgbggggr
-rayeyaeeaaaaaaaUaaaUaUUUUUUUUUbgggbbbgUgUgbbbbggbgbbgbgbgbggbggg
-yyeyeaeaaaaUaaUyUaUaUaUUUUUUUUbUabgbgbbbgbbbbgbbgbgbgbggbgbgbgbg
-yeyaeaaaaaUyaUeaaUaUaUUUUUUUUbbUUbbgbbgbbgUUbbggbgbgbgbbgbgbgbgb
-eyaaaaaaaaaaUeaUUaUaUaUbUUUUbbbUabgbbgbggUUUbgbbgbgbgbggggbgggbg
-yaaaaaaaUaUaaUaUaUaUaUabbbbbbbUUUUbgbbgbbbbbbbbgbbbgbgbgUbgbbbgb</pre>
+
+
+
+                       v           v  v        v   v   v   v   v
+       v   v   v   v       vvagggggggggggbvv
+     v                    Ubggggggggggggggggb
+                         vgggggggggggggggggggg        v       v
+                        vbgggggggggggggggUUyyaU    v       v
+                        bgggbUabUyaUUUUyvlvvvlgv
+              v   v    vrvgabUraUrrlyyrrrlaUgggl
+     v      v            gbUUbbbgbgggbggggggggb           v
+           v          l igbyyabgbbaagabgbbbagg           v
+          v           v  ggggbggbba v vyabggg         v
+                        YggYvUagbvvavv gbvvvv        v
+                        bgv  vvvv     vv vvvv       v
+      v                 aUv  vyv  v  v  vvv
+                         gagl gavv vv  av          v
+                      vvvybgrvvav v   ra
+           v      vvggggUUlUY v    vvivvgUbyv                  v
+      v         agbgggggrgarv  vvyalvv  gUggggggv
+            vYggggggggggvvrvlggbav v  v beyabggggggUv         v
+         Ygggggggggggggvv   lyvvv v ra  gaaUgggbUabgbgUv
+         gggggggggggggrvay v    ylvei  ggaaabggbUaayaUggv
+      v   gggggggggggUvvvrY  v v v     ggiaUgggUUaaabUbg
+         vggggbgggggbvvvvry     vv    gggUbbgbUbggUUUbbgv
+         bgggbgggggUvvvvvvYvvviavvUU vbgbbUUbbbbggUUagUbU      v
+         gggggggggvvv vvvv ybUUgvvv vUgggbUUbggbggbabbUgg
+        vggggggggvvvv v vvgggivgyv   ggbggbgggbbggbbgbUag
+        ggggggggvvaa v ggggbgUagg v vgggbgbgbgbgbgbbgbbggv
+        gggggggvvlavv gggbbgbgggbUv bgbggbgbgUbbggbgggbUgl
+       vggggggvvvvv  gggggbUgbgbUU vggggbgUgbbggbgggbbUygb
+        ggggbgUvvv vvbggggbbgbgbabvbgggbgbgbgggbgggbggggbge
+       gggggbggv v  gggggggbbggUUirgggbggbbUabbggggggbbUygg
+      vggggbggggv vvgggggggggbggaybggggggggbgggggrggggggbUgv
+      gggggggggggv gggbgggggbggbayggggggbgggggggb gggUbUaaga
+     vggbggbggggggagggggbggbggbgUegggbggggggggggv ggggbaabbgv
+     bgggggggggggggggggbggggggggeUggbgggggbgggbUvvggbbgbbbbgg
+    vgggbgbggbggbgggggbgggggggggabggggggbgggbbbavUgggggbbaUgv
+    gggbgggggggbgggbggggggbgggggbggggggbgggggggggggggggggbgga
+   Uggggggggbgbggggggggggbgggbgggggbggbgggggggbgayibgggbgbaggl
+   ggggbgggbgggbggggggggbggggggggbgggbgggggbggggblraggggggbUagb
+   gggggggbgggbgggggggggggggggggggggggggggggggggggbgggbgbUbgggv
+   Uggggbgggggbgbgggbgbggggggggbgbbbbgbgggbggbgggggggarabbbagg
+    gggggggggUbbbUUbggggggggbggggbgbbUbbbbgbgggggbUUbgaabggggg
+     ggggggbbbbbgbUUUbggggbgggggggggggggggggggggbbbUUbgbbUggU
+  vbgggggbbbbgbgUggbbbbbgbggggbgggggggggggggggbaUUUUUgUggbbg
+ ggggggbUbbbbUbbgbbgggggbggggbggggggggggggggggUaUUUUyaUabggggev
+ggggbgbbgbgbgbgbbbgbgbgbgbgbgggggggbgggggUv  UUUUaUUbbbggggggggb</pre>
     <pre class="portrait__ascii portrait__ascii--dark">
-vvvvvrvrvrrvrrvrrrrvrrrvrrvrvrvrvvvvrvvvvvvvvvvvvvvvvvvvvvv vvv
-vrvrrvrvrrvrrrrrrrvlrrvlrvirrvirilrvvvvvvvvvvvvvvvvv vv v vvv vv
-vvrvrvrrrviirrrrrrrrrrirriYeaUaaaeaaaayvvvvvvvvvvvv avvvvvv vv v
-vrvrvirrrrrrrrrrrrrirriiaaUivv v  v vvYaavvvvvvvvv avv vv vvv iv
-rvrrrrrrviriiiiiiililieUev             vvarvvvvvvvvvvvvv evv rv
-vrrvrrrrriliillillillaUv                 vYrvvvvvvvvvvvvvv vvv v
-rrvirrrrriillilYlllYaU                    vrrvvvvvvvv vvv yvv rv
-vrrrrrrrillllllYYYyaU      v               vivvvvvvv avv yvv vv
-rrrrrrrililiYYYyyYybv          v   v        rlvvvvvvvvvvvvv rvvv
-rrvirrillYlYyYyyYyUa   av                   vivvvvvvvvvvv vvvv v
-rrrrrliiYllyYyyyyybv  agggbarvv v v vvvvv    yrvvvvvvvv vvvv vv
-rrrriillllYyyyyyeaU  vgUUUgbgbbgeUlarvv v    yrvvvvvvv yvvv lv i
-rrrriliYlYyyYyyyeaU  UbUaUaUaaaYivvvvv v v   YYvvvvvv avvv Yv Yv
-rvirliYlYyYyyyeeyUU vUUbgUbUbbalvrYrvvvv  v  ryvvvvvvvvvv yvvvv
-riirilllYyyyyeyeeUa rbav    v yYlv       v   ylvvvvvvvvvvvvv vvv
-rrrilillYYyyyyeeyUU Ubv  vvv  vlrv  v      v Yivvvvvvvvv vv Yv v
-rrriilliYyyyyyyeaaU Ubrvvv  vvvyv v v vv v   alvvvvvvv vrvvvvvv
-rrrrilllYyYYyeyeyaaieUaeyb aUvyavvvlr v v   vvrvvvvvvvvvvv vv vv
-rrrrliilYYyyyyyyeaeviUUaUagUYyYUv vvvv v   v vrvvvvvvvvvv yvvvv
-rrrrrlllllYyyyyyyaavvUaUaUaeyiyav vvvvv      evvvvvvvv vvvvv v r
-vrrrrriliYYYyYyyyyeyraUaUaaaeYaUv vvv v v vvilvvvvvvvvvvvv vvvvv
-rrrrrriilllYYyYyyyyyYaUaUaUyeyrev  vvv v  vlivvvvvvvvvvv vvvv v
-rvrrrrrlilllllYyYYyYYiaUaaaeyv v  vv vv   yrvvvvvvvvv vvvvvv rvv
-virrrrrrliiliYYllYYYyiyaaaaaUaavryvvrv v ravvvvvvvvvvvvvv v iv v
-rrvrrrrriilillillYYYiYryaaavv v v v vvv vrrvvvvvvvvvvvv vvvvv lv
-vvirvrrrrriiiliillillliryaayvv v vvvv v ervvvvvvvvvvvv yvvv vvv
-rrvrrrvrrrrriiiliiliiiiireUUaryvrvvvvvvyrvvvvvvvvvvv vvvv vvvv v
-vvrvrvirrrrrrrrriiiiiiirryvviYlrvvvv vvvvvvvvvvvvvvvvvvv yvv vvv
-vrvrvrrvrrvrrrrrrrrriirrra   v v v    yrvvvvvvvvvvv vvv Yv vv v
-vvvvrvrvrvirrrvirrrrrrrrra            arvvvvvvvvvvvvvv lvvvv rvv
-vrvrvvrvrrvrvrrrvrrvrvrviav   v       aivvvvvvvvvv vv yvv v rv v
-vvvvvrvvvrvrvrvrrvvrvrrrrivvvv  v v v ervvvvvvvvv yvvvvv vvvv v
-vvvvvvvrvvrvrvrvvrrvrrvvvrirrvrYvvvv  yrvvvvvvvv yvv vv rv v vvv
-vvvvvvvvrvvvvrvvrvvliyaayUvvvvvvv v   yyYYrvvvv yvv yv iv ivvv v
-vvvvvvvvvvvrvvrllaaeYrv vbbvv v v  v ya vvvvvrvyvvvvv Yv lv v v
-vvvvvvvvvvrryeYYvv       vbgbgvv yaygav       vvvvvvvvvvvv v vvv
-vvvvvvvvYYivv v    v       agggbgbbbv               vvvvv vvv v
-vvvvvvrvv v  v v vv  v v    bgUUUaba                    vvv vv v
-vvvvvvv  v vv v v v v        ggaagU                        yv v
-vvvv   vv v  v v v v  v      vgUbbv                          yvv
-vv  v v  v v  v   v      v    aggl           v                v
-v v     v    v  v       v      bb          v                   v
-v   v v    v        v  v       vv         v        v           v
-  v    v  v   v  v v         v           v
- v  v v  v   v              v
-   v        v   v    v                  v                v
-v v   v v  v      v     v  v
-     v    v    v    v           v      v           v    v      v</pre>
+bbgbbbbgbbbbgbbbbbbbbbbbbbbbgUbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+gbbgbgbbbgbgUbbgbgbgbgbgbgbgUbbgbbgbbgbbgbbgbbgbbgbbbgbbbgbbbbbg
+bgbbgbgbgbgUbgbbgbgUbbgUbbgUbggggggggggggggbbgUbgUbbgUbbgUbbgbgU
+bbgbbbbgbbbbgbgbbbbbgbbbgbgggggUUUbUaaarUggggbbgUbbgUbbgUUbgUbbb
+gbbgbgbbgbgbbgUbgbgbbgbgbggav             vvUggbbbgUbbgUUbbbbbbb
+bgbbgbgbbgbgbbbgbgbgbbgbgg                   aggbgUbbgUbbgbbgbgb
+bbggbgUbgbbbgbgbgbbbggbggv                    bggUbbgUbbgUbgUbbg
+gbbbgbbgbgbgbgbgUbgbgUbgU                    v ggbbgbbbgUbbbbgbb
+bgbgbbgbgbgbgbbbgbbgbbgg                v vv   vbgbbgbgUbgbgbbgb
+gbgbgbgbbgbgbbggUgbgbggb v    v  vv v v  v      gbgbbgbbgUbbgbbg
+bgbgbgbggbgbbgbbgbgbgggge                      gggbgbbgbbbgbbgbb
+gUbbgbgbbgbbgbggbbbgbUvav   v                 bggbgbgbbgbgbgbbgb
+bgbgbgbgbbgbgbgUbggbgbvgv         virrv v    aggbgUbbgbbgbgUgbbg
+gUgbgbgbggbgbgbgbgbbggbg    v    Y  vvv  vv vgggbbgbgbgbbgUbbgbb
+bgbgbgbgbbgbgbgbgbggbggb  vaavvvvvebUevvvv vvbgbgbbgbgbgbbgbgbgb
+gbgbgbgbgbbgbgbbgbbbgbggv vrar  lYaUyrvvi vvUgbgbgbgbbgbgbbgbgUg
+bgbgbgbgbggbgbgbbgggggggY   vv  vvvvviy vgUbgbgbgbgbgbbgbgbgbbbb
+gbgbbbgbgbbgbgUggggggUvvv    v  vvvvrlv Ugggggggbgbgbgbbgbgbgbgg
+bgbbggbgbgbbgbggggY         vvYaaervv vv    vvbgggggbbgbbgbbbgbb
+gbgbgbgbgbgggggav          v eavv   vvvl        vegggggggbbggbgb
+bgbgbgbggggUv           v v v    vlyvvra            vbgggbgbbgUg
+gbgbgbgbg              v ayU  v vvvv  gr  v            vUgbgbbgb
+bgbgbgbgg             v  viUbbyb v  vgg  v       v  v   vgbgbgbg
+gbgbgbbggY             vv  Ualiae Ybggr         v  v    iggbgbgb
+bgbgbbgggi           v v  vvbaUavvaggg         v        vgbgbgUb
+gbgbbgbgb           v v v  rvv  v   Ue     v             ggbgUbg
+bgbbgbgga         vv rv vvr     v lvi                    bgbbgbg
+gbbgbgbgY        v  vvvv v    v  vUba                 v  bggbbgb
+bggbgbgg        v   iYv          vvav                    vgbgbgb
+gbbgbggg       v  vvvv            vi           v          ggbgbb
+bgbgbbgg      v v vvr           v vv                  v   gggbbg
+gbgbgggi       v vvrv             v                       vbggbb
+bgbbggb         Yvvr             v          v           v  Ugbgb
+gUbgbgl         vvvv            v                v         vgbbg
+bgbggg           vr                              U          gggb
+bbgbgl                          v               ri     v    vgbg
+gbggg                                           v         v  ggb
+bgbgl                                          v         v   ggb
+bggg                                                         ggg
+gbg                                              v           vbg
+bgg                                               v         v  g
+bgg                                                            g
+gbg                                                   v   v   gg
+bggb                                v                  v      bg
+ggggy           v  v                               v         agg
+gbv            v                               v  v         aggg
+U           v                                 v              vvU
+                                          iaa</pre>
     <!-- Option 1: the lens. portrait.js puts a copy of the photo into it and shows it. -->
     <div class="portrait__lens" hidden></div>
+    <!-- Option 1: the two filters of the lens. A filter bends the picture along the rim of
+         the lens, as a drop of glass does; portrait/lens-map.svg says where and how far
+         (its head explains how). "scale" is the strength: the furthest fetch, at the very
+         edge, is a quarter of it in pixels. Only Chromium browsers draw a filter like this
+         behind an element; the others leave it out. -->
+    <svg class="portrait__lens-filter" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="portrait-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="portrait/lens-map.svg" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <!-- The same bend with a colour fringe (data-lens-fringe="on" on the figure). The
+           picture is bent three times: a little more for red, as above for green, a little
+           less for blue. Each time a colour matrix keeps one colour only, and the two
+           blends add the three colours up again. In the middle of the lens nothing is
+           bent, so the three are the same picture; at the rim they part by about a pixel. -->
+      <filter id="portrait-lens-fringe" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage href="portrait/lens-map.svg" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="red"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="green"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="blue"/>
+        <feBlend mode="screen" in="red" in2="green" result="red-and-green"/>
+        <feBlend mode="screen" in="red-and-green" in2="blue"/>
+      </filter>
+    </svg>
   </div>
 </div>
 
@@ -140,11 +167,16 @@ v v   v v  v      v     v  v
   <button type="button" data-set-portrait="tritone" aria-pressed="true">1 Tritone, lens</button> <!-- DEV-ONLY -->
   <button type="button" data-set-portrait="resolve" aria-pressed="false">2 Resolve</button> <!-- DEV-ONLY -->
   <button type="button" data-set-portrait="ascii" aria-pressed="false">3 Letters</button> <!-- DEV-ONLY -->
+  <p>Lens edge</p> <!-- DEV-ONLY -->
+  <button type="button" data-set-fringe="off" aria-pressed="true">plain</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-fringe="on" aria-pressed="false">fringe</button> <!-- DEV-ONLY -->
+  <p>Display face (name, years, statements)</p> <!-- DEV-ONLY -->
+  <button type="button" data-set-display="golos" aria-pressed="true">Golos Text 800</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-display="rubik" aria-pressed="false">Rubik 900</button> <!-- DEV-ONLY -->
 </div> <!-- DEV-ONLY -->
 
 <!-- The caption is the last element on purpose: HTML allows a figcaption only as the first
      or the last child of a figure. -->
 <figcaption>
   Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, <time datetime="2024">2024</time>.
-  <span class="portrait__stand-in">Shown for now: a stand-in drawing made by the build script, not the author.</span> <!-- STAND-IN: remove with the real photo -->
 </figcaption>

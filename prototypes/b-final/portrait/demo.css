@@ -10,9 +10,6 @@
   --color-ink-soft: #595959;
   --color-red: #e30613;
   --color-line: #e6e6e6;
-  --glass-tint: rgb(255 255 255 / 0.6);
-  --glass-edge: rgb(255 255 255 / 0.85);
-  --glass-shadow: rgb(0 0 0 / 0.28);
   --font-sans: 'Golos Text Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
   --size-meta: 0.875rem;
@@ -30,9 +27,6 @@
     --color-ink: #ecebe7;
     --color-ink-soft: #a5a4a0;
     --color-line: #26262a;
-    --glass-tint: rgb(14 14 16 / 0.68);
-    --glass-edge: rgb(255 255 255 / 0.32);
-    --glass-shadow: rgb(0 0 0 / 0.6);
   }
 }
 
@@ -42,9 +36,6 @@
   --color-ink: #ecebe7;
   --color-ink-soft: #a5a4a0;
   --color-line: #26262a;
-  --glass-tint: rgb(14 14 16 / 0.68);
-  --glass-edge: rgb(255 255 255 / 0.32);
-  --glass-shadow: rgb(0 0 0 / 0.6);
 }
 
 @media (min-width: 43.75em) {

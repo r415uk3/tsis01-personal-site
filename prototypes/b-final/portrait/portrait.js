@@ -87,23 +87,51 @@ if (frame) {
     });
   }
 
-  // ---------- DEV-ONLY: switching between the three options ----------
+  // ---------- DEV-ONLY: switching between the three options, the two lens edges and the two display faces ----------
 
   const dev = document.querySelector(".portrait-dev"); // DEV-ONLY
+  const optionButtons = dev.querySelectorAll("[data-set-portrait]"); // DEV-ONLY
+  const fringeButtons = dev.querySelectorAll("[data-set-fringe]"); // DEV-ONLY
+  // Row 1: the option is written into data-portrait on the figure. // DEV-ONLY
   const choose = (option) => { // DEV-ONLY
     figure.dataset.portrait = option; // DEV-ONLY
-    for (const button of dev.querySelectorAll("button")) { // DEV-ONLY
+    for (const button of optionButtons) { // DEV-ONLY
       button.setAttribute("aria-pressed", String(button.dataset.setPortrait === option)); // DEV-ONLY
     } // DEV-ONLY
   }; // DEV-ONLY
-  for (const button of dev.querySelectorAll("button")) { // DEV-ONLY
+  // Row 2: "on" or "off" is written into data-lens-fringe on the figure. // DEV-ONLY
+  const chooseFringe = (state) => { // DEV-ONLY
+    figure.dataset.lensFringe = state; // DEV-ONLY
+    for (const button of fringeButtons) { // DEV-ONLY
+      button.setAttribute("aria-pressed", String(button.dataset.setFringe === state)); // DEV-ONLY
+    } // DEV-ONLY
+  }; // DEV-ONLY
+  for (const button of optionButtons) { // DEV-ONLY
     button.addEventListener("click", () => choose(button.dataset.setPortrait)); // DEV-ONLY
   } // DEV-ONLY
-  // The address ...?portrait=resolve picks an option, for films and measurements. // DEV-ONLY
-  const asked = new URLSearchParams(window.location.search).get("portrait"); // DEV-ONLY
-  if (["tritone", "resolve", "ascii"].includes(asked)) choose(asked); // DEV-ONLY
-  // The box is moved to the end of <body>, so that no transform of the hero can catch // DEV-ONLY
-  // its "position: fixed". // DEV-ONLY
-  document.body.append(dev); // DEV-ONLY
+  for (const button of fringeButtons) { // DEV-ONLY
+    button.addEventListener("click", () => chooseFringe(button.dataset.setFringe)); // DEV-ONLY
+  } // DEV-ONLY
+  // Row 3: the display face is written into data-display on <html> (style.css reads it) // DEV-ONLY
+  // and kept for the other pages of this tab; the script in the <head> reads it there. // DEV-ONLY
+  const displayButtons = dev.querySelectorAll("[data-set-display]"); // DEV-ONLY
+  const chooseDisplay = (face, keep) => { // DEV-ONLY
+    document.documentElement.dataset.display = face; // DEV-ONLY
+    for (const button of displayButtons) { // DEV-ONLY
+      button.setAttribute("aria-pressed", String(button.dataset.setDisplay === face)); // DEV-ONLY
+    } // DEV-ONLY
+    if (keep) { // DEV-ONLY
+      try { sessionStorage.setItem("display", face); } catch (error) { /* storage is blocked */ } // DEV-ONLY
+    } // DEV-ONLY
+  }; // DEV-ONLY
+  for (const button of displayButtons) { // DEV-ONLY
+    button.addEventListener("click", () => chooseDisplay(button.dataset.setDisplay, true)); // DEV-ONLY
+  } // DEV-ONLY
+  if (document.documentElement.dataset.display === "rubik") chooseDisplay("rubik", false); // DEV-ONLY
+  // The address ...?portrait=resolve picks an option and ...?fringe=on the lens edge // DEV-ONLY
+  // with the colour fringe, for films and measurements. // DEV-ONLY
+  const address = new URLSearchParams(window.location.search); // DEV-ONLY
+  if (["tritone", "resolve", "ascii"].includes(address.get("portrait"))) choose(address.get("portrait")); // DEV-ONLY
+  if (address.get("fringe") === "on") chooseFringe("on"); // DEV-ONLY
   dev.hidden = false; // DEV-ONLY
 }
