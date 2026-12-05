@@ -1,0 +1,13 @@
+Theme of prototypes/b-final/ (AC-34 to AC-37, on the prototype). Run 2026-12-05 14:33 in Playwright's Chromium.
+
+  ok   system light, nothing saved: paper is #ffffff, data-theme is absent
+  ok   system dark, nothing saved: paper is #0e0e10, data-theme is absent
+  ok   the theme button is reached with 9 presses of Tab; its name is "Theme: system. Switch to light."
+  ok   three presses of Enter: light / saved light / "Theme: light. Switch to dark."  ->  dark / saved dark / "Theme: dark. Switch to system."  ->  system / saved null / "Theme: system. Switch to light."
+  ok   saved "dark" on a light system, after a new load: data-theme when <body> appears is "dark", paper is #0e0e10
+  ok   page errors: 0
+  ok   storage refused: the button still switches (light, dark); page errors: 0
+  ok   JavaScript off, system light: paper is #ffffff, theme button visible: false
+  ok   JavaScript off, system dark: paper is #0e0e10, theme button visible: false
+
+Note: produced by a throwaway script that is not in the repository. The same checks become Playwright tests of the built site in Phase 5 (AC-34 to AC-37).

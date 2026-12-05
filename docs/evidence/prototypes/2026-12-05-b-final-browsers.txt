@@ -1,0 +1,27 @@
+Do the browsers of Playwright draw backdrop-filter: blur() in a screenshot? Run 2026-12-05 14:30.
+A page of black and white stripes, 10 px each, with three panels over it that blur what lies behind them by 14 px.
+The number is the spread (standard deviation) of the grey values along one row: about 127 for sharp stripes,
+about 89 where only the 30 % white tint of the panel is drawn (127 x 0.7), near 0 where the blur is drawn.
+
+chromium headless supports: true false true
+  stripes outside any panel: 127.5
+  a  element itself blurred: 5.4
+  b  ::after z-index -2, parent without z-index: 0.8
+  c  ::after z-index -2, parent z-index 0 (as b-final): 0.6
+webkit headless supports: true true true
+  stripes outside any panel: 127.3
+  a  element itself blurred: 88.8
+  b  ::after z-index -2, parent without z-index: 88.8
+  c  ::after z-index -2, parent z-index 0 (as b-final): 88.8
+firefox headless supports: true false true
+  stripes outside any panel: 127.5
+  a  element itself blurred: 89.0
+  b  ::after z-index -2, parent without z-index: 89.0
+  c  ::after z-index -2, parent z-index 0 (as b-final): 89.0
+
+The same with a visible window gave the same numbers for WebKit and Firefox (88.8 and 89.0).
+Conclusion: only Chromium draws the blur in a Playwright screenshot. Safari was therefore looked at as the real
+application (Safari 27.0 on macOS 27.0): docs/design/variants/b-final/glass-safari-light.png and -dark.png.
+Firefox is not installed on this machine and was not looked at.
+
+Note: produced by a throwaway script that is not in the repository.

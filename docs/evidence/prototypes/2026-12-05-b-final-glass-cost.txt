@@ -1,0 +1,16 @@
+Cost of the glass in prototypes/b-final/. Run 2026-12-05 14:17 with: node scripts/measure-cost.mjs frames http://localhost:4173/b-final/
+
+Cost of scrolling http://localhost:4173/b-final/: 240 frames per run, three runs, the median run is shown
+(processor time in milliseconds per frame, all processes of the browser; drawing done in software)
+  phone 390 x 844, light, glass as built: processor 4.05 ms per frame (page 1.11, drawing 2.93); three runs: 3.92, 4.05, 4.32; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, light, glass switched off: processor 2.77 ms per frame (page 1.26, drawing 1.50); three runs: 2.77, 3.00, 2.72; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass costs 1.28 ms of processor time per frame here (8 % of one frame at 60 frames a second)
+  phone 390 x 844, dark, glass as built: processor 4.06 ms per frame (page 1.15, drawing 2.90); three runs: 4.16, 3.94, 4.06; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  phone 390 x 844, dark, glass switched off: processor 2.63 ms per frame (page 1.24, drawing 1.37); three runs: 2.42, 2.66, 2.63; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass costs 1.43 ms of processor time per frame here (9 % of one frame at 60 frames a second)
+  desktop 1440 x 900, light, glass as built: processor 7.84 ms per frame (page 1.79, drawing 6.04); three runs: 7.70, 7.84, 7.88; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  desktop 1440 x 900, light, glass switched off: processor 4.79 ms per frame (page 1.45, drawing 3.33); three runs: 4.75, 4.99, 4.79; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass costs 3.05 ms of processor time per frame here (18 % of one frame at 60 frames a second)
+  desktop 1440 x 900, dark, glass as built: processor 7.72 ms per frame (page 1.68, drawing 6.03); three runs: 7.66, 7.72, 7.86; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+  desktop 1440 x 900, dark, glass switched off: processor 5.06 ms per frame (page 1.46, drawing 3.59); three runs: 5.40, 5.06, 4.88; time between frames 16.7 ms on average, longest 16.8, 0 of 239 over 25 ms
+    -> the glass costs 2.66 ms of processor time per frame here (16 % of one frame at 60 frames a second)

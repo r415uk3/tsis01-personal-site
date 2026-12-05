@@ -1,0 +1,80 @@
+Checks of prototypes/b-final/, run 2026-12-05 14:15 with scripts/check-prototypes.mjs (Chromium). Light theme first, then the dark theme (--dark).
+
+
+B-FINAL home (light)  http://localhost:4173/b-final/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 2567, IBM Plex Mono 368
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL education (light)  http://localhost:4173/b-final/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 7.00:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 3308, IBM Plex Mono 70
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL type (light)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 4.88:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 8787, IBM Plex Mono 594
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found.
+
+==================== dark theme ====================
+
+B-FINAL home (dark)  http://localhost:4173/b-final/
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 3.95:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 2567, IBM Plex Mono 368
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL education (dark)  http://localhost:4173/b-final/education.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 7.73:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 3308, IBM Plex Mono 70
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+B-FINAL type (dark)  http://localhost:4173/b-final/type.html
+  ok   structure: lang=en, h1=1, main=1, skip link first=true
+  ok   requests: none to another origin
+  ok   motion: animated: opacity, transform
+  ok   contrast: lowest 3.95:1
+  ok   after load: all text visible
+  ok   fonts: Golos Text 8787, IBM Plex Mono 594
+  ok   focus: 5 of 5 Tab stops show an outline
+  ok   reduced: 0 animations running, 0 invisible texts
+  ok   width: 1440: 0, 768: 0, 390: 0, 320: 0
+  ok   no script: all text visible
+
+No problems found.
