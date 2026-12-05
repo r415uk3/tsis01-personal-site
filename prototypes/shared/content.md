@@ -102,3 +102,34 @@ that the variant uses, at the sizes it uses them.
 - The navigation labels in Russian and Kazakh, to test the header with longer words
   (drafts, same warning): Главная, Обо мне, Образование, Проекты, Планы, Контакты ·
   Басты бет, Мен туралы, Білім, Жобалар, Жоспарлар, Байланыс
+
+## Additions for `prototypes/b-final/` (the author's decisions of 2026-12-05)
+
+The author chose direction B as the base and gave these texts and answers. They are the
+author's words unless marked as a draft.
+
+- The Russian and Kazakh spellings of the name are **confirmed by the author**:
+  Ергали Усибалиев (Russian), Ерғали Усибалиев (Kazakh).
+- Line under the Latin name on Home: Ергали Усибалиев · Ерғали Усибалиев
+- Status line above the name on Home: Third year at KBTU · Junior backend developer · Almaty
+  (no time zone: the author removed "UTC+5").
+- All six completed subjects are KBTU subjects (confirmed by the author).
+- Route labels, from the sitemap of `docs/03-design.md`: `/en/` (Home), `/en/about/`,
+  `/en/education/`, `/en/projects/`, `/en/plans/`, `/en/contact/`.
+- Request detail: `GET /en/ 200` on Home, `GET /en/education/ 200` on Education.
+- The portrait stays the placeholder until the author supplies the photo. Alternative
+  text: Portrait of Yergali Ussibaliyev. `TODO(Yergali)`: one sentence that describes the
+  photo, once it is supplied, for a fuller alternative text.
+
+Interface words for the new controls. English is final; **the Russian and Kazakh versions
+are drafts by Claude Code, not reviewed by the author**:
+
+| Use | English | Russian (draft) | Kazakh (draft) |
+|---|---|---|---|
+| Theme button, system is active | Theme: system. Switch to light. | Тема: как в системе. Переключить на светлую. | Тақырып: жүйедегідей. Жарық тақырыпқа ауыстыру. |
+| Theme button, light is active | Theme: light. Switch to dark. | Тема: светлая. Переключить на тёмную. | Тақырып: жарық. Қараңғы тақырыпқа ауыстыру. |
+| Theme button, dark is active | Theme: dark. Switch to system. | Тема: тёмная. Переключить на системную. | Тақырып: қараңғы. Жүйелік тақырыпқа ауыстыру. |
+| Menu button on a phone | Menu | Меню | Мәзір |
+| Portrait button, treatment shown | Show the original photo | Показать исходное фото | Түпнұсқа фотоны көрсету |
+| Portrait button, photo shown | Show the stylised portrait | Показать стилизованный портрет | Стильдендірілген портретті көрсету |
+| Alternative text of the portrait | Portrait of Yergali Ussibaliyev. | Портрет Ергали Усибалиева. | Ерғали Усибалиевтің портреті. |
