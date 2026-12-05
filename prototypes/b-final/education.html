@@ -12,7 +12,8 @@
        hash). It does three things that must not come late:
        1. says that JavaScript runs (class "js"), so the style sheet may start the load sequence;
        2. puts back the theme the visitor chose, so the wrong theme never flashes;
-       3. notes when the page was reached through a page transition (see motion.js). -->
+       3. notes when the page was reached through a page transition, or, in a browser
+          without page transitions, from another page of this site. -->
   <script>
     (function () {
       var root = document.documentElement;
@@ -25,15 +26,35 @@
       } catch (error) {
         // Storage is blocked (private mode, strict settings): the system theme is used.
       }
-      window.addEventListener('pagereveal', function (event) {
-        if (event.viewTransition) {
-          root.classList.add('arrived');
-        }
-      });
+      // DEV-ONLY: "?display=rubik" shows the second candidate for the display face. The
+      // choice is kept for the other pages of this tab ("?display=golos" goes back).
+      try {                                                              // DEV-ONLY
+        var display = /[?&]display=([a-z]+)/.exec(location.search);      // DEV-ONLY
+        if (display) {                                                   // DEV-ONLY
+          sessionStorage.setItem('display', display[1]);                 // DEV-ONLY
+        }                                                                // DEV-ONLY
+        if (sessionStorage.getItem('display')) {                         // DEV-ONLY
+          root.setAttribute('data-display', sessionStorage.getItem('display')); // DEV-ONLY
+        }                                                                // DEV-ONLY
+      } catch (error) {                                                  // DEV-ONLY
+        // Storage is blocked: the first display face is used.           // DEV-ONLY
+      }                                                                  // DEV-ONLY
+      if ('onpagereveal' in window) {
+        window.addEventListener('pagereveal', function (event) {
+          if (event.viewTransition) {
+            root.classList.add('arrived');
+          }
+        });
+      } else if (document.referrer.indexOf(location.origin + '/') === 0) {
+        // This browser has no page transitions. A page that was reached from another page
+        // of this site skips the load sequence and fades in instead (style.css, section 13).
+        root.classList.add('arrived', 'faded');
+      }
     })();
   </script>
   <link rel="stylesheet" href="../shared/fonts/golos-text.css">
   <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="../shared/fonts/rubik.css"> <!-- DEV-ONLY: the second candidate for the display face -->
   <link rel="stylesheet" href="style.css">
   <script src="motion.js" defer></script>
 </head>
@@ -47,6 +68,12 @@
     <filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feImage href="glass-map.svg" preserveAspectRatio="none" result="map"/>
       <feDisplacementMap in="SourceGraphic" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- The ink filter (style.css, section 14): every pixel becomes either full ink or
+         nothing. The last row of numbers does that: opacity times 24, minus 10. The tall
+         region leaves room for the blur above and below a line of type. -->
+    <filter id="ink" y="-80%" height="260%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"/>
     </filter>
   </svg>
 
@@ -117,6 +144,8 @@
     <!-- A band: the years stand in the left columns and stay in place (position: sticky)
          while the entries of those years pass on the right. -->
     <section class="band grid ruled" aria-labelledby="kbtu-title">
+      <!-- These two years stand in the first screen, so they do not "land": only a year
+           that scrolls into the window does (style.css, section 15). -->
       <p class="band__years reveal">
         <time class="year" id="year-2024" datetime="2024">2024</time>
         <span class="word">to</span>
@@ -200,7 +229,7 @@
     <section class="band grid ruled" aria-labelledby="lyceum-title">
       <p class="band__years">
         <span class="word">Graduated</span>
-        <time class="year" datetime="2024">2024</time>
+        <time class="year land" datetime="2024"><span class="sr-only">2024</span><span aria-hidden="true"><span class="d">2</span><span class="d">0</span><span class="d">2</span><span class="d">4</span></span></time>
       </p>
       <div class="band__entries subgrid">
         <article class="entry entry--school subgrid">
@@ -222,15 +251,30 @@
     </nav>
   </main>
 
-  <footer class="site-footer grid ruled">
-    <ul class="footer__links subgrid">
-      <li><a href="https://github.com/r415uk3">GitHub</a></li>
-      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
-      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
-    </ul>
-    <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
-    <!-- The quiet signature: the request that brought this page, and its answer. -->
-    <p class="footer__request mono">GET /en/education/ 200</p>
+  <!-- The closing sheet: every page ends here. The back layer is decoration, so it is hidden
+       from screen readers. The two large lines set like ink (style.css, section 14). -->
+  <footer class="closing">
+    <div class="closing__back" aria-hidden="true">
+      <p class="closing__row" lang="en">Yergali Ussibaliyev Yergali Ussibaliyev</p>
+      <p class="closing__row" lang="ru">Ергали Усибалиев Ергали Усибалиев Ергали</p>
+      <p class="closing__row" lang="kk">Ерғали Усибалиев Ерғали Усибалиев</p>
+    </div>
+    <div class="closing__front grid">
+      <h2 class="closing__title display ink"><span class="ink__line"><span class="ink__blot">Contact</span></span></h2>
+      <p class="closing__say headline ink">
+        <span class="ink__line"><span class="ink__blot">GitHub, LinkedIn, Telegram,</span></span>
+        <span class="ink__line"><span class="ink__blot">or a short form.</span></span>
+      </p>
+      <ul class="closing__links subgrid" role="list">
+        <li><a href="https://github.com/r415uk3"><span class="where">GitHub</span><span class="host mono">github.com/r415uk3</span></a></li>
+        <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/"><span class="where">LinkedIn</span><span class="host mono">linkedin.com/in/yergali-ussibaliyev</span></a></li>
+        <li><a href="https://t.me/sleepiswhenidie"><span class="where">Telegram</span><span class="host mono">t.me/sleepiswhenidie</span></a></li>
+        <li><a href="#"><span class="where">Contact form</span><span class="host mono">/en/contact/</span></a></li>
+      </ul>
+      <p class="mono">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+      <!-- The quiet signature: the request that brought this page, and its answer. -->
+      <p class="closing__request mono">GET /en/education/ 200</p>
+    </div>
   </footer>
 </body>
 </html>

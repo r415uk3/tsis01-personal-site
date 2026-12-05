@@ -28,6 +28,14 @@
   --font-sans: 'Golos Text Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
+  /* The display face: the name, the page titles, the year numerals and the large
+     statements (section 14). --digit-width is the width of one digit of that face in em
+     (measured), which the year numerals need to stand one digit on one column. */
+  --font-display: var(--font-sans);
+  --weight-display: 800;
+  --digit-width: 0.65;
+  --headline-spacing: -0.035em; /* how tight the letters of a large statement stand */
+
   /* Few sizes on purpose. Hierarchy comes from size and weight only. */
   --size-meta: 0.875rem;      /* 14 px: credit, labels, routes, status line */
   --size-nav: 0.9375rem;      /* 15 px: the floating controls */
@@ -35,6 +43,7 @@
   --size-title: 1.375rem;     /* 22 px: section titles, subject names, words beside a year */
   --size-statement: 1.5rem;   /* 24 px on a phone, 34 px from 700 px */
   --size-display: 14cqw;      /* the name and the page title; 1cqw = 1% of the width of <main> */
+  --size-headline: 2rem;           /* 32 px on a phone: the large statement in the display face */
 
   /* The grid: --cols columns, a --gutter between them, a --margin left and right. */
   --cols: 4;
@@ -95,6 +104,16 @@
   --glass-thumb: rgb(236 235 231 / 0.12);
 }
 
+/* DEV-ONLY: the second candidate for the display face, shown with "?display=rubik" so
+   that the author can compare. A digit of Rubik 900 is 0.70 em wide. This block and the
+   line that loads rubik.css go when the face is chosen. */
+:root[data-display="rubik"] {
+  --font-display: 'Rubik Variable', sans-serif;
+  --weight-display: 900;
+  --digit-width: 0.7;
+  --headline-spacing: -0.01em; /* its word spaces are narrow: tighter letters close them */
+}
+
 @media (min-width: 43.75em) {
   :root {
     --cols: 12;
@@ -103,6 +122,7 @@
     --size-text: 1.0625rem;
     --size-display: 9.4cqw;
     --size-statement: 2.125rem;
+    --size-headline: 5cqw;         /* 72 px in a 1440 px window */
     --float-top: 1rem;
   }
 }
@@ -253,8 +273,9 @@ main {
 
 /* The name on Home and the page title elsewhere. */
 .display {
+  font-family: var(--font-display);
   font-size: var(--size-display);
-  font-weight: 800;
+  font-weight: var(--weight-display);
   line-height: 0.92;
   letter-spacing: -0.04em;
 }
@@ -264,6 +285,16 @@ main {
   font-size: var(--size-statement);
   line-height: 1.25;
   letter-spacing: -0.015em;
+}
+
+/* A large statement in the display face: the introduction on Home and the line on the
+   closing sheet. */
+.headline {
+  font-family: var(--font-display);
+  font-size: var(--size-headline);
+  font-weight: var(--weight-display);
+  line-height: 1.04;
+  letter-spacing: var(--headline-spacing);
 }
 
 /* The second voice: routes, the status line and the request line, in the mono typeface. */
@@ -293,12 +324,14 @@ main {
 
 /* The signature: a year as four large digits that stand on the grid lines, one digit on
    one column. --module is one column plus one gutter. A digit of Golos Text 900 is
-   0.65 em wide on average (measured: 0.63 to 0.67 em), so the font size below makes one
-   digit as wide as one column, and the letter-spacing puts one gutter between the digits. */
+   0.65 em wide on average (measured: 0.63 to 0.67 em; --digit-width), so the font size
+   below makes one digit as wide as one column, and the letter-spacing puts one gutter
+   between the digits. */
 .year {
   --module: calc((100cqw - 2 * var(--margin) + var(--gutter)) / var(--cols));
   display: block;
-  font-size: calc((var(--module) - var(--gutter)) / 0.65);
+  font-family: var(--font-display);
+  font-size: calc((var(--module) - var(--gutter)) / var(--digit-width));
   font-weight: 900;
   line-height: 0.82;
   letter-spacing: var(--gutter);
@@ -335,9 +368,10 @@ main {
    that float over the page are glass, never a block of content.
 
    One glass element is built from back to front like this:
-     ::before  the lens: bends the page along the rim (Chromium browsers only);
+     ::before  the rim: a ring 5 px wide in the colour of the tint; in Chromium browsers
+               the lens bends the page under it, in the others it is lightly blurred;
      ::after   the frosted body: blurs and tints the page; it is 5 px smaller on every
-               side, so a ring of clear glass, the rim, stays around it;
+               side, so the rim stays visible around it;
      the rim lines: light on the top edge, a dark line on the bottom edge, an outline
                and a shadow, all drawn with box-shadow and never animated;
      the content.
@@ -375,16 +409,19 @@ main {
     display: block;
   }
 
-  /* The lens. The filter #glass-lens stands in every page; it moves the pixels of the
-     page inwards along the rim, so a grid line bends where it passes under the edge.
-     Only Chromium browsers draw an SVG filter behind an element. Safari and Firefox
-     read this line, draw nothing for it and show the rim as clear glass. That is why
-     the lens has a layer of its own: nothing else depends on it, and no browser has to
-     be detected. */
+  /* The rim. Its tint is an ordinary border in the colour of the body, so every browser
+     draws it and the rim reads as glass everywhere.
+     Under the border lies the lens. The filter #glass-lens stands in every page; it moves
+     the pixels of the page inwards along the rim, so a grid line bends where it passes
+     under the edge. Only Chromium browsers draw an SVG filter behind an element.
+     Safari reads that line and draws nothing for it; the line with the prefix, which
+     only Safari reads, gives it a light blur instead. No browser has to be detected. */
   .glass::before {
     inset: 0;
+    border: var(--glass-rim) solid var(--glass-tint);
     border-radius: inherit;
     backdrop-filter: url(#glass-lens);
+    -webkit-backdrop-filter: blur(0.25rem);
   }
 
   /* The frosted body. No brightness() or contrast() here: they would make the text
@@ -723,6 +760,14 @@ html[data-theme="dark"] .theme-icon--dark {
   display: none;
 }
 
+/* The open menu sheet is much taller than the pill, and the lens map is stretched over
+   the whole element. Its band would be far deeper than the rim there and would move the
+   words of the page instead of bending them. So the rim of the sheet is tinted and
+   lightly blurred glass in every browser, without the lens. */
+.site-menu:popover-open::before {
+  backdrop-filter: blur(0.25rem);
+}
+
 /* ---------- 7. Home ---------- */
 
 .hero {
@@ -749,11 +794,6 @@ html[data-theme="dark"] .theme-icon--dark {
   margin-top: var(--space-3);
 }
 
-.hero__intro {
-  max-width: 38rem; /* keeps the line under about 80 characters on any screen */
-  margin-top: var(--space-3);
-}
-
 /* The portrait: only its place, the 4:5 box of the placeholder and the credit line are
    styled here. Everything inside belongs to portrait/portrait.css. */
 .portrait {
@@ -774,9 +814,19 @@ html[data-theme="dark"] .theme-icon--dark {
   line-height: 1.4;
 }
 
+.intro,
 .now,
 .next {
   padding-bottom: var(--space-5);
+}
+
+/* The introduction: two sentences as large as the grid allows. */
+.intro .headline {
+  grid-column: 1 / -1;
+}
+
+.intro .headline + .headline {
+  margin-top: 0.7em;
 }
 
 /* One fact of "Now": the words and the year, then the sentence. On a phone they are
@@ -947,37 +997,115 @@ html[data-theme="dark"] .theme-icon--dark {
   pointer-events: none;
 }
 
-/* ---------- 10. Footer ---------- */
+/* ---------- 10. The closing sheet ---------- */
 
-.site-footer {
-  row-gap: var(--space-1);
-  padding-bottom: var(--space-4);
+/* Every page ends in one window-high sheet in the opposite colours, with one job: how to
+   reach the author. Its colours are its own and the same in both themes: black paper,
+   white type, one red. */
+.closing {
+  --closing-paper: #000000;
+  --closing-ink: #ffffff;
+  --closing-soft: #b3b3b3; /* 9.9:1 on black */
+  --closing-line: #262626;
+  position: relative;
+  background: var(--closing-paper);
+  color: var(--closing-ink);
+  view-timeline-name: --closing; /* its way into the window drives the rows and lines below */
 }
 
-.footer__links {
-  padding-top: var(--space-2);
+/* The back layer stays in the window while the front scrolls over it: the name in the
+   three scripts of the site, in outline, as wide as the window. Decoration only. */
+.closing__back {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.06em;
+  font-family: var(--font-display);
+  font-size: 15vw;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--closing-paper);
+  -webkit-text-stroke: 1px var(--closing-line);
 }
 
-.footer__links li {
+/* The front: pulled up by one window, so it lies on top of the back layer. */
+.closing__front {
+  position: relative;
+  margin-top: -100svh;
+  min-height: 100svh;
+  align-content: end;
+  row-gap: var(--space-2);
+  padding-block: 28svh var(--space-4);
+}
+
+.closing__front > * {
   grid-column: 1 / -1;
 }
 
-.footer__links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+.closing__front::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-red);
+}
+
+.closing .mono {
+  color: var(--closing-soft);
+}
+
+.closing__links {
+  margin-block: var(--space-3);
+}
+
+.closing__links li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.closing__links a {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  min-height: 3.5rem;
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--closing-line);
+  color: var(--closing-ink);
+  text-decoration: none;
+}
+
+.closing__links .where {
+  grid-column: 1 / -1;
+  font-size: var(--size-statement);
   font-weight: 700;
+  line-height: 1.2;
 }
 
-.footer__note {
+.closing__links .host {
   grid-column: 1 / -1;
-  font-size: var(--size-meta);
+}
+
+.closing__links a:hover .where,
+.closing__links a:focus-visible .where {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.closing a:focus-visible {
+  outline: 3px solid var(--closing-ink);
+  outline-offset: 2px;
 }
 
 /* The request line: the last, quiet line of every page. */
-.footer__request {
-  grid-column: 1 / -1;
-  padding-top: var(--space-3);
+.closing__request {
+  padding-top: var(--space-2);
 }
 
 /* ---------- 11. Type specimen ---------- */
@@ -1067,21 +1195,16 @@ html[data-theme="dark"] .theme-icon--dark {
 /* ---------- 12. Wider screens ---------- */
 
 @media (min-width: 43.75em) {
-  /* Home: status line, name, the two other spellings, role line and introduction in
-     columns 1 to 8, one under the other, starting right under the floating controls.
-     The portrait stands beside them in columns 9 to 12. The sixth row takes the height
-     that is left over when the portrait is taller than the text, so the text stays
-     packed at the top. */
+  /* Home: status line, name, the two other spellings and the role line in columns 1
+     to 8, one under the other, starting right under the floating controls. The portrait
+     stands beside them in columns 9 to 12. The fifth row takes the height that is left
+     over when the portrait is taller than the text, so the text stays packed at the top. */
   .hero {
-    grid-template-rows: repeat(5, auto) 1fr;
+    grid-template-rows: repeat(4, auto) 1fr;
   }
 
   .hero > * {
     grid-column: 1 / span 8;
-  }
-
-  .hero__intro {
-    grid-column: 1 / span 6;
   }
 
   .portrait {
@@ -1181,8 +1304,12 @@ html[data-theme="dark"] .theme-icon--dark {
     --col: 5;
   }
 
-  .footer__links li {
-    grid-column: span 2;
+  .closing__links .where {
+    grid-column: 1 / span 5;
+  }
+
+  .closing__links .host {
+    grid-column: 7 / -1;
   }
 
   /* Type specimen: three years side by side, four columns each. */
@@ -1191,8 +1318,7 @@ html[data-theme="dark"] .theme-icon--dark {
   }
 }
 
-/* From 1200 px a subject shows its name and its description side by side, and the
-   footer note moves beside the links. */
+/* From 1200 px a subject shows its name and its description side by side. */
 @media (min-width: 75em) {
   .entry > :first-child {
     grid-column: 1 / span 4;
@@ -1201,16 +1327,6 @@ html[data-theme="dark"] .theme-icon--dark {
   .entry > .entry__text {
     grid-column: 5 / span 4;
     --col: 9;
-  }
-
-  .footer__links {
-    grid-column: 1 / span 8;
-  }
-
-  .footer__note {
-    grid-column: 9 / span 4;
-    grid-row: 2;
-    align-self: center;
   }
 
   .sample__show {
@@ -1224,32 +1340,68 @@ html[data-theme="dark"] .theme-icon--dark {
 
 /* ---------- 13. Motion ---------- */
 
-/* Page transitions between Home and Education (View Transitions API). The two years
-   that both pages show keep their names, so the browser moves them from their old place
-   to their new one. Everything else cross-fades; the grid lines are in the same place
-   on both pages, so they appear to stand still. The same cross-fade is used when the
-   theme is switched (motion.js). */
+/* Page transitions (View Transitions API): a link to another page of this site. The old
+   page stays, dims and blurs a little, and the new page is pulled over it from below like
+   a sheet of paper. The browser takes a picture of each page and moves the pictures.
+   "types: sheet" names this kind of transition, so the rules below apply to a change of
+   page only: the theme button uses the same API and keeps its plain cross-fade.
+   A browser without this feature opens the next page, which then fades in (see the end
+   of this block). */
 @view-transition {
   navigation: auto;
+  types: sheet;
 }
 
-#year-2024 {
-  view-transition-name: year-2024;
+/* During a change of page the floating controls have names of their own. They are then
+   not part of the two pictures, so they stand still while the sheet moves under them. */
+html:active-view-transition-type(sheet) .nav-pill {
+  view-transition-name: nav-pill;
 }
 
-#year-2028 {
-  view-transition-name: year-2028;
+html:active-view-transition-type(sheet) .lang-switch {
+  view-transition-name: lang-switch;
 }
 
-::view-transition-group(year-2024),
-::view-transition-group(year-2028) {
-  animation-duration: 500ms;
-  animation-timing-function: var(--ease);
+html:active-view-transition-type(sheet)::view-transition-old(root) {
+  animation: 520ms var(--ease) both sheet-under;
 }
 
+html:active-view-transition-type(sheet)::view-transition-new(root) {
+  animation: 520ms var(--ease) both sheet-over;
+}
+
+@keyframes sheet-over {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-under {
+  to {
+    opacity: 0.35;
+    transform: translateY(-6%);
+    filter: blur(0.375rem);
+  }
+}
+
+/* The theme switch: the old and the new colours cross-fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 300ms;
+}
+
+/* The fallback for a change of page. A browser without the feature never sends the event
+   "pagereveal"; the script in the <head> then gives a page that was reached from another
+   page of this site the class "faded", and the page fades in. It is a fade-in, not a
+   cross-fade: without the feature the browser never holds both pages at once. */
+html.faded body {
+  animation: page-fade 300ms var(--ease) both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
 }
 
 /* Load sequence, part 1: the grid lines fall from the top, one after another.
@@ -1294,8 +1446,229 @@ html.js:not(.arrived) .reveal {
   }
 }
 
+/* ---------- 14. Type that sets like ink ---------- */
+
+/* A large line of type arrives as a few blots of ink and sharpens into letters while it
+   scrolls into the window, one line after the other. The text is ordinary text all the
+   time: it can be selected, searched and read by a screen reader. Only two filters lie
+   over it while it sets, and they lie on these lines and on nothing else.
+
+   One line is built like this:
+     .ink__line  the line. While it sets, the filter #ink lies on it (the filter stands
+                 in every page). It makes every pixel either full ink or nothing, which
+                 turns a blur into a blot with a hard edge.
+     .ink__blot  the words of the line. Their blur goes from wide to none.
+   When the blur is gone, #ink is taken off as well, so the finished line is plain text
+   with its normal soft edges.
+
+   Without the block below (a browser that cannot tie an animation to the scroll position,
+   and no JavaScript for the fallback) the text simply stands there, sharp. Reduced motion
+   switches every animation off (section 17), with the same result. */
+.ink__line {
+  display: block;
+  width: fit-content; /* only as wide as its words: a filter costs by the area it covers */
+}
+
+.ink__blot {
+  display: inline-block; /* a box of its own, so that the blur has clear bounds */
+}
+
+@supports (animation-timeline: view()) {
+  /* Each line has its own timeline: its way through the window. It is sharp before it
+     has covered 38% of that way, so the line above is always further than the line below. */
+  .ink__line,
+  .ink__blot {
+    animation: linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+
+  .ink__line {
+    animation-name: ink-edge;
+  }
+
+  .ink__blot {
+    animation-name: ink-set;
+  }
+
+  /* On the closing sheet the lines cannot travel that far: the page ends there. They
+     follow the sheet instead (its timeline is named in section 10) and are sharp when the
+     sheet has arrived. --ink-from and --ink-to say which part of that way a line uses. */
+  .closing .ink__line,
+  .closing .ink__blot {
+    animation-timeline: --closing;
+    animation-range: entry var(--ink-from, 30%) entry var(--ink-to, 100%);
+  }
+
+  .closing__title .ink__line { --ink-from: 30%; --ink-to: 68%; }
+  .closing__say .ink__line:nth-child(1) { --ink-from: 46%; --ink-to: 84%; }
+  .closing__say .ink__line:nth-child(2) { --ink-from: 62%; --ink-to: 100%; }
+
+  /* The back layer of the closing sheet: while the sheet crosses the window the rows
+     drift sideways, the middle one the other way. */
+  .closing__row {
+    animation: drift-left linear both;
+    animation-timeline: --closing;
+  }
+
+  .closing__row:nth-child(2) {
+    animation-name: drift-right;
+  }
+}
+
+@keyframes ink-set {
+  from { filter: blur(0.28em); }
+  to { filter: none; } /* "none" counts as a blur of 0 on the way, and leaves no filter at the end */
+}
+
+/* Not a movement: the filter is on until the very end, then off. */
+@keyframes ink-edge {
+  from, 99% { filter: url(#ink); }
+  to { filter: none; }
+}
+
+@keyframes drift-left {
+  from { transform: translateX(4%); }
+  to { transform: translateX(-22%); }
+}
+
+@keyframes drift-right {
+  from { transform: translateX(-26%); }
+  to { transform: translateX(0%); }
+}
+
+/* The fallback (motion.js sets the class "io" where the block above does not apply): the
+   same blot, played once when the block enters the window, each line a little later than
+   the one before (--n is the number of the line). */
+.io .ink:not(.is-in) .ink__line {
+  opacity: 0;
+}
+
+.io .ink.is-in .ink__line {
+  animation: ink-edge 900ms linear both;
+  animation-delay: calc(var(--n, 0) * 140ms);
+}
+
+.io .ink.is-in .ink__blot {
+  animation: ink-set 900ms var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 140ms);
+}
+
+/* ---------- 15. Year digits that land ---------- */
+
+/* The four digits of a year fall into place one after another while the year scrolls
+   into the window, like the grid lines when the page loads. Each digit is a box of its
+   own (an inline box cannot be moved with transform). Screen readers get the year as one
+   number from the element .sr-only and do not hear the four boxes. */
+.land .d {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  /* Each digit has a line of its own across the window, a little higher than the line of
+     the digit before it, and lands while it crosses that line: view(auto 8%) means "the
+     window, less its lowest 8%". A year that already stands above the lines when the page
+     opens is simply there. Only the entry is used, so a year in a band that stays in
+     place (Education) lands in the same way. */
+  .land .d {
+    animation: land-digit linear both;
+    animation-range: entry 0% entry 100%;
+  }
+
+  .land .d:nth-child(1) { animation-timeline: view(auto 8%); }
+  .land .d:nth-child(2) { animation-timeline: view(auto 14%); }
+  .land .d:nth-child(3) { animation-timeline: view(auto 20%); }
+  .land .d:nth-child(4) { animation-timeline: view(auto 26%); }
+}
+
+@keyframes land-digit {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3em);
+  }
+}
+
+/* The fallback, as in section 14: once, when the year enters the window. */
+.io .land .d {
+  opacity: 0;
+  transform: translateY(-0.3em);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  transition-delay: calc(var(--n, 0) * 90ms);
+}
+
+.io .land.is-in .d {
+  opacity: 1;
+  transform: none;
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 16. The held hero ---------- */
+
+/* On a wide window the hero of Home stays where it is while the next band is pulled over
+   it like a sheet, and it blurs a little while it is being covered. motion.js sets the
+   class "holding" on a wide window, never under reduced motion, and writes --hold-top:
+   0 when the hero fits into the window; when the hero is taller, the (negative) distance
+   by which it must scroll up first, so that its lower edge rests on the lower edge of the
+   window and nothing of it stays unread. "sticky" is ordinary layout, not an animation.
+   There are no snap points: the page stops where the visitor stops. */
+html.holding .hero {
+  position: sticky;
+  top: var(--hold-top, 0px);
+}
+
+/* A band that covers the hero has to be a sheet of paper: it has its own background and
+   draws the column lines again on itself. The first picture is the closing line on the
+   right, the second the line at the left edge of every column. */
+html.holding .sheet {
+  position: relative; /* puts it in front of the held hero */
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-line), var(--color-line)),
+    repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px calc((100% + var(--gutter)) / var(--cols)));
+  background-size: 1px 100%, calc(100% - 2 * var(--margin)) 100%;
+  background-position: calc(100% - var(--margin)) 0, var(--margin) 0;
+  background-repeat: no-repeat;
+}
+
+/* The blur follows the scroll position: none until the hero is held, full one window
+   height later, when the hero is covered. From then on the hero is not drawn at all
+   (opacity 0, no filter): it lies under the bands for the rest of the page, and a blurred
+   layer that nobody sees would be computed again for every frame (measured: section 14.9
+   of docs/design/variants/b-final/README.md). */
+@supports (animation-timeline: scroll()) {
+  html.holding .hero {
+    animation: hero-under linear both;
+    animation-timeline: scroll(root);
+    animation-range: calc(-1 * var(--hold-top, 0px)) calc(100svh - var(--hold-top, 0px));
+  }
+}
+
+@keyframes hero-under {
+  99% {
+    opacity: 0.45;
+    filter: blur(0.375rem);
+  }
+
+  to {
+    opacity: 0;
+    filter: none;
+  }
+}
+
+/* ---------- 17. Reduced motion ---------- */
+
 /* Reduced motion: nothing moves and nothing waits. The final state is shown at once.
-   The lens goes too: it would warp everything that scrolls behind the glass. */
+   The lens goes too: it would warp everything that scrolls behind the glass. The rim
+   keeps its tint and gets a light blur instead. */
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;
@@ -1318,7 +1691,8 @@ html.js:not(.arrived) .reveal {
   }
 
   .glass::before {
-    display: none;
+    -webkit-backdrop-filter: blur(0.25rem);
+    backdrop-filter: blur(0.25rem);
   }
 
   html.scrolled .nav-pill,

@@ -7,7 +7,13 @@ another builder; this README covers the layout only. No build step, no package, 
 to another origin.
 
 Brief: `docs/design/b-final-brief.md`. Requirements touched: FR-03, FR-04, FR-06, FR-11,
-FR-14, FR-15, NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.
+FR-14, FR-15, FR-21, FR-22, NFR-01, NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.
+
+**Sections 1 to 8 are the builder's notes of the first build and describe the state before
+the author's review.** What the author changed on 2026-12-05 (the tinted rim, the lines
+that set like ink, the landing digits, the held hero, the sheet between pages, the closing
+sheet, the second display face to compare) is in section 9, which wins where the two
+disagree.
 
 ## 1. Rationale
 
@@ -257,3 +263,34 @@ page transition, the theme cross-fade and the thumb slide as moving pictures.
 - **The digit constant** 0.65 (average width of a digit in Golos Text 900) is carried over
   from B and was not measured again.
 - `About`, `Projects`, `Plans` and `Contact` point to `#`.
+
+## 9. Changes after the author's review (2026-12-05, self-review CP-4)
+
+The author accepted the design "with changes". His words are in
+`docs/ai-log/08-design-ink-sheet-lens-photo.md`; the measurements and pictures are in
+`docs/design/variants/b-final/README.md`, section 14.
+
+| Change | Where | How it works |
+|---|---|---|
+| **The rim is tinted** | `style.css`, section 6, `.glass::before` | The lens layer has a border of 5 px in the colour of the body (`--glass-tint`). A browser that cannot bend the page there (Safari, Firefox) blurs it lightly instead: Chromium reads `backdrop-filter: url(#glass-lens)`, Safari reads `-webkit-backdrop-filter: blur(0.25rem)`. The open menu sheet has no lens in its rim (`.site-menu:popover-open::before`): the lens map is stretched over the whole element, and on a sheet that tall its band moved the words of the page instead of bending them. Its rim is tinted and blurred in every browser. |
+| **Display role** | Tokens `--font-display`, `--weight-display`, `--digit-width`, `--headline-spacing` | The name and the year numerals take their face from one token, so the choice between Golos Text 800 and Rubik 900 is four values. `?display=rubik` and `?display=golos` switch it. Everything of Rubik is marked `DEV-ONLY`. |
+| **Home: the introduction is a statement** | `index.html`, band "In short"; `.headline` | The introduction left the hero and stands as two large statements, set line by line. The words are the author's introduction from `content.md`, unchanged; only the line breaks and the label "In short" are new. |
+| **Lines that set like ink** (`FR-21`) | `style.css`, section 14; filter `#ink` in each page | A line is two nested boxes. The inner one is blurred (`filter: blur()`, from 0.28 em to 0); the outer one carries an SVG filter that turns every half-transparent pixel either solid or clear (`feColorMatrix`, alpha × 24 − 10). Blurred letters under a hard threshold run together like wet ink and separate as the blur shrinks. The progress is tied to the scroll position with `animation-timeline: view()`; at the end the outer filter is taken off, so a line at rest is plain text. Without that feature `motion.js` starts the same two animations once, 900 ms, when the block comes into view (class `io`). Without JavaScript and under reduced motion no filter is applied at all. A line is only as wide as its words (`width: fit-content`), because a filter costs by the area it covers. |
+| **Year digits land** | Section 15; `.land .d` | Each digit is a box of its own and drops in from 0.3 em above its place, fading in, while the year enters the window, each a little later than the one before. A screen reader gets the year as one word (`.sr-only`); the digit boxes are hidden from it. The two years at the top of Education do not land: they are in the window from the start. |
+| **Held hero** | Section 16; `motion.js`, part 3 | On a window of 1200 px or more the hero stays in place (`position: sticky`) while the next band slides over it, and blurs and dims a little while it is covered (`animation-timeline: scroll()`). `motion.js` sets the class and the offset, because a hero that is taller than the window must first scroll until its lower edge shows. Once the hero is covered it is not drawn any more (opacity 0, no filter): a blurred layer under the bands would be computed again for every frame of the rest of the page. When the keyboard focus reaches a control inside the covered hero, `motion.js` scrolls back to the top, because a browser does not scroll to something that, by its position, is in the window. No snap points, no scroll listener for the effect itself. |
+| **The sheet between pages** | Section 13 | `@view-transition { navigation: auto; types: sheet; }`: the new page slides up over the old one, which dims, moves up a little and blurs, in 520 ms. The floating controls have names of their own and stand still. Where the browser has no cross-document view transition, the head script adds the class `faded` after a same-origin navigation and the new page fades in (300 ms). Under reduced motion: `navigation: none`. The two years no longer travel between Home and Education; one moving thing between pages is enough. |
+| **Closing sheet** (`FR-22`) | `footer.closing`, section 10 | Replaces the footer on every page: black paper and white type in both themes, "Contact" in the display role, two lines that set like ink, four links, the date, the request line. Behind it the name in three scripts, in outline, drifts sideways with the scroll (`aria-hidden`). |
+
+**What is animated now.** `transform` and `opacity` everywhere, and `filter` in four named
+keyframes only: `ink-set`, `ink-edge`, `hero-under`, `sheet-under`. This is the author's
+second exception (the first is the glass). `scripts/check-prototypes.mjs` fails on any
+other animated property and on `filter` anywhere else.
+
+**Words that are new and not in `content.md` yet:** "In short", "Contact" (as the title of
+the closing sheet), "Contact form", and the two lines of the closing sheet. The Russian and
+Kazakh versions are not written.
+
+**What sections 1 to 8 say that no longer holds:** the footer and its request line (now the
+closing sheet); "the clear rim is not tinted"; "between pages 2024 and 2028 keep their
+`view-transition-name`"; "only `transform` and `opacity` are animated"; "the dark menu
+sheet was not looked at" (measured and looked at, section 14 of the design page).

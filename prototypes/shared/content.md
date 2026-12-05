@@ -117,7 +117,8 @@ author's words unless marked as a draft.
 - Route labels, from the sitemap of `docs/03-design.md`: `/en/` (Home), `/en/about/`,
   `/en/education/`, `/en/projects/`, `/en/plans/`, `/en/contact/`.
 - Request detail: `GET /en/ 200` on Home, `GET /en/education/ 200` on Education.
-- The portrait stays the placeholder until the author supplies the photo. Alternative
+- The five variants A to E show the placeholder. The refined design (`b-final/`) uses
+  the author's photo since 2026-12-05. Alternative
   text: Portrait of Yergali Ussibaliyev. `TODO(Yergali)`: one sentence that describes the
   photo, once it is supplied, for a fuller alternative text.
 
