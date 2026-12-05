@@ -1,0 +1,380 @@
+/* The portrait on Home, in three temporary options. The author picks one; then the other
+   two are removed, and with them the control that switches between them (section 8).
+
+   How it is built, from back to front, inside .portrait__frame:
+     1. the real photo (<picture>), always in the page, with its alternative text;
+     2. the treatment (.portrait__treatment, aria-hidden), which lies over the photo:
+        halftone screens, or the portrait as text, made at build time by
+        scripts/render-portrait.mjs, so they show without JavaScript;
+     3. the lens of option 1, which shows the photo again through a round glass.
+
+   The option is chosen by data-portrait="tritone | resolve | ascii" on the figure.
+   Every var() has a fallback value, so this file also works without style.css. */
+
+/* ---------- 1. Files and sizes ---------- */
+
+.portrait {
+  /* The halftone masks. Changing the photo means changing "stand-in" to "portrait" here
+     and in the <picture>. */
+  --portrait-coarse-ink: url("stand-in-coarse-ink.png");
+  --portrait-coarse-red: url("stand-in-coarse-red.png");
+  --portrait-fine-ink: url("stand-in-fine-ink.png");
+  --portrait-fine-red: url("stand-in-fine-red.png");
+
+  /* The lens: its width, and where its centre rests while no pointer is on the portrait.
+     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom. */
+  --lens-size: 36cqw;
+  --lens-home-x: 60cqw;
+  --lens-home-y: 42cqw;
+
+  --portrait-ease: var(--ease, cubic-bezier(0.2, 0.7, 0.1, 1));
+}
+
+/* In the dark theme the paper is dark and the ink is light. The same masks would show a
+   negative, so the build script makes a second set in which the dots grow where the photo
+   is light. The two blocks below are identical, like the two blocks of dark tokens in
+   style.css: one for "the system is dark", one for "the visitor chose dark". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portrait {
+    --portrait-coarse-ink: url("stand-in-coarse-ink-dark.png");
+    --portrait-coarse-red: url("stand-in-coarse-red-dark.png");
+    --portrait-fine-ink: url("stand-in-fine-ink-dark.png");
+    --portrait-fine-red: url("stand-in-fine-red-dark.png");
+  }
+}
+
+:root[data-theme="dark"] .portrait {
+  --portrait-coarse-ink: url("stand-in-coarse-ink-dark.png");
+  --portrait-coarse-red: url("stand-in-coarse-red-dark.png");
+  --portrait-fine-ink: url("stand-in-fine-ink-dark.png");
+  --portrait-fine-red: url("stand-in-fine-red-dark.png");
+}
+
+/* ---------- 2. The frame and the photo ---------- */
+
+.portrait__frame {
+  position: relative;        /* the layers are placed against it */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;          /* the lens is cut off at the edge of the picture */
+  container-type: inline-size; /* gives the layers the cqw unit */
+  background: var(--color-paper, #ffffff);
+}
+
+.portrait .portrait__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 3. The treatment ---------- */
+
+.portrait__treatment,
+.portrait__screen,
+.portrait__dots {
+  position: absolute;
+  inset: 0;
+}
+
+/* Nothing of the treatment shows until an option asks for it (section 4). */
+.portrait__screen,
+.portrait__ascii,
+.portrait__lens {
+  display: none;
+}
+
+/* One halftone screen: a sheet of paper with two layers of dots on it. A layer is a plain
+   coloured rectangle; the PNG of the build script is its mask, so only the dots are left.
+   The colour is a token, which is why the inks follow the theme without JavaScript. */
+.portrait__screen {
+  background: var(--color-paper, #ffffff);
+}
+
+.portrait__dots {
+  -webkit-mask-size: 100% 100%; /* Safari before 15.4 and Chromium before 120 need the prefix */
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.portrait__dots--red {
+  background: var(--color-red, #e30613);
+}
+
+.portrait__dots--ink {
+  background: var(--color-ink, #000000);
+}
+
+.portrait__screen--coarse .portrait__dots--red {
+  -webkit-mask-image: var(--portrait-coarse-red);
+  mask-image: var(--portrait-coarse-red);
+}
+
+.portrait__screen--coarse .portrait__dots--ink {
+  -webkit-mask-image: var(--portrait-coarse-ink);
+  mask-image: var(--portrait-coarse-ink);
+}
+
+.portrait__screen--fine .portrait__dots--red {
+  -webkit-mask-image: var(--portrait-fine-red);
+  mask-image: var(--portrait-fine-red);
+}
+
+.portrait__screen--fine .portrait__dots--ink {
+  -webkit-mask-image: var(--portrait-fine-ink);
+  mask-image: var(--portrait-fine-ink);
+}
+
+/* The portrait as text: 64 letters on 48 lines (the numbers of the build script).
+   A letter of IBM Plex Mono is 0.6 em wide, so 64 letters are 38.4 em: the font size that
+   makes them exactly as wide as the frame is its width divided by 38.4. With a line height
+   of 1 the 48 lines are then exactly as tall as the frame. */
+.portrait__ascii {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-paper, #ffffff);
+  color: var(--color-ink, #000000);
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: calc(100cqw / 38.4);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  user-select: none; /* decoration: a drag across it should not select 3000 letters */
+}
+
+/* ---------- 4. The three options ---------- */
+
+/* Option 1, "tritone": the fine screen, and the lens (shown by portrait.js). */
+.portrait[data-portrait="tritone"] .portrait__screen--fine {
+  display: block;
+}
+
+/* Option 2, "resolve": the coarse screen lies on the fine screen, which lies on the photo.
+   portrait.js writes --scroll on the figure: 0 at the top of the page, 1 when the effect
+   is over. In the first half the coarse screen fades and uncovers the fine one, in the
+   second half the fine screen fades and uncovers the photo. Without JavaScript --scroll
+   is not set and the coarse screen simply stays. */
+.portrait[data-portrait="resolve"] .portrait__screen {
+  display: block;
+}
+
+.portrait[data-portrait="resolve"] .portrait__screen--coarse {
+  opacity: clamp(0, 1 - var(--scroll, 0) * 2, 1);
+}
+
+.portrait[data-portrait="resolve"] .portrait__screen--fine {
+  opacity: clamp(0, 2 - var(--scroll, 0) * 2, 1);
+}
+
+/* Option 3, "ascii": the text portrait. It fades as the page scrolls, and where a pointer
+   can hover it also gives way to the photo while the pointer is on it. */
+.portrait[data-portrait="ascii"] .portrait__ascii--light {
+  display: block;
+}
+
+.portrait[data-portrait="ascii"] .portrait__treatment {
+  opacity: calc(1 - var(--scroll, 0));
+}
+
+@media (hover: hover) {
+  .portrait[data-portrait="ascii"] .portrait__frame:hover .portrait__treatment {
+    opacity: 0;
+  }
+}
+
+/* The text for the dark theme (heavy letters where the photo is light). Two identical
+   blocks again, for the same reason as in section 1. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portrait[data-portrait="ascii"] .portrait__ascii--light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .portrait[data-portrait="ascii"] .portrait__ascii--dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .portrait[data-portrait="ascii"] .portrait__ascii--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .portrait[data-portrait="ascii"] .portrait__ascii--dark {
+  display: block;
+}
+
+/* ---------- 5. The lens of option 1 ---------- */
+
+/* A round window that is moved with transform. Its centre is at --lens-x / --lens-y,
+   measured from the top left corner of the frame. While a pointer is on the portrait,
+   portrait.js writes the pointer position into these two properties. Otherwise the lens
+   rests at its home and slides down the face as the page scrolls (--scroll, 0 to 1). */
+.portrait__frame {
+  --lens-x: var(--lens-home-x);
+  --lens-y: calc(var(--lens-home-y) + var(--scroll, 0) * 50cqw);
+}
+
+/* portrait.js removes the attribute "hidden" from the lens when it may be used. */
+.portrait[data-portrait="tritone"] .portrait__lens:not([hidden]) {
+  display: block;
+}
+
+.portrait__lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  border-radius: 50%;
+  overflow: hidden;
+  /* translate(-50%, -50%) puts the centre of the lens, not its corner, on the point. */
+  transform: translate(var(--lens-x), var(--lens-y)) translate(-50%, -50%);
+  transition: transform 200ms var(--portrait-ease);
+  animation: portrait-lens-in 400ms var(--portrait-ease) backwards;
+  /* The same glass as the navigation: a light rim and a shadow that lifts it off the page. */
+  box-shadow:
+    0 0 0 1px var(--glass-edge, rgb(255 255 255 / 0.85)),
+    0 0.4rem 1.2rem var(--glass-shadow, rgb(0 0 0 / 0.28));
+}
+
+@keyframes portrait-lens-in {
+  from { opacity: 0; }
+}
+
+/* The copy of the photo inside the lens (made by portrait.js). It is as large as the
+   frame and is moved the opposite way of the lens, so every point of it stays exactly
+   over the same point of the photo underneath: the lens seems to look through the dots. */
+.portrait .portrait__lens img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 125cqw;
+  max-width: none; /* style.css limits images to the width of their parent */
+  object-fit: cover;
+  transform: translate(calc(var(--lens-size) / 2 - var(--lens-x)), calc(var(--lens-size) / 2 - var(--lens-y)));
+  transition: transform 200ms var(--portrait-ease);
+}
+
+/* The body of the glass, over the photo: a highlight along the upper edge, a faint dark
+   line along the lower edge, a thin ring of the glass tint, and a soft sheen at the upper
+   left where the light falls on it. Nothing here is animated. */
+.portrait__lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 22%, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 42%);
+  box-shadow:
+    inset 0 0.1rem 0.05rem var(--glass-edge, rgb(255 255 255 / 0.85)),
+    inset 0 -0.08rem 0.05rem rgb(0 0 0 / 0.3),
+    inset 0 0 0 0.3rem var(--glass-tint, rgb(255 255 255 / 0.6));
+}
+
+/* ---------- 6. The button "Show the original photo" ---------- */
+
+/* portrait.js removes "hidden" from the button; without JavaScript it is never seen. */
+.portrait__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px tap target */
+  margin-top: var(--space-1, 0.5rem);
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-ink, #000000);
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink, #000000);
+  font: inherit;
+  font-size: var(--size-meta, 0.875rem);
+  cursor: pointer;
+}
+
+/* While hidden, the button is invisible but keeps its place. Otherwise the text under
+   the portrait would jump down by one line when the script shows the button. */
+.portrait__toggle[hidden] {
+  visibility: hidden;
+}
+
+.portrait__toggle:hover {
+  background: var(--color-ink, #000000);
+  color: var(--color-paper, #ffffff);
+}
+
+.portrait__toggle:focus-visible {
+  outline: 3px solid var(--color-red, #e30613);
+  outline-offset: 2px;
+}
+
+/* The button was pressed: the whole treatment fades and the photo is seen. */
+.portrait .portrait__treatment {
+  transition: opacity 400ms var(--portrait-ease);
+}
+
+.portrait.is-original .portrait__treatment {
+  opacity: 0;
+}
+
+/* ---------- 7. Reduced motion ---------- */
+
+/* Nothing moves and nothing fades: portrait.js does not start the lens or the scroll
+   effect, and the button and the hover of option 3 switch at once. */
+@media (prefers-reduced-motion: reduce) {
+  .portrait .portrait__treatment,
+  .portrait__lens,
+  .portrait .portrait__lens img {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ---------- 8. DEV-ONLY: the box that switches between the options ---------- */
+
+.portrait-dev {                                             /* DEV-ONLY */
+  position: fixed;                                          /* DEV-ONLY */
+  right: 0.75rem;                                           /* DEV-ONLY */
+  bottom: 0.75rem;                                          /* DEV-ONLY */
+  z-index: 10;                                              /* DEV-ONLY */
+  display: flex;                                            /* DEV-ONLY */
+  flex-wrap: wrap;                                          /* DEV-ONLY */
+  align-items: center;                                      /* DEV-ONLY */
+  gap: 0.25rem;                                             /* DEV-ONLY */
+  max-width: calc(100vw - 1.5rem);                          /* DEV-ONLY */
+  padding: 0.5rem;                                          /* DEV-ONLY */
+  border: 2px dashed var(--color-red, #e30613);             /* DEV-ONLY */
+  background: var(--color-paper, #ffffff);                  /* DEV-ONLY */
+  color: var(--color-ink, #000000);                         /* DEV-ONLY */
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace); /* DEV-ONLY */
+  font-size: 0.8125rem;                                     /* DEV-ONLY */
+}                                                           /* DEV-ONLY */
+
+.portrait-dev[hidden] {                                     /* DEV-ONLY */
+  display: none;                                            /* DEV-ONLY */
+}                                                           /* DEV-ONLY */
+
+.portrait-dev p {                                           /* DEV-ONLY */
+  flex-basis: 100%;                                         /* DEV-ONLY */
+  margin: 0;                                                /* DEV-ONLY */
+}                                                           /* DEV-ONLY */
+
+.portrait-dev button {                                      /* DEV-ONLY */
+  min-height: 2.75rem;                                      /* DEV-ONLY */
+  padding: 0 0.6rem;                                        /* DEV-ONLY */
+  border: 1px solid var(--color-ink, #000000);              /* DEV-ONLY */
+  border-radius: 0;                                         /* DEV-ONLY */
+  background: none;                                         /* DEV-ONLY */
+  color: inherit;                                           /* DEV-ONLY */
+  font: inherit;                                            /* DEV-ONLY */
+  cursor: pointer;                                          /* DEV-ONLY */
+}                                                           /* DEV-ONLY */
+
+.portrait-dev button[aria-pressed="true"] {                 /* DEV-ONLY */
+  background: var(--color-ink, #000000);                    /* DEV-ONLY */
+  color: var(--color-paper, #ffffff);                       /* DEV-ONLY */
+}                                                           /* DEV-ONLY */
+
+.portrait-dev button:focus-visible {                        /* DEV-ONLY */
+  outline: 3px solid var(--color-red, #e30613);             /* DEV-ONLY */
+  outline-offset: 2px;                                      /* DEV-ONLY */
+}                                                           /* DEV-ONLY */

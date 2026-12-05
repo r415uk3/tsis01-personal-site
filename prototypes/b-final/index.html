@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Until the style sheet has arrived the browser paints an empty page. This line lets it
+       paint that empty page dark when the system is dark. -->
+  <meta name="color-scheme" content="light dark">
+  <title>Yergali Ussibaliyev</title>
+  <!-- Runs before the first paint, which is why it is the one script that is written into
+       the page (the same on every page, so the Content Security Policy can allow it by its
+       hash). It does three things that must not come late:
+       1. says that JavaScript runs (class "js"), so the style sheet may start the load sequence;
+       2. puts back the theme the visitor chose, so the wrong theme never flashes;
+       3. notes when the page was reached through a page transition (see motion.js). -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          root.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked (private mode, strict settings): the system theme is used.
+      }
+      window.addEventListener('pagereveal', function (event) {
+        if (event.viewTransition) {
+          root.classList.add('arrived');
+        }
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portrait/portrait.css">
+  <script src="motion.js" defer></script>
+  <script src="portrait/portrait.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The lens of the glass: a filter that bends what lies behind a glass element along its
+       rim. glass-map.svg says where and how far (its head explains how). Only Chromium
+       browsers draw a filter like this behind an element; the others leave it out. -->
+  <svg class="glass-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="glass-map.svg" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-pill glass" aria-label="Main">
+      <a class="site-name" href="index.html">Yergali Ussibaliyev</a>
+      <!-- On a small screen the six links fold into a menu. "popovertarget" opens and
+           closes the list below without JavaScript (the Popover API). -->
+      <button class="menu-button" type="button" popovertarget="site-menu">Menu</button>
+      <ul class="site-menu glass" id="site-menu" popover>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Plans</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <!-- Hidden until motion.js shows it: without JavaScript the theme follows the system
+           and there is nothing to switch. The three texts are the names of its three states. -->
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden
+              data-label-system="Theme: system. Switch to light."
+              data-label-light="Theme: light. Switch to dark."
+              data-label-dark="Theme: dark. Switch to system.">
+        <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25"/>
+          <path class="theme-icon__half" d="M12 3.75a8.25 8.25 0 0 0 0 16.5z"/>
+        </svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.75 1.75M16.95 16.95l1.75 1.75M5.3 18.7l1.75-1.75M16.95 7.05l1.75-1.75"/>
+        </svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M20.5 11.5A8.5 8.5 0 1 1 12.5 3.5 7 7 0 0 0 20.5 11.5z"/>
+        </svg>
+      </button>
+    </nav>
+
+    <nav class="lang-nav" aria-label="Language">
+      <!-- data-current is the number of the current language; it puts the thumb under it. -->
+      <div class="lang-switch glass" data-current="3">
+        <span class="lang-switch__thumb" aria-hidden="true"></span>
+        <ul>
+          <li><a href="type.html" lang="kk" hreflang="kk">Қазақша</a></li>
+          <li><a href="type.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero grid">
+      <p class="hero__status mono reveal">Third year at KBTU · Junior backend developer · Almaty</p>
+      <h1 class="hero__name display reveal">Yergali Ussibaliyev</h1>
+      <p class="hero__names reveal"><span lang="ru">Ергали Усибалиев</span> · <span lang="kk">Ерғали Усибалиев</span></p>
+      <p class="hero__role statement reveal">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+      <!-- The portrait: the photo itself, a stylised treatment over it, and a button that
+           shows the photo without the treatment. The markup below is portrait/snippet.html
+           (three temporary options; the lines marked DEV-ONLY go when one is chosen). It is
+           not indented, because inside the two <pre> elements every space is part of the
+           picture. Styles: portrait/portrait.css. Behaviour: portrait/portrait.js. -->
+      <figure class="portrait reveal" id="portrait" data-portrait="tritone">
+<div class="portrait__frame">
+  <!-- The photo: always in the page, in three formats and two widths. On a wide screen
+       the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
+       width less the two margins. -->
+  <picture>
+    <source type="image/avif" srcset="portrait/stand-in-384.avif 384w, portrait/stand-in-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <source type="image/webp" srcset="portrait/stand-in-384.webp 384w, portrait/stand-in-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <img class="portrait__photo" src="portrait/stand-in-768.jpg" alt="Portrait of Yergali Ussibaliyev." width="768" height="960">
+  </picture>
+
+  <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
+       readers; they get the alternative text of the photo. -->
+  <div class="portrait__treatment" aria-hidden="true">
+    <!-- Options 1 and 2: the fine halftone screen (red dots, then ink dots). -->
+    <div class="portrait__screen portrait__screen--fine">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+    <!-- Option 2: the coarse halftone screen, on top of the fine one. -->
+    <div class="portrait__screen portrait__screen--coarse">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+    <!-- Option 3: the portrait in the letters of the name. The text is the content of
+         stand-in-ascii-en.txt (light theme) and stand-in-ascii-en-dark.txt (dark theme).
+         Inside these two elements every space counts: the lines of text must stay at
+         the left edge of the file, however deep the figure is indented. -->
+    <pre class="portrait__ascii portrait__ascii--light">
+v v v v v v v v v v v v v v v v v v v v v v v v v vv vv vvvvvvvv
+ v v v v v   v v   v   v v   v v   v v v v v v v vv vv vv v v v
+v v   v   v v   v v  vv    v     v    v v v v v vv v vv vv rvv e
+ v  vv  vv v v v v  v   v v vvvyavayrv   v v v v v vv vv vvv vvv
+v  v  v v   v v   v  v v vvaUbgbbgbggbgi  v v v v v v v vv vv vv
+ v v v v  v    v v v    UUbgbbbgbgbgbggggv v v v v v v vv vv rv
+v v v   v  v v  v    vlggbbbbbbbgUbbbgbgggv  v vv vvv vv vv vv l
+ v   v v v  v v   v vvggUUUUUbbbbbgbgUgbgggv  v  v  vv vv vvv rv
+v  v  v   v  v  v   vggggggbbbbgbbbbgggggggb v vv vv  v vv v vv
+  v v  v v v   v v  ggU vagggggggggggggabgggv v  v v vvv vv vv l
+v  v v  v   v v    vgg      vvvvvrvvvv vvUggU  vv v vv  v vvv rv
+ v  v v  v v    v  Ugv             v  vvvvbgg v v vv  vv v v vv
+  vv   v  v  v v   gg      v    v v vvvvvvyggv v v  vv vv ivvv r
+v v  v  v   v     vbv     v    v v v  v leYbg  v v v vv vv v vvv
+ v  v v  v v  v v  g   raUriyrv  vvlUbabUyUvg v v v v v v vvv v
+v  v   v  v    v   U  vUvvvvvav vvaaayabbUevbv v v v v v vv vv r
+  v  v  v   v v    e  v r bavv  v eivbavayaUa  v v vv vvv vv vvv
+ v v  v  v v     v v   v  i    v vv  avvleUyav  v v  vv  v vv v
+v v v  v  v  v v  v v       v v vv vv vvYaUYa vv v vv v vvv vv i
+ v   v  v   v   v  v     v v    vvv vvvvyaUUy v v v vv vv vv vvv
+v  v  v  v v  v  v  v  v     v  vvvv vvvYbY v  v v v  v vv vv vv
+  v v v v v  v  v  v      v v v vYlv vvvYgv  vv v v vv v vv vvv
+v v  v v   v   v  v  v  v    vvv gr vv YUa v v v v v vv vv v v r
+ v v  v  v  v v  v  v  v  v    vv v v lrUv  v v v v v vv vv lvvv
+v   vv  v v  v  v  v  v  v vvrYvvvvvvvvlv  v v v v vvv vv vvv v
+ v v  v  v v  v  v  v  v     vvv vv v vv  v v v v v v v vv v rvv
+v v v  v  v v  v  v  v  v   v  vv vv v  v vv v v v v v v vv rv v
+ v v v  vv   v  vv v  v  vvv  v  v vvv v v  v v v vvv vvv vvv iv
+v v   vv  v v v v   v  vv vUiivvvvaigy v v v v v vv  vv vv v ivv
+ v  vv  v  v v v  v v v   UUabUaUUUUbU  v v v v vv vvv vv rvvvv
+v v v v  vv v   v v  v v vvaUUaUaUaUbbv v vv v vv v v vv vv vv i
+ v v v vv  v  vv v v v  v  vvvvvyleYab v v  v vv v vvv vvv iv lv
+v v v v  v  vv  v v v v v v   v vvvvvav v vv vv v vv vv v ivvvvv
+ v v v v  vv  v v  v   v  v vv v vvvrb   v  v v vvv v vvvvv vv v
+v v v v vv  vv v  v  vvvv  vvvvvvvvrrv aav v v v v vvv v v yv ev
+ v v v v  v     vvvvbUUbgv     vv v   vggbgbUvv v v  vvvvvvvvvvv
+v v v v  v vvvyUlaeaUaUbbgg          ggggggbgggggblrv v  vv vvvv
+ v v v vvvvrrrrvvvvvyaaabUgg        gggbbbbgUUUgggggggUiv vvvv v
+v v v rvvvvvvvvvvvvvveyaUUUgU      gggbgbbgbUUbbbbgbggggggv v yv
+v vvvyrvvvvvvvvvvvvvlaUUaUUUgv    yggbgUbgbbUbbgbgbgbbgbggggvvvv
+ vvryYlrrrrrvrrilYeyabUUUUUUbg   vbgbgUbgbgUUbgbbbgbbgbgbggggyv
+vveaeeeeeaeeaaaaUaUaabbUUUUUbgg  ggbgUbbbgbUbbbgbgbbgbgbgbgbggev
+vYeyeyaaaaaaUaUaaUeaUUbUUUUUUbgvvgbgUbgbgbbbbgbbgbggbgbgbgbggggr
+rayeyaeeaaaaaaaUaaaUaUUUUUUUUUbgggbbbgUgUgbbbbggbgbbgbgbgbggbggg
+yyeyeaeaaaaUaaUyUaUaUaUUUUUUUUbUabgbgbbbgbbbbgbbgbgbgbggbgbgbgbg
+yeyaeaaaaaUyaUeaaUaUaUUUUUUUUbbUUbbgbbgbbgUUbbggbgbgbgbbgbgbgbgb
+eyaaaaaaaaaaUeaUUaUaUaUbUUUUbbbUabgbbgbggUUUbgbbgbgbgbggggbgggbg
+yaaaaaaaUaUaaUaUaUaUaUabbbbbbbUUUUbgbbgbbbbbbbbgbbbgbgbgUbgbbbgb</pre>
+    <pre class="portrait__ascii portrait__ascii--dark">
+vvvvvrvrvrrvrrvrrrrvrrrvrrvrvrvrvvvvrvvvvvvvvvvvvvvvvvvvvvv vvv
+vrvrrvrvrrvrrrrrrrvlrrvlrvirrvirilrvvvvvvvvvvvvvvvvv vv v vvv vv
+vvrvrvrrrviirrrrrrrrrrirriYeaUaaaeaaaayvvvvvvvvvvvv avvvvvv vv v
+vrvrvirrrrrrrrrrrrrirriiaaUivv v  v vvYaavvvvvvvvv avv vv vvv iv
+rvrrrrrrviriiiiiiililieUev             vvarvvvvvvvvvvvvv evv rv
+vrrvrrrrriliillillillaUv                 vYrvvvvvvvvvvvvvv vvv v
+rrvirrrrriillilYlllYaU                    vrrvvvvvvvv vvv yvv rv
+vrrrrrrrillllllYYYyaU      v               vivvvvvvv avv yvv vv
+rrrrrrrililiYYYyyYybv          v   v        rlvvvvvvvvvvvvv rvvv
+rrvirrillYlYyYyyYyUa   av                   vivvvvvvvvvvv vvvv v
+rrrrrliiYllyYyyyyybv  agggbarvv v v vvvvv    yrvvvvvvvv vvvv vv
+rrrriillllYyyyyyeaU  vgUUUgbgbbgeUlarvv v    yrvvvvvvv yvvv lv i
+rrrriliYlYyyYyyyeaU  UbUaUaUaaaYivvvvv v v   YYvvvvvv avvv Yv Yv
+rvirliYlYyYyyyeeyUU vUUbgUbUbbalvrYrvvvv  v  ryvvvvvvvvvv yvvvv
+riirilllYyyyyeyeeUa rbav    v yYlv       v   ylvvvvvvvvvvvvv vvv
+rrrilillYYyyyyeeyUU Ubv  vvv  vlrv  v      v Yivvvvvvvvv vv Yv v
+rrriilliYyyyyyyeaaU Ubrvvv  vvvyv v v vv v   alvvvvvvv vrvvvvvv
+rrrrilllYyYYyeyeyaaieUaeyb aUvyavvvlr v v   vvrvvvvvvvvvvv vv vv
+rrrrliilYYyyyyyyeaeviUUaUagUYyYUv vvvv v   v vrvvvvvvvvvv yvvvv
+rrrrrlllllYyyyyyyaavvUaUaUaeyiyav vvvvv      evvvvvvvv vvvvv v r
+vrrrrriliYYYyYyyyyeyraUaUaaaeYaUv vvv v v vvilvvvvvvvvvvvv vvvvv
+rrrrrriilllYYyYyyyyyYaUaUaUyeyrev  vvv v  vlivvvvvvvvvvv vvvv v
+rvrrrrrlilllllYyYYyYYiaUaaaeyv v  vv vv   yrvvvvvvvvv vvvvvv rvv
+virrrrrrliiliYYllYYYyiyaaaaaUaavryvvrv v ravvvvvvvvvvvvvv v iv v
+rrvrrrrriilillillYYYiYryaaavv v v v vvv vrrvvvvvvvvvvvv vvvvv lv
+vvirvrrrrriiiliillillliryaayvv v vvvv v ervvvvvvvvvvvv yvvv vvv
+rrvrrrvrrrrriiiliiliiiiireUUaryvrvvvvvvyrvvvvvvvvvvv vvvv vvvv v
+vvrvrvirrrrrrrrriiiiiiirryvviYlrvvvv vvvvvvvvvvvvvvvvvvv yvv vvv
+vrvrvrrvrrvrrrrrrrrriirrra   v v v    yrvvvvvvvvvvv vvv Yv vv v
+vvvvrvrvrvirrrvirrrrrrrrra            arvvvvvvvvvvvvvv lvvvv rvv
+vrvrvvrvrrvrvrrrvrrvrvrviav   v       aivvvvvvvvvv vv yvv v rv v
+vvvvvrvvvrvrvrvrrvvrvrrrrivvvv  v v v ervvvvvvvvv yvvvvv vvvv v
+vvvvvvvrvvrvrvrvvrrvrrvvvrirrvrYvvvv  yrvvvvvvvv yvv vv rv v vvv
+vvvvvvvvrvvvvrvvrvvliyaayUvvvvvvv v   yyYYrvvvv yvv yv iv ivvv v
+vvvvvvvvvvvrvvrllaaeYrv vbbvv v v  v ya vvvvvrvyvvvvv Yv lv v v
+vvvvvvvvvvrryeYYvv       vbgbgvv yaygav       vvvvvvvvvvvv v vvv
+vvvvvvvvYYivv v    v       agggbgbbbv               vvvvv vvv v
+vvvvvvrvv v  v v vv  v v    bgUUUaba                    vvv vv v
+vvvvvvv  v vv v v v v        ggaagU                        yv v
+vvvv   vv v  v v v v  v      vgUbbv                          yvv
+vv  v v  v v  v   v      v    aggl           v                v
+v v     v    v  v       v      bb          v                   v
+v   v v    v        v  v       vv         v        v           v
+  v    v  v   v  v v         v           v
+ v  v v  v   v              v
+   v        v   v    v                  v                v
+v v   v v  v      v     v  v
+     v    v    v    v           v      v           v    v      v</pre>
+    <!-- Option 1: the lens. portrait.js puts a copy of the photo into it and shows it. -->
+    <div class="portrait__lens" hidden></div>
+  </div>
+</div>
+
+<!-- Shown by portrait.js. The two texts are here so that the script holds no words. -->
+<button class="portrait__toggle" type="button" hidden data-label-original="Show the original photo" data-label-stylised="Show the stylised portrait">Show the original photo</button>
+
+<div class="portrait-dev" hidden> <!-- DEV-ONLY -->
+  <p>Temporary: portrait option</p> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="tritone" aria-pressed="true">1 Tritone, lens</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="resolve" aria-pressed="false">2 Resolve</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="ascii" aria-pressed="false">3 Letters</button> <!-- DEV-ONLY -->
+</div> <!-- DEV-ONLY -->
+
+<!-- The caption is the last element on purpose: HTML allows a figcaption only as the first
+     or the last child of a figure. -->
+<figcaption>
+  Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, <time datetime="2024">2024</time>.
+  <span class="portrait__stand-in">Shown for now: a stand-in drawing made by the build script, not the author.</span> <!-- STAND-IN: remove with the real photo -->
+</figcaption>
+      </figure>
+      <p class="hero__intro reveal">I build backend services with Node.js and NestJS, and I enjoy learning new technologies early, especially breakthroughs in AI. Outside of work I build side projects, train at the gym, play competitive games (CS2 on FACEIT, PUBG, Dota 2), and watch and edit anime.</p>
+    </section>
+
+    <section class="now grid ruled" aria-labelledby="now-title">
+      <h2 class="section-title reveal" id="now-title">Now</h2>
+      <!-- Each fact is a small table of three rows: the words before the year, the year,
+           the words after it. The sentence stands beside the year, level with its top. -->
+      <ul class="subgrid" role="list">
+        <li class="fact subgrid">
+          <span class="word reveal">Since January</span>
+          <time class="year year--now reveal" datetime="2026">2026</time>
+          <p class="fact__what reveal">junior backend developer at Invictus, a fitness club network.</p>
+        </li>
+        <li class="fact fact--range subgrid">
+          <time class="year reveal" id="year-2024" datetime="2024">2024</time>
+          <span class="word reveal">to</span>
+          <time class="year year--expected reveal" id="year-2028" datetime="2028">2028</time>
+          <span class="word word--after reveal">(expected)</span>
+          <p class="fact__what reveal">Computer Systems and Software at KBTU, now in the third year.</p>
+        </li>
+        <li class="fact fact--undated subgrid">
+          <span class="word reveal">In progress</span>
+          <p class="fact__what reveal">Sandyq, a warehouse cell booking app. I am the mobile lead on a small team.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="next grid ruled" aria-labelledby="next-title">
+      <h2 class="section-title" id="next-title">Where to go next</h2>
+      <ul class="rows subgrid" role="list">
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">About</span>
+            <span class="row__route mono">/en/about/</span>
+            <span class="row__text">Hobbies, achievements and what I do outside class.</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="education.html">
+            <span class="row__title">Education</span>
+            <span class="row__route mono">/en/education/</span>
+            <span class="row__text">KBTU, the lyceum in Taraz, and six completed subjects.</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Projects</span>
+            <span class="row__route mono">/en/projects/</span>
+            <span class="row__text">Tether, Lost &amp; Found, a university information system, Sandyq and this website.</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Plans</span>
+            <span class="row__route mono">/en/plans/</span>
+            <span class="row__text">Finish the degree in 2028, grow into a mid-level backend engineer, then build my own products.</span>
+          </a>
+        </li>
+        <li class="subgrid">
+          <a class="row subgrid" href="#">
+            <span class="row__title">Contact</span>
+            <span class="row__route mono">/en/contact/</span>
+            <span class="row__text">GitHub, LinkedIn, Telegram, or a short form.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer grid ruled">
+    <ul class="footer__links subgrid">
+      <li><a href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+    <!-- The quiet signature: the request that brought this page, and its answer. -->
+    <p class="footer__request mono">GET /en/ 200</p>
+  </footer>
+</body>
+</html>

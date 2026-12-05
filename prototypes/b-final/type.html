@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Until the style sheet has arrived the browser paints an empty page. This line lets it
+       paint that empty page dark when the system is dark. -->
+  <meta name="color-scheme" content="light dark">
+  <title>Type specimen, Yergali Ussibaliyev</title>
+  <!-- Runs before the first paint, which is why it is the one script that is written into
+       the page (the same on every page, so the Content Security Policy can allow it by its
+       hash). It does three things that must not come late:
+       1. says that JavaScript runs (class "js"), so the style sheet may start the load sequence;
+       2. puts back the theme the visitor chose, so the wrong theme never flashes;
+       3. notes when the page was reached through a page transition (see motion.js). -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          root.setAttribute('data-theme', saved);
+        }
+      } catch (error) {
+        // Storage is blocked (private mode, strict settings): the system theme is used.
+      }
+      window.addEventListener('pagereveal', function (event) {
+        if (event.viewTransition) {
+          root.classList.add('arrived');
+        }
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="../shared/fonts/golos-text.css">
+  <link rel="stylesheet" href="../shared/fonts/ibm-plex-mono.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The lens of the glass: a filter that bends what lies behind a glass element along its
+       rim. glass-map.svg says where and how far (its head explains how). Only Chromium
+       browsers draw a filter like this behind an element; the others leave it out. -->
+  <svg class="glass-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="glass-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="glass-map.svg" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-pill glass" aria-label="Main">
+      <a class="site-name" href="index.html">Yergali Ussibaliyev</a>
+      <!-- On a small screen the six links fold into a menu. "popovertarget" opens and
+           closes the list below without JavaScript (the Popover API). -->
+      <button class="menu-button" type="button" popovertarget="site-menu">Menu</button>
+      <ul class="site-menu glass" id="site-menu" popover>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="#">Projects</a></li>
+        <li><a href="#">Plans</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+      <!-- Hidden until motion.js shows it: without JavaScript the theme follows the system
+           and there is nothing to switch. The three texts are the names of its three states. -->
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden
+              data-label-system="Theme: system. Switch to light."
+              data-label-light="Theme: light. Switch to dark."
+              data-label-dark="Theme: dark. Switch to system.">
+        <svg class="theme-icon theme-icon--system" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="8.25"/>
+          <path class="theme-icon__half" d="M12 3.75a8.25 8.25 0 0 0 0 16.5z"/>
+        </svg>
+        <svg class="theme-icon theme-icon--light" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.75 1.75M16.95 16.95l1.75 1.75M5.3 18.7l1.75-1.75M16.95 7.05l1.75-1.75"/>
+        </svg>
+        <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M20.5 11.5A8.5 8.5 0 1 1 12.5 3.5 7 7 0 0 0 20.5 11.5z"/>
+        </svg>
+      </button>
+    </nav>
+
+    <nav class="lang-nav" aria-label="Language">
+      <!-- data-current is the number of the current language; it puts the thumb under it. -->
+      <div class="lang-switch glass" data-current="3">
+        <span class="lang-switch__thumb" aria-hidden="true"></span>
+        <ul>
+          <li><a href="type.html" lang="kk" hreflang="kk">Қазақша</a></li>
+          <li><a href="type.html" lang="ru" hreflang="ru">Русский</a></li>
+          <li><a href="index.html" lang="en" hreflang="en" aria-current="true">English</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">Type specimen</h1>
+      <p class="page-head__lead statement reveal">Golos Text sets everything that is read. IBM Plex Mono sets the routes, the status line and the request line. This page shows both in the three languages of the site.</p>
+    </section>
+
+    <section class="specimen grid ruled" aria-labelledby="names-title">
+      <h2 class="section-title" id="names-title">The name and the first screen in three languages</h2>
+      <p class="specimen__note">The three spellings of the name are the author's. The Russian and Kazakh paragraphs are drafts for a typography test only: they have not been reviewed by the author and are not site content. The Russian and Kazakh status lines are drafts by the builder of this page, translated from the author's English line, also not reviewed.</p>
+
+      <div class="hero subgrid" lang="en">
+        <p class="hero__status mono">Third year at KBTU · Junior backend developer · Almaty</p>
+        <p class="hero__name display">Yergali Ussibaliyev</p>
+        <p class="hero__role statement">Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.</p>
+        <p class="hero__intro">I build backend services with Node.js and NestJS, and I enjoy learning new technologies early, especially breakthroughs in AI.</p>
+      </div>
+
+      <div class="hero subgrid" lang="ru">
+        <p class="hero__status mono">Третий курс КБТУ · Младший backend-разработчик · Алматы</p>
+        <p class="hero__name display">Ергали Усибалиев</p>
+        <p class="hero__role statement">Студент третьего курса КБТУ в Алматы по программе «Вычислительная техника и программное обеспечение» и младший backend-разработчик в Invictus.</p>
+        <p class="hero__intro">Я разрабатываю серверные сервисы на Node.js и NestJS и люблю рано осваивать новые технологии, особенно прорывы в области искусственного интеллекта.</p>
+      </div>
+
+      <div class="hero subgrid" lang="kk">
+        <p class="hero__status mono">ҚБТУ, үшінші курс · Кіші backend-әзірлеуші · Алматы</p>
+        <p class="hero__name display">Ерғали Усибалиев</p>
+        <p class="hero__role statement">Алматыдағы ҚБТУ-дың «Есептеу техникасы және бағдарламалық қамтамасыз ету» бағдарламасының үшінші курс студентімін және Invictus компаниясында кіші backend-әзірлеушімін.</p>
+        <p class="hero__intro">Node.js пен NestJS көмегімен серверлік сервистер жасаймын және жаңа технологияларды, әсіресе жасанды интеллект саласындағы жетістіктерді ерте үйренгенді ұнатамын.</p>
+      </div>
+    </section>
+
+    <section class="specimen grid ruled" aria-labelledby="letters-title">
+      <h2 class="section-title" id="letters-title">The Kazakh letters in every weight</h2>
+      <div class="sample subgrid">
+        <p class="sample__show statement w400" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">Golos Text 400: everything that is read, and the role line.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show statement w600" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">Golos Text 600: subject names, labels, the current page and language, the name in the two other scripts.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show statement w700" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">Golos Text 700: section titles, rows that are links, the site name.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show statement w800" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">Golos Text 800: the name and the page titles.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show statement w900" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">Golos Text 900: the year numerals.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show mono" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        <p class="sample__note size-meta">IBM Plex Mono 400, 14 px: routes, the status line, the request line.</p>
+      </div>
+    </section>
+
+    <section class="specimen grid ruled" aria-labelledby="header-title">
+      <h2 class="section-title" id="header-title">The floating controls with longer words</h2>
+      <p class="specimen__note">The navigation labels in Russian and Kazakh, set in a copy of the two glass controls that stands still in the page. They are drafts, not reviewed by the author, and they are not links. The longest label of each language is shown in the bold state of the current page. From 1200 px the six labels stand in one row; below that the site folds them into the menu, and here they wrap so that every word can be read.</p>
+
+      <div class="sample-header" lang="ru">
+        <div class="nav-pill glass">
+          <a class="site-name">Ергали Усибалиев</a>
+          <ul class="site-menu">
+            <li><a>Главная</a></li>
+            <li><a>Обо мне</a></li>
+            <li><a class="is-current">Образование</a></li>
+            <li><a>Проекты</a></li>
+            <li><a>Планы</a></li>
+            <li><a>Контакты</a></li>
+          </ul>
+        </div>
+        <div class="lang-switch glass" data-current="2">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <ul>
+            <li><a lang="kk">Қазақша</a></li>
+            <li><a class="is-current">Русский</a></li>
+            <li><a lang="en">English</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sample-header" lang="kk">
+        <div class="nav-pill glass">
+          <a class="site-name">Ерғали Усибалиев</a>
+          <ul class="site-menu">
+            <li><a>Басты бет</a></li>
+            <li><a class="is-current">Мен туралы</a></li>
+            <li><a>Білім</a></li>
+            <li><a>Жобалар</a></li>
+            <li><a>Жоспарлар</a></li>
+            <li><a>Байланыс</a></li>
+          </ul>
+        </div>
+        <div class="lang-switch glass" data-current="1">
+          <span class="lang-switch__thumb" aria-hidden="true"></span>
+          <ul>
+            <li><a class="is-current">Қазақша</a></li>
+            <li><a lang="ru">Русский</a></li>
+            <li><a lang="en">English</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="specimen grid ruled" aria-labelledby="controls-title">
+      <h2 class="section-title" id="controls-title">The words of the new controls</h2>
+      <p class="specimen__note">What a screen reader hears on the theme button in its three states, and the word on the menu button. English is final. The Russian and Kazakh versions are drafts by Claude Code, not reviewed by the author.</p>
+      <div class="sample subgrid">
+        <div class="sample__show">
+          <p lang="en">Theme: system. Switch to light.</p>
+          <p lang="ru">Тема: как в системе. Переключить на светлую.</p>
+          <p lang="kk">Тақырып: жүйедегідей. Жарық тақырыпқа ауыстыру.</p>
+        </div>
+        <p class="sample__note size-meta">Theme button while the system setting is followed.</p>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show">
+          <p lang="en">Theme: light. Switch to dark.</p>
+          <p lang="ru">Тема: светлая. Переключить на тёмную.</p>
+          <p lang="kk">Тақырып: жарық. Қараңғы тақырыпқа ауыстыру.</p>
+        </div>
+        <p class="sample__note size-meta">Theme button while the light theme is chosen.</p>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show">
+          <p lang="en">Theme: dark. Switch to system.</p>
+          <p lang="ru">Тема: тёмная. Переключить на системную.</p>
+          <p lang="kk">Тақырып: қараңғы. Жүйелік тақырыпқа ауыстыру.</p>
+        </div>
+        <p class="sample__note size-meta">Theme button while the dark theme is chosen.</p>
+      </div>
+      <div class="sample subgrid">
+        <p class="sample__show w600"><span lang="en">Menu</span>, <span lang="ru">Меню</span>, <span lang="kk">Мәзір</span></p>
+        <p class="sample__note size-meta">Menu button on a small screen, Golos Text 600.</p>
+      </div>
+    </section>
+
+    <section class="specimen grid ruled" aria-labelledby="sizes-title">
+      <h2 class="section-title" id="sizes-title">The year numerals and the other sizes</h2>
+      <p class="specimen__note">Year numerals, weight 900, one digit per column. Solid is a past year, red is the current year, an outline is a year that is only expected.</p>
+      <div class="sample subgrid">
+        <time class="year" datetime="2024">2024</time>
+        <time class="year year--now" datetime="2026">2026</time>
+        <time class="year year--expected" datetime="2028">2028</time>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show">
+          <p class="row__title" lang="ru">Главная, Обо мне, Образование, Проекты, Планы, Контакты</p>
+          <p class="row__title" lang="kk">Басты бет, Мен туралы, Білім, Жобалар, Жоспарлар, Байланыс</p>
+        </div>
+        <p class="sample__note size-meta">Statement size, weight 700: rows that are links, names of schools.</p>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show size-title">
+          <p class="w700" lang="ru">Главная, Обо мне, Образование, Проекты, Планы, Контакты</p>
+          <p class="w600" lang="kk">Басты бет, Мен туралы, Білім, Жобалар, Жоспарлар, Байланыс</p>
+          <p class="w600"><span lang="ru">Ергали Усибалиев</span> · <span lang="kk">Ерғали Усибалиев</span></p>
+          <p class="w400" lang="kk">Ә Ғ Қ Ң Ө Ұ Ү Һ І ә ғ қ ң ө ұ ү һ і</p>
+        </div>
+        <p class="sample__note size-meta">22 px in weight 700 (section titles), 600 (subject names, the name in the two other scripts) and 400 (the words beside a year, the facts of "Now").</p>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show size-meta">
+          <p class="w400" lang="ru">Главная, Обо мне, Образование, Проекты, Планы, Контакты</p>
+          <p class="w600" lang="kk">Басты бет, Мен туралы, Білім, Жобалар, Жоспарлар, Байланыс</p>
+        </div>
+        <p class="sample__note size-meta">14 px in weight 400 (photo credit, footer note) and 600 (labels).</p>
+      </div>
+      <div class="sample subgrid">
+        <div class="sample__show">
+          <p class="mono">/en/ /en/about/ /en/education/ /en/projects/ /en/plans/ /en/contact/</p>
+          <p class="mono">GET /en/ 200</p>
+          <p class="mono">GET /en/education/ 200</p>
+        </div>
+        <p class="sample__note size-meta">IBM Plex Mono 400, 14 px: the route under the title of a row, and the request line at the end of a page.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer grid ruled">
+    <ul class="footer__links subgrid">
+      <li><a href="https://github.com/r415uk3">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/yergali-ussibaliyev/">LinkedIn</a></li>
+      <li><a href="https://t.me/sleepiswhenidie">Telegram</a></li>
+    </ul>
+    <p class="footer__note">Last updated <time datetime="2026-12-05">5 December 2026</time></p>
+  </footer>
+</body>
+</html>

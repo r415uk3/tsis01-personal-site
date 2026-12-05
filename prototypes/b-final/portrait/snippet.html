@@ -1,0 +1,150 @@
+<!-- Inner markup of <figure class="portrait" id="portrait" data-portrait="tritone"> on Home.
+     Paths are written from prototypes/b-final/. Styles: portrait/portrait.css.
+     Behaviour: portrait/portrait.js (defer). -->
+
+<div class="portrait__frame">
+  <!-- The photo: always in the page, in three formats and two widths. On a wide screen
+       the portrait is 4 of 12 columns (about 30% of the window), on a phone the full
+       width less the two margins. -->
+  <picture>
+    <source type="image/avif" srcset="portrait/stand-in-384.avif 384w, portrait/stand-in-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <source type="image/webp" srcset="portrait/stand-in-384.webp 384w, portrait/stand-in-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+    <img class="portrait__photo" src="portrait/stand-in-768.jpg" alt="Portrait of Yergali Ussibaliyev." width="768" height="960">
+  </picture>
+
+  <!-- The treatment lies over the photo. It is decoration, so it is hidden from screen
+       readers; they get the alternative text of the photo. -->
+  <div class="portrait__treatment" aria-hidden="true">
+    <!-- Options 1 and 2: the fine halftone screen (red dots, then ink dots). -->
+    <div class="portrait__screen portrait__screen--fine">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+    <!-- Option 2: the coarse halftone screen, on top of the fine one. -->
+    <div class="portrait__screen portrait__screen--coarse">
+      <div class="portrait__dots portrait__dots--red"></div>
+      <div class="portrait__dots portrait__dots--ink"></div>
+    </div>
+    <!-- Option 3: the portrait in the letters of the name. The text is the content of
+         stand-in-ascii-en.txt (light theme) and stand-in-ascii-en-dark.txt (dark theme).
+         Inside these two elements every space counts: the lines of text must stay at
+         the left edge of the file, however deep the figure is indented. -->
+    <pre class="portrait__ascii portrait__ascii--light">
+v v v v v v v v v v v v v v v v v v v v v v v v v vv vv vvvvvvvv
+ v v v v v   v v   v   v v   v v   v v v v v v v vv vv vv v v v
+v v   v   v v   v v  vv    v     v    v v v v v vv v vv vv rvv e
+ v  vv  vv v v v v  v   v v vvvyavayrv   v v v v v vv vv vvv vvv
+v  v  v v   v v   v  v v vvaUbgbbgbggbgi  v v v v v v v vv vv vv
+ v v v v  v    v v v    UUbgbbbgbgbgbggggv v v v v v v vv vv rv
+v v v   v  v v  v    vlggbbbbbbbgUbbbgbgggv  v vv vvv vv vv vv l
+ v   v v v  v v   v vvggUUUUUbbbbbgbgUgbgggv  v  v  vv vv vvv rv
+v  v  v   v  v  v   vggggggbbbbgbbbbgggggggb v vv vv  v vv v vv
+  v v  v v v   v v  ggU vagggggggggggggabgggv v  v v vvv vv vv l
+v  v v  v   v v    vgg      vvvvvrvvvv vvUggU  vv v vv  v vvv rv
+ v  v v  v v    v  Ugv             v  vvvvbgg v v vv  vv v v vv
+  vv   v  v  v v   gg      v    v v vvvvvvyggv v v  vv vv ivvv r
+v v  v  v   v     vbv     v    v v v  v leYbg  v v v vv vv v vvv
+ v  v v  v v  v v  g   raUriyrv  vvlUbabUyUvg v v v v v v vvv v
+v  v   v  v    v   U  vUvvvvvav vvaaayabbUevbv v v v v v vv vv r
+  v  v  v   v v    e  v r bavv  v eivbavayaUa  v v vv vvv vv vvv
+ v v  v  v v     v v   v  i    v vv  avvleUyav  v v  vv  v vv v
+v v v  v  v  v v  v v       v v vv vv vvYaUYa vv v vv v vvv vv i
+ v   v  v   v   v  v     v v    vvv vvvvyaUUy v v v vv vv vv vvv
+v  v  v  v v  v  v  v  v     v  vvvv vvvYbY v  v v v  v vv vv vv
+  v v v v v  v  v  v      v v v vYlv vvvYgv  vv v v vv v vv vvv
+v v  v v   v   v  v  v  v    vvv gr vv YUa v v v v v vv vv v v r
+ v v  v  v  v v  v  v  v  v    vv v v lrUv  v v v v v vv vv lvvv
+v   vv  v v  v  v  v  v  v vvrYvvvvvvvvlv  v v v v vvv vv vvv v
+ v v  v  v v  v  v  v  v     vvv vv v vv  v v v v v v v vv v rvv
+v v v  v  v v  v  v  v  v   v  vv vv v  v vv v v v v v v vv rv v
+ v v v  vv   v  vv v  v  vvv  v  v vvv v v  v v v vvv vvv vvv iv
+v v   vv  v v v v   v  vv vUiivvvvaigy v v v v v vv  vv vv v ivv
+ v  vv  v  v v v  v v v   UUabUaUUUUbU  v v v v vv vvv vv rvvvv
+v v v v  vv v   v v  v v vvaUUaUaUaUbbv v vv v vv v v vv vv vv i
+ v v v vv  v  vv v v v  v  vvvvvyleYab v v  v vv v vvv vvv iv lv
+v v v v  v  vv  v v v v v v   v vvvvvav v vv vv v vv vv v ivvvvv
+ v v v v  vv  v v  v   v  v vv v vvvrb   v  v v vvv v vvvvv vv v
+v v v v vv  vv v  v  vvvv  vvvvvvvvrrv aav v v v v vvv v v yv ev
+ v v v v  v     vvvvbUUbgv     vv v   vggbgbUvv v v  vvvvvvvvvvv
+v v v v  v vvvyUlaeaUaUbbgg          ggggggbgggggblrv v  vv vvvv
+ v v v vvvvrrrrvvvvvyaaabUgg        gggbbbbgUUUgggggggUiv vvvv v
+v v v rvvvvvvvvvvvvvveyaUUUgU      gggbgbbgbUUbbbbgbggggggv v yv
+v vvvyrvvvvvvvvvvvvvlaUUaUUUgv    yggbgUbgbbUbbgbgbgbbgbggggvvvv
+ vvryYlrrrrrvrrilYeyabUUUUUUbg   vbgbgUbgbgUUbgbbbgbbgbgbggggyv
+vveaeeeeeaeeaaaaUaUaabbUUUUUbgg  ggbgUbbbgbUbbbgbgbbgbgbgbgbggev
+vYeyeyaaaaaaUaUaaUeaUUbUUUUUUbgvvgbgUbgbgbbbbgbbgbggbgbgbgbggggr
+rayeyaeeaaaaaaaUaaaUaUUUUUUUUUbgggbbbgUgUgbbbbggbgbbgbgbgbggbggg
+yyeyeaeaaaaUaaUyUaUaUaUUUUUUUUbUabgbgbbbgbbbbgbbgbgbgbggbgbgbgbg
+yeyaeaaaaaUyaUeaaUaUaUUUUUUUUbbUUbbgbbgbbgUUbbggbgbgbgbbgbgbgbgb
+eyaaaaaaaaaaUeaUUaUaUaUbUUUUbbbUabgbbgbggUUUbgbbgbgbgbggggbgggbg
+yaaaaaaaUaUaaUaUaUaUaUabbbbbbbUUUUbgbbgbbbbbbbbgbbbgbgbgUbgbbbgb</pre>
+    <pre class="portrait__ascii portrait__ascii--dark">
+vvvvvrvrvrrvrrvrrrrvrrrvrrvrvrvrvvvvrvvvvvvvvvvvvvvvvvvvvvv vvv
+vrvrrvrvrrvrrrrrrrvlrrvlrvirrvirilrvvvvvvvvvvvvvvvvv vv v vvv vv
+vvrvrvrrrviirrrrrrrrrrirriYeaUaaaeaaaayvvvvvvvvvvvv avvvvvv vv v
+vrvrvirrrrrrrrrrrrrirriiaaUivv v  v vvYaavvvvvvvvv avv vv vvv iv
+rvrrrrrrviriiiiiiililieUev             vvarvvvvvvvvvvvvv evv rv
+vrrvrrrrriliillillillaUv                 vYrvvvvvvvvvvvvvv vvv v
+rrvirrrrriillilYlllYaU                    vrrvvvvvvvv vvv yvv rv
+vrrrrrrrillllllYYYyaU      v               vivvvvvvv avv yvv vv
+rrrrrrrililiYYYyyYybv          v   v        rlvvvvvvvvvvvvv rvvv
+rrvirrillYlYyYyyYyUa   av                   vivvvvvvvvvvv vvvv v
+rrrrrliiYllyYyyyyybv  agggbarvv v v vvvvv    yrvvvvvvvv vvvv vv
+rrrriillllYyyyyyeaU  vgUUUgbgbbgeUlarvv v    yrvvvvvvv yvvv lv i
+rrrriliYlYyyYyyyeaU  UbUaUaUaaaYivvvvv v v   YYvvvvvv avvv Yv Yv
+rvirliYlYyYyyyeeyUU vUUbgUbUbbalvrYrvvvv  v  ryvvvvvvvvvv yvvvv
+riirilllYyyyyeyeeUa rbav    v yYlv       v   ylvvvvvvvvvvvvv vvv
+rrrilillYYyyyyeeyUU Ubv  vvv  vlrv  v      v Yivvvvvvvvv vv Yv v
+rrriilliYyyyyyyeaaU Ubrvvv  vvvyv v v vv v   alvvvvvvv vrvvvvvv
+rrrrilllYyYYyeyeyaaieUaeyb aUvyavvvlr v v   vvrvvvvvvvvvvv vv vv
+rrrrliilYYyyyyyyeaeviUUaUagUYyYUv vvvv v   v vrvvvvvvvvvv yvvvv
+rrrrrlllllYyyyyyyaavvUaUaUaeyiyav vvvvv      evvvvvvvv vvvvv v r
+vrrrrriliYYYyYyyyyeyraUaUaaaeYaUv vvv v v vvilvvvvvvvvvvvv vvvvv
+rrrrrriilllYYyYyyyyyYaUaUaUyeyrev  vvv v  vlivvvvvvvvvvv vvvv v
+rvrrrrrlilllllYyYYyYYiaUaaaeyv v  vv vv   yrvvvvvvvvv vvvvvv rvv
+virrrrrrliiliYYllYYYyiyaaaaaUaavryvvrv v ravvvvvvvvvvvvvv v iv v
+rrvrrrrriilillillYYYiYryaaavv v v v vvv vrrvvvvvvvvvvvv vvvvv lv
+vvirvrrrrriiiliillillliryaayvv v vvvv v ervvvvvvvvvvvv yvvv vvv
+rrvrrrvrrrrriiiliiliiiiireUUaryvrvvvvvvyrvvvvvvvvvvv vvvv vvvv v
+vvrvrvirrrrrrrrriiiiiiirryvviYlrvvvv vvvvvvvvvvvvvvvvvvv yvv vvv
+vrvrvrrvrrvrrrrrrrrriirrra   v v v    yrvvvvvvvvvvv vvv Yv vv v
+vvvvrvrvrvirrrvirrrrrrrrra            arvvvvvvvvvvvvvv lvvvv rvv
+vrvrvvrvrrvrvrrrvrrvrvrviav   v       aivvvvvvvvvv vv yvv v rv v
+vvvvvrvvvrvrvrvrrvvrvrrrrivvvv  v v v ervvvvvvvvv yvvvvv vvvv v
+vvvvvvvrvvrvrvrvvrrvrrvvvrirrvrYvvvv  yrvvvvvvvv yvv vv rv v vvv
+vvvvvvvvrvvvvrvvrvvliyaayUvvvvvvv v   yyYYrvvvv yvv yv iv ivvv v
+vvvvvvvvvvvrvvrllaaeYrv vbbvv v v  v ya vvvvvrvyvvvvv Yv lv v v
+vvvvvvvvvvrryeYYvv       vbgbgvv yaygav       vvvvvvvvvvvv v vvv
+vvvvvvvvYYivv v    v       agggbgbbbv               vvvvv vvv v
+vvvvvvrvv v  v v vv  v v    bgUUUaba                    vvv vv v
+vvvvvvv  v vv v v v v        ggaagU                        yv v
+vvvv   vv v  v v v v  v      vgUbbv                          yvv
+vv  v v  v v  v   v      v    aggl           v                v
+v v     v    v  v       v      bb          v                   v
+v   v v    v        v  v       vv         v        v           v
+  v    v  v   v  v v         v           v
+ v  v v  v   v              v
+   v        v   v    v                  v                v
+v v   v v  v      v     v  v
+     v    v    v    v           v      v           v    v      v</pre>
+    <!-- Option 1: the lens. portrait.js puts a copy of the photo into it and shows it. -->
+    <div class="portrait__lens" hidden></div>
+  </div>
+</div>
+
+<!-- Shown by portrait.js. The two texts are here so that the script holds no words. -->
+<button class="portrait__toggle" type="button" hidden data-label-original="Show the original photo" data-label-stylised="Show the stylised portrait">Show the original photo</button>
+
+<div class="portrait-dev" hidden> <!-- DEV-ONLY -->
+  <p>Temporary: portrait option</p> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="tritone" aria-pressed="true">1 Tritone, lens</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="resolve" aria-pressed="false">2 Resolve</button> <!-- DEV-ONLY -->
+  <button type="button" data-set-portrait="ascii" aria-pressed="false">3 Letters</button> <!-- DEV-ONLY -->
+</div> <!-- DEV-ONLY -->
+
+<!-- The caption is the last element on purpose: HTML allows a figcaption only as the first
+     or the last child of a figure. -->
+<figcaption>
+  Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, <time datetime="2024">2024</time>.
+  <span class="portrait__stand-in">Shown for now: a stand-in drawing made by the build script, not the author.</span> <!-- STAND-IN: remove with the real photo -->
+</figcaption>
