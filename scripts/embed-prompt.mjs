@@ -16,8 +16,11 @@ if (!searchText) {
 }
 
 // Each line of the transcript is one JSON object. A user message keeps its text either as a
-// string or as a list of parts.
+// string or as a list of parts. A message that the author sends while Claude Code is still
+// working is stored differently: as an "attachment" row of the kind "queued_command", with
+// the text in attachment.prompt.
 function textOf(row) {
+  if (row.type === "attachment") return row.attachment?.type === "queued_command" ? row.attachment.prompt ?? "" : "";
   const content = row.message?.content;
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return "";
@@ -28,7 +31,10 @@ let prompt = null;
 for (const line of readFileSync(transcriptPath, "utf8").split("\n")) {
   if (line.trim() === "") continue;
   const row = JSON.parse(line);
-  if (row.type === "user" && textOf(row).includes(searchText)) {
+  // Not a prompt: the summary Claude Code writes when it compacts the conversation (it
+  // quotes earlier prompts) and the notes the tool adds for itself.
+  if (row.isCompactSummary || row.isMeta) continue;
+  if ((row.type === "user" || row.type === "attachment") && textOf(row).includes(searchText)) {
     prompt = textOf(row);
     break;
   }
