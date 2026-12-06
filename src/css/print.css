@@ -1,0 +1,149 @@
+/* The page on paper (AC-32). Everything stands inside one "@media print" block, because
+   the build joins all style sheets into one file: outside the block these rules would
+   change the screen too.
+
+   What a printed page is: the text of the page, black on white, in one flow. The
+   controls, the decoration and the contact form are left out, nothing is animated and
+   nothing is held in place.
+
+   Every declaration carries "!important". This file does not know where it stands in the
+   joined file; with "!important" it wins over the screen rules wherever it stands, also
+   over the rules of the dark theme. */
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  /* Black on white in both themes. The dark theme sets these same properties (for
+     "the system is dark" and for "the visitor chose dark"); both are overruled here.
+     The margin of the grid is the margin of the paper, so the grid needs none, and no
+     room is kept free for the floating controls. */
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light !important;
+    --color-paper: #fff !important;
+    --color-ink: #000 !important;
+    --color-ink-soft: #333 !important;
+    --color-line: #ccc !important;
+    --margin: 0rem !important;
+    --header-room: 0rem !important;
+  }
+
+  body {
+    min-height: 0 !important;
+  }
+
+  /* Left out: the floating header with the navigation, the language switcher, the theme
+     button and the menu; the skip link; the layers that are decoration only; the button
+     and the lens of the portrait; the link to the next page; the contact form. */
+  .site-header,
+  .skip,
+  .gridlines,
+  .reading-rule,
+  .glass-filter,
+  .closing__back,
+  .portrait__toggle,
+  .portrait__lens,
+  nav.next,
+  form {
+    display: none !important;
+  }
+
+  /* The portrait is printed as the plain photo. The halftone over it follows the theme:
+     in the dark theme its dots stand where the photo is light, which would be a negative
+     on white paper. */
+  .portrait__treatment {
+    display: none !important;
+  }
+
+  /* Nothing is animated: every line, digit and block is in its final state. */
+  body,
+  .reveal,
+  .ink__line,
+  .ink__blot,
+  .land,
+  .d,
+  .hero {
+    animation: none !important;
+    transition: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* Nothing is held in place while the rest scrolls. */
+  .hero,
+  .band__years {
+    position: static !important;
+  }
+
+  /* A band that is pulled over the held hero draws its own paper and grid lines. */
+  .sheet {
+    background: none !important;
+  }
+
+  /* A year that is only expected is drawn in outline: white inside, a black line around
+     it. A browser that saves ink darkens very light text on paper, which turned the
+     white inside grey (seen in the test PDF). "exact" keeps the colours as written. */
+  .year--expected {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* The space under a band is padding on the screen. On paper it is a margin: a margin
+     at the end of a sheet is dropped, padding is carried over and can leave an empty
+     sheet (seen in the test PDF after the portrait). */
+  .hero,
+  .intro,
+  .now,
+  .band {
+    padding-bottom: 0 !important;
+    margin-bottom: var(--space-4) !important;
+  }
+
+  /* The closing sheet: white paper and black type like the rest, and its content in the
+     normal flow, not one window high and not pulled over the back layer. */
+  .closing {
+    --closing-paper: #fff !important;
+    --closing-ink: #000 !important;
+    --closing-soft: #333 !important;
+    --closing-line: #ccc !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .closing__front {
+    position: static !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding-block: var(--space-3) 0 !important;
+  }
+
+  /* A subject or a fact is not cut in two by the end of a sheet, and a title is not
+     left alone at the bottom of one. */
+  .entry,
+  .fact {
+    break-inside: avoid !important;
+  }
+
+  /* The column of entries beside the years is a grid inside a grid on the screen. When
+     an entry was moved whole to the next sheet, Chromium did not make that inner grid
+     taller, and the next band was printed over the entry (seen in the test PDF). As
+     plain blocks, one under the other, the entries are divided over the sheets
+     correctly. The space between the name of a subject and its text was the row gap of
+     the grid; as a block it is a margin. */
+  .band__entries,
+  .band__entries .subgrid {
+    display: block !important;
+  }
+
+  .entry__text {
+    margin-top: var(--space-1) !important;
+  }
+
+  .section-title,
+  .entry__title {
+    break-after: avoid !important;
+  }
+}
