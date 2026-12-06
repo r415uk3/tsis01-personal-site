@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Date and time | 2026-12-06, about 21:37 to 22:25 (Asia/Almaty, UTC+5) |
+| Date and time | 2026-12-06, about 21:37 to 22:30 (Asia/Almaty, UTC+5) |
 | Phase | 7, deployment and launch (T8), with a regression run of the tests (T6) |
 | Exchange type | Debugging on the real host: a defect found by the author with real messages, a diagnosis by the AI that was wrong, the root cause found by the author, the fix; then the record of the user test the author had run |
 | Tool | Claude Code; one subagent of the same tool condensed the submission PDFs in parallel (its exact prompt is in Appendix B) |
@@ -11,7 +11,7 @@
 
 ## Prompt
 
-Five messages by the author.
+Six messages by the author (the sixth, about 22:18, is in the addendum and in Appendix A.3).
 
 1. to 3. About 21:37 to 21:40: three screenshots without words, one per language, of the
    Contact page of the public site in his Chrome. Each shows the form filled in and,
@@ -147,6 +147,19 @@ the new build (`npm run test:deployed` after the upload); Lighthouse on the new 
 what the three recordings of the user test show; the post without JavaScript on the
 public site; what the service keeps and for how long.
 
+### Addendum, about 22:18 to 22:25: the new build on the host
+
+The author wrote (Appendix A.3) that the package is uploaded and that one message per
+language was sent and received. Claude Code compared the public site with `dist/` file
+by file (the new build; only the pictures the host re-encodes differ), ran
+`npm run test:deployed` (run 5: 37 of 37 passed,
+`docs/evidence/playwright/2026-12-06-deployed-run5.*`), wrote the traceability matrix
+again from run 5 in both places, and replaced the "not verified" lines for the form in
+`docs/08-launch.md`, `docs/06-testing.md`, ADR-004, the security review and the README.
+Recorded as not reported: the minute of the upload, whether the Kazakh and Russian
+letters arrived unchanged, what the notification shows. So of the list above, the first
+two points are now verified; the others stay open.
+
 ## My evaluation
 
 ## Appendix A: the author's prompt (verbatim)
@@ -184,6 +197,12 @@ Defects found: DEF-12
 Kazakh review: checked everything, all good
 Screenshots: recordings taken on Windows and iOS /Users/[REDACTED-USER]/Downloads/Desktop\ 2026.12.06\ -\ 21.40.02.01.mp4 /Users/[REDACTED-USER]/Downloads/Desktop\ 2026.12.06\ -\ 21.41.54.02.mp4 /Users/[REDACTED-USER]/Downloads/ScreenRecording_12-06-2026\ 21-59-27_1.mp4
 Record this in docs/06-testing.md as user test round 2 (and the early prototype round if relevant). Apply any translation corrections, rebuild, and give me a new zip only if dist/ changed.
+`````
+
+### A.3 The upload and the three messages, about 22:18
+
+`````text
+Uploaded FINAL-2, sent messages in all languages, all three received
 `````
 
 ## Appendix B: the prompt given to the subagent (verbatim)

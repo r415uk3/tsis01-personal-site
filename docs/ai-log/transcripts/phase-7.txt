@@ -1917,3 +1917,367 @@ rep("   (smaller files).\n","   (smaller files).\n5. About 22:05, copied in Appe
 rep("- **In parallel** a subagent","- **The user test** was written into `docs/06-testing.md` (section 2.5) as the author\n  reported it, his words in quotation marks. Claude Code added what the repository says\n  about each point and nothing else: that the lens following the scrolling on a touch\n  screen is the built and frozen design (finding UT-01, the decision left to the\n  author); that the seven points are not the ten tasks of the protocol in\n  `docs/06-user-test.md` (a table there maps them); that no earlier round with a tester\n  is recorded, so \"round 2\" carries a `TODO(Yergali)`. No translation correction was\n  reported, so no text changed, the site was not rebuilt and no new package was made.\n  The three recordings he named lie outside the repository; they were neither opened\n  nor copied.\n- **In parallel** a subagent")
 rep("| `COMMIT_F` |\n\n## Problems found","| `COMMIT_F` |\n| The user test, round 2 | `docs/06-testing.md` (0.4, section 2.5; rows N-04 to N-07), `docs/06-user-test.md` (0.2, section 8), `docs/evidence/manual/2026-12-06-translation-review-checklist.md` (a status note), `docs/01-requirements.md` (AS-5), `README.md` | `COMMIT_F` |\n| The redaction script knows the login name of the machine | `scripts/redact-transcript.mjs`; five committed transcripts redacted again | `COMMIT_F` |\n| The condensed submission PDFs (subagent) | `report/build.mjs`, `report/report.css`, `report/README.md`, `report/src/selection.json`, `report/src/sections-short.md`,
 [… 3904 more characters not shown]
+
+[tool result]
+Embedded a prompt of 1093 characters into docs/ai-log/13-launch-form-service-replaced.md.
+Embedded a prompt of 1271 characters into docs/ai-log/13-launch-form-service-replaced.md.
+Embedded 1 subagent prompt(s) into docs/ai-log/13-launch-form-service-replaced.md.
+Wrote 143 blocks to docs/ai-log/transcripts/phase-7.txt.
+compdef:153: _comps: assignment to invalid subscript range
+docs/ai-log/13-launch-form-service-replaced.md: N x local user name in a home-directory path
+docs/ai-log/transcripts/phase-7.txt: N x email address
+docs/ai-log/transcripts/phase-7.txt: N x local user name in a home-directory path
+docs/ai-log/transcripts/phase-7.txt: N x local user name outside a path
+Done: 25 value(s) redacted.
+0
+185:Screenshots: recordings taken on Windows and iOS /Users/[REDACTED-USER]/Downloads/Desktop\ 2026.12.06\ -\ 21.40.02.01.mp4 /Users/[REDACTED-USER]/Downloads/D
+    1919 docs/ai-log/transcripts/phase-7.txt
+
+=== CLAUDE CODE, 2026-12-06 22:13 ===
+Entry 13 and the phase-7 transcript are written; now building the condensed PDFs to check them before the last commit.
+
+[tool call: Bash] Build the submission PDFs in their condensed form
+$ TZ=Asia/Almaty date "+%H:%M" && node report/build.mjs 2>&1 | tail -45 | cut -c1-220; ls -la report/out | awk '{print $5, $9}'
+
+[tool result]
+22:13
+compdef:153: _comps: assignment to invalid subscript range
+01_Report.pdf: 50 pages, 1.9 MB
+  title page and contents: 2
+    8  [T1 Requirements and Agile plan] 01. Requirements and Agile plan (T1)
+    3  [T2 Content, privacy and ethics] 02. Content, privacy and ethics (T2)
+    3  [T3 Design and UML] 03. Design and UML (T3)
+    4  Diagrams
+    2  [T4 Vibe-coded implementation] 04. Implementation notes (T4)
+    3  [T5 Three-language experience] 05. Translation review (T5)
+   12  [T6 Testing, security and quality] 06. Testing (T6)
+    3  Security and dependability review; manual user test
+    4  [T7 AI workflow and agentic review] Agentic review and triage; AI-log entries
+    3  [T8 Deployment and launch] 08. Launch and known limitations (T8)
+    2  Screenshots of the public site
+    1  [Appendix: reflection and licences] Reflection; licences
+03_AI_Evidence.pdf: 56 pages, 1.0 MB
+  title page and contents: 4
+    1  [How the AI log is kept] docs/ai-log/README.md
+    4  [Entries of the AI log] AI log 01: planning, kickoff brief and interview
+    4  AI log 02: planning, interview answers to requirements and content documents
+    3  AI log 03: planning, Phase 1 approval and clean-up before the first push
+    4  AI log 04: design, architecture, hosting research and reference shortlist
+    4  AI log 05: design review by the author, form service, five prototypes
+    5  AI log 06: the refined design b-final: two themes, glass, three portrait options
+[… 1770 more characters not shown]
+
+[tool call: Bash] Read how the report's selection of sections works
+$ cat report/src/selection.json | cut -c1-600; grep -n "selection\|keep\|drop\|rows\|maxRows\|--full" report/README.md | cut -c1-200 | head -30; grep -n "^### 2\.\|^## " docs/06-testing.md
+
+[tool result]
+{
+  "_how to read this file": "One entry per document of the condensed 01_Report.pdf and 03_AI_Evidence.pdf (node report/build.mjs). keep: the sections that are printed, each named by the beginning of its heading; a section brings its sub-sections with it. drop: sub-sections of a kept section that are left out. paragraphs: single paragraphs printed from a section that is otherwise left out, named by their first words. rows: a table cut to its first N rows (heading of its section: N). images: false leaves the pictures of the document out, because they are printed once in the gallery. pointerOnly:
+
+  "docs/01-requirements.md": {
+    "keep": ["1. Purpose", "2. Target audience", "4. Scope", "8. Functional requirements", "9. Non-functional requirements", "10. User stories and acceptance criteria", "12. Backlog and iterations"],
+    "drop": ["Coverage check", "Verification plan"]
+  },
+  "docs/02-content-privacy-ethics.md": { "keep": ["3. Privacy classification", "6. Risk assessment"] },
+  "docs/03-design.md": { "keep": ["2. Architecture in one paragraph", "6. Language switching", "7. Storage"], "images": false },
+  "docs/adr/ADR-004-contact-form-service.md": { "keep": ["Decision", "As built"] },
+  "docs/04-implementation-notes.md": { "keep": ["1. The initial generation prompt", "3. The first output", "4. Where the build differs"] },
+  "docs/05-i18n-review.md": { "keep": ["1. How to review", "3. Strings the author must check first"], "rows": { "3. Strings the author must check first": 20 } },
+  "docs/06-testing.md": { "keep": ["2. Results", "3. Traceability", "4. Defects found", "5. Not tested"], "drop": ["2.3 Contrast of the text on the glass controls"] },
+  "docs/06-security-review.md": { "keep": ["8. Summary and open points"], "paragraphs": ["Added on 2026-12-06"] },
+  "docs/06-user-test.md": { "keep": ["8. What was run on 2026-12-06"] },
+  "docs/07-agentic-review.md": { "keep": ["2. Result in short", "3. The findings", "5. What this says"] },
+  "docs/08-launch.md": { "keep": ["1.3 Deployment record", "2. Known limitations"] },
+  "docs/licenses.md": { "pointerOnly": true, "keep": ["Tools on the development machine", "Typefaces"], "drop": ["Candidates for a round display face"] },
+  "docs/ai-log/README.md": { "keep": ["How prompts are captured", "Redaction"] },
+
+  "pictures": {
+    "diagrams": ["docs/diagrams/sitemap.svg", "docs/diagrams/use-case.svg", "docs/diagrams/seq-switch-language.svg", "docs/diagrams/seq-contact-form.svg"],
+    "diagramOnItsOwnPage": "do
+[… 1904 more characters not shown]
+
+[tool call: Bash] Leave the Lighthouse detail table out of the condensed report and rebuild
+$ python3 - <<'EOF'
+p='report/src/selection.json'
+s=open(p,encoding='utf-8').read()
+a='"drop": ["2.3 Contrast of the text on the glass controls"] }'
+assert a in s
+s=s.replace(a,'"drop": ["2.3 Contrast of the text on the glass controls", "2.4 Lighthouse"] }')
+open(p,'w',encoding='utf-8').write(s)
+EOF
+node report/build.mjs 2>&1 | grep -n "pages\|T6\|user test\|T7\|T8" | cut -c1-120
+
+[tool result]
+2:01_Report.pdf: 48 pages, 1.9 MB
+10:   10  [T6 Testing, security and quality] 06. Testing (T6)
+11:    3  Security and dependability review; manual user test
+12:    4  [T7 AI workflow and agentic review] Agentic review and triage; AI-log entries
+13:    3  [T8 Deployment and launch] 08. Launch and known limitations (T8)
+16:03_AI_Evidence.pdf: 56 pages, 1.0 MB
+31:    3  13. Launch: the form that did not send, a wrong diagnosis, the change of the service, and the user test
+
+[tool call: Bash] Commit entry 13, the transcript and the report build, push, and rebuild the PDFs from the clean commit
+$ python3 - <<'EOF'
+p='AGENTS.md'
+s=open(p,encoding='utf-8').read()
+a="""report/                       sources and build script for the submission package: `node report/build.mjs`
+                              writes 01_Report.pdf, 03_AI_Evidence.pdf and 04_Demo.txt into report/out/
+                              (git-ignored); see report/README.md"""
+assert a in s
+s=s.replace(a,"""report/                       sources and build script for the submission package: `node report/build.mjs`
+                              writes 01_Report.pdf, 03_AI_Evidence.pdf and 04_Demo.txt into report/out/
+                              (git-ignored). The two PDFs are a selection of sections with pointers to
+                              the full text (report/src/selection.json); `--full` prints every document
+                              whole; see report/README.md""")
+open(p,'w',encoding='utf-8').write(s)
+EOF
+git add -A . && git commit -q -F - <<'EOF'
+docs: AI-log entry 13 and the phase-7 transcript; the submission PDFs as a selection
+
+- docs/ai-log/13: the form that did not send, the wrong first diagnosis by
+  the AI, the root cause found by the author, the change of the service,
+  the record of the user test. Prompts copied from the session file.
+- docs/ai-log/transcripts/phase-7.txt: the session from 21:37, redacted.
+- report/: the default build prints selected sections of each document
+  with pointers to the full text (01 at 48 pages, 03 at 56); --full keeps
+  the complete print. The selection is report/src/selection.json.
+
+[… 345 more characters not shown]
+
+[tool result]
+OK: no private values found.
+684acd2 docs: AI-log entry 13 and the phase-7 transcript; the submission PDFs as a selection
+       0
+01_Report.pdf: 48 pages, 1.9 MB
+03_AI_Evidence.pdf: 56 pages, 1.0 MB
+Commit 684acd2 (684acd250a9623ed6688ce9da2af26f5345c54f0) of 2026-12-06 22:14
+/opt/homebrew/bin/pdftoppm
+22:14
+
+[tool call: Bash] Render the user-test page and the title page of the report to check them by eye
+$ O=/private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck && mkdir -p $O && for i in $(seq 1 48); do pdftotext -f $i -l $i report/out/01_Report.pdf - 2>/dev/null | grep -q "User test round 2: Tester 1" && echo "page $i"; done | head -3; P=$(for i in $(seq 20 40); do pdftotext -f $i -l $i report/out/01_Report.pdf - 2>/dev/null | grep -q "What it found" && echo $i; done | head -1); echo "render $P"; pdftoppm -f $P -l $P -r 70 -png report/out/01_Report.pdf $O/ut && pdftoppm -f 1 -l 1 -r 50 -png report/out/01_Report.pdf $O/title && ls $O; pdftotext report/out/01_Report.pdf - | grep -c "@\|/Users/"
+
+[tool result]
+page 27
+render 28
+title-01.png
+ut-28.png
+1
+
+[tool call: Read] /private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck/ut-28.png
+
+[tool result]
+
+
+[tool call: Bash] Check the PDFs for addresses and home-directory paths
+$ pdftotext report/out/01_Report.pdf - | grep -n "@\|/Users/" | cut -c1-160; pdftotext report/out/03_AI_Evidence.pdf - | grep -n "@\|/Users/" | cut -c1-160 | head -8
+
+[tool result]
+4798:be built before the rule @view-transition was
+843:3. Created the files that do not depend on the interview: AGENTS.md, CLAUDE.md (@AGENTS.md only), a README.md
+1027:Telegram @sleepiswhenidie (phone number hidden in Telegram privacy settings). Email: not published, contact form
+1163:without arguments. No-reply addresses, @handle and package@1.2.3 strings were left alone.
+2048:a blur-and-tint fallback via @supports for Safari and Firefox. No libraries.
+2375:- Page transitions: cross-document View Transitions (@view-transition) for our multi-page site, with a plain
+3298:Glass. One @supports block that only Safari and Firefox read gives the rim light, shade and an inner edge.
+4386:lines; found by the subagent while it checked the PDFs). The redaction script only knew it after /Users/[REDACTED-USER] The
+
+=== CLAUDE CODE, 2026-12-06 22:14 ===
+PDFs are built from the clean commit (48 and 56 pages); sending them and checking whether the new package is already on the host.
+
+[tool call: ToolSearch] select:SendUserFile
+
+[tool result]
+
+
+[tool call: Bash] Compare the public site with the current build, file by file
+$ node /private/tmp/claude-501/s/324207594548/scratchpad/live-compare.mjs dist 2>&1 | cut -c1-600; TZ=Asia/Almaty date "+%H:%M"
+
+[tool result]
+compdef:153: _comps: assignment to invalid subscript range
+Our page is up: Yergali Ussibaliyev: KBTU student and junior backend developer
+70 files in dist: 25 identical on the public site, 41 different, 0 not served
+different: /assets/css/site.css, /assets/img/icons/apple-touch-icon.png, /assets/img/icons/favicon-32.png, /assets/img/icons/icon-192.png, /assets/img/icons/icon-512.png, /assets/img/og/og-en.png, /assets/img/og/og-kk.png, /assets/img/og/og-ru.png, /assets/img/portrait/portrait-384.webp, /assets/img/portrait/portrait-768.jpg, /assets/img/portrait/portrait-768.webp, /assets/img/portrait/portrait-ink-dark.png, /assets/img/portrait/portrait-ink.png, /assets/img/portrait/portrait-red-dark.png, /assets/img/portrait/portrait-red.png, /assets/js/form.js, /en/404.html, /en/about/index.html, /en/contac
+.htaccess (must not be readable): /.htaccess: connection closed by the host, /en/.htaccess: connection closed by the host, /kk/.htaccess: connection closed by the host, /ru/.htaccess: connection closed by the host
+22:15
+
+[tool call: SendUserFile] 
+
+[tool result]
+3 files delivered to user.
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/01_Report.pdf → file_uuid: ee52613b-2d12-4926-9a32-de75f2906211
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/03_AI_Evidence.pdf → file_uuid: 981c25f2-08a3-44cd-95c3-a4d4a270634e
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/04_Demo.txt → file_uuid: d35c0ce9-6cd1-47d0-96b1-c19928c18f04
+
+=== CLAUDE CODE, 2026-12-06 22:15 ===
+The Formspree build is committed and pushed, your user test is recorded, and the three submission files are sent. The public site still serves the old Web3Forms build, so the form there still fails until you upload `.scratch/site-upload-FINAL-2.zip`.
+
+**No new zip:** you reported no translation corrections, so no text changed and `dist/` is still exactly `site-upload-FINAL-2.zip`.
+
+**Test state of the Formspree build**
+- **Full suite (run 5):** 1950 tests, 1939 passed, 1 failed, 10 skipped. The failure is the known flaky Firefox tab-order walk on Contact (DEF-08); repeated on its own it failed 3 of 12 times. I recorded it as failed and left the test unchanged.
+- **Form and no-JavaScript tests:** 252 of 252 passed in three browsers.
+- **Other checks:** validator 0 errors, link check 0 failures, gitleaks no leaks.
+- **Not verified:** a real message through the new form, and the deployed checks on the new build. Both need your upload first.
+
+**User test round 2** is in `docs/06-testing.md`, section 2.5, in your words. Three things I added or left open there:
+- **Lens (UT-01):** on a touch screen the lens follows scrolling by design and ignores a held finger, so the site did what it was built to do. I changed nothing.
+- **Previous school (UT-02):** found only after 2–3 minutes; recorded as a findability observation.
+- **"Round 2":** the repository has no record of an earlier round with a tester, so that line carries a `TODO(Yergali)`.
+
+I did not open or copy the three recordings in `~/Downloads`; the document says they stay with you.
+
+**PDFs** (built from commit `684acd2`): `01_Report.pdf` is 48 pages, `03_AI_Evidence.pdf` is 56. To leave room for your reflection I dropped the Lighthouse detail table from the short report; its summary rows stay, and `--full` still prints everything.
+
+One privacy fix along the way: the login name of this Mac stood in five committed transcripts outside a path. The redaction script now catches it and the transcripts are cleaned, but earlier commits in the public history still contain it.
+
+**What I need from you**
+1. Upload `site-upload-FINAL-2.zip`, send one real message per language, and tell me the upload time and the results. I then run the deployed checks and fill `docs/08-launch.md`.
+2. The reflection (400–600 words) and "My evaluation" for entries 10 to 13.
+3. For UT-01 and UT-02: accept as a limitation, or Iteration 2?
+4. The NFR-02 verdict: did any of the seven points need a hint?
+5. Was there an earlier prototype round with a tester, and was the Russian text reviewed?
+6. The model name from `/status`.
+
+After those I rebuild the PDFs once more so they carry the final commit.
+
+=== AUTHOR, 2026-12-06 22:19 ===
+Uploaded FINAL-2, sent messages in all languages, all three received
+
+[tool call: Bash] Compare the public site with the Formspree build, file by file
+$ TZ=Asia/Almaty date "+%H:%M" && node /private/tmp/claude-501/s/324207594548/scratchpad/live-compare.mjs dist 2>&1 | grep -v compdef | cut -c1-900
+
+[tool result]
+22:19
+Our page is up: Yergali Ussibaliyev: KBTU student and junior backend developer
+70 files in dist: 52 identical on the public site, 14 different, 0 not served
+different: /assets/img/icons/apple-touch-icon.png, /assets/img/icons/favicon-32.png, /assets/img/icons/icon-192.png, /assets/img/icons/icon-512.png, /assets/img/og/og-en.png, /assets/img/og/og-kk.png, /assets/img/og/og-ru.png, /assets/img/portrait/portrait-384.webp, /assets/img/portrait/portrait-768.jpg, /assets/img/portrait/portrait-768.webp, /assets/img/portrait/portrait-ink-dark.png, /assets/img/portrait/portrait-ink.png, /assets/img/portrait/portrait-red-dark.png, /assets/img/portrait/portrait-red.png
+.htaccess (must not be readable): /.htaccess: connection closed by the host, /en/.htaccess: connection closed by the host, /kk/.htaccess: connection closed by the host, /ru/.htaccess: connection closed by the host
+
+=== CLAUDE CODE, 2026-12-06 22:20 ===
+The new build is live (52 files identical, the 14 images are the ones the host re-encodes, as before). Running the deployed checks now.
+
+[tool call: Bash] Run the checks on the public address and keep the report as evidence
+$ N=docs/evidence/playwright/2026-12-06-deployed-run5 && REPORT_FILE=$N.json npm run test:deployed > $N.txt 2>&1; tail -6 $N.txt | cut -c1-200; python3 - <<'EOF'
+import os
+repo=os.getcwd()
+for ext in ('.json','.txt'):
+    p='docs/evidence/playwright/2026-12-06-deployed-run5'+ext
+    s=open(p,encoding='utf-8').read().replace(repo,'<repo>'); open(p,'w',encoding='utf-8').write(s)
+EOF
+node scripts/redact-transcript.mjs $N.json $N.txt | tail -1; grep -n "__test" $N.txt | cut -c1-160 | head -5; TZ=Asia/Almaty date "+%H:%M"
+
+[tool result]
+  ✓  34 [chromium] › tests/deployed.spec.mjs:220:3 › AC-28 no request to another origin, no error in the console: every page in ru (6.6s)
+  ✓  35 [chromium] › tests/deployed.spec.mjs:220:3 › AC-28 no request to another origin, no error in the console: every page in kk (6.7s)
+  ✓  36 [chromium] › tests/deployed.spec.mjs:249:1 › NFR-04 the only cookie is the one of the host's browser check (2ms)
+  ✓  37 [chromium] › tests/deployed.spec.mjs:256:1 › the contact form on the public site points at the form service (645ms)
+
+  37 passed (48.8s)
+Done: 1 value(s) redacted.
+22:21
+
+[tool call: Bash] Find every place that still says the new form is unverified
+$ grep -n "TODO(Yergali)\|still to be sent\|Not verified yet\|not verified\|not checked on the host\|still open\|Still open\|after the upload" docs/08-launch.md docs/06-testing.md docs/adr/ADR-004-contact-form-service.md docs/06-security-review.md README.md docs/02-content-privacy-ethics.md docs/01-requirements.md | cut -c1-330; sed -n 60,75p docs/08-launch.md | cut -c1-260; sed -n 98,108p docs/08-launch.md | cut -c1-500; sed -n 1,12p docs/08-launch.md | cut -c1-400
+
+[tool result]
+docs/08-launch.md:104:TODO(Yergali): when the new package was uploaded, and the result of one real message per
+docs/adr/ADR-004-contact-form-service.md:173:## Not verified yet
+docs/adr/ADR-004-contact-form-service.md:231:**Not verified yet.**
+docs/adr/ADR-004-contact-form-service.md:233:- One real message per language from the public site after the upload of the new build
+docs/06-testing.md:110:| The real host: `npm run test:deployed`, run 4 of 21:33, on the build of run 4 (**the build of run 5 is not checked on the host yet**: it has to be uploaded first, and the checks of the policy and of the form in `tests/deployed.spec.mjs` now expect the new form service, so they fail on the build that is u
+docs/06-testing.md:200:recorded in this repository.** `TODO(Yergali)`: if a first round took place (on the
+docs/06-testing.md:229:| `DEF-12` | 6, 7 | A real message from the form was not sent. | A defect of the site on its real host (section 4). | The form service was replaced the same evening. A real message through the new form is still to be sent (N-02). |
+docs/06-testing.md:230:| UT-01 | 5 | On the portrait, holding a finger on the picture does not move the lens; it moves only while the page scrolls. | **As built, and decided in the frozen design:** on a touch screen the lens follows the scrolling, and a finger is left out on purpose, because a finger on the portrait is there to 
+docs/06-testing.md:231:| UT-02 | 2 | The previous school was found, but only after two to three minutes of clicking through the site. | An observation on findability (`NFR-02`), not a fault: the school is on the Education page, where it was found. Whether a hint was given is not recorded. | Nothing changed. `TODO(Yergali)`: the 
+docs/06-testing.md:241:`DEF-12`. Whether any point needed a hint was not reported. `TODO(Yergali)`: "without
+docs/06-testing.md:331:| DEF-12 | The author, by hand, on the public site, 2026-12-06 about 21:37: one real message from Contact in Kazakh, Russian and English (three screenshots given in the session, not kept in the repository because they show his address) | AC-18 | **The contact form did not send from the public site.** In al
+docs/06-testing.md:347:| N-02 | **One real message per language through the form** (`AC-18`) | No test may send a message to the form service. The local tests answer in its place | Tried by the author on 2026-12-06 about 21:37 with the first service: not sent (DEF-12). The service was replaced; **the three messages through the n
+[… 6997 more characters not shown]
+
+[tool call: Bash] Read the exact sentences that need the result of the upload
+$ sed -n 5p docs/08-launch.md | cut -c380-900; sed -n 173,180p docs/adr/ADR-004-contact-form-service.md | cut -c1-200; sed -n 226,240p docs/adr/ADR-004-contact-form-service.md | cut -c1-300; grep -n "^| O-5" docs/06-security-review.md | cut -c1-1200; sed -n 347p docs/06-testing.md | cut -c300-700; sed -n 331p docs/06-testing.md | cut -c2700-3300; grep -n "Formspree\|real message" README.md | cut -c1-300
+
+[tool result]
+## Not verified yet
+
+Read in the vendors' documentation on 2026-12-05, not tested: that the service accepts a
+post from our free subdomain; that "same domain" covers our address for the free redirect;
+the exact JSON answers; what a visitor without JavaScript sees when the service refuses a
+message; that Kazakh and Russian letters arrive intact; that the notification email does not
+show the owner's address to the sender. Check 10 covers the first, second and fifth; the
+rest are tested when the form is built.
+
+Unchanged: the localized checks of the fields and their limits, the three localized
+states of the form (summary of errors, sent, not sent), the guard against a double
+press, the time-out of 10 seconds, and that the site holds no secret.
+
+**Not verified yet.**
+
+- One real message per language from the public site after the upload of the new build
+  (`AC-18`): the author sends them; the result goes into `docs/08-launch.md`.
+- That Kazakh and Russian letters arrive unchanged, what the notification shows to the
+  sender, and how long the service keeps a message in the author's account. The privacy
+  statement says "may keep a copy"; the author reads the service's policy and sets the
+  shortest retention it offers (open item 8 of `docs/02-content-privacy-ethics.md`).
+- The post without JavaScript on the public site: the host's own browser check needs
+  JavaScript (limitation L-02), so this path can only be tried with JavaScript switched
+449:| O-5 | **Open in one point.** The author's three real messages of 2026-12-06 about 21:37 were not sent: the first form service, Web3Forms, answered status 400, "Form submissions from this domain TLD is blocked" (read by the author in his own browser). The form showed its failure message (`AC-19`). The service was replaced by Formspree the same evening (ADR-004, "Replaced on 2026-12-06"). Still to do: one real message per language through the new form; that Kazakh and Russian letters arrive; the retention setting at the new service | `docs/06-testing.md`, DEF-12; ADR-004 | The author |
+gh the new form are still to be sent by the author** after the upload of the new build |
+[… 897 more characters not shown]
+
+=== CLAUDE CODE, 2026-12-06 22:21 ===
+Deployed checks passed 37 of 37 on the new build; writing your three received messages and that result into the documents now.
+
+[tool call: Bash] Record the upload, the three received messages and deployed run 5 in the documents
+$ cat > /private/tmp/claude-501/s/324207594548/scratchpad/verified.py <<'EOF'
+import re
+def edit(p,pairs,regex=()):
+    s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert a in s,(p,a[:60]); s=s.replace(a,b,1)
+    for a,b in regex:
+        s,n=re.subn(a,b,s,count=1,flags=re.S); assert n==1,(p,a[:60])
+    open(p,'w',encoding='utf-8').write(s)
+
+REPORTED="**reported by the author at about 22:18: one real message from the Contact page in each of the three languages, all three received**"
+# 08-launch
+edit('docs/08-launch.md',[],[
+ (r"TODO\(Yergali\): when the new package was uploaded, and the result of one real message per\nlanguage through the new form \(time, did it arrive, do the Kazakh and Russian letters\narrive unchanged\)\.",
+  """**The new build is up, and the form sends** (2026-12-06):
+
+| When | What | How it was seen |
+|---|---|---|
+| 22:15 | The public address still served the build before (41 of 70 files different from `dist/`). | The comparison script of 21:32, again. |
+| about 22:18 | The author reported: the third package is uploaded; """+REPORTED.strip('*')[len('reported by the author at about 22:18: '):]+""". | His message in the session (AI log entry 13, addendum). The exact minute of the upload and of each message was not reported; nor whether the Kazakh and Russian letters arrived unchanged, nor what the notification shows. |
+| 22:19 | **The public site is the build of run 5** (version `b7802c09`, commit `718b2fb`): of the 70 files of `dist/`, 52 are identical by SHA-256; the same 14 pictures as at 21:32 differ because the host re-encodes them (L-04); the four `.htaccess` files cannot be read, as intended. | The same comparison script. |
+| 22:20 to 22:21 | **`npm run test:deployed`, run 5: 37 of 37 passed.** The Content-Security-Policy that arrives names the new form service in `connect-src` and `form-action`; the form on the public Contact page points at it and carries the subject line and the trap field. | `docs/evidence/playwright/2026-12-06-deployed-run5.txt`, `.json` |
+
+No machine sent a message: the three real messages are the author's, by hand (`AC-18`)."""),
+ (r"(\| Status \| \*\*Live since 2026-12-06, 21:28 \(Asia/Almaty\)\.\*\*).*?\|\n", r"\1 Since about 22:18 the public address serves the third package (version `b7802c09`, commit `718b2fb`, the form through Formspree; ADR-004); the checks on the real host passed on it, 37 of 37, at 22:21, and the author received one real message per language through the form (sect
+[… 7376 more characters not shown]
+
+[tool result]
+Embedded a prompt of 68 characters into docs/ai-log/13-launch-form-service-replaced.md.
+compdef:153: _comps: assignment to invalid subscript range
+Every requirement has at least one test or another piece of evidence.
+109:| about 22:18 | The author reported: the third package is uploaded; one real message from the Contact page in each of the three languages, all three received. | His message in the session (AI log entry 13, addendum). The exact minute of the upload and of e
+
+[tool call: Bash] Extend the transcript, commit and push, and rebuild the PDFs from the new commit
+$ S=$(ls ~/.claude-sandyq/projects/*tsis01-personal-site/6c40856c-18b6-4b06-836a-34d07e5464a7.jsonl) && node scripts/export-transcript.mjs "$S" docs/ai-log/transcripts/phase-7.txt 2026-12-06T16:37:00Z 2>&1 | tail -1 | cut -c1-100 && node scripts/redact-transcript.mjs docs/ai-log/transcripts/phase-7.txt docs/ai-log/13-launch-form-service-replaced.md | tail -1 && git add -A . && git commit -q -F - <<'EOF'
+docs(launch): the Formspree build is live; three real messages received; deployed run 5
+
+- The public site is the build of run 5 (compared file by file at 22:19).
+- npm run test:deployed, run 5: 37 of 37 passed on it.
+- The author sent one real message per language through the form and
+  received all three (AC-18); recorded as reported, with what was not
+  reported (letters, notification).
+- Traceability matrix written again from run 5, locally and on the host.
+- AI-log entry 13: addendum and the author's message; transcript extended.
+
+Refs: AC-18, AC-19, AC-28, NFR-04, NFR-05, DEF-12
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01TGZnjeRfYygTfyUXsv8B7T
+EOF
+git log --oneline -1 && git push -q 2>&1 | tail -1; node report/build.mjs 2>&1 | grep "pages\|Commit\|unfilled\|TODO" | cut -c1-150; TZ=Asia/Almaty date "+%H:%M"

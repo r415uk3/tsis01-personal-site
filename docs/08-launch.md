@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** From 21:32 the public address serves the final build (version `5e976645`, commit `2477569`), and the checks on the real host passed, 37 of 37 (section 1.3). The first form service refused messages from the address of this host (`docs/06-testing.md`, DEF-12); the form was moved to Formspree at 21:55 (ADR-004), and a new package went to the author at 21:58 (version `b7802c09`). **Open:** the upload of that package and one real message per language through the new form (`AC-18`). Also open: the release tag `v1.0`; the manual checks. Known limitations: section 2. |
+| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** Since about 22:18 the public address serves the third package (version `b7802c09`, commit `718b2fb`, the form through Formspree; ADR-004); the checks on the real host passed on it, 37 of 37, at 22:21, and the author received one real message per language through the form (section 1.3). Before that: the second package from 21:32, on which the first form service refused every message from the address of this host (`docs/06-testing.md`, DEF-12) |
 | Public address | <https://yergali-ussibaliyev.great-site.net> (InfinityFree, free plan, HTTPS) |
 
 ## 1. Deployment record
@@ -101,9 +101,16 @@ the confirmation pages (a comment) and the root `.htaccess` (the two entries of 
 Content-Security-Policy). The package `site-upload-FINAL-2.zip` went to the author at
 21:58.
 
-TODO(Yergali): when the new package was uploaded, and the result of one real message per
-language through the new form (time, did it arrive, do the Kazakh and Russian letters
-arrive unchanged).
+**The new build is up, and the form sends** (2026-12-06):
+
+| When | What | How it was seen |
+|---|---|---|
+| 22:15 | The public address still served the build before (41 of 70 files different from `dist/`). | The comparison script of 21:32, again. |
+| about 22:18 | The author reported: the third package is uploaded; one real message from the Contact page in each of the three languages, all three received. | His message in the session (AI log entry 13, addendum). The exact minute of the upload and of each message was not reported; nor whether the Kazakh and Russian letters arrived unchanged, nor what the notification shows. |
+| 22:19 | **The public site is the build of run 5** (version `b7802c09`, commit `718b2fb`): of the 70 files of `dist/`, 52 are identical by SHA-256; the same 14 pictures as at 21:32 differ because the host re-encodes them (L-04); the four `.htaccess` files cannot be read, as intended. | The same comparison script. |
+| 22:20 to 22:21 | **`npm run test:deployed`, run 5: 37 of 37 passed.** The Content-Security-Policy that arrives names the new form service in `connect-src` and `form-action`; the form on the public Contact page points at it and carries the subject line and the trap field. | `docs/evidence/playwright/2026-12-06-deployed-run5.txt`, `.json` |
+
+No machine sent a message: the three real messages are the author's, by hand (`AC-18`).
 
 ## 2. Known limitations
 

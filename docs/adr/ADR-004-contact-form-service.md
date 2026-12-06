@@ -228,11 +228,14 @@ Unchanged: the localized checks of the fields and their limits, the three locali
 states of the form (summary of errors, sent, not sent), the guard against a double
 press, the time-out of 10 seconds, and that the site holds no secret.
 
+**Verified on 2026-12-06, about 22:18 to 22:21.** The new build is on the public address
+(compared file by file), the checks on the real host passed on it (37 of 37), and the
+author sent one real message per language from the public site and received all three
+(`AC-18`; `docs/08-launch.md`, section 1.3).
+
 **Not verified yet.**
 
-- One real message per language from the public site after the upload of the new build
-  (`AC-18`): the author sends them; the result goes into `docs/08-launch.md`.
-- That Kazakh and Russian letters arrive unchanged, what the notification shows to the
+- That Kazakh and Russian letters arrive unchanged (not reported with the three messages), what the notification shows to the
   sender, and how long the service keeps a message in the author's account. The privacy
   statement says "may keep a copy"; the author reads the service's policy and sets the
   shortest retention it offers (open item 8 of `docs/02-content-privacy-ethics.md`).
