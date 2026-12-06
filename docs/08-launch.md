@@ -55,6 +55,7 @@ of the limitations below.
 | 2026-12-06 17:36 | The public address answered with the host's own "404" page. | Recorded in the session of that hour (`docs/ai-log/transcripts/phase-3-5.txt`). |
 | 2026-12-06 18:17 | **The site is not uploaded.** `/` and `/index.html` show the placeholder "Yergali Ussibaliyev, coming soon" (status 200, after the host's browser check, which adds `?i=1` to the address). `/en/`, `/en/index.html`, `/assets/css/site.css`, `/sitemap.xml` and `/index2.html` are sent to the host's page "404 Not Found". Five guesses for a wrong folder (`/dist/`, `/dist/en/`, `/site-upload/`, `/site-upload/en/`, `/htdocs/`) answer 404 as well. The author's message of 18:02 said that a build of `47c17f8` had been uploaded; nothing of it is served at the public address. | A scratch script opened the 13 addresses in the Chromium of Playwright (a real browser, because the host's check needs one). Nothing was sent to the site but these page requests. |
 | 2026-12-06 18:40 | Unchanged: the placeholder at `/`, "404" at `/en/`. | The same script, two addresses. |
+| 2026-12-06 18:41 to 19:21 | Unchanged. `/en/` was opened once a minute for 40 minutes and never showed the site; at 19:21 it still answered with the host's "404" page. | A scratch script with the Chromium of Playwright, one page request a minute. |
 
 *Still to be written when the site is up:* the time of the upload, the result of each
 block check of 1.2, and the raw output of `npm run test:deployed` under
