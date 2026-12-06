@@ -262,7 +262,8 @@ Safari: `docs/evidence/screenshots/safari/`.
    the top edge that fades into the rim, a darker lower edge, an edge of light on the
    frosted body. Chromium does not read the block and is unchanged. The frosted body under
    the text is the same in every browser, so the contrast measured for AC-38 holds.
-   Seen in real Safari in both themes. **Not seen in Firefox.**
+   Seen in real Safari in both themes, and in the headless Firefox 159 of Playwright
+   (`docs/evidence/screenshots/firefox/`); not in a Firefox on a real desktop.
 2. **Ink.** In Safari the setting lines were only blurred. The cause, found on a test page
    in real Safari: the threshold (the SVG filter `#ink`, an `feColorMatrix` on the alpha
    channel) is applied correctly as long as the blur of the words is not animated; as soon
@@ -274,7 +275,8 @@ Safari: `docs/evidence/screenshots/safari/`.
    tested and works in Safari, but its blur is a fixed attribute of the filter, and
    animating it would need JavaScript on every frame. The threshold he asked for is the
    SVG filter; only the blur stays in CSS so that it can follow the scroll. The fast
-   blur-to-sharp fallback he allowed was not needed. The rule "a blur is animated in four
+   blur-to-sharp fallback he allowed was not needed. The same lines set correctly in the
+   headless Firefox of Playwright. The rule "a blur is animated in four
    named keyframes" now reads: `ink-set` animates the number, not `filter`.
 3. **Lens.** The movement of the lens on the portrait: see `docs/04-implementation-notes.md`.
 

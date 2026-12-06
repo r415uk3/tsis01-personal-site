@@ -32,6 +32,16 @@ reported in Safari and the state after the fix.
 
 Nothing private is in these pictures: the address bar shows the local preview address.
 
+## Firefox of Playwright, 2026-12-06 (folder `firefox/`)
+
+Headless Firefox 159, the build that this repository's Playwright installs; not a Firefox
+on a real desktop. The built site, scrolled into "In short".
+
+| File | What it shows |
+|---|---|
+| `2026-12-06-site-dark-setting.png`, `2026-12-06-site-light-setting.png` | The ink lines while they set: blots with a hard edge, finished lines sharp. The glass with the styled rim. |
+| `2026-12-06-glass-crop-dark.png`, `2026-12-06-glass-crop-light.png` | The navigation pill at full resolution. |
+
 ## Redaction
 
 The originals are full-screen captures that show the hosting account username (which is
