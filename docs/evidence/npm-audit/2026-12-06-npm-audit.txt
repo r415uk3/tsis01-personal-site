@@ -1,0 +1,6 @@
+npm audit, run 2026-12-06T13:15:24Z, in the repository root (package-lock.json, dev tooling only; the deployed site has no dependency)
+npm 11.20.0, node v26.13.1
+
+found 0 vulnerabilities
+
+exit code: 0

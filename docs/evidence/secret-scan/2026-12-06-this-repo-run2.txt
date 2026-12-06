@@ -1,0 +1,10 @@
+# gitleaks 8.30.1, 2026-12-06 18:38 (Asia/Almaty), after the commits of Phase 5 (head 0d5e130)
+
+$ gitleaks dir . --no-banner --redact
+6:38PM INF scanned ~151038177 bytes (151.04 MB) in 27.3s
+6:38PM INF no leaks found
+
+$ gitleaks git . --no-banner --redact
+6:38PM INF 89 commits scanned.
+6:38PM INF scanned ~8668244 bytes (8.67 MB) in 1.75s
+6:38PM INF no leaks found

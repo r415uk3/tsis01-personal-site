@@ -1,0 +1,36 @@
+EXPERIMENT, not the site. A scratch copy of dist/ in which one line was removed from the style sheet:
+the 'opacity: 0' at the start of the keyframes 'type-in' (the page-load sequence of the first lines; the slide stays).
+Purpose: to find out what delays the largest contentful paint in the mobile run (docs/06-testing.md, DEF-06).
+Compare with ../2026-12-06-site-mobile/summary.txt. The site itself was not changed.
+
+Lighthouse, mobile, four categories (NFR-06; AGENTS.md section 6)
+Run: 2026-12-06T13:28:44.027Z   base address: http://127.0.0.1:4178
+Lighthouse 13.7.0; browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+Settings: form factor mobile, throttling "simulate" (round trip 150 ms, 1638.4 kbit/s, processor 4 times slower)
+Speed of this computer during the runs (Lighthouse benchmark index, higher is faster): 2267 to 2280
+This is a LOCAL run: the pages were served from this computer over plain http.
+Lighthouse does not judge HTTPS on a local address, and the response time of the real host is not in these numbers.
+Only 4 of the 9 pages were run: en-about, en-projects, en-contact, chooser
+
+page           perf  a11y  best   seo   LCP s    CLS  TBT ms  requests  transfer kB  script kB  in dist kB  script in dist kB
+en-about        100   100   100   100    1.35  0.002       0        14        264.7       11.7       255.8               10.5
+en-projects     100   100   100   100    1.50  0.002       0        14        268.5       11.7       259.6               10.5
+en-contact      100   100   100   100    1.50  0.001       0        15        275.6       18.7       266.1               16.8
+chooser         100   100   100   100    1.35  0.005       0        13        254.3       11.7       246.1               10.5
+
+perf, a11y, best, seo: the scores for performance, accessibility, best practices and SEO, 0 to 100.
+transfer, script: bytes on the network as Lighthouse saw them, all requests and JavaScript only.
+in dist, script in dist: the size before compression, added up from the files in dist/ that the page requested.
+
+Targets:
+  PASS    performance at least 95: all 4 pages (100 to 100)
+  PASS    accessibility at least 95: all 4 pages (100 to 100)
+  PASS    best-practices at least 95: all 4 pages (100 to 100)
+  PASS    seo at least 95: all 4 pages (100 to 100)
+  PASS    LCP under 2.5 s: all 4 pages (1.35 s to 1.50 s)
+  PASS    CLS under 0.1: all 4 pages (0.001 to 0.005)
+  PASS    TBT under 200 ms: all 4 pages (0 ms to 0 ms)
+  PASS    page weight at most 500 kB before compression: all 4 pages (246.1 kB to 266.1 kB)
+  PASS    JavaScript at most 20 kB before compression: all 4 pages (10.5 kB to 16.8 kB)
+
+Result: every target is met.

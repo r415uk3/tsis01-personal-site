@@ -15,11 +15,11 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 |---|---|---|
 | 1 | T1 requirements and Agile plan, T2 content, privacy and ethics | approved by the author on 2026-12-04 (self-review CP-1) |
 | 2 | T3 design and UML | approved by the author on 2026-12-05 (self-review CP-5); **the design is frozen**. Design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design has two themes, glass on the floating controls, the portrait as a halftone with a glass lens made from his photo, large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)). His choices, his reasons and the points where what was built differs from his words are in [ADR-003](docs/adr/ADR-003-visual-direction.md). Open: a manual check in Safari (by the author), Firefox, Windows and on a phone ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |
-| 3 | T4 implementation | not started |
-| 4 | T5 three-language experience | not started |
-| 5 | T6 testing, security and quality | not started |
+| 3 | T4 implementation | built on 2026-12-06 from the frozen design: 25 pages (8 per language and the language chooser), contact form through a form service, no server-side code ([`docs/04-implementation-notes.md`](docs/04-implementation-notes.md)) |
+| 4 | T5 three-language experience | English, Russian and Kazakh are complete and have the same keys (the build stops otherwise). Open: the author's review of the flagged Russian and Kazakh strings with a native speaker ([`docs/05-i18n-review.md`](docs/05-i18n-review.md)) |
+| 5 | T6 testing, security and quality | run on 2026-12-06: 1941 local tests in Chromium, Firefox and WebKit (1931 passed, 0 failed, 10 skipped), validator, link check, Lighthouse on mobile and desktop, secret scan, `npm audit`. Open: LCP over the target on six pages in the mobile Lighthouse run, the checks on the public address, the manual checks ([`docs/06-testing.md`](docs/06-testing.md)) |
 | 6 | T7 AI workflow and agentic review | not started |
-| 7 | T8 deployment and launch | hosting account and HTTPS placeholder are live |
+| 7 | T8 deployment and launch | hosting account and HTTPS placeholder are live; **the site itself was not uploaded yet on 2026-12-06 at 18:40** ([`docs/08-launch.md`](docs/08-launch.md)) |
 | 8 | Submission package | not started |
 
 ## What it is

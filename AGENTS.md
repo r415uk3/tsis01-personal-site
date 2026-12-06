@@ -187,13 +187,15 @@ docs/
   evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004
   evidence/lighthouse/        Lighthouse reports (JSON, without screenshots) of the prototypes and
-                              of the built site
+                              of the built site, mobile and desktop; one folder holds an experiment
+                              on a scratch copy (its summary says so)
   evidence/manual/            checklists for what only a person can check (real Safari, Firefox,
                               Windows, a phone); a cell is filled in by the person who looked
   evidence/playwright/        raw output and JSON report of each test run, local and deployed
   evidence/axe/               what axe-core reported per page, per browser; the glass contrast
                               measured from pixels on the built site
   evidence/validator/         raw output of html-validate, one file per run
+  evidence/npm-audit/         raw output of npm audit on the dev tooling
   evidence/links/             raw output of the link and file check
 ```
 

@@ -1,0 +1,28 @@
+Lighthouse, mobile, four categories (NFR-06; AGENTS.md section 6)
+Run: 2026-12-06T13:27:51.634Z   base address: http://127.0.0.1:4177
+Lighthouse 13.7.0; browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+Settings: form factor mobile, throttling "simulate" (round trip 150 ms, 1638.4 kbit/s, processor 4 times slower)
+Speed of this computer during the runs (Lighthouse benchmark index, higher is faster): 2291.5 to 2291.5
+This is a LOCAL run: the pages were served from this computer over plain http.
+Lighthouse does not judge HTTPS on a local address, and the response time of the real host is not in these numbers.
+Only 1 of the 9 pages were run: chooser
+
+page           perf  a11y  best   seo   LCP s    CLS  TBT ms  requests  transfer kB  script kB  in dist kB  script in dist kB
+chooser          96   100   100   100    2.70  0.005       0        13        254.3       11.7       246.1               10.5
+
+perf, a11y, best, seo: the scores for performance, accessibility, best practices and SEO, 0 to 100.
+transfer, script: bytes on the network as Lighthouse saw them, all requests and JavaScript only.
+in dist, script in dist: the size before compression, added up from the files in dist/ that the page requested.
+
+Targets:
+  PASS    performance at least 95: all 1 pages (96 to 96)
+  PASS    accessibility at least 95: all 1 pages (100 to 100)
+  PASS    best-practices at least 95: all 1 pages (100 to 100)
+  PASS    seo at least 95: all 1 pages (100 to 100)
+  MISSED  LCP under 2.5 s: chooser 2.70 s
+  PASS    CLS under 0.1: all 1 pages (0.005 to 0.005)
+  PASS    TBT under 200 ms: all 1 pages (0 ms to 0 ms)
+  PASS    page weight at most 500 kB before compression: all 1 pages (246.1 kB to 246.1 kB)
+  PASS    JavaScript at most 20 kB before compression: all 1 pages (10.5 kB to 10.5 kB)
+
+Result: 1 target(s) missed, 0 run(s) failed.
