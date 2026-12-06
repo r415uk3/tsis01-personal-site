@@ -197,6 +197,7 @@ docs/
                               measured from pixels on the built site
   evidence/validator/         raw output of html-validate, one file per run
   evidence/npm-audit/         raw output of npm audit on the dev tooling
+  evidence/review/            the full report of the review subagent of Phase 6, as it came back
   evidence/links/             raw output of the link and file check
 ```
 
