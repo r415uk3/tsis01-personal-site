@@ -1,0 +1,126 @@
+<!-- Contact: what stands inside the main element. Every visible word comes from the content
+     file of the language or from content/site.json; this file holds none (AC-29).
+     Three bands: the links first, so the page is useful even when the form is not; then
+     the form; then the privacy statement. -->
+<section class="page-head grid">
+  <h1 class="page-head__title display reveal">{{contact.title}}</h1>
+  <p class="page-head__lead statement reveal">{{contact.lead}}</p>
+</section>
+
+<!-- Band 1: the three profile links. No email address and no phone number (AC-16). -->
+<section class="band grid ruled" aria-labelledby="links-title">
+  <h2 class="band__years" id="links-title"><span class="word">{{contact.linksTitle}}</span></h2>
+  <div class="band__entries subgrid">
+    <ul class="rows subgrid" role="list">
+      <li class="subgrid">
+        <a class="row subgrid" href="{{cfg.links.github.url}}" rel="noopener noreferrer">
+          <span class="row__title">{{cfg.links.github.name}}</span>
+          <span class="row__route mono">{{cfg.links.github.label}}</span>
+          <span class="row__text">{{contact.githubText}}</span>
+        </a>
+      </li>
+      <li class="subgrid">
+        <a class="row subgrid" href="{{cfg.links.linkedin.url}}" rel="noopener noreferrer">
+          <span class="row__title">{{cfg.links.linkedin.name}}</span>
+          <span class="row__route mono">{{cfg.links.linkedin.label}}</span>
+          <span class="row__text">{{contact.linkedinText}}</span>
+        </a>
+      </li>
+      <li class="subgrid">
+        <a class="row subgrid" href="{{cfg.links.telegram.url}}" rel="noopener noreferrer">
+          <span class="row__title">{{cfg.links.telegram.name}}</span>
+          <span class="row__route mono">{{cfg.links.telegram.label}}</span>
+          <span class="row__text">{{contact.telegramText}}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- Band 2: the form. It is an ordinary HTML form that posts to the form service
+     (ADR-004), so it works without JavaScript: the browser checks the attributes
+     (required, minlength, maxlength, type="email") and the service sends the visitor back
+     to the address in "redirect". With JavaScript, form.js takes over: it checks the same
+     rules, shows the messages from the data-msg-… attributes and sends with fetch.
+     There is no "novalidate" here on purpose: form.js switches the browser's own check
+     off only when it runs. -->
+<section class="band grid ruled" aria-labelledby="form-title">
+  <h2 class="band__years" id="form-title"><span class="word">{{contact.formTitle}}</span></h2>
+  <div class="band__entries subgrid">
+    <div class="contact-block">
+      <p>{{contact.formIntro}}</p>
+
+      <form class="form" id="contact-form" method="post" action="{{cfg.form.action}}" data-timeout="{{cfg.form.timeoutMs}}">
+        <!-- Settings the form service asks for. The key is public by design (ADR-004). -->
+        <input type="hidden" name="access_key" value="{{cfg.form.accessKey}}">
+        <input type="hidden" name="subject" value="{{contact.subject}}">
+        <input type="hidden" name="redirect" value="{{page.thanksUrl}}">
+
+        <!-- The trap field of the form service: a checkbox named "botcheck" that people
+             never see (the class sets display: none) and that assistive technology and the
+             Tab key skip. A program that ticks every box gives itself away. -->
+        <div class="form__trap" aria-hidden="true">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="name">{{contact.nameLabel}}</label>
+          <input class="field__control" id="name" type="text" name="name" required
+                 minlength="{{cfg.form.limits.nameMin}}" maxlength="{{cfg.form.limits.nameMax}}"
+                 autocomplete="name" aria-describedby="name-error"
+                 data-msg-required="{{contact.nameRequired}}"
+                 data-msg-short="{{contact.nameShort}}"
+                 data-msg-long="{{contact.nameLong}}">
+          <p class="field__error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="email">{{contact.emailLabel}}</label>
+          <input class="field__control" id="email" type="email" name="email" required
+                 maxlength="{{cfg.form.limits.emailMax}}"
+                 autocomplete="email" aria-describedby="email-hint email-error"
+                 data-msg-required="{{contact.emailRequired}}"
+                 data-msg-invalid="{{contact.emailInvalid}}"
+                 data-msg-long="{{contact.emailLong}}">
+          <p class="field__hint" id="email-hint">{{contact.emailHint}}</p>
+          <p class="field__error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="message">{{contact.messageLabel}}</label>
+          <textarea class="field__control" id="message" name="message" required rows="6"
+                    minlength="{{cfg.form.limits.messageMin}}" maxlength="{{cfg.form.limits.messageMax}}"
+                    aria-describedby="message-error"
+                    data-msg-required="{{contact.messageRequired}}"
+                    data-msg-short="{{contact.messageShort}}"
+                    data-msg-long="{{contact.messageLong}}"></textarea>
+          <p class="field__error" id="message-error" hidden></p>
+        </div>
+
+        <button class="form__send" type="submit" data-label-sending="{{contact.sending}}">{{contact.send}}</button>
+
+        <!-- Where form.js writes the result. role="status" makes a screen reader read the
+             new text aloud; tabindex="-1" lets the script move the focus here. -->
+        <div class="form__status" id="form-status" role="status" aria-live="polite" tabindex="-1"
+             data-msg-summary="{{contact.errorSummary}}"
+             data-msg-success="{{contact.success}}"
+             data-msg-failure="{{contact.failure}}"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Band 3: what happens to a message. The link leaves the site and its page is English. -->
+<section class="band grid ruled" aria-labelledby="privacy-title">
+  <h2 class="band__years" id="privacy-title"><span class="word">{{contact.privacyTitle}}</span></h2>
+  <div class="band__entries subgrid">
+    <div class="contact-block">
+      {{#each contact.privacy}}
+      <p>{{this}}</p>
+      {{/each}}
+      <a class="row row--inline" href="{{cfg.form.privacyUrl}}" rel="noopener noreferrer" hreflang="en">
+        <span class="row__title">{{contact.privacyLink}}</span>
+      </a>
+    </div>
+  </div>
+</section>

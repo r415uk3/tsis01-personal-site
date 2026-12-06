@@ -1,0 +1,82 @@
+# The settings of the web server for the whole site (NFR-05, NFR-09; AC-26, AC-27, AC-28).
+# The build copies this file to dist/.htaccess; it is uploaded to htdocs/.
+#
+# The host (InfinityFree) accepts only an allow-list of directives. ONE directive that is
+# not on it replaces every page with the host's error page. This file therefore uses only
+# what the host's staff confirmed (docs/evidence/hosting/2026-12-04-infinityfree-research.md,
+# finding 3 and 4): Options -Indexes, ErrorDocument, rewrite rules, "Header set", and
+# FilesMatch around it. Not used, because not confirmed: "Header always set",
+# AddDefaultCharset, IfModule, AddType, ExpiresByType, Files with Require. The character set
+# is declared by every page itself (meta charset="utf-8").
+#
+# IF THE SITE SHOWS THE HOST'S ERROR PAGE AFTER THE UPLOAD: remove blocks from the bottom
+# up, upload again after each step, and note which block had to go (docs/08-launch.md):
+#   1. block 5 (Cache-Control inside FilesMatch)
+#   2. block 4 (the security headers; first only the Content-Security-Policy line)
+#   3. block 3 (the redirect to HTTPS)
+#   4. block 2 (ErrorDocument), and the .htaccess files in en/, ru/ and kk/
+#   5. block 1 (Options)
+# NOT VERIFIED: nothing in this file was tested on the real host before the first
+# deployment (the probe in probe/ was not run). What reaches the browser is measured on
+# the public site and recorded as it is.
+
+# Block 1. No list of files for a folder that has no index page.
+# (Off by default on this host; this line states it. Confirmed by staff.)
+Options -Indexes
+
+# Block 2. An address that does not exist gets our own "page not found" page. This line is
+# for addresses outside the language folders and answers in the default language; each
+# language folder has its own .htaccess with its own page (src/lang.htaccess; one
+# .htaccess per folder is confirmed by staff). Not verified: that the answer keeps the
+# status 404 (AC-26).
+ErrorDocument 404 /en/404.html
+
+# Block 3. http:// is sent to https:// (AC-27). This is the rule from the host's own
+# knowledge base, unchanged: both conditions must hold (no "OR"), "RewriteEngine On"
+# stands once, and the address is never changed to "www." (that name has no certificate).
+# The .htaccess files of the language folders hold no rewrite line, so this rule also
+# applies inside them.
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block 4. Security headers ("Header set" was checked by staff on a live site).
+# Not verified: whether they also stand on the 404 page and on the redirect answer; that
+# would need "Header always set", which is not confirmed.
+
+# Browsers remember for 180 days to use HTTPS only. Without includeSubDomains and without
+# preload: the parent domain great-site.net is not ours (R-11).
+Header set Strict-Transport-Security "max-age=15552000"
+
+# The browser must not guess the type of a file.
+Header set X-Content-Type-Options "nosniff"
+
+# Another site learns only our domain from a link, never the page; nothing over http.
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+
+# The site uses no camera, microphone or location, and nothing embedded in it may.
+Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+# Content-Security-Policy: what a page may load and where it may send.
+#   default-src 'self'    everything from our own address only, unless a line below says more
+#   script-src, style-src, img-src, font-src 'self'
+#                         our own files only; no inline script, no inline style, no data: address
+#   connect-src           fetch may reach us and the form service (form.js)
+#   form-action           a form may post to us and to the form service. 'self' must stay:
+#                         the service sends the visitor back to our own page, and Chromium
+#                         checks that address too (ADR-004)
+#   base-uri 'self'       no page can change what relative links are relative to
+#   frame-ancestors 'none'  no other site can show ours in a frame
+#   object-src 'none'     no plug-ins
+# NOT VERIFIED, look at it on the first deployment: the host's own browser check (a small
+# page with an inline script that sets the cookie "__test") is, according to the research,
+# sent by the host's front server before this file applies. If this policy did reach that
+# page, its script would be blocked and no visitor could get in: then remove this line.
+Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+
+# Block 5. A browser asks every time whether a page has changed. Without this the host
+# lets browsers keep an HTML page for 30 days, and a correction would not be seen (NFR-09).
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>

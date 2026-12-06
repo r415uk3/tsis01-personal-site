@@ -1,0 +1,26 @@
+<!-- "Message sent": what stands inside the main element. A visitor without JavaScript
+     arrives here after the form service has taken the message: the hidden "redirect" field
+     of the form names this address (ADR-004). With JavaScript the confirmation is shown on
+     the Contact page itself and this page is not used. Every visible word comes from the
+     content file of the language (AC-29). -->
+<section class="page-head grid">
+  <h1 class="page-head__title display reveal">{{thanks.title}}</h1>
+  <p class="page-head__lead statement reveal">{{thanks.lead}}</p>
+</section>
+
+<nav class="next grid ruled" aria-label="{{site.nextLabel}}">
+  <ul class="rows subgrid" role="list">
+    <li class="subgrid">
+      <a class="row subgrid" href="{{page.paths.contact}}">
+        <span class="row__title">{{thanks.backContact}}</span>
+        <span class="row__route mono">{{page.paths.contact}}</span>
+      </a>
+    </li>
+    <li class="subgrid">
+      <a class="row subgrid" href="{{page.home}}">
+        <span class="row__title">{{thanks.backHome}}</span>
+        <span class="row__route mono">{{page.home}}</span>
+      </a>
+    </li>
+  </ul>
+</nav>

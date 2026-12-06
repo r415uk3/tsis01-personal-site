@@ -1,0 +1,117 @@
+/* The Contact page: the form, its messages and the two text blocks (FR-09, FR-10).
+   Built only from the tokens of style.css (section 1), so both themes follow by
+   themselves. No new colour, typeface or effect, and no transition (ADR-003). */
+
+/* The form and the privacy text stand in the columns of their band and stay as narrow as
+   a comfortable line of reading. */
+.contact-block {
+  grid-column: 1 / -1;
+  max-width: 38rem;
+  padding-block: var(--space-2) var(--space-3);
+}
+
+.contact-block > p + p {
+  margin-top: var(--space-2);
+}
+
+/* The heavy rule of the band, or of the block of links on the "Message sent" page, is
+   already above the first row: no second line under it. */
+.band__entries > .rows > li:first-child,
+.next > .rows > li:first-child {
+  border-top: 0;
+}
+
+/* ---------- The form ---------- */
+
+.form {
+  display: grid;
+  row-gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+/* The trap field of the form service. display: none hides it from sight, from the Tab
+   key and from screen readers; a person can never tick it. */
+.form__trap {
+  display: none;
+}
+
+/* One field: label, control, hint, message, one under the other. */
+.field {
+  display: grid;
+  row-gap: var(--space-1);
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__control {
+  width: 100%;
+  min-height: 2.75rem; /* 44 px tap target */
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-ink);
+  border-radius: 0; /* square, also on a phone */
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit; /* a form control does not take the typeface of the page by itself */
+}
+
+textarea.field__control {
+  display: block; /* no gap for descenders under the box */
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Keyboard focus is the red outline of the whole site (style.css, section 2). */
+
+.field__hint {
+  color: var(--color-ink-soft);
+  font-size: var(--size-meta);
+}
+
+/* A wrong field: a red bar inside its left edge, and its message below with the same
+   bar. The message is in the text colour, not in red: the red on the dark paper has a
+   contrast of only 3.9 to 1, too little for small text (WCAG 1.4.3). The meaning never
+   hangs on the colour: the words say what is wrong, and aria-invalid says it to a
+   screen reader. The shadow is drawn inside the box, so nothing moves. */
+.field__control[aria-invalid="true"] {
+  box-shadow: inset 4px 0 0 var(--color-red);
+}
+
+.field__error {
+  padding-left: var(--space-1);
+  border-left: 4px solid var(--color-red);
+  font-size: var(--size-meta);
+  font-weight: 600;
+}
+
+/* The button: ink on paper turned around. */
+.form__send {
+  justify-self: start;
+  min-width: 9rem;
+  min-height: 2.75rem; /* 44 px tap target */
+  padding: 0.5rem var(--space-3);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+/* While the message is on its way the button is greyed out and cannot be pressed. */
+.form__send:disabled {
+  background: var(--color-ink-soft);
+  cursor: default;
+}
+
+/* The result. Empty, the region takes no room; form.js adds one of the two classes
+   together with the text. Sent: a frame in ink. Not sent: the red bar of an error. */
+.form__status.is-success,
+.form__status.is-error {
+  padding: var(--space-2);
+  border: 1px solid var(--color-ink);
+  font-weight: 600;
+}
+
+.form__status.is-error {
+  border-left: 4px solid var(--color-red);
+}

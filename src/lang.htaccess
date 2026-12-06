@@ -1,0 +1,14 @@
+# The build copies this file to dist/en/.htaccess, dist/ru/.htaccess and dist/kk/.htaccess
+# and puts the language code (en, ru, kk) in place of the four capital letters in the line
+# below.
+#
+# An address that does not exist inside this language folder gets the "page not found"
+# page in the same language (AC-26). One .htaccess per folder and ErrorDocument with a
+# local path are confirmed by the host's staff
+# (docs/evidence/hosting/2026-12-04-infinityfree-research.md, finding 3).
+# Not verified on the real host: that the answer keeps the status 404.
+#
+# Only this one directive stands here, on purpose: the redirect to HTTPS and the headers
+# come from the .htaccess one folder up, and a second "RewriteEngine On" would switch
+# that redirect off for this folder.
+ErrorDocument 404 /LANG/404.html
