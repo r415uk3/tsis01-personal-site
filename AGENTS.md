@@ -74,6 +74,10 @@ Items marked *(planned)* do not exist yet. Remove the mark when the item is crea
 
 ```
 AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
+.gitleaksignore               the one explained finding of the secret scan: the key of the form
+                              service, public by design (ADR-004)
+playwright.config.mjs         the test configuration: three browsers, the local test server, or the
+                              public address when DEPLOYED_URL is set
 .claude/commands/             shared Claude Code commands (log-exchange)
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
 package.json                  dev-time tooling only (Playwright, Mermaid, sharp, Lighthouse); no site dependency
@@ -118,7 +122,19 @@ scripts/build.mjs             builds dist/ from content/, templates/ and src/; s
 scripts/check-i18n.mjs        compares the three content files: same keys, no empty text
 scripts/render-share-images.mjs  draws the share image of each language and the icons (run by hand
                               after a change of the name or the role; the results are committed)
-tests/                        (planned) Playwright specs
+scripts/validate-html.mjs     checks every built page with html-validate
+scripts/check-links.mjs       checks dist/: internal addresses, sitemap, robots, icons, share images,
+                              the approved external links and their status, no placeholder, no
+                              metadata in the images
+scripts/run-lighthouse.mjs    Lighthouse mobile on nine pages of the built site; compares with NFR-06
+scripts/traceability.mjs      writes the traceability matrix in docs/06-testing.md from the
+                              Playwright reports
+tests/                        Playwright specs, named by what they cover (content, build, a11y,
+                              responsive, theme, motion, nojs, form, network); a test title names
+                              the AC or NFR it covers. server.mjs is the local stand-in for the
+                              host (headers and 404 pages from .htaccess); helpers.mjs the pages and
+                              languages; deployed.spec.mjs runs only against the public address.
+                              No test sends a message to the form service
 prototypes/b-final/           the design the site is built from, approved and frozen by the author on
                               2026-12-05 (ADR-003): two themes, glass on the floating controls, the
                               portrait as a halftone with a glass lens made from his photo
@@ -155,9 +171,11 @@ docs/
   04-implementation-notes.md  the generation prompts (verbatim), the first output, what differs
   05-i18n-review.md           every Russian and Kazakh string beside the English one; the strings the
                               author must review are flagged I-01 …
-  06-testing.md, 07-agentic-review.md, reflection.md   (planned)
-  08-launch.md                known limitations (started; L-01 to L-03); the deployment record is
-                              written in Phase 7
+  06-testing.md               test plan, results, traceability matrix (AC and NFR to tests and
+                              evidence), defects found, what is not tested by a machine
+  07-agentic-review.md, reflection.md   (planned)
+  08-launch.md                upload steps and the check of each .htaccess block; known limitations
+                              (L-01 to L-03); the deployment record is filled in after the upload
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored);
                               safari/ holds real-Safari pictures of the glass and the ink (2026-12-06)
@@ -167,21 +185,34 @@ docs/
   evidence/fonts/             raw output of the typeface coverage check
   evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004
-  evidence/lighthouse/        Lighthouse reports (JSON, without screenshots); so far of the prototypes
+  evidence/lighthouse/        Lighthouse reports (JSON, without screenshots) of the prototypes and
+                              of the built site
   evidence/manual/            checklists for what only a person can check (real Safari, Firefox,
                               Windows, a phone); a cell is filled in by the person who looked
-  evidence/{axe,playwright,validator}/   (planned) raw test evidence
+  evidence/playwright/        raw output and JSON report of each test run, local and deployed
+  evidence/axe/               what axe-core reported per page, per browser; the glass contrast
+                              measured from pixels on the built site
+  evidence/validator/         raw output of html-validate, one file per run
+  evidence/links/             raw output of the link and file check
 ```
 
 ## 5. Commands
 
-`package.json` holds dev tooling only. The test commands are added in Phase 5.
+`package.json` holds dev tooling only.
 
 ```sh
 npm run build                                            # check the content, then build dist/ (stops on a missing or empty text)
 npm run check:i18n                                       # only the check: same keys in en, ru, kk; no empty text
 npm run preview                                          # serve dist/ at http://localhost:4175/
 npm run share-images                                     # redraw the share images and icons (after a change of name or role)
+npm test                                                 # all local tests in Chromium, Firefox and WebKit (starts tests/server.mjs)
+npm run test:chromium                                    # the same in Chromium only
+REPORT_FILE=docs/evidence/playwright/<name>.json npm test   # the same, with the JSON report kept as evidence
+npm run test:deployed                                    # the checks on the public address (never submits the form)
+npm run validate                                         # html-validate on every page in dist/
+npm run check:links                                      # links, sitemap, icons, external addresses, placeholders, image metadata
+npm run lighthouse                                       # Lighthouse mobile on nine pages (run it on a quiet machine)
+node scripts/traceability.mjs <local.json> [deployed.json]   # write the traceability matrix into docs/06-testing.md
 git config core.hooksPath .githooks                      # once per clone: enable the pre-commit check
 node scripts/redact-transcript.mjs <file>...             # replace private values in place
 node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private value is left

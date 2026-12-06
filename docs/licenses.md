@@ -11,7 +11,9 @@ list is part of the deployed site unless the last column says so.
 | `@playwright/test` | 1.65.2 | Screenshots, browser tests, rendering diagrams | Apache-2.0 | No |
 | `mermaid` | 12.4.1 | Draws the diagrams in `docs/diagrams/` from their `.mmd` sources | MIT | No |
 | `sharp` | 0.35.6 | Prepares the portrait once: crops it, removes its metadata, writes AVIF, WebP and JPEG, and draws the halftone screens (`scripts/render-portrait.mjs`); reads screenshots in `scripts/check-glass.mjs` | Apache-2.0; it brings the image library libvips as a ready-made binary (`@img/sharp-libvips-…`, LGPL-3.0-or-later) | No. Only the image files it writes are deployed. |
-| `lighthouse` | 13.7.0 | Measures the performance score of `NFR-06` (`scripts/measure-cost.mjs`) | Apache-2.0 | No |
+| `lighthouse` | 13.7.0 | Measures the performance score of `NFR-06` (`scripts/measure-cost.mjs`, `scripts/run-lighthouse.mjs`) | Apache-2.0 | No |
+| `axe-core` | 4.14.1 | The accessibility rules that `tests/a11y.spec.mjs` runs on every page (`AC-23`). It was already installed as a part of `lighthouse`; since 2026-12-06 it is named in `package.json` because the tests load it themselves | MPL-2.0 (used unchanged) | No |
+| `html-validate` | 11.26.0 | Checks every built page for valid HTML (`scripts/validate-html.mjs`) | MIT | No |
 | gitleaks | 8.30.1 | Secret scans | MIT | No |
 | ffmpeg | 9.0.2 | Redacting screenshots, preparing images | LGPL-2.1-or-later (the Homebrew build also contains GPL parts) | No |
 | Git, GitHub | | Version control, backup | GPL-2.0 (Git) | No |
@@ -24,10 +26,10 @@ summary is produced from the installed packages with the command under the table
 
 | Licence | Packages |
 |---|---|
-| MIT | 118 |
+| MIT | 128 |
 | ISC | 38 |
-| Apache-2.0 | 22 |
-| BSD-3-Clause | 11 |
+| Apache-2.0 | 23 |
+| BSD-3-Clause | 12 |
 | LGPL-3.0-or-later (libvips, the image library inside `sharp`, used unchanged as a separate binary) | 1 |
 | MPL-2.0 | 1 |
 | BSD-2-Clause | 1 |
@@ -43,10 +45,11 @@ node -e 'const fs=require("fs");const c={};for(const [p,v] of Object.entries(JSO
 ```
 
 The lock file also lists 26 packages that `sharp` offers for other operating systems; they
-are not installed here and are not counted. 198 packages are installed in all (2026-12-05).
+are not installed here and are not counted. 210 packages are installed in all (2026-12-06,
+after `html-validate` was added; 198 on 2026-12-05).
 
-`npm audit` on 2026-12-04 and again on 2026-12-05, after `sharp` and `lighthouse` were
-added: 0 vulnerabilities.
+`npm audit` on 2026-12-04, on 2026-12-05 after `sharp` and `lighthouse` were added, and on
+2026-12-06 after `axe-core` and `html-validate` were added: 0 vulnerabilities.
 
 ## Typefaces
 

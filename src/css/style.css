@@ -1402,8 +1402,8 @@ html.js:not(.arrived) .reveal {
    number is a length; only then can it be animated smoothly. A browser without @property
    switches from blurred to sharp in one step instead.
 
-   Without the block below (a browser that cannot tie an animation to the scroll position,
-   and no JavaScript for the fallback) the text simply stands there, sharp. Reduced motion
+   Without JavaScript, and in a browser that cannot tie an animation to the scroll position
+   and has no JavaScript for the fallback, the text simply stands there, sharp. Reduced motion
    switches every animation off (section 17), with the same result. */
 .ink__line {
   display: block;
@@ -1422,19 +1422,22 @@ html.js:not(.arrived) .reveal {
 
 @supports (animation-timeline: view()) {
   /* Each line has its own timeline: its way through the window. It is sharp before it
-     has covered 38% of that way, so the line above is always further than the line below. */
-  .ink__line,
-  .ink__blot {
+     has covered 38% of that way, so the line above is always further than the line below.
+     The class "js" (set by theme.js before the first paint) limits the effect to a browser
+     that runs JavaScript: without it every line is sharp from the start and nothing
+     moves (AC-41), although the effect itself needs no script. */
+  .js .ink__line,
+  .js .ink__blot {
     animation: linear both;
     animation-timeline: view();
     animation-range: entry 0% cover 38%;
   }
 
-  .ink__line {
+  .js .ink__line {
     animation-name: ink-edge;
   }
 
-  .ink__blot {
+  .js .ink__blot {
     animation-name: ink-set;
     filter: blur(var(--ink-blur));
   }
@@ -1442,8 +1445,8 @@ html.js:not(.arrived) .reveal {
   /* On the closing sheet the lines cannot travel that far: the page ends there. They
      follow the sheet instead (its timeline is named in section 10) and are sharp when the
      sheet has arrived. --ink-from and --ink-to say which part of that way a line uses. */
-  .closing .ink__line,
-  .closing .ink__blot {
+  .js .closing .ink__line,
+  .js .closing .ink__blot {
     animation-timeline: --closing;
     animation-range: entry var(--ink-from, 30%) entry var(--ink-to, 100%);
   }

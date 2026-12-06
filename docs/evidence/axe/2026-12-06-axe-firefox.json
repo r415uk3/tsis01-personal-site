@@ -1,0 +1,742 @@
+{
+  "tool": "axe-core 4.14.1",
+  "browser": "firefox",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22aa"
+  ],
+  "note": "Written by tests/a11y.spec.mjs (AC-23). Reduced motion is emulated, so axe sees the final state of the page. \"incomplete\" are checks that axe could not decide by itself (mostly the contrast of text on glass, measured from pixels for AC-38).",
+  "results": {
+    "/ light": {
+      "measured": "2026-12-06T12:40:29.009Z",
+      "rulesPassed": 16,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (1 elements)"
+      ]
+    },
+    "/en/ light": {
+      "measured": "2026-12-06T12:40:29.559Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (27 elements)"
+      ]
+    },
+    "/en/about/ light": {
+      "measured": "2026-12-06T12:40:30.019Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (18 elements)"
+      ]
+    },
+    "/en/education/ light": {
+      "measured": "2026-12-06T12:40:30.463Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/en/projects/ light": {
+      "measured": "2026-12-06T12:40:30.920Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (20 elements)"
+      ]
+    },
+    "/en/plans/ light": {
+      "measured": "2026-12-06T12:40:31.371Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (18 elements)"
+      ]
+    },
+    "/en/contact/ light": {
+      "measured": "2026-12-06T12:40:31.995Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (20 elements)"
+      ]
+    },
+    "/en/contact/thanks/ light": {
+      "measured": "2026-12-06T12:40:32.523Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/en/404.html light": {
+      "measured": "2026-12-06T12:40:33.163Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/ru/ light": {
+      "measured": "2026-12-06T12:40:33.857Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/ru/about/ light": {
+      "measured": "2026-12-06T12:40:34.885Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/ru/education/ light": {
+      "measured": "2026-12-06T12:40:35.597Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/ru/projects/ light": {
+      "measured": "2026-12-06T12:40:36.821Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (23 elements)"
+      ]
+    },
+    "/ru/plans/ light": {
+      "measured": "2026-12-06T12:40:37.927Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/ru/contact/ light": {
+      "measured": "2026-12-06T12:40:38.846Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/ru/contact/thanks/ light": {
+      "measured": "2026-12-06T12:40:39.346Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/ru/404.html light": {
+      "measured": "2026-12-06T12:40:39.929Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/kk/ light": {
+      "measured": "2026-12-06T12:40:40.644Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (25 elements)"
+      ]
+    },
+    "/kk/about/ light": {
+      "measured": "2026-12-06T12:40:41.132Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/kk/education/ light": {
+      "measured": "2026-12-06T12:40:41.609Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (28 elements)"
+      ]
+    },
+    "/kk/projects/ light": {
+      "measured": "2026-12-06T12:40:43.020Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (25 elements)"
+      ]
+    },
+    "/kk/plans/ light": {
+      "measured": "2026-12-06T12:40:43.526Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/kk/contact/ light": {
+      "measured": "2026-12-06T12:40:44.050Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/kk/contact/thanks/ light": {
+      "measured": "2026-12-06T12:40:44.554Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (16 elements)"
+      ]
+    },
+    "/kk/404.html light": {
+      "measured": "2026-12-06T12:40:45.172Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (14 elements)"
+      ]
+    },
+    "/en/ light, 360 px, menu open": {
+      "measured": "2026-12-06T12:40:45.779Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (37 elements)"
+      ]
+    },
+    "/ dark": {
+      "measured": "2026-12-06T12:40:46.257Z",
+      "rulesPassed": 16,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (1 elements)"
+      ]
+    },
+    "/en/ dark": {
+      "measured": "2026-12-06T12:40:46.757Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (27 elements)"
+      ]
+    },
+    "/en/about/ dark": {
+      "measured": "2026-12-06T12:40:47.438Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (18 elements)"
+      ]
+    },
+    "/en/education/ dark": {
+      "measured": "2026-12-06T12:40:47.964Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/en/projects/ dark": {
+      "measured": "2026-12-06T12:40:49.361Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (20 elements)"
+      ]
+    },
+    "/en/plans/ dark": {
+      "measured": "2026-12-06T12:40:49.850Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (18 elements)"
+      ]
+    },
+    "/en/contact/ dark": {
+      "measured": "2026-12-06T12:40:50.462Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (20 elements)"
+      ]
+    },
+    "/en/contact/thanks/ dark": {
+      "measured": "2026-12-06T12:40:50.952Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/en/404.html dark": {
+      "measured": "2026-12-06T12:40:51.365Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/ru/ dark": {
+      "measured": "2026-12-06T12:40:51.844Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/ru/about/ dark": {
+      "measured": "2026-12-06T12:40:52.256Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/ru/education/ dark": {
+      "measured": "2026-12-06T12:40:52.800Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (26 elements)"
+      ]
+    },
+    "/ru/projects/ dark": {
+      "measured": "2026-12-06T12:40:53.468Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (23 elements)"
+      ]
+    },
+    "/ru/plans/ dark": {
+      "measured": "2026-12-06T12:40:54.106Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/ru/contact/ dark": {
+      "measured": "2026-12-06T12:40:55.170Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/ru/contact/thanks/ dark": {
+      "measured": "2026-12-06T12:40:55.734Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/ru/404.html dark": {
+      "measured": "2026-12-06T12:40:56.329Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (15 elements)"
+      ]
+    },
+    "/kk/ dark": {
+      "measured": "2026-12-06T12:40:56.869Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (25 elements)"
+      ]
+    },
+    "/kk/about/ dark": {
+      "measured": "2026-12-06T12:40:57.457Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/kk/education/ dark": {
+      "measured": "2026-12-06T12:40:58.019Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (28 elements)"
+      ]
+    },
+    "/kk/projects/ dark": {
+      "measured": "2026-12-06T12:40:58.551Z",
+      "rulesPassed": 27,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (25 elements)"
+      ]
+    },
+    "/kk/plans/ dark": {
+      "measured": "2026-12-06T12:40:59.212Z",
+      "rulesPassed": 25,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (17 elements)"
+      ]
+    },
+    "/kk/contact/ dark": {
+      "measured": "2026-12-06T12:40:59.828Z",
+      "rulesPassed": 28,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (21 elements)"
+      ]
+    },
+    "/kk/contact/thanks/ dark": {
+      "measured": "2026-12-06T12:41:00.253Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (16 elements)"
+      ]
+    },
+    "/kk/404.html dark": {
+      "measured": "2026-12-06T12:41:01.462Z",
+      "rulesPassed": 24,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (14 elements)"
+      ]
+    },
+    "/en/ dark, 360 px, menu open": {
+      "measured": "2026-12-06T12:41:02.162Z",
+      "rulesPassed": 26,
+      "violations": {
+        "critical": [],
+        "serious": [],
+        "moderate": [],
+        "minor": []
+      },
+      "incomplete": 1,
+      "incompleteRules": [
+        "color-contrast (37 elements)"
+      ]
+    }
+  }
+}

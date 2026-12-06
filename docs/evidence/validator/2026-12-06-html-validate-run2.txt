@@ -1,0 +1,33 @@
+html-validate 11.26.0, rule set html-validate:recommended, folder dist/
+  rule switched off: no-trailing-whitespace
+    reason: house style, not validity: the build keeps the indentation of a template line that produced no text, and a browser ignores spaces at the end of a line
+  rule switched off: no-redundant-role
+    reason: role="list" on <ul> and <ol> is deliberate and valid: Safari with VoiceOver stops announcing a list once CSS removes its bullets, and the role puts that back
+
+ok         dist/en/404.html
+ok         dist/en/about/index.html
+ok         dist/en/contact/index.html
+ok         dist/en/contact/thanks/index.html
+ok         dist/en/education/index.html
+ok         dist/en/index.html
+ok         dist/en/plans/index.html
+ok         dist/en/projects/index.html
+ok         dist/index.html
+ok         dist/kk/404.html
+ok         dist/kk/about/index.html
+ok         dist/kk/contact/index.html
+ok         dist/kk/contact/thanks/index.html
+ok         dist/kk/education/index.html
+ok         dist/kk/index.html
+ok         dist/kk/plans/index.html
+ok         dist/kk/projects/index.html
+ok         dist/ru/404.html
+ok         dist/ru/about/index.html
+ok         dist/ru/contact/index.html
+ok         dist/ru/contact/thanks/index.html
+ok         dist/ru/education/index.html
+ok         dist/ru/index.html
+ok         dist/ru/plans/index.html
+ok         dist/ru/projects/index.html
+
+25 files checked, 0 with errors: 0 errors, 0 warnings.

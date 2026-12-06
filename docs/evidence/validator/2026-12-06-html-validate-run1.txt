@@ -1,0 +1,41 @@
+html-validate 11.26.0, rule set html-validate:recommended, folder dist/
+  rule switched off: no-trailing-whitespace
+    reason: house style, not validity: the build keeps the indentation of a template line that produced no text, and a browser ignores spaces at the end of a line
+  rule switched off: no-redundant-role
+    reason: role="list" on <ul> and <ol> is deliberate and valid: Safari with VoiceOver stops announcing a list once CSS removes its bullets, and the role puts that back
+
+ok         dist/en/404.html
+ok         dist/en/about/index.html
+2 errors   dist/en/contact/index.html
+ok         dist/en/contact/thanks/index.html
+ok         dist/en/education/index.html
+ok         dist/en/index.html
+ok         dist/en/plans/index.html
+ok         dist/en/projects/index.html
+ok         dist/index.html
+ok         dist/kk/404.html
+ok         dist/kk/about/index.html
+2 errors   dist/kk/contact/index.html
+ok         dist/kk/contact/thanks/index.html
+ok         dist/kk/education/index.html
+ok         dist/kk/index.html
+ok         dist/kk/plans/index.html
+ok         dist/kk/projects/index.html
+ok         dist/ru/404.html
+ok         dist/ru/about/index.html
+2 errors   dist/ru/contact/index.html
+ok         dist/ru/contact/thanks/index.html
+ok         dist/ru/education/index.html
+ok         dist/ru/index.html
+ok         dist/ru/plans/index.html
+ok         dist/ru/projects/index.html
+
+Findings (file:line:column  kind  rule  message):
+  dist/en/contact/index.html:199:64  error  input-attributes  Attribute "autocomplete" is not allowed on <input type="checkbox">
+  dist/en/contact/index.html:199:64  error  valid-autocomplete  autocomplete attribute cannot be used on <input type="checkbox">
+  dist/kk/contact/index.html:199:64  error  input-attributes  Attribute "autocomplete" is not allowed on <input type="checkbox">
+  dist/kk/contact/index.html:199:64  error  valid-autocomplete  autocomplete attribute cannot be used on <input type="checkbox">
+  dist/ru/contact/index.html:199:64  error  input-attributes  Attribute "autocomplete" is not allowed on <input type="checkbox">
+  dist/ru/contact/index.html:199:64  error  valid-autocomplete  autocomplete attribute cannot be used on <input type="checkbox">
+
+25 files checked, 3 with errors: 6 errors, 0 warnings.

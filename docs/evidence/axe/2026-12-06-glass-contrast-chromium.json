@@ -1,0 +1,102 @@
+{
+  "browser": "chromium",
+  "note": "Written by tests/a11y.spec.mjs (AC-38). Lowest contrast between the text colour of a glass control and the pixels behind its text, read from a screenshot with the text made see-through. Needed: 4.5:1.",
+  "results": {
+    "/en/ light, 1440 x 900": {
+      "measured": "2026-12-06T12:39:25.168Z",
+      "lowest": {
+        ".nav-pill over only ink #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only ink #000000": "6.58:1 (at \"English\")",
+        ".nav-pill over only red #e30613": "10.65:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only red #e30613": "8.84:1 (at \"English\")",
+        ".nav-pill over only paper #ffffff": "21.00:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only paper #ffffff": "17.14:1 (at \"English\")",
+        ".nav-pill over only closing paper #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing paper #000000": "6.58:1 (at \"English\")",
+        ".nav-pill over only closing ink #ffffff": "21.00:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing ink #ffffff": "17.14:1 (at \"English\")",
+        ".nav-pill over headline.ink \"I build backend serv\"": "10.02:1 (at \"Contact\")",
+        ".lang-switch over headline.ink \"I build backend serv\"": "17.14:1 (at \"English\")",
+        ".nav-pill over headline.ink \"Outside of work I bu\"": "11.79:1 (at \"Projects\")",
+        ".lang-switch over headline.ink \"Outside of work I bu\"": "17.14:1 (at \"English\")",
+        ".nav-pill over year.year--now \"2026\"": "10.92:1 (at \"Projects\")",
+        ".nav-pill over year.reveal \"2024\"": "8.53:1 (at \"Projects\")",
+        ".nav-pill over year.year--expected \"2028\"": "8.53:1 (at \"Projects\")"
+      }
+    },
+    "/en/ light, 390 x 844": {
+      "measured": "2026-12-06T12:39:47.758Z",
+      "lowest": {
+        ".nav-pill over only ink #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only ink #000000": "6.41:1 (at \"English\")",
+        ".site-menu (open) over only ink #000000": "7.84:1 (at \"Home\")",
+        ".nav-pill over only red #e30613": "10.65:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only red #e30613": "8.57:1 (at \"English\")",
+        ".site-menu (open) over only red #e30613": "10.65:1 (at \"Home\")",
+        ".nav-pill over only paper #ffffff": "21.00:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only paper #ffffff": "16.52:1 (at \"English\")",
+        ".site-menu (open) over only paper #ffffff": "20.65:1 (at \"Home\")",
+        ".nav-pill over only closing paper #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing paper #000000": "6.41:1 (at \"English\")",
+        ".site-menu (open) over only closing paper #000000": "7.84:1 (at \"Home\")",
+        ".nav-pill over only closing ink #ffffff": "21.00:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing ink #ffffff": "16.52:1 (at \"English\")",
+        ".site-menu (open) over only closing ink #ffffff": "20.65:1 (at \"Home\")",
+        ".nav-pill over hero__name.display \"Yergali Ussibaliyev\"": "10.47:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over headline.ink \"I build backend serv\"": "12.29:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over headline.ink \"Outside of work I bu\"": "12.55:1 (at \"Menu\")",
+        ".nav-pill over year.year--now \"2026\"": "11.87:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over year.reveal \"2024\"": "9.79:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over year.year--expected \"2028\"": "19.60:1 (at \"Yergali Ussibaliyev\")"
+      }
+    },
+    "/en/ dark, 1440 x 900": {
+      "measured": "2026-12-06T12:40:07.584Z",
+      "lowest": {
+        ".nav-pill over only ink #ecebe7": "7.28:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only ink #ecebe7": "5.34:1 (at \"English\")",
+        ".nav-pill over only red #e30613": "12.58:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only red #e30613": "9.52:1 (at \"English\")",
+        ".nav-pill over only paper #0e0e10": "16.16:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only paper #0e0e10": "12.17:1 (at \"English\")",
+        ".nav-pill over only closing paper #000000": "16.48:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing paper #000000": "12.52:1 (at \"English\")",
+        ".nav-pill over only closing ink #ffffff": "6.64:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing ink #ffffff": "4.96:1 (at \"English\")",
+        ".nav-pill over headline.ink \"I build backend serv\"": "8.68:1 (at \"Contact\")",
+        ".lang-switch over headline.ink \"I build backend serv\"": "12.17:1 (at \"English\")",
+        ".nav-pill over headline.ink \"Outside of work I bu\"": "10.23:1 (at \"Projects\")",
+        ".lang-switch over headline.ink \"Outside of work I bu\"": "12.17:1 (at \"English\")",
+        ".nav-pill over year.year--now \"2026\"": "12.58:1 (at \"Projects\")",
+        ".nav-pill over year.reveal \"2024\"": "7.75:1 (at \"Projects\")",
+        ".nav-pill over year.year--expected \"2028\"": "7.75:1 (at \"Projects\")"
+      }
+    },
+    "/en/ dark, 390 x 844": {
+      "measured": "2026-12-06T12:40:30.867Z",
+      "lowest": {
+        ".nav-pill over only ink #ecebe7": "7.28:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only ink #ecebe7": "5.34:1 (at \"English\")",
+        ".site-menu (open) over only ink #ecebe7": "7.28:1 (at \"About\")",
+        ".nav-pill over only red #e30613": "12.58:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only red #e30613": "9.52:1 (at \"English\")",
+        ".site-menu (open) over only red #e30613": "12.58:1 (at \"Home\")",
+        ".nav-pill over only paper #0e0e10": "16.16:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only paper #0e0e10": "12.17:1 (at \"English\")",
+        ".site-menu (open) over only paper #0e0e10": "16.16:1 (at \"Home\")",
+        ".nav-pill over only closing paper #000000": "16.48:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing paper #000000": "12.67:1 (at \"English\")",
+        ".site-menu (open) over only closing paper #000000": "16.57:1 (at \"Home\")",
+        ".nav-pill over only closing ink #ffffff": "6.64:1 (at \"Yergali Ussibaliyev\")",
+        ".lang-switch over only closing ink #ffffff": "4.96:1 (at \"English\")",
+        ".site-menu (open) over only closing ink #ffffff": "6.64:1 (at \"Home\")",
+        ".nav-pill over hero__name.display \"Yergali Ussibaliyev\"": "9.10:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over headline.ink \"I build backend serv\"": "10.42:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over headline.ink \"Outside of work I bu\"": "10.69:1 (at \"Menu\")",
+        ".nav-pill over year.year--now \"2026\"": "12.89:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over year.reveal \"2024\"": "8.68:1 (at \"Yergali Ussibaliyev\")",
+        ".nav-pill over year.year--expected \"2028\"": "15.68:1 (at \"Yergali Ussibaliyev\")"
+      }
+    }
+  }
+}

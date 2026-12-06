@@ -3,14 +3,54 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Status | **Started on 2026-12-05 with the list of known limitations only.** The deployment record (what was uploaded, when, how it was checked on the public address) is written in Phase 7. Nothing is deployed yet except the host's placeholder page. |
+| Status | **Upload steps and block checks written on 2026-12-06 (section 1); the first upload is the author's and had not happened when this was written.** Known limitations: section 2. |
 | Public address | <https://yergali-ussibaliyev.great-site.net> (InfinityFree, free plan, HTTPS) |
 
 ## 1. Deployment record
 
-*To be written in Phase 7:* the build that was uploaded (commit), the upload itself (by the
-author; no password is given to an agent), the checks on the public address with their raw
-output under `docs/evidence/`, and the smoke test after the last change.
+### 1.1 How the site is uploaded
+
+The author uploads; no password is given to an agent and none is stored anywhere in the
+repository.
+
+1. `npm run build` writes `dist/`. The package for the upload is a zip of the *contents*
+   of `dist/` (100 files, about 0.7 MB zipped), with the four `.htaccess` files: one in
+   the root and one in each language folder.
+2. InfinityFree control panel, File Manager, folder `htdocs/`: delete the placeholder
+   `index.html` (and the host's `index2.html` if it is there), then "Upload & Unzip" the
+   package, so that `index.html`, `.htaccess`, `en/`, `ru/`, `kk/` and `assets/` lie
+   directly in `htdocs/`. With FTP instead: the contents of `dist/`, hidden files included.
+3. Show hidden files and see that `.htaccess` is in `htdocs/` and in the three language
+   folders.
+
+### 1.2 The check of each block of `.htaccess`
+
+The probe was not run before the build, so the server rules meet the real host here for
+the first time. On this host one directive that is not allowed replaces every page with
+the host's error page. The file is therefore in five blocks, and each has a quick check.
+
+| Block | Open | Right when |
+|---|---|---|
+| any | `https://yergali-ussibaliyev.great-site.net/en/` | Home appears, with typefaces, portrait and a working theme button. An error page on *every* address means: a directive was rejected. |
+| 1 `Options -Indexes` | `/assets/img/` | An error page, not a list of files. |
+| 2 `ErrorDocument` | `/nope`, `/ru/nope`, `/kk/nope` | "Page not found" in English, Russian and Kazakh. |
+| 3 redirect to HTTPS | `http://yergali-ussibaliyev.great-site.net/en/about/` | The address bar ends on `https://`. |
+| 4 security headers, Content-Security-Policy | `/en/contact/` | The page looks as usual, the form is there. The headers themselves are read by `npm run test:deployed`. |
+| 5 `Cache-Control` for HTML | – | Read by `npm run test:deployed`. |
+
+If every address shows the host's error page: remove blocks from the bottom up in
+`htdocs/.htaccess` and reload after each step: block 5; then the `Content-Security-Policy`
+line of block 4; then the rest of block 4; then block 3; then block 2 with the three
+`.htaccess` files of the language folders; then block 1. If only the host's own
+"checking your browser" page appears and never continues: remove the
+`Content-Security-Policy` line first. What had to go is recorded in 1.3 and becomes a row
+of the limitations below.
+
+### 1.3 Deployment record
+
+*Written when the first upload has happened:* the commit that was built, the time, the
+result of each block check, and the raw output of `npm run test:deployed` under
+`docs/evidence/playwright/`.
 
 ## 2. Known limitations
 

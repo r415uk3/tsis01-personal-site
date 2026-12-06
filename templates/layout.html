@@ -10,9 +10,13 @@
   <meta name="description" content="{{page.description}}">
   {{#if page.indexed}}
   <link rel="canonical" href="{{page.url}}">
+  {{/if}}
+  {{#if page.alternates}}
   {{#each page.languages}}
   <link rel="alternate" hreflang="{{this.code}}" href="{{this.url}}">
   {{/each}}
+  {{/if}}
+  {{#if page.indexed}}
   <link rel="alternate" hreflang="x-default" href="{{cfg.origin}}/">
   {{/if}}
   {{#if page.hidden}}
@@ -33,8 +37,12 @@
   <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <!-- theme.js runs before the first paint (no "defer"): it puts back the chosen theme. -->
-  <script src="/assets/js/theme.js?v={{page.version}}"></script>
+  <!-- The style sheet stands before theme.js on purpose: the script then waits for it, so
+       the rule that switches on the move between two pages is known before the page is
+       built. In the other order Chromium sometimes gave the move up and wrote an error
+       into the console (docs/06-testing.md, DEF-04). -->
   <link rel="stylesheet" href="/assets/css/site.css?v={{page.version}}">
+  <script src="/assets/js/theme.js?v={{page.version}}"></script>
   <script src="/assets/js/site.js?v={{page.version}}" defer></script>
   {{#each page.scripts}}
   <script src="{{this}}" defer></script>

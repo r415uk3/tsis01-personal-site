@@ -256,6 +256,10 @@ for (const lang of LANGUAGES) {
         thanksUrl: cfg.origin + paths.thanks,
         indexed: !page.hidden,
         hidden: Boolean(page.hidden),
+        // Every page that exists in the three languages names its other versions (AC-05),
+        // also the confirmation page, which no search engine lists. The "not found" page
+        // is left out: it stands for an address that does not exist in any language.
+        alternates: page.id !== 'notFound',
         readingRule: Boolean(page.readingRule),
         scripts: (page.scripts || []).map((file) => `/assets/js/${file}?v=${version}`),
         version,
