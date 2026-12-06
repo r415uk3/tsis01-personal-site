@@ -429,6 +429,42 @@ main {
   }
 }
 
+/* Safari and Firefox do not draw the lens: they cannot put an SVG filter behind an element
+   (known limitation L-03). There the same glass is made with styling only, so that it
+   still reads as glass and not as a flat panel:
+     - the ring is clearer (less tint), so the light and the shade on it can be seen;
+     - a strong line of light on the top edge that fades down into the ring;
+     - the lower edge darkens a little;
+     - the frosted body gets an edge of its own: light on top, a dark line below.
+   The first line asks for one thing that only Safari knows (a font keyword of Apple) or
+   one thing that only Firefox knows (a property with its prefix). Chromium knows neither
+   and keeps the real lens. The frosted body, and with it the contrast of the text, is the
+   same in every browser. */
+@supports ((font: -apple-system-body) or (-moz-appearance: none)) and
+  ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    box-shadow:
+      inset 0 0.09375rem 0 var(--glass-edge),
+      inset 0 0.4375rem 0.375rem -0.25rem var(--glass-edge),
+      inset 0 -1px 0 var(--glass-line),
+      inset 0 -0.4375rem 0.5rem -0.25rem var(--glass-shadow),
+      0 0 0 1px var(--glass-line),
+      0 0.5rem 1.5rem var(--glass-shadow);
+  }
+
+  .glass::before {
+    border-color: color-mix(in srgb, var(--glass-tint) 35%, transparent);
+    -webkit-backdrop-filter: blur(0.25rem) saturate(1.8);
+    backdrop-filter: blur(0.25rem) saturate(1.8);
+  }
+
+  .glass::after {
+    box-shadow:
+      inset 0 1px 0 var(--glass-edge),
+      inset 0 -1px 0 var(--glass-line);
+  }
+}
+
 /* A visitor who asked the system for less transparency gets the solid surface back. */
 @media (prefers-reduced-transparency: reduce) {
   .glass {
@@ -1358,12 +1394,26 @@ html.js:not(.arrived) .reveal {
    When the blur is gone, #ink is taken off as well, so the finished line is plain text
    with its normal soft edges.
 
+   The width of the blur is a number of its own, --ink-blur, and the animation changes
+   that number, not the filter. The reason is Safari: when the filter itself is animated,
+   Safari hands the animation to its compositor, which blurs the words after #ink has been
+   applied, so only a blur is seen and no blot. A filter that merely reads a number is
+   drawn in the ordinary way, in every browser. "@property" tells the browser that the
+   number is a length; only then can it be animated smoothly. A browser without @property
+   switches from blurred to sharp in one step instead.
+
    Without the block below (a browser that cannot tie an animation to the scroll position,
    and no JavaScript for the fallback) the text simply stands there, sharp. Reduced motion
    switches every animation off (section 17), with the same result. */
 .ink__line {
   display: block;
   width: fit-content; /* only as wide as its words: a filter costs by the area it covers */
+}
+
+@property --ink-blur {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
 }
 
 .ink__blot {
@@ -1386,6 +1436,7 @@ html.js:not(.arrived) .reveal {
 
   .ink__blot {
     animation-name: ink-set;
+    filter: blur(var(--ink-blur));
   }
 
   /* On the closing sheet the lines cannot travel that far: the page ends there. They
@@ -1414,8 +1465,8 @@ html.js:not(.arrived) .reveal {
 }
 
 @keyframes ink-set {
-  from { filter: blur(0.28em); }
-  to { filter: none; } /* "none" counts as a blur of 0 on the way, and leaves no filter at the end */
+  from { --ink-blur: 0.28em; }
+  to { --ink-blur: 0px; } /* a blur of 0 changes nothing: the finished line is sharp */
 }
 
 /* Not a movement: the filter is on until the very end, then off. */
@@ -1447,6 +1498,7 @@ html.js:not(.arrived) .reveal {
 }
 
 .io .ink.is-in .ink__blot {
+  filter: blur(var(--ink-blur));
   animation: ink-set 900ms var(--ease) both;
   animation-delay: calc(var(--n, 0) * 140ms);
 }
@@ -1590,6 +1642,11 @@ html.holding .sheet {
   .glass::before {
     -webkit-backdrop-filter: blur(0.25rem);
     backdrop-filter: blur(0.25rem);
+  }
+
+  /* No ink effect: the lines carry no filter at all. */
+  .ink__blot {
+    filter: none !important;
   }
 
   html.scrolled .nav-pill,

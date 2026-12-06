@@ -212,7 +212,8 @@ of them on 2026-12-05** ("Your deviations are all accepted"). Each can be revers
   on a page that shows both scripts, its Cyrillic file (15 kB).
 - **The bend of the glass and of the lens is seen in Chromium browsers only.** Safari and
   Firefox show the tint, the blur and the rim light. This is by construction, not a fault
-  to fix.
+  to fix. **True refraction in Chromium only; styled fallback elsewhere** (2026-12-06,
+  limitation L-03 in `docs/08-launch.md`, see "After the author's Safari test" below).
 - **A blur is animated in four named keyframes** (`ink-set`, `ink-edge`, `hero-under`,
   `sheet-under`), and nowhere else. `scripts/check-prototypes.mjs` fails on any other
   animated `filter`; the site's tests take that rule over.
@@ -246,6 +247,36 @@ Lighthouse reports in `docs/evidence/lighthouse/`.
 | Lighthouse mobile, performance (limit 95, `NFR-06`) | Frozen state: Home 98 (239 KiB), Home with Rubik as the display face 98 (301 KiB), Education 99 (168 KiB) |
 | Cost of the scroll effects per frame, 240 frames of Home (`measure-cost.mjs`) | Phone-sized window: no late frame. Desktop window with the graphics chip: 0 or 1 late of 239. Desktop window drawn in software: 38 (light) and 40 (dark) late of 239, against 1 without the effects |
 | Portrait files | No metadata in any image (checked by the script after writing) |
+
+## After the author's Safari test (2026-12-06)
+
+The author looked at the prototype in Safari and reported three faults. None of them
+changes the design; each one makes Safari show what was approved. Before and after in real
+Safari: `docs/evidence/screenshots/safari/`.
+
+1. **Glass.** In his words: "Safari shows the blur but no refraction, as expected. Accept
+   that, but make the WebKit/Firefox fallback fake the lensing with styling only: a
+   stronger specular rim, an inner edge gradient/highlight and slight edge darkening, so it
+   clearly reads as glass." Built as one `@supports` block in `src/css/style.css`
+   (section 5) that only Safari and Firefox read: a clearer rim, a strong line of light on
+   the top edge that fades into the rim, a darker lower edge, an edge of light on the
+   frosted body. Chromium does not read the block and is unchanged. The frosted body under
+   the text is the same in every browser, so the contrast measured for AC-38 holds.
+   Seen in real Safari in both themes. **Not seen in Firefox.**
+2. **Ink.** In Safari the setting lines were only blurred. The cause, found on a test page
+   in real Safari: the threshold (the SVG filter `#ink`, an `feColorMatrix` on the alpha
+   channel) is applied correctly as long as the blur of the words is not animated; as soon
+   as the `filter` of the words is animated, Safari animates it on its compositor, after
+   the threshold. The fix keeps both filters and animates a number instead: the words
+   carry `filter: blur(var(--ink-blur))`, and the keyframes `ink-set` change `--ink-blur`
+   (registered as a length with `@property`). **Deviation from his words:** he asked for
+   one SVG filter `#goo` (`feGaussianBlur` + `feColorMatrix`) on the line. That variant was
+   tested and works in Safari, but its blur is a fixed attribute of the filter, and
+   animating it would need JavaScript on every frame. The threshold he asked for is the
+   SVG filter; only the blur stays in CSS so that it can follow the scroll. The fast
+   blur-to-sharp fallback he allowed was not needed. The rule "a blur is animated in four
+   named keyframes" now reads: `ink-set` animates the number, not `filter`.
+3. **Lens.** The movement of the lens on the portrait: see `docs/04-implementation-notes.md`.
 
 ## Not verified
 

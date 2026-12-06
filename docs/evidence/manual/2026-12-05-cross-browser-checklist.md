@@ -43,6 +43,8 @@ Write `ok`, or what you saw instead. Leave a cell empty if you did not look.
 | 13 | Switch "reduce motion" on in the system settings and reload. | Nothing moves or fades: every line and year is there at once, sharp; pages change at once. | | | | |
 | 14 | Zoom the page to 200 %. | No sideways scrolling; nothing overlaps or is cut off. | | | | |
 | 15 | iPhone only: scroll to the end and back while the address bar hides and returns. | The closing sheet fills the screen without a gap or a jump. | – | – | – | |
+| 16 | Added on 2026-12-06 (limitation L-03). Firefox and Safari: look at the navigation pill and the language switch over the page, in both themes. | They read as glass without the bend: a clear rim with a line of light on its top edge, a darker lower edge, the page blurred behind. Not a flat panel. | | seen by Claude Code in real Safari on 2026-12-06, both themes (`docs/evidence/screenshots/safari/`) | – | |
+| 17 | Added on 2026-12-06. Firefox and Safari: scroll Home slowly through "In short". | Each large line arrives as blots with a hard edge and ends as sharp text. No line stays blurred. | | seen by Claude Code in real Safari on 2026-12-06 (same folder) | – | |
 
 ## Anything else you noticed
 

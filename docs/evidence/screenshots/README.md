@@ -14,6 +14,24 @@ Evidence screenshots for the report. Files are named `t<task>-<nn>-<what>.png`.
 label in it, so the caption says "placeholder live" and nothing more. The original file
 was named `t8-02-placeholder-live-http.png`.
 
+## Real Safari on the author's Mac, 2026-12-06 (folder `safari/`)
+
+Taken by Claude Code with the author's permission of that day (only Safari, only this site
+on the local preview, closed afterwards), with the system's own `screencapture` of the
+Safari window. Dark theme unless the name says light. They show the three faults the author
+reported in Safari and the state after the fix.
+
+| File | What it shows |
+|---|---|
+| `2026-12-06-before-prototype-dark.png` | **Before:** `prototypes/b-final/` in Safari, scrolled into "In short". The lines that are setting are only blurred: the ink threshold is not applied. The glass is a flat dark panel. |
+| `2026-12-06-after-site-dark.png` | **After:** the built site (`dist/`) at the same place. The setting lines are blots with a hard edge, the finished lines are sharp. The glass has a rim with light on its top edge. |
+| `2026-12-06-after-site-light.png` | After, light theme, same place. |
+| `2026-12-06-after-site-light-glass-over-text.png` | After, light theme, further down: large type passes behind the glass; finished lines are sharp, the last line is still setting. |
+| `2026-12-06-before-glass-crop.png`, `2026-12-06-after-glass-crop.png`, `2026-12-06-after-glass-crop-light.png` | The navigation pill cut out of the pictures above, at full resolution. |
+| `2026-12-06-ink-diagnosis-1.png`, `2026-12-06-ink-diagnosis-2.png` | The test page that found the cause. Rows A, B, D: the threshold works in Safari when the blur is not animated. Rows C, H: it is lost as soon as the `filter` of the words is animated. Rows I, J and "J-run": it works again when the animation changes a number (`--ink-blur`) that the filter reads. |
+
+Nothing private is in these pictures: the address bar shows the local preview address.
+
 ## Redaction
 
 The originals are full-screen captures that show the hosting account username (which is
