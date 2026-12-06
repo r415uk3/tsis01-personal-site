@@ -28,6 +28,7 @@ reported in Safari and the state after the fix.
 | `2026-12-06-after-site-light.png` | After, light theme, same place. |
 | `2026-12-06-after-site-light-glass-over-text.png` | After, light theme, further down: large type passes behind the glass; finished lines are sharp, the last line is still setting. |
 | `2026-12-06-before-glass-crop.png`, `2026-12-06-after-glass-crop.png`, `2026-12-06-after-glass-crop-light.png` | The navigation pill cut out of the pictures above, at full resolution. |
+| `2026-12-06-after-lens-follows-1.png`, `2026-12-06-after-lens-follows-2.png` | The portrait of the built site after a pointer event at two places: the lens is on the point and shows the photo that lies under it. |
 | `2026-12-06-ink-diagnosis-1.png`, `2026-12-06-ink-diagnosis-2.png` | The test page that found the cause. Rows A, B, D: the threshold works in Safari when the blur is not animated. Rows C, H: it is lost as soon as the `filter` of the words is animated. Rows I, J and "J-run": it works again when the animation changes a number (`--ink-blur`) that the filter reads. |
 
 Nothing private is in these pictures: the address bar shows the local preview address.

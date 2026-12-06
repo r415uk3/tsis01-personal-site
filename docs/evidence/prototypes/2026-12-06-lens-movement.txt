@@ -1,0 +1,147 @@
+build: ok (attempt 1)
+before-build: .scratch/dist-lens-before = the same build with the old portrait.js and portrait.css
+servers: 4179 = the site after the fix, 4180 = prototypes, 4181 = the site with the old portrait files
+
+Chromium 159.0.8154.6, headless. It may draw in software: the numbers compare before and after, they are not the numbers of a real graphics card.
+
+== Frame timing, Chromium, 1440x900, 240 pointer moves over the portrait, one per frame ==
+variant                     run  frames  median  p95     worst   >20ms  >25ms  layouts  recalcs  layout ms recalc ms script ms task ms 
+before: prototype b-final   1    241     16.70   16.80   16.80   0      0      0        240      0.0       71.1      9.9       333.5   
+before: prototype b-final   2    240     16.70   16.70   16.80   0      0      0        240      0.0       72.3      9.9       326.5   
+before: prototype b-final   3    242     16.70   16.70   16.80   0      0      0        242      0.0       80.5      10.6      380.7   
+before: site, old files     1    240     16.70   16.80   50.00   1      1      0        240      0.0       87.2      10.3      364.8   
+before: site, old files     2    240     16.70   16.80   16.80   0      0      0        240      0.0       77.0      9.8       331.0   
+before: site, old files     3    240     16.70   16.70   16.80   0      0      0        240      0.0       75.3      9.5       324.3   
+after:  site, new files     1    240     16.70   16.80   16.80   0      0      0        239      0.0       28.6      8.2       233.3   
+after:  site, new files     2    240     16.70   16.70   16.80   0      0      0        239      0.0       29.5      8.6       240.1   
+after:  site, new files     3    240     16.70   16.70   16.80   0      0      0        239      0.0       29.2      8.5       237.7   
+
+-- Chromium: median of the three runs (frame times in ms) --
+variant                     run  frames  median  p95     worst   >20ms  >25ms  layouts  recalcs  layout ms recalc ms script ms task ms 
+before: prototype b-final   med  241     16.70   16.70   16.80   0      0      0        240      0.0       72.3      9.9       333.5   
+before: site, old files     med  240     16.70   16.80   16.80   0      0      0        240      0.0       77.0      9.8       331.0   
+after:  site, new files     med  240     16.70   16.70   16.80   0      0      0        239      0.0       29.2      8.5       237.7   
+
+== How the lens moves, Chromium (the page is measured in every frame; not a timing run) ==
+lag = distance from the pointer to the centre of the lens; step = how far the lens went in one frame;
+step change = how much that step differs from the step before (0 = perfectly even); misfit = how far the copy of the photo is off the photo. All in px.
+variant                     events per frame frames  lag mean  lag max  step mean  step max  change mean  change max  misfit max 
+before: prototype b-final   1                240     21.7      33.3     7.08       10.90     0.30         3.59        0.008      
+before: site, old files     1                240     21.7      33.3     7.08       10.90     0.30         3.57        0.008      
+after:  site, new files     1                240     23.6      36.2     7.05       10.86     0.29         3.28        0.000      
+before: prototype b-final   2,0,1,3,0        200     26.6      60.0     8.43       19.54     5.08         19.54       0.008      
+before: site, old files     2,0,1,3,0        200     26.6      60.0     8.43       19.54     5.08         19.54       0.008      
+after:  site, new files     2,0,1,3,0        200     28.0      56.7     8.39       16.98     2.58         7.65        0.000      
+
+-- Chromium: real pointer moves, one per frame; lag in px at ten moments along the path --
+before: prototype b-final     17   23   27   11   33   17   23   27   11   mean 21.0
+before: site, old files       17   23   27   11   33   17   23   27   11   mean 21.0
+after:  site, new files       13   17   21    8   25   13   17   21    8   mean 16.0
+
+== Correctness after the fix, Chromium ==
+  frame 432.0 x 540.0 at 959.8, 112.0; lens 116.62 px; ::before url("#portrait-lens") / display block
+  ok   at rest the lens is where it was with the old files: old 203.04, 172.80  new 203.04, 172.80
+  ok   at rest: will-change auto, no class: auto / auto
+  ok   at rest: the copy of the photo lies on the photo: 0.008
+  ok   pointer at 1068, 274: centre of the lens after 400 ms: 1067.75, 274.00 (off by 0.00 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(49.44px, 103.69px, 0px) | translate3d(-49.44px, -103.69px, 0px)
+  ok   pointer at 1262, 409: centre of the lens after 400 ms: 1262.15, 409.00 (off by 0.00 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(243.84px, 238.69px, 0px) | translate3d(-243.84px, -238.69px, 0px)
+  ok   pointer at 1176, 544: centre of the lens after 400 ms: 1175.75, 544.00 (off by 0.00 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(157.44px, 373.69px, 0px) | translate3d(-157.44px, -373.69px, 0px)
+  ok   the pointer rests: no animation frame is asked for in 300 ms: 0
+  ok   after a wheel scroll of 60 px with the pointer at rest, the lens is under the pointer: off by 0.00 px, frame top 112.0, --scroll 0.278
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok   500 ms after the pointer left, the lens is at its resting place: 203.04, 172.80 (rest 203.04, 172.80); just after leaving it was at 114.5, 288.2
+  ok     will-change is auto again: auto / auto
+  ok     no class, no transform left on the elements: "" ""
+  ok     the copy of the photo lies on the photo: 0.008 px
+  ok   scrolled by 120 px without a pointer on the portrait: the lens slides down as before: --scroll 0.556 (old 0.556), lens y 292.90 (old 292.90, at the top 172.80)
+  ok   the button sets is-original and the treatment is gone: opacity 0
+  ok   no console error and no page error, with the Content-Security-Policy of .htaccess on the page
+  ok   reduced motion: the lens stays hidden, a pointer starts nothing, the button is there: hidden true, class false
+  ok   a finger on the portrait does not move the lens: class false
+
+pictures: before-lens.png (prototype), before-lens-site.png (site, old files), after-lens.png (site, new files)
+  site old files against site new files: 754 of 1104192 pixels differ
+  prototype against site new files: 837 of 1104192 pixels differ
+
+WebKit 27.2 of Playwright, headless (the engine of Safari, not Safari itself).
+
+== Frame timing, WebKit, 1440x900, 240 pointer moves over the portrait, one per frame ==
+variant                     run  frames  median  p95     worst   >20ms  >25ms  layouts  recalcs  layout ms recalc ms script ms task ms 
+before: prototype b-final   1    240     17.00   18.00   19.00   0      0      -        -        -         -         -         -       
+before: prototype b-final   2    240     17.00   18.00   22.00   1      0      -        -        -         -         -         -       
+before: prototype b-final   3    240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+before: site, old files     1    240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+before: site, old files     2    240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+before: site, old files     3    240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+after:  site, new files     1    240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+after:  site, new files     2    241     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+after:  site, new files     3    240     17.00   18.00   21.00   1      0      -        -        -         -         -         -       
+
+-- WebKit: median of the three runs (frame times in ms) --
+variant                     run  frames  median  p95     worst   >20ms  >25ms  layouts  recalcs  layout ms recalc ms script ms task ms 
+before: prototype b-final   med  240     17.00   18.00   19.00   0      0      -        -        -         -         -         -       
+before: site, old files     med  240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+after:  site, new files     med  240     17.00   18.00   18.00   0      0      -        -        -         -         -         -       
+
+== How the lens moves, WebKit (the page is measured in every frame; not a timing run) ==
+lag = distance from the pointer to the centre of the lens; step = how far the lens went in one frame;
+step change = how much that step differs from the step before (0 = perfectly even); misfit = how far the copy of the photo is off the photo. All in px.
+variant                     events per frame frames  lag mean  lag max  step mean  step max  change mean  change max  misfit max 
+before: prototype b-final   1                240     165.9     226.3    0.00       0.00      0.00         0.00        0.180      
+before: site, old files     1                240     165.9     226.3    0.00       0.00      0.00         0.00        0.180      
+after:  site, new files     1                240     23.6      36.2     7.05       10.86     0.29         3.40        0.000      
+before: prototype b-final   2,0,1,3,0        200     48.5      97.7     7.79       34.61     15.67        34.61       0.180      
+before: site, old files     2,0,1,3,0        200     49.0      101.4    7.79       33.82     15.65        33.82       0.180      
+after:  site, new files     2,0,1,3,0        200     28.1      56.6     8.39       16.98     2.58         7.64        0.000      
+
+-- WebKit: real pointer moves, one per frame; lag in px at ten moments along the path --
+before: prototype b-final    207  188  188  207    1  206  186  186  206   mean 174.9
+before: site, old files      207  188  188  207    1  206  186  186  206   mean 174.8
+after:  site, new files       14   17   20    8   26   13   17   20    9   mean 16.0
+
+== Correctness after the fix, WebKit ==
+  frame 432.0 x 540.0 at 960.0, 112.0; lens 116.63 px; ::before url("#portrait-lens") / display block
+  ok   at rest the lens is where it was with the old files: old 202.85, 172.61  new 202.85, 172.61
+  ok   at rest: will-change auto, no class: auto / auto
+  FAIL at rest: the copy of the photo lies on the photo: 0.180
+  ok   pointer at 1068, 274: centre of the lens after 400 ms: 1067.00, 274.00 (off by 0.99 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(48.69px, 103.69px, 0px) | translate3d(-48.69px, -103.69px, 0px)
+  ok   pointer at 1262, 409: centre of the lens after 400 ms: 1262.00, 409.00 (off by 0.39 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(243.69px, 238.69px, 0px) | translate3d(-243.69px, -238.69px, 0px)
+  ok   pointer at 1176, 544: centre of the lens after 400 ms: 1175.00, 544.00 (off by 0.99 px)
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok     class is-tracking, will-change: transform on the lens and the copy: transform / transform
+  ok     both are moved with translate3d: translate3d(156.69px, 373.69px, 0px) | translate3d(-156.69px, -373.69px, 0px)
+  ok   the pointer rests: no animation frame is asked for in 300 ms: 0
+  ok   after a wheel scroll of 60 px with the pointer at rest, the lens is under the pointer: off by 0.99 px, frame top 112.0, --scroll 0.278
+  ok     the copy of the photo lies on the photo: 0.000 px
+  ok   500 ms after the pointer left, the lens is at its resting place: 202.85, 172.61 (rest 202.85, 172.61); just after leaving it was at 113.8, 288.2
+  ok     will-change is auto again: auto / auto
+  ok     no class, no transform left on the elements: "" ""
+  FAIL   the copy of the photo lies on the photo: 0.180 px
+  ok   scrolled by 120 px without a pointer on the portrait: the lens slides down as before: --scroll 0.556 (old 0.556), lens y 292.71 (old 292.71, at the top 172.61)
+  ok   the button sets is-original and the treatment is gone: opacity 0
+  ok   no console error and no page error, with the Content-Security-Policy of .htaccess on the page
+  ok   reduced motion: the lens stays hidden, a pointer starts nothing, the button is there: hidden true, class false
+  ok   a finger on the portrait does not move the lens: class false
+
+pictures: before-lens-site-webkit.png, after-lens-webkit.png
+  site old files against site new files: 5290 of 1104192 pixels differ
+
+2 check(s) FAILED
+port 4179 free again: true
+port 4180 free again: true
+port 4181 free again: true

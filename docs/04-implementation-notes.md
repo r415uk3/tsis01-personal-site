@@ -74,6 +74,7 @@ The tag marks the first build that produced every page in the three languages.
 | D-05 | `.htaccess` "with only allow-listed directives (from the probe results)" | Written from the host research of 2026-12-04 (`docs/evidence/hosting/`), because **the probe was never run**: no probe results exist in the repository | The directives are the conservative set from the research. On this host one unknown directive breaks the whole site, so the file is built in blocks that can be removed from the bottom up at the first upload. Not verified on the host |
 | D-06 | Ink: the keyframes animate `filter` | The keyframes animate the number `--ink-blur`, which the filter reads | Safari lost the threshold otherwise (ADR-003, "After the author's Safari test") |
 | D-07 | Glass in Safari and Firefox: tint and a light blur on the rim | A styled rim: light, shade and an inner edge | The author's request of 2026-12-06; limitation L-03 |
+| D-09 | Lens: every `pointermove` wrote two custom properties, a transition moved the lens | `pointermove` stores the pointer; one `requestAnimationFrame` step moves the lens with `translate3d` | The author's request of 2026-12-06; ADR-003, "After the author's Safari test", with the measurement |
 | D-08 | The lyceum by one name | Full official names on the Education page, short forms in the photo credit and in running text | The author's message of 2026-12-06 |
 
 ## 5. Left out or deferred

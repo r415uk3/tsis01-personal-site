@@ -278,7 +278,26 @@ Safari: `docs/evidence/screenshots/safari/`.
    blur-to-sharp fallback he allowed was not needed. The same lines set correctly in the
    headless Firefox of Playwright. The rule "a blur is animated in four
    named keyframes" now reads: `ink-set` animates the number, not `filter`.
-3. **Lens.** The movement of the lens on the portrait: see `docs/04-implementation-notes.md`.
+3. **Lens.** In his words: "Drive it with pointermove → requestAnimationFrame, move it
+   only with transform: translate3d, smooth it with a small lerp, avoid layout reads in
+   the loop, and use will-change only while hovering." The cause was measured, not
+   guessed: every `pointermove` started the 200 ms transition of the lens again, and in
+   WebKit the lens then did not advance at all while the pointer moved (about 175 px
+   behind it). Layout was not the cause. Built as he asked: `pointermove` only stores the
+   pointer; one step per picture of the screen moves the lens 0.3 of the remaining way
+   with `translate3d`, and the copy of the photo the opposite way; the frame is measured
+   when the pointer comes in and after a scroll, not in every step; `will-change` is set
+   only while the pointer is on the portrait. At rest nothing changed. Numbers, headless
+   WebKit of Playwright: the lens is 16 px behind the pointer on average instead of 175;
+   with uneven pointer events the change from one step to the next is 2.6 px instead of
+   15.7. Frame times were 17 ms before and after in WebKit and 16.7 ms in Chromium, so
+   the fault was the movement, not the cost; in Chromium the style work per run fell from
+   77 ms to 29 ms. Raw output: `docs/evidence/prototypes/2026-12-06-lens-movement.txt`.
+   In real Safari the lens was seen to follow two pointer positions
+   (`docs/evidence/screenshots/safari/`); **its smoothness in real Safari was not
+   measured**, the author judges it by hand. Left as in the prototype: at rest, in WebKit
+   only, the copy of the photo is 0.18 px off the photo (two checks of the raw output say
+   FAIL for this; it was so before).
 
 ## Not verified
 

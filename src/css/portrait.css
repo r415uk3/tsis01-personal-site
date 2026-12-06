@@ -109,10 +109,11 @@
 
 /* ---------- 4. The lens ---------- */
 
-/* A round window that is moved with transform. Its centre is at --lens-x / --lens-y,
-   measured from the top left corner of the frame. While a pointer is on the portrait,
-   portrait.js writes the pointer position into these two properties. Otherwise the lens
-   rests at its home and slides down the face as the page scrolls (--scroll, 0 to 1). */
+/* A round window that is moved with transform. At rest its centre is at --lens-x /
+   --lens-y, measured from the top left corner of the frame: the lens rests at its home
+   and slides down the face as the page scrolls (--scroll, 0 to 1). While a mouse or a pen
+   is on the portrait, portrait.js moves the lens itself: it writes a transform of its own
+   on the lens and on the copy of the photo, once per picture of the screen. */
 .portrait__frame {
   --lens-x: var(--lens-home-x);
   --lens-y: calc(var(--lens-home-y) + var(--scroll, 0) * 50cqw);
@@ -152,6 +153,18 @@
   object-fit: cover;
   transform: translate(calc(var(--lens-size) / 2 - var(--lens-x)), calc(var(--lens-size) / 2 - var(--lens-y)));
   transition: transform 200ms var(--portrait-ease);
+}
+
+/* While a mouse or a pen is on the portrait, portrait.js sets the class "is-tracking" on
+   the frame and moves the lens and the copy in small steps of its own. A transition would
+   start again at every step and pull the lens behind the pointer, so it is switched off.
+   "will-change" asks the browser to keep the two on layers of their own, which it can
+   move without drawing them again. It costs memory, so it is asked for only here. When
+   the pointer leaves, the class goes and the transition above takes the lens home. */
+.portrait__frame.is-tracking .portrait__lens,
+.portrait__frame.is-tracking .portrait__lens img {
+  transition: none;
+  will-change: transform;
 }
 
 /* The glass. The lens is the same material as the navigation ("Glass" in style.css): a
