@@ -26,10 +26,10 @@ by the tool.
 |---|---|---|---|
 | Yergali Ussibaliyev | Ергали Усибалиев (genitive: Ергали Усибалиева) | Ерғали Усибалиев (genitive: Ерғали Усибалиевтің) | A |
 | Computer Systems and Software (programme) | «Вычислительная техника и программное обеспечение» | «Есептеу техникасы және бағдарламалық қамтамасыз ету» | A |
-| School of Information Technologies and Engineering | Школа информационных технологий и инженерии | Ақпараттық технологиялар және инженерия мектебі | A |
+| School of Information Technologies and Engineering | Школа информационных технологий и инженерии | Ақпараттық технологиялар және инженерия мектебі | A: confirmed by the author on 2026-12-06 |
 | Bilim-Innovation specialized boarding lyceum for gifted boys, Taraz (full name, Education page) | Специализированный лицей-интернат для одарённых мальчиков «Білім-Инновация», г. Тараз | Дарынды ер балаларға арналған мамандандырылған «Білім-Инновация» лицей-интернаты, Тараз қ. | A: official name, confirmed by the author on 2026-12-06 |
 | Bilim-Innovation Lyceum, Taraz (short form: photo credit, running text) | «Білім-Инновация», Тараз (in a sentence: лицей «Білім-Инновация») | «Білім-Инновация» лицейі, Тараз | A: short forms given by the author on 2026-12-06 |
-| Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) | C (I-01) |
+| Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) | A: confirmed by the author on 2026-12-06 ("verified against public KBTU coverage") |
 | KBTU | КБТУ | ҚБТУ | C (I-01) |
 | Home | Главная | Басты бет | D |
 | About | Обо мне | Мен туралы | D |
@@ -87,7 +87,7 @@ readings, or used a name that the author has not confirmed. Lines of `home.intro
 <!-- BEGIN FLAGGED -->
 | # | Key | EN | RU | KK | Why flagged |
 |---|---|---|---|---|---|
-| I-01 | `education.university` | Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) | Official name, confirm. The full name in Russian and Kazakh and the abbreviations КБТУ / ҚБТУ were not supplied by the author; they are used on every page. |
+| I-01 | `education.university` | Kazakh-British Technical University (KBTU) | Казахстанско-Британский технический университет (КБТУ) | Қазақстан-Британ техникалық университеті (ҚБТУ) | **Resolved 2026-12-06.** The full names of the university and of the school in Russian and Kazakh are confirmed by the author ("Verified against public KBTU coverage; mark them confirmed"). The abbreviations КБТУ / ҚБТУ were not named in that message; they are the usual ones. |
 | I-02 | `education.lyceum` | Bilim-Innovation specialized boarding lyceum for gifted boys, Taraz | Специализированный лицей-интернат для одарённых мальчиков «Білім-Инновация», г. Тараз | Дарынды ер балаларға арналған мамандандырылған «Білім-Инновация» лицей-интернаты, Тараз қ. | **Resolved 2026-12-06.** Source: official name, confirmed by the author ("official name, confirmed by me"). Full names on the Education page; the short forms stay in the photo credit and in running text. |
 | I-03 | `home.portraitCredit` | Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024. | Фото: выпускная фотосессия, лицей «Білім-Инновация», Тараз, 2024. | Фото: бітірушілердің фототүсірілімі, «Білім-Инновация» лицейі, Тараз, 2024. | Photo credit wording, open item 6 of docs/02. Short form of the lyceum name. KK «бітірушілердің фототүсірілімі» for "graduation photo session" is a guess (also possible: «бітіру фотосессиясы»). |
 | I-04 | `teaser.education` | KBTU, the lyceum in Taraz, and six completed subjects. | КБТУ, лицей в Таразе и шесть пройденных дисциплин. | ҚБТУ, Тараздағы лицей және аяқталған алты пән. | Short reference to the lyceum ("the lyceum in Taraz"). "Completed subjects": RU «пройденные дисциплины» or «предметы»; KK «аяқталған пәндер» or «өтілген пәндер». |
@@ -169,6 +169,8 @@ readings, or used a name that the author has not confirmed. Lines of `home.intro
 | I-80 | `contact.metaDescription` | Contact Yergali Ussibaliyev through GitHub, LinkedIn, Telegram or a short form. With a short statement on what happens to your message. | Связаться с Ергали Усибалиевым можно через GitHub, LinkedIn, Telegram или короткую форму. С кратким объяснением того, что происходит с вашим сообщением. | Ерғали Усибалиевпен GitHub, LinkedIn, Telegram немесе қысқа форма арқылы байланысуға болады. Хабарламаңызбен не болатыны туралы қысқа түсіндірме бар. | Second sentence is a fragment in English; KK adds «бар» ("there is") to make a sentence. |
 | I-81 | `thanks.backContact` | Back to Contact | Назад к странице «Контакты» | «Байланыс» бетіне оралу | RU «Назад к странице «Контакты»», KK ««Байланыс» бетіне оралу». |
 | I-82 | `notFound.lead` | This address does not exist on the site. The link may be old or mistyped. | Такого адреса на сайте нет. Возможно, ссылка устарела или в ней опечатка. | Сайтта мұндай мекенжай жоқ. Сілтеме ескірген немесе қате терілген болуы мүмкін. | "Mistyped": RU «в ней опечатка», KK «қате терілген». |
+| I-83 | `projects.list[0].note` | Built with AI assistance (Claude Code) | Сделано с помощью ИИ (Claude Code) | ЖИ көмегімен жасалған (Claude Code) | Added 2026-12-06 on the author's request: a short neutral note. RU «Сделано с помощью ИИ (Claude Code)» (also «при помощи ИИ-ассистента»); KK «ЖИ көмегімен жасалған» uses the abbreviation ЖИ (жасанды интеллект), which may need to be written out. The same text in projects.list[3].note. |
+| I-84 | `projects.list[3].tech` | Flutter, mobile app | Flutter, мобильное приложение | Flutter, мобильді қолданба | Added 2026-12-06: "Flutter, mobile app" (the author named the stack). |
 <!-- END FLAGGED -->
 
 ## 4. Full side-by-side table
@@ -320,6 +322,7 @@ this table only, because the pre-commit check of `docs/` treats every address as
 | `projects.list[0].text` | A native macOS app for transferring files to and from Android phones over USB (MTP). | Нативное приложение для macOS для передачи файлов на телефоны Android и с них по USB (MTP). | Android телефондарына және олардан USB (MTP) арқылы файл тасымалдауға арналған macOS-тың нативті қолданбасы. | |
 | `projects.list[0].role` | My own project. | Мой собственный проект. | Өз жобам. | |
 | `projects.list[0].tech` | Swift, macOS, MTP over USB | Swift, macOS, MTP по USB | Swift, macOS, USB арқылы MTP | |
+| `projects.list[0].note` | Built with AI assistance (Claude Code) | Сделано с помощью ИИ (Claude Code) | ЖИ көмегімен жасалған (Claude Code) | |
 | `projects.list[0].status` | Public on GitHub under the MIT licence | Опубликован на GitHub под лицензией MIT | GitHub-та MIT лицензиясымен жарияланған | |
 | `projects.list[0].repository` | tether | tether | tether | |
 | `projects.list[1].title` | Lost & Found | Lost & Found | Lost & Found | |
@@ -337,7 +340,8 @@ this table only, because the pre-commit check of `docs/` treats every address as
 | `projects.list[3].title` | Sandyq | Sandyq | Sandyq | |
 | `projects.list[3].text` | A warehouse cell booking app. | Приложение для бронирования складских ячеек. | Қойма ұяшықтарын брондауға арналған қолданба. | |
 | `projects.list[3].role` | I am the mobile lead on a small team. | Я веду мобильную разработку в небольшой команде. | Шағын командада мобильді әзірлеуге жетекшілік етемін. | |
-| `projects.list[3].tech` | Mobile app | Мобильное приложение | Мобильді қолданба | |
+| `projects.list[3].tech` | Flutter, mobile app | Flutter, мобильное приложение | Flutter, мобильді қолданба | |
+| `projects.list[3].note` | Built with AI assistance (Claude Code) | Сделано с помощью ИИ (Claude Code) | ЖИ көмегімен жасалған (Claude Code) | |
 | `projects.list[3].status` | In progress, not public yet | В разработке, пока не опубликован | Әзірленуде, әлі жарияланған жоқ | |
 | `projects.list[4].title` | This website | Этот сайт | Осы сайт | |
 | `projects.list[4].text` | My personal website in Kazakh, Russian and English, made for the course Software Engineering at KBTU (TSIS #01). | Мой личный сайт на казахском, русском и английском языках, сделанный для курса «Программная инженерия» в КБТУ (TSIS #01). | ҚБТУ-дағы «Бағдарламалық инженерия» курсы үшін жасалған қазақ, орыс және ағылшын тілдеріндегі жеке сайтым (TSIS #01). | |

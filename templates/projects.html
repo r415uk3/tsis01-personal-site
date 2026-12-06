@@ -8,7 +8,7 @@
       <div class="band__entries subgrid">
         {{#each projectList}}
         <!-- One project: its name and status on the left, the description, the role and
-             the technologies on the right. A link only where the repository was scanned
+             the technologies on the right, a short note where there is one. A link only where the repository was scanned
              and approved (FR-07); a project without "url" has none. -->
         <article class="entry subgrid">
           <div class="entry__head reveal">
@@ -21,6 +21,10 @@
               <div><dt>{{projects.roleLabel}}</dt><dd>{{this.role}}</dd></div>
               <div><dt>{{projects.techLabel}}</dt><dd>{{this.tech}}</dd></div>
             </dl>
+            {{#if this.note}}
+            <!-- A short note where the author wants one: how the project was built. -->
+            <p class="label">{{this.note}}</p>
+            {{/if}}
             {{#if this.url}}
             <a class="row row--inline" href="{{this.url}}" rel="noopener noreferrer">
               <span class="row__title">{{projects.codeLabel}}<span class="sr-only">: {{this.title}}</span></span>

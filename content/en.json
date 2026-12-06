@@ -166,6 +166,7 @@
         "text": "A native macOS app for transferring files to and from Android phones over USB (MTP).",
         "role": "My own project.",
         "tech": "Swift, macOS, MTP over USB",
+        "note": "Built with AI assistance (Claude Code)",
         "status": "Public on GitHub under the MIT licence",
         "repository": "tether"
       },
@@ -189,7 +190,8 @@
         "title": "Sandyq",
         "text": "A warehouse cell booking app.",
         "role": "I am the mobile lead on a small team.",
-        "tech": "Mobile app",
+        "tech": "Flutter, mobile app",
+        "note": "Built with AI assistance (Claude Code)",
         "status": "In progress, not public yet"
       },
       {
