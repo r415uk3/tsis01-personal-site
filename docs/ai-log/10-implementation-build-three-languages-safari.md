@@ -144,6 +144,8 @@ In Safari and Firefox the rim of the glass is styled (L-03), on the author's req
 
 ## My evaluation
 
+The agent built the whole site from the frozen prototype, with four subagents working in parallel, and the build stops on a missing or empty text. I tested the prototype myself in Safari and Chrome and found three faults: the glass, the lens and the ink lines. It found the cause of each, fixed them and checked the result in real Safari. I accepted that Safari shows no refraction and asked for a styled fallback (L-03). It did not build the single `#goo` filter I asked for, because that blur cannot follow the scroll without JavaScript; the deviation is in ADR-003. The probe on the real host was never run, so the `.htaccess` went into the build untested on the host.
+
 ## Appendix A: the author's prompts (verbatim)
 
 Copied from the session file with `scripts/embed-prompt.mjs`.

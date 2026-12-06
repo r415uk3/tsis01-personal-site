@@ -162,6 +162,8 @@ two points are now verified; the others stay open.
 
 ## My evaluation
 
+When the form failed on the live site, the agent's first diagnosis was wrong for my browser: it reported what a headless test browser got. I found the root cause myself in Chrome's developer tools. Web3Forms blocks the address ending of my free host. I decided to switch to Formspree, after checking its endpoint with curl. The agent made the change inside my 20-minute time box and recorded its wrong diagnosis in ADR-004 and DEF-12. After the upload I sent one real message per language and received all three.
+
 ## Appendix A: the author's prompt (verbatim)
 
 Copied from the session file with `scripts/embed-prompt.mjs`.

@@ -195,6 +195,8 @@ has to look.
 
 ## My evaluation
 
+Five subagents wrote the test suite, and the first run found four real defects in the site, which were fixed. Two fixes for DEF-04 changed nothing. The agent measured that (28 of 120 page changes against 27 before) and removed them before it found the cause. I told it my build was uploaded; it checked the public address anyway, and the site was not live. Where a test was stricter than a criterion, it left the test red or skipped and asked me, and I decided those five points (CP-6). It left the LCP defect (DEF-06) for me to decide, because the design is frozen.
+
 ## Appendix A: the author's prompts (verbatim)
 
 Copied from the session files with `scripts/embed-prompt.mjs`.

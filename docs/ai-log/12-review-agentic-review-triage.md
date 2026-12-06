@@ -139,6 +139,8 @@ document subagents beyond what the main session read and corrected.
 
 ## My evaluation
 
+A separate reviewer with a fresh context reported 14 findings, none critical or high. The main session checked them before my triage: R-01 was reproduced in a browser and R-03 was not. I accepted eleven and corrected two. I rejected R-10, because the "GET … 404" line is a deliberate signature of the frozen design. R-01 was a real fault in how the site remembers the visitor's language, and no earlier test had seen it. I also decided DEF-06: drop the fade at page load and keep the slide, since it fixes a failing NFR target.
+
 ## Appendix A: the author's prompt (verbatim)
 
 Copied from the session file with `scripts/embed-prompt.mjs`.
