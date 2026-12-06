@@ -597,7 +597,9 @@ test.describe('AC-38 glass', () => {
         test.use({ colorScheme: theme, viewport: { width, height }, deviceScaleFactor: 1, bypassCSP: true });
 
         test(`AC-38 glass contrast: en home, ${theme}, ${width} px`, async ({ page, browserName }) => {
-          test.skip(browserName !== 'chromium', 'The pixels of the glass are measured in Chromium only.');
+          // Firefox and WebKit draw the glass without the bend, as a styled fallback (L-03).
+          // Their pixels are measured only on request: GLASS_EVERY_BROWSER=1 npx playwright test -g "AC-38"
+          test.skip(browserName !== 'chromium' && !process.env.GLASS_EVERY_BROWSER, 'The pixels of the glass are measured in Chromium; in Firefox and WebKit only with GLASS_EVERY_BROWSER=1.');
           test.setTimeout(90_000);
           const measured = {}; // what was behind which control: the lowest contrast found
           const note = (selector, behind, result) => {

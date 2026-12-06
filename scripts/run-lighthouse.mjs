@@ -1,17 +1,21 @@
 // run-lighthouse.mjs: Lighthouse on the built site, measured against the targets
 // (NFR-06, and AGENTS.md section 6: at least 95 in all four categories on mobile)
 //
-// Usage:  node scripts/run-lighthouse.mjs [base address] [output folder] [page name ...]
+// Usage:  node scripts/run-lighthouse.mjs [base address] [output folder] [desktop] [page name ...]
 //         npm run lighthouse
 //   base address    where the site is served    default: http://127.0.0.1:4177
 //                   (the test server: node tests/server.mjs)
 //   output folder   where the reports go        default: docs/evidence/lighthouse/2026-12-06-site
-//   page name ...   only these pages, by the names in PAGES below (for a trial run);
+//   desktop         the word "desktop" among the page names: measure as a desktop computer
+//                   (Lighthouse's desktop preset) instead of as a phone
+//   page name ...   only these pages, by the names in PAGES below;
 //                   without a name all nine pages are measured
 //
 // For each page it runs Lighthouse with its default mobile settings (a slow phone on a
-// slow network, simulated) and the four categories performance, accessibility,
-// best-practices and seo. It writes into the output folder:
+// slow network, simulated), or with its desktop preset (a wide window, a fast connection,
+// no slowed processor), and the four categories performance, accessibility,
+// best-practices and seo. The targets of NFR-06 are set for the mobile run; the desktop
+// run is compared with the same numbers. It writes into the output folder:
 //   <page name>.json   the full report, without the screenshots inside it
 //   summary.txt        one row per page (scores, LCP, CLS, TBT, page weight, JavaScript)
 //                      and one verdict line per target
@@ -49,7 +53,9 @@ const PAGES = [
   ['chooser', '/'],
 ];
 
-const [base = 'http://127.0.0.1:4177', folder = 'docs/evidence/lighthouse/2026-12-06-site', ...only] = process.argv.slice(2);
+const [base = 'http://127.0.0.1:4177', folder = 'docs/evidence/lighthouse/2026-12-06-site', ...words] = process.argv.slice(2);
+const desktop = words.includes('desktop');
+const only = words.filter((word) => word !== 'desktop');
 const unknown = only.filter((name) => !PAGES.some((page) => page[0] === name));
 if (unknown.length > 0) {
   console.error(`Unknown page name: ${unknown.join(', ')}. Known: ${PAGES.map((page) => page[0]).join(', ')}`);
@@ -83,7 +89,7 @@ for (const [name, pagePath] of pages) {
   console.log(`Lighthouse: ${name}  ${url}`);
   try {
     execFileSync(process.execPath, [LIGHTHOUSE, url, `--only-categories=${CATEGORIES.join(',')}`, '--output=json',
-      `--output-path=${file}`, '--quiet', '--chrome-flags=--headless=new'],
+      `--output-path=${file}`, '--quiet', '--chrome-flags=--headless=new', ...(desktop ? ['--preset=desktop'] : [])],
     { env: { ...process.env, CHROME_PATH: chromium.executablePath() }, stdio: ['ignore', 'ignore', 'inherit'] });
   } catch (error) {
     failed.push(name);
@@ -143,7 +149,7 @@ for (const [name, pagePath] of pages) {
 
 const lines = [];
 const local = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(base).hostname);
-lines.push('Lighthouse, mobile, four categories (NFR-06; AGENTS.md section 6)');
+lines.push(`Lighthouse, ${desktop ? 'desktop' : 'mobile'}, four categories (NFR-06; AGENTS.md section 6)`);
 lines.push(`Run: ${new Date().toISOString()}   base address: ${origin}`);
 if (first) {
   const settings = first.configSettings;

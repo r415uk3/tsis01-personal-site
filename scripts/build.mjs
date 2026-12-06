@@ -315,6 +315,8 @@ const chooserView = {
   cfg,
   site: defaultText.site,
   closing: defaultText.closing,
+  // The description for search engines (FR-12): the one of the default language's Home.
+  description: defaultText.home.metaDescription,
   page: {
     version,
     shareImage: `${cfg.origin}/assets/img/og/og-${cfg.defaultLanguage}.png`,

@@ -612,6 +612,19 @@ for (const lang of LANGS) {
   });
 }
 
+// FR-12 says "every page has a title, a meta description and Open Graph tags". AC-05 is
+// about the pages of a language; the chooser has none, so it carries the description of
+// the default language's Home. (Found by Lighthouse: docs/06-testing.md, DEF-05.)
+test('AC-05 root page: it has a title, a meta description and Open Graph tags, in the default language', async ({ page }) => {
+  const text = content[site.defaultLanguage];
+  await page.goto('/');
+  await expect(page).toHaveTitle(text.site.name);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', text.home.metaDescription);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', text.home.metaDescription);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', text.site.name);
+  await expect(page.locator('html')).toHaveAttribute('lang', site.defaultLanguage);
+});
+
 // AC-33 says "any page", and the language chooser is a page too.
 test('AC-33 the footer of the root page shows the date of the build in a time element', async ({ page, request }) => {
   // The author's decision of 2026-12-06: the chooser gets a short closing sheet, so that

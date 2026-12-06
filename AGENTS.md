@@ -126,7 +126,8 @@ scripts/validate-html.mjs     checks every built page with html-validate
 scripts/check-links.mjs       checks dist/: internal addresses, sitemap, robots, icons, share images,
                               the approved external links and their status, no placeholder, no
                               metadata in the images
-scripts/run-lighthouse.mjs    Lighthouse mobile on nine pages of the built site; compares with NFR-06
+scripts/run-lighthouse.mjs    Lighthouse mobile on nine pages of the built site; compares with NFR-06;
+                              with the word "desktop" it measures as a desktop computer instead
 scripts/traceability.mjs      writes the traceability matrix in docs/06-testing.md from the
                               Playwright reports
 tests/                        Playwright specs, named by what they cover (content, build, a11y,
@@ -212,6 +213,7 @@ npm run test:deployed                                    # the checks on the pub
 npm run validate                                         # html-validate on every page in dist/
 npm run check:links                                      # links, sitemap, icons, external addresses, placeholders, image metadata
 npm run lighthouse                                       # Lighthouse mobile on nine pages (run it on a quiet machine)
+node scripts/run-lighthouse.mjs http://127.0.0.1:4177 <folder> desktop [page name ...]   # the same as a desktop computer (needs node tests/server.mjs dist 4177)
 node scripts/traceability.mjs <local.json> [deployed.json]   # write the traceability matrix into docs/06-testing.md
 git config core.hooksPath .githooks                      # once per clone: enable the pre-commit check
 node scripts/redact-transcript.mjs <file>...             # replace private values in place

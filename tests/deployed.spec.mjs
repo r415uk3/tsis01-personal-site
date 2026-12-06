@@ -142,6 +142,29 @@ test('NFR-05 the security headers reach the browser', async () => {
   expect.soft(headers['cache-control']).toContain('no-cache');
 });
 
+// Not a requirement of its own, so nothing is asserted beyond "the files arrive". The
+// local Lighthouse run is served by tests/server.mjs without compression; whether the
+// real host compresses decides how far those numbers are from a visitor's (NFR-06).
+test('NFR-06 observed: whether the host compresses the page, the style sheet and a script', async () => {
+  await open('/en/');
+  for (const address of ['/en/', await page.locator('link[rel="stylesheet"]').getAttribute('href'), await page.locator('script[src*="site.js"]').getAttribute('src')]) {
+    // The browser of the page asks, so the host answers as it answers a visitor.
+    const seen = await page.evaluate(async (target) => {
+      const answer = await fetch(target, { cache: 'no-store' });
+      const body = await answer.arrayBuffer();
+      const entry = performance.getEntriesByName(new URL(target, location.href).href).pop();
+      return {
+        status: answer.status,
+        encoding: answer.headers.get('content-encoding'),
+        size: body.byteLength,
+        onTheWire: entry ? entry.encodedBodySize : null,
+      };
+    }, address);
+    note(`${address}: status ${seen.status}, content-encoding ${seen.encoding ?? '(none)'}, ${seen.size} bytes unpacked, ${seen.onTheWire ?? '?'} bytes on the wire`);
+    expect(seen.status).toBe(200);
+  }
+});
+
 test('NFR-05 a folder shows no list of files, and .htaccess cannot be read', async () => {
   const folder = await context.request.get(`${ORIGIN}/assets/img/`);
   const body = await folder.text();
