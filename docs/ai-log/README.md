@@ -91,3 +91,11 @@ under `docs/` and stops the commit if a private value is left. The unredacted or
 in Claude Code's session files on the author's machine and are not part of the repository.
 
 A redaction changes nothing else in the text. Everything outside a marker is verbatim.
+
+## The reflection
+
+`docs/reflection.md` has no entry of its own. As the author stated on 2026-12-06 (in the
+session of entry 13): he drafted the reflection himself and then gave it to Claude Code,
+in a separate session, to correct factual and logical mistakes and typing errors. The
+session of entry 13 compared the statements of the final text with the decision records
+before it was committed (`8493e26`) and changed nothing in it.
