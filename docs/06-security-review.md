@@ -84,8 +84,8 @@ wrong address answers 404 with the page of its language; a folder answers 403 an
 host: not verified", the summary table in section 8 now says what was seen. Two things
 were found on the host that no local check could show: the host changes some image files
 on the way out, without adding metadata (`docs/08-launch.md`, L-04), and **the contact
-form does not send from the public site**, because the form service answers with a
-security check that a script cannot pass (`docs/06-testing.md`, DEF-12; open point O-5).
+form does not send from the public site**: three real messages by the author were not
+sent, and the cause is not established yet (`docs/06-testing.md`, DEF-12; open point O-5).
 
 ## 2. Transport: HTTPS
 
@@ -433,7 +433,7 @@ author's computer) and the visitor is stuck, or the work is lost.
 | O-2 | **Closed on 2026-12-06 at 21:33.** The checks on the real host ran: 37 of 37 passed. HTTPS redirect (301), the six headers as written, status 404 with the page of the language, a folder answers 403, `.htaccess` is not readable, no request to another origin, the only cookie is the host's `__test` | `docs/evidence/playwright/2026-12-06-deployed-run4.*`; `docs/08-launch.md`, section 1.3 | Done |
 | O-3 | The headers may be missing on the "page not found" answer and on the redirect answer, because `Header always set` is not confirmed on this host | `src/.htaccess`, lines 44 to 46 | Seen in the output of the deployed run; recorded as a limitation if so |
 | O-4 | **Closed on 2026-12-06.** The host's browser check works under the Content-Security-Policy: the deployed run passes the check on every page with the policy in place | `docs/08-launch.md`, section 1.3 | Done |
-| O-5 | **Open, and now a defect (`DEF-12`).** The author sent one real message per language on 2026-12-06 about 21:37; none was sent. The form service answers with the security check of a protection service that a script cannot pass, and the form shows its failure message (`AC-19`). Not established: whether this is so for every visitor. Still unchecked for the same reason: that Kazakh and Russian letters arrive, what the notification shows, the retention setting | `docs/06-testing.md`, DEF-12; ADR-004, "Not verified yet" | The author decides after one more test |
+| O-5 | **Open, and now a defect (`DEF-12`).** The author sent one real message per language on 2026-12-06 about 21:37; none was sent. The form showed its failure message (`AC-19`). The cause in his browser is not established; in the headless test browser the form service answers with the security check of a protection service that a script cannot pass. Still unchecked for the same reason: that Kazakh and Russian letters arrive, what the notification shows, the retention setting | `docs/06-testing.md`, DEF-12; ADR-004, "Not verified yet" | The author decides after one more test |
 | O-6 | **Closed on 2026-12-06 at 21:35.** gitleaks ran again on the working tree and on all 95 commits: no leaks found. To be repeated once more before the release tag | `docs/evidence/secret-scan/2026-12-06-this-repo-run3.txt` | The main session |
 | O-7 | The release tag `v1.0` is not set | `NFR-09`, risk `R-10` | The author, at release |
 | O-8 | `NFR-04` describes what the form sends less exactly than the code: five values are sent, three of them from the visitor (section 4.6) | `docs/01-requirements.md`, row `NFR-04` | The author decides whether to correct the wording |

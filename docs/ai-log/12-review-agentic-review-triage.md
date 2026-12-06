@@ -95,10 +95,15 @@ The prompt that the review subagent was given is in Appendix B.1.
   WebP pictures on the way out (`docs/08-launch.md`, L-04).
 - **By the author, with real messages (about 21:37):** the contact form does not send
   from the public site, in all three languages. The form said so, as it must. Claude
-  Code measured the cause from the live page with an invalid key, so that no message
-  reached anyone: the form service answers with the security check of a protection
-  service that a script cannot pass (`docs/06-testing.md`, `DEF-12`, **open**). No local
-  test could see this, because no test may send to the service.
+  Code repeated the request from the live page in the headless test browser with an
+  invalid key, so that no message reached anyone: there the form service answers with the
+  security check of a protection service that a script cannot pass. It first reported
+  this to the author as the cause, then saw the limit of its own measurement: the test
+  browser says that it is headless, and a bot filter may treat the author's Chrome
+  differently. A repeat with the identity of an ordinary browser was refused by the
+  permission system of the tool, rightly, and was not worked around. The cause in the
+  author's browser is therefore **not established** (`docs/06-testing.md`, `DEF-12`,
+  open). No local test could see the failure, because no test may send to the service.
 - **In the author's messages:** the model name is still a blank to fill in from
   `/status`, and the message says the upload of the earlier package is happening "now".
   The watch on the public address saw no site in that time; nothing was assumed.

@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** From 21:32 the public address serves the final build (version `5e976645`, commit `2477569`), and the checks on the real host passed, 37 of 37 (section 1.3). **Open: the contact form does not send from the public site** (`AC-18`; `docs/06-testing.md`, DEF-12): the form service answers with a security check that a script cannot pass, and the form tells the visitor so. Also open: the release tag `v1.0`; the manual checks. Known limitations: section 2. |
+| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** From 21:32 the public address serves the final build (version `5e976645`, commit `2477569`), and the checks on the real host passed, 37 of 37 (section 1.3). **Open: the contact form does not send from the public site** (`AC-18`; `docs/06-testing.md`, DEF-12): three real messages by the author were not sent, and the form told him so; the cause is not established yet. Also open: the release tag `v1.0`; the manual checks. Known limitations: section 2. |
 | Public address | <https://yergali-ussibaliyev.great-site.net> (InfinityFree, free plan, HTTPS) |
 
 ## 1. Deployment record
@@ -85,14 +85,15 @@ a phone (`docs/evidence/manual/`).
 
 **The three real messages (`AC-18`), 2026-12-06 about 21:37, by the author:** one from
 Contact in Kazakh, Russian and English, in Chrome. **None was sent.** Each time the form
-showed its failure message, as it must when nothing was sent (`AC-19`). The cause is
-outside the site: the form service answers with the page of a protection service
-("Just a moment … Performing security verification", status 403), which a script cannot
-pass. How this was measured, and what is not established, is in `docs/06-testing.md`,
+showed its failure message, as it must when nothing was sent (`AC-19`). The cause in
+his browser is not established. In the headless test browser the form service answers the
+same request with the page of a protection service ("Just a moment … Performing security
+verification", status 403), which a script cannot pass; whether his Chrome met the same
+answer is not known. How this was measured, and its limit, is in `docs/06-testing.md`,
 DEF-12. The contact links on the same page work.
 
-TODO(Yergali): the result of your test of the browser's own submission, and your decision
-on DEF-12.
+TODO(Yergali): the red line in the console of your browser after a press on Send, the
+result of your test of the browser's own submission, and your decision on DEF-12.
 
 ## 2. Known limitations
 
