@@ -187,10 +187,12 @@ docs/
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md (it also records
                               the tool, the model and the change of account on 2026-12-06)
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored);
+                              deployed/ holds pictures of the public site (2026-12-06);
                               safari/ holds real-Safari pictures of the glass and the ink (2026-12-06)
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
                               located stays in evidence/private/
-  evidence/hosting/           research on what the host allows, and the probe results
+  evidence/hosting/           research on what the host allows, and the probe results, and what the
+                              host does to the image files it serves
   evidence/fonts/             raw output of the typeface coverage check
   evidence/prototypes/        raw output of the measurements of the design prototypes
   evidence/forms/             research on the form services compared in ADR-004

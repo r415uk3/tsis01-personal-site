@@ -67,12 +67,12 @@ The prompt that the review subagent was given is in Appendix B.1.
 | The raw report of the reviewer | `docs/evidence/review/2026-12-06-agentic-review-raw.md` | `01f1496` |
 | `R-01`: only the language switch and the chooser are remembered; the new test | `src/js/site.js`, `tests/network.spec.mjs` | `2477569` |
 | `R-03`: the head of the chooser in the order of the other pages | `templates/chooser.html` | `2477569` |
-| `DEF-06`: the first lines slide in without a fade | `src/css/style.css` (ADR-003 in the commit after it) | `2477569` |
+| `DEF-06`: the first lines slide in without a fade | `src/css/style.css` (ADR-003 in `8a0e66a`) | `2477569` |
 | `R-06`, `R-07`, `R-08`, `R-09`: comments, dead rules, the wider tab walk | `tests/motion.spec.mjs`, `scripts/build.mjs`, `src/css/style.css`, `src/css/portrait.css`, `src/img/portrait/lens-map.svg`, `tests/a11y.spec.mjs` | `2477569` |
-| `R-02`, `R-04`, `R-05`, `R-11` to `R-14`: the documents | `README.md`, `docs/01-requirements.md` (0.8, CP-7), `docs/licenses.md`, `docs/08-launch.md`, `docs/02-content-privacy-ethics.md` (0.4), `docs/adr/ADR-004-contact-form-service.md`, `AGENTS.md` | the commit after `2477569` |
+| `R-02`, `R-04`, `R-05`, `R-11` to `R-14`: the documents | `README.md`, `docs/01-requirements.md` (0.8, CP-7), `docs/licenses.md`, `docs/08-launch.md`, `docs/02-content-privacy-ethics.md` (0.4), `docs/adr/ADR-004-contact-form-service.md`, `AGENTS.md` | `8a0e66a` |
 | The checks on the real host, corrected (`DEF-09`, `DEF-10`) | `tests/deployed.spec.mjs` | `2477569` |
-| The triage document, run 4, the deployed runs and their evidence, the security review and the user-test protocol (first versions by a subagent), this entry | `docs/07-agentic-review.md`, `docs/06-testing.md`, `docs/08-launch.md`, `docs/06-security-review.md`, `docs/06-user-test.md`, `docs/evidence/` | the commit after `2477569` |
-| The build of the submission PDFs (first version by a subagent) | `report/` | the commit after `2477569` |
+| The triage document, run 4, the deployed runs and their evidence, the security review and the user-test protocol (first versions by a subagent), this entry | `docs/07-agentic-review.md`, `docs/06-testing.md`, `docs/08-launch.md`, `docs/06-security-review.md`, `docs/06-user-test.md`, `docs/evidence/` | `8a0e66a` |
+| The build of the submission PDFs (first version by a subagent) | `report/` | `8a0e66a` |
 
 ## Problems found
 

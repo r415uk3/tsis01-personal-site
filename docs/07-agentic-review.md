@@ -10,7 +10,7 @@
 | Raw report | `docs/evidence/review/2026-12-06-agentic-review-raw.md`, saved as it came back, unchanged |
 | Prompt | Copied word for word into `docs/ai-log/12-review-agentic-review-triage.md` |
 | Triage | By the author, 2026-12-06 about 21:10 (self-review CP-7 in `docs/01-requirements.md`) |
-| Fixes | Commit `2477569` (site and tests) and the commit after it (documents); tested in run 4 (`docs/06-testing.md`, section 2) |
+| Fixes | Commit `2477569` (site and tests) and `8a0e66a` (documents); tested in run 4 (`docs/06-testing.md`, section 2) |
 
 ## 1. Why a second reader
 
