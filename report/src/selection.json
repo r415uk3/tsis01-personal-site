@@ -1,0 +1,28 @@
+{
+  "_how to read this file": "One entry per document of the condensed 01_Report.pdf and 03_AI_Evidence.pdf (node report/build.mjs). keep: the sections that are printed, each named by the beginning of its heading; a section brings its sub-sections with it. drop: sub-sections of a kept section that are left out. paragraphs: single paragraphs printed from a section that is otherwise left out, named by their first words. rows: a table cut to its first N rows (heading of its section: N). images: false leaves the pictures of the document out, because they are printed once in the gallery. pointerOnly: true prints only the title and the address of a document (remove it to print the kept sections). A heading that is not found stops the build. A document without an entry is printed whole.",
+
+  "docs/01-requirements.md": {
+    "keep": ["1. Purpose", "2. Target audience", "4. Scope", "8. Functional requirements", "9. Non-functional requirements", "10. User stories and acceptance criteria", "12. Backlog and iterations"],
+    "drop": ["Coverage check", "Verification plan"]
+  },
+  "docs/02-content-privacy-ethics.md": { "keep": ["3. Privacy classification", "6. Risk assessment"] },
+  "docs/03-design.md": { "keep": ["2. Architecture in one paragraph", "6. Language switching", "7. Storage"], "images": false },
+  "docs/adr/ADR-004-contact-form-service.md": { "keep": ["Decision", "As built"] },
+  "docs/04-implementation-notes.md": { "keep": ["1. The initial generation prompt", "3. The first output", "4. Where the build differs"] },
+  "docs/05-i18n-review.md": { "keep": ["1. How to review", "3. Strings the author must check first"], "rows": { "3. Strings the author must check first": 20 } },
+  "docs/06-testing.md": { "keep": ["2. Results", "3. Traceability", "4. Defects found", "5. Not tested"], "drop": ["2.3 Contrast of the text on the glass controls", "2.4 Lighthouse"] },
+  "docs/06-security-review.md": { "keep": ["8. Summary and open points"], "paragraphs": ["Added on 2026-12-06"] },
+  "docs/06-user-test.md": { "keep": ["8. What was run on 2026-12-06"] },
+  "docs/07-agentic-review.md": { "keep": ["2. Result in short", "3. The findings", "5. What this says"] },
+  "docs/08-launch.md": { "keep": ["1.3 Deployment record", "2. Known limitations"] },
+  "docs/licenses.md": { "pointerOnly": true, "keep": ["Tools on the development machine", "Typefaces"], "drop": ["Candidates for a round display face"] },
+  "docs/ai-log/README.md": { "keep": ["How prompts are captured", "Redaction"] },
+
+  "pictures": {
+    "diagrams": ["docs/diagrams/sitemap.svg", "docs/diagrams/use-case.svg", "docs/diagrams/seq-switch-language.svg", "docs/diagrams/seq-contact-form.svg"],
+    "diagramOnItsOwnPage": "docs/diagrams/component.svg",
+    "wireframes": ["docs/wireframes/home-desktop.svg"],
+    "screenshots": ["docs/evidence/screenshots/deployed/02-home-en-desktop-light.png", "docs/evidence/screenshots/deployed/03-home-kk-desktop-dark.png", "docs/evidence/screenshots/deployed/06-not-found-kk-desktop.png"],
+    "screenshotsSideBySide": ["docs/evidence/screenshots/deployed/07-home-en-phone.png", "docs/evidence/screenshots/deployed/08-projects-kk-phone-dark.png"]
+  }
+}

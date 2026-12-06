@@ -157,7 +157,9 @@ probe/                        throwaway files and a checklist for testing the re
 dist/                         build output, git-ignored, uploaded to htdocs/
 report/                       sources and build script for the submission package: `node report/build.mjs`
                               writes 01_Report.pdf, 03_AI_Evidence.pdf and 04_Demo.txt into report/out/
-                              (git-ignored); see report/README.md
+                              (git-ignored). The two PDFs are a selection of sections with pointers to
+                              the full text (report/src/selection.json); `--full` prints every document
+                              whole; see report/README.md
 docs/
   01-requirements.md          FR, NFR, user stories, ACs, backlog, checkpoint log
   02-content-privacy-ethics.md content inventory, privacy classification, risks

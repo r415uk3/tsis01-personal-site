@@ -8,3 +8,4 @@
 - usertest: Manual user test with another person, its results, defects and corrections (docs/06-user-test.md): the document does not exist yet.
 - agentic: Agentic code review with the accepted, corrected and rejected suggestions (docs/07-agentic-review.md): the document does not exist yet.
 - evaluation: "My evaluation" of AI-log entry {{n}}: written by the author; the section is still empty.
+- prompt: The exact prompt of AI-log entry {{n}}: its verbatim appendix holds no copied prompt yet.
