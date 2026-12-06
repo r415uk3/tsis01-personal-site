@@ -183,6 +183,21 @@ each into the place that had waited for it (checkpoint CP-9 in
 0.7) as his statement, with the time, and tagged the commit `v1.0`. Written after the
 author's evaluation below.
 
+### Fourth addendum, about 22:50 to 23:00: the source as a PDF
+
+The author asked (Appendix A.5) for `02_Source.pdf`, because the teacher may accept
+neither links nor archives. Claude Code wrote `report/build-source.mjs`: it reads 77
+source files from the tag `v1.0` (not from the working tree) and prints a cover, the
+list of every text file of the repository, a table of contents with page numbers and
+each file with numbered lines: 190 pages, 1.5 MB. Checks: the redaction check of the
+repository over the printed text (it stops the script on a finding) and `gitleaks`
+over the same text (`docs/evidence/secret-scan/2026-12-06-source-pdf.txt`): nothing.
+One false alarm on the way: the rule for a patronymic matched the row of repeated names
+in `content/site.json` (surname, first name, surname again); the rule now leaves the
+surname out. Three pages were looked at as pictures (cover, file list, a Kazakh page).
+Not checked: every one of the 190 pages by eye. Written after the author's evaluation
+below; this commit comes after the tag, which stays on `b301c6f`.
+
 ## My evaluation
 
 When the form failed on the live site, the agent's first diagnosis was wrong for my browser: it reported what a headless test browser got. I found the root cause myself in Chrome's developer tools. Web3Forms blocks the address ending of my free host. I decided to switch to Formspree, after checking its endpoint with curl. The agent made the change inside my 20-minute time box and recorded its wrong diagnosis in ADR-004 and DEF-12. After the upload I sent one real message per language and received all three.
@@ -234,6 +249,18 @@ Uploaded FINAL-2, sent messages in all languages, all three received
 
 `````text
 UT-01 accept as limitation, tester didn't need any hints, the verdict is met, there was no earlier round, i reviewed the russian text, L-04 accept, model name Fable 5.2 high, tag it
+`````
+
+### A.5 The source as a PDF, about 22:50
+
+`````text
+The teacher may not accept links, and no archives are allowed, so also produce 02_Source.pdf from tag v1.0 (b301c6f):
+- cover: name, course, TSIS #01, repo URL, tag/commit, licence summary
+- the repository file tree (excluding node_modules, dist, .scratch, private evidence, images/fonts)
+- full text of our own source: scripts/build.mjs and the other build/check scripts, templates, src/css, src/js, content/*.json, .htaccess, tests/*.spec.mjs, README.md, AGENTS.md, LICENSE, docs/licenses.md, and the diagram sources (*.mmd/*.puml)
+- monospace with line numbers, file path as a header per file, and a table of contents
+- no secrets or private values (run the redaction/secret check over it)
+Keep it under 15 MB. Send it to me when done.
 `````
 
 ## Appendix B: the prompt given to the subagent (verbatim)

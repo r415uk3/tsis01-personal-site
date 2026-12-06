@@ -155,7 +155,9 @@ prototypes/a … e/             the five design variants (Home, Education, type 
 probe/                        throwaway files and a checklist for testing the real host; run by
                               the author, never deployed with the site
 dist/                         build output, git-ignored, uploaded to htdocs/
-report/                       sources and build script for the submission package: `node report/build.mjs`
+report/                       sources and build scripts for the submission package. `node report/build-source.mjs`
+                              writes 02_Source.pdf, the source code as text, read from the tag v1.0;
+                              `node report/build.mjs`
                               writes 01_Report.pdf, 03_AI_Evidence.pdf and 04_Demo.txt into report/out/
                               (git-ignored). The two PDFs are a selection of sections with pointers to
                               the full text (report/src/selection.json); `--full` prints every document

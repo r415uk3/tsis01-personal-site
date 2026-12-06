@@ -16,6 +16,7 @@ list is part of the deployed site unless the last column says so.
 | `html-validate` | 11.26.0 | Checks every built page for valid HTML (`scripts/validate-html.mjs`) | MIT | No |
 | gitleaks | 8.30.1 | Secret scans | MIT | No |
 | pandoc | 3.11 | Markdown to HTML for the submission PDFs (`report/build.mjs`); installed on the development machine, not an npm package | GPL-2.0-or-later (used as a program, unchanged) | No |
+| pdftotext (poppler) | 26.09.0 | Reads the first print of `02_Source.pdf` back to find the page on which each file starts (`report/build-source.mjs`); optional; installed on the development machine, not an npm package | GPL-2.0-or-later (used as a program, unchanged) | No |
 | ffmpeg | 9.0.2 | Redacting screenshots, preparing images | LGPL-2.1-or-later (the Homebrew build also contains GPL parts) | No |
 | Git, GitHub | | Version control, backup | GPL-2.0 (Git) | No |
 

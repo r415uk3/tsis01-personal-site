@@ -3115,3 +3115,379 @@ Refs: NFR-02, NFR-08, NFR-10, NFR-07
 
 Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01TGZnjeRfYygTfyUXsv8B7T" && git tag -a v1.0 -m "TSIS #01, the submitted state: the site as live on 2026-12-06 (build of commit 718b2fb) and its documents" && git push -q 2>&1 | tail -1; git push -q origin v1.0 2>&1 | tail -1; git log --oneline -1; git describe --tags; git status --short | wc -l; node report/build.mjs 2>&1 | grep -A4 "pages\|Commit\|unfilled\|TODO" | grep -v "^ *[0-9]* *\[\|title page\|^--" | cut -c1-160; TZ=Asia/Almaty date "+%H:%M"
+
+[tool result]
+Wrote 258 blocks to docs/ai-log/transcripts/phase-7.txt.
+compdef:153: _comps: assignment to invalid subscript range
+Done: 40 value(s) redacted.
+Content check passed: en, ru, kk have the same keys and no empty text.
+OK: no private values found.
+b301c6f docs: the author's last decisions before submission (CP-9)
+v1.0
+       0
+01_Report.pdf: 50 pages, 1.9 MB
+03_AI_Evidence.pdf: 57 pages, 1.0 MB
+    4  AI log 02: planning, interview answers to requirements and content documents
+Commit b301c6f (b301c6faebd1412b075191fea8d7f6a1c7dffb53) of 2026-12-06 22:45
+
+Placeholders still unfilled: 0
+22:45
+[This command modified 1 file you've previously read: AGENTS.md. Call Read before editing.]
+
+[tool call: Bash] Confirm the tag is on the remote and no author placeholder is left in the PDFs
+$ git ls-remote --tags origin 2>/dev/null | cut -c1-12,41-; git status -sb | head -2; for f in report/out/01_Report.pdf report/out/03_AI_Evidence.pdf; do pdftotext $f - | grep -c "TODO(Yergali)"; done
+
+[tool result]
+10e041f06715	refs/tags/v0.1-first-output
+11e307e83f9c	refs/tags/v0.1-first-output^{}
+c5870a5e4d23	refs/tags/v1.0
+b301c6faebd1	refs/tags/v1.0^{}
+## main...origin/main
+0
+1
+
+[tool call: Bash] See where the one remaining mention of a placeholder stands
+$ pdftotext report/out/03_AI_Evidence.pdf - | grep -B2 -A1 "TODO(Yergali)" | cut -c1-200
+
+[tool result]
+## 2. Non-negotiable working rules
+1. **Never invent facts about me.** Every biographical claim, achievement, subject description, project and plan
+comes from my answers. If something is missing, write `TODO(Yergali): …` and ask me. Do not fill gaps with
+plausible text. A fabricated claim is a graded defect.
+
+[tool call: SendUserFile] 
+
+[tool result]
+3 files delivered to user.
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/01_Report.pdf → file_uuid: 965abf3c-8196-423d-940c-6bec0e3cf75b
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/03_AI_Evidence.pdf → file_uuid: 35862d9d-1d7f-4707-bd3c-1e6ade7ec5b3
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/04_Demo.txt → file_uuid: 1d4d3d9c-908e-43a4-8deb-11ec74c78701
+
+=== CLAUDE CODE, 2026-12-06 22:45 ===
+All seven decisions are recorded, the final commit `b301c6f` is tagged `v1.0` and pushed, and the final three files are sent. It is 22:46 — submit these.
+
+- **PDFs:** `01_Report.pdf` is 50 pages, `03_AI_Evidence.pdf` is 57, built from the tagged commit with a clean working tree. No placeholder and no `TODO(Yergali)` addressed to you remains in them.
+- **NFR-02:** recorded as met, your verdict, with no hint needed on any point.
+- **UT-01:** now known limitation L-05 in `docs/08-launch.md` (on touch the lens follows scrolling; a held finger does not move it).
+- **L-04:** marked as accepted by you.
+- **User test round:** the document says there was no earlier round with a tester.
+- **Russian text:** recorded as reviewed by you with no correction. The per-string checklist and the "Reviewed" column were not ticked row by row, and the documents say so.
+- **Model:** "Fable 5.2, effort high, as shown by `/status`" is in the AI-log index and entries 11 to 13.
+- **Backlog:** B-19 is closed as a triage, and the decisions are checkpoint CP-9 in `docs/01-requirements.md`.
+
+The site itself is unchanged since the Formspree build you uploaded, so nothing needs uploading again.
+
+A few things stay stated as open in the documents:
+- Lighthouse was not measured on the public site.
+- The flaky Firefox test DEF-08 failed once in the last full run.
+- Whether Kazakh and Russian letters arrived unchanged in your three messages was not reported.
+- The cross-browser checklist was not filled in row by row.
+
+=== AUTHOR, 2026-12-06 22:51 ===
+<pasted_content id="6fe9">
+The teacher may not accept links, and no archives are allowed, so also produce 02_Source.pdf from tag v1.0 (b301c6f):
+- cover: name, course, TSIS #01, repo URL, tag/commit, licence summary
+- the repository file tree (excluding node_modules, dist, .scratch, private evidence, images/fonts)
+- full text of our own source: scripts/build.mjs and the other build/check scripts, templates, src/css, src/js, content/*.json, .htaccess, tests/*.spec.mjs, README.md, AGENTS.md, LICENSE, docs/licenses.md, and the diagram sources (*.mmd/*.puml)
+- monospace with line numbers, file path as a header per file, and a table of contents
+- no secrets or private values (run the redaction/secret check over it)
+Keep it under 15 MB. Send it to me when done.
+</pasted_content id="6fe9">
+
+[tool call: Bash] Measure the source to print and read the licence and how the report makes its PDFs
+$ TZ=Asia/Almaty date "+%H:%M"; git ls-tree -r --name-only v1.0 | wc -l; git ls-tree -r --name-only v1.0 | grep -v -i "\.\(png\|jpe\?g\|webp\|avif\|svg\|woff2\|ico\|gif\|mp4\|webm\|pdf\)$" | wc -l; git ls-tree -r --name-only v1.0 | awk -F/ '{print $1"/"$2}' | sort | uniq -c | sort -rn | head -14; for g in 'scripts/*' 'templates/*' 'src/css/*' 'src/js/*' 'content/*.json' 'tests/*' 'docs/diagrams/*.mmd'; do echo "$g: $(git ls-tree -r --name-only v1.0 | grep -E "^$(echo $g | sed 's/\*/[^\/]*/; s/\./\\./g')$" | wc -l) files, $(for f in $(git ls-tree -r --name-only v1.0 | grep -E "^$(echo $g | sed 's/\*/[^\/]*/; s/\./\\./g')$"); do git show v1.0:$f; done | wc -l) lines"; done; cat LICENSE | head -30; grep -n "page.pdf\|headerTemplate\|footerTemplate\|format:\|margin" report/build.mjs | cut -c1-220; ls src | head; ls -a src | grep hta
+
+[tool result]
+22:51
+     593
+     344
+ 143 docs/evidence
+  94 prototypes/shared
+  84 docs/design
+  26 prototypes/captures
+  23 docs/ai-log
+  21 prototypes/b-final
+  18 src/img
+  15 src/fonts
+  10 probe/htdocs
+  10 docs/diagrams
+   8 report/src
+   8 prototypes/ideas
+   6 src/css
+   6 prototypes/e
+scripts/*:       23 files,     3651 lines
+templates/*:       10 files,      735 lines
+src/css/*:        6 files,     2409 lines
+src/js/*:        4 files,      612 lines
+content/*.json:        4 files,      924 lines
+tests/*:       12 files,     4292 lines
+docs/diagrams/*.mmd:        5 files,      185 lines
+This repository has two kinds of material under two different terms.
+[… 1723 more characters not shown]
+
+[tool call: Bash] Read how the report build starts the browser, and list the candidate source files
+$ sed -n 1,30p report/build.mjs | cut -c1-200; sed -n 512,524p report/build.mjs | cut -c1-330; grep -n "font-family\|@font-face\|@page" report/report.css | head -12; git ls-tree -r --name-only v1.0 | grep -E "^(scripts|tests|templates|report)/|^[^/]+$|^\.githooks|^src/[^/]+$|^\.claude" | tr '\n' ' '
+
+[tool result]
+// Builds the submission package from the files as they are now:
+//   report/out/01_Report.pdf, report/out/03_AI_Evidence.pdf, report/out/04_Demo.txt
+// Run:  node report/build.mjs          the condensed PDFs: selected sections, cuts marked
+//       node report/build.mjs --full   every document whole, as 01_Report_full.pdf and
+//                                      03_AI_Evidence_full.pdf ([--no-transcripts] lists the transcripts)
+// Markdown becomes HTML with pandoc; HTML becomes PDF with the Chromium of Playwright.
+// Nothing is typed here that a document already says: the script only selects and arranges.
+// Which sections the condensed PDFs print is written in report/src/selection.json.
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { chromium } from '@playwright/test';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(ROOT, 'report', 'out');
+const REPO = 'https://github.com/r415uk3/tsis01-personal-site';
+const FULL = process.argv.includes('--full');
+const NO_TRANSCRIPTS = process.argv.includes('--no-transcripts');
+
+// Limits of the condensed 03_AI_Evidence.pdf, to be tuned by the author. The exact prompt is
+// cut after promptLines lines; a section of an entry after the last whole paragraph, list
+// item or table row that fits into its number of characters (about 4,500 fill one page).
+const LIMITS = {
+[… 3061 more characters not shown]
+
+[tool call: Bash] Read how the report loads its typefaces and its page
+$ sed -n 36,50p report/report.css; grep -n "report.css\|setContent\|page.goto\|file://" report/build.mjs | cut -c1-200 | head
+
+[tool result]
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(../src/fonts/ibm-plex-mono-cyrillic-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(../src/fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+501:<link rel="stylesheet" href="../report.css"></head><body class="${FULL ? 'full' : 'condensed'}">\n${body}\n</body></html>\n`);
+502:  await page.goto(pathToFileURL(htmlFile).href);
+
+[tool call: Bash] List the self-hosted typeface files and their character ranges
+$ ls src/fonts | tr '\n' ' '; grep -n "unicode-range" report/report.css | sed -n 1,12p | cut -c1-170; grep -n "report" package.json
+
+[tool result]
+golos-text-cyrillic-ext-wght-normal.woff2 golos-text-cyrillic-wght-normal.woff2 golos-text-latin-ext-wght-normal.woff2 golos-text-latin-wght-normal.woff2 ibm-plex-mono-cyrillic-400-normal.woff2 ibm-plex-mono-cyrillic-ext-400-normal.woff2 ibm-plex-mono-latin-400-normal.woff2 ibm-plex-mono-latin-ext-400-normal.woff2 licenses rubik-cyrillic-ext-wght-normal.woff2 rubik-cyrillic-wght-normal.woff2 rubik-latin-ext-wght-normal.woff2 rubik-latin-wght-normal.woff2 13:  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+20:  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+27:  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+
+34:  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FF
+41:  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;
+48:  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+55:  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+
+62:  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FF
+25:    "report": "node report/build.mjs"
+
+[tool call: Bash] List which address-like strings stand in the source to be printed, by domain only
+$ for f in $(git ls-tree -r --name-only v1.0 | grep -E "^(scripts|tests|templates|content|src/css|src/js)/|^src/[^/]+$|^(README.md|AGENTS.md|LICENSE|package.json|playwright.config.mjs|docs/licenses.md|report/build.mjs|\.githooks/pre-commit)$|^docs/diagrams/.*\.mmd$"); do git show v1.0:$f | grep -oE "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" | sed "s|^|$f: |"; done | grep -v "noreply" | sed -E 's/: [^@]*@/: …@/' | sort | uniq -c; git show v1.0:docs/licenses.md | wc -l; git show v1.0:README.md | wc -l; git show v1.0:AGENTS.md | wc -l
+
+[tool result]
+   1 content/en.json: …@example.com
+   1 content/kk.json: …@example.com
+   1 content/ru.json: …@example.com
+   2 tests/content.spec.mjs: …@example.com
+   1 tests/form.spec.mjs: …@example.com
+   1 tests/nojs.spec.mjs: …@example.com
+     135
+     112
+     311
+
+=== CLAUDE CODE, 2026-12-06 22:52 ===
+Writing a small script that prints the source from tag `v1.0` into `02_Source.pdf` (cover, file tree, contents with page numbers, numbered lines), then I run the secret and redaction checks over it.
+
+[tool call: Write] /Users/[REDACTED-USER]/tsis01-personal-site/report/build-source.mjs
+
+[tool call: Bash] Build 02_Source.pdf from the tag
+$ node report/build-source.mjs 2>&1 | tail -8; ls -la report/out/02_Source.pdf | awk '{print $5}'; TZ=Asia/Almaty date "+%H:%M"
+
+[tool result]
+File created successfully at: /Users/[REDACTED-USER]/tsis01-personal-site/report/build-source.mjs (file state is current in your context — no need to Read it back)
+
+[tool result]
+compdef:153: _comps: assignment to invalid subscript range
+A private value would be printed. Nothing was written.
+/Users/[REDACTED-USER]/tsis01-personal-site/report/out/02_Source.checked.txt: 1 x patronymic after the Cyrillic surname and first name
+1 private value(s) found. Run the script without --check to redact them.
+
+ls: report/out/02_Source.pdf: No such file or directory
+22:53
+
+[tool call: Bash] Find which file the finding is in, with the matched word masked
+$ grep -n "^== \|Усибалиев[[:space:]]\{1,\}Ергали[[:space:]]" report/out/02_Source.checked.txt | grep -B1 "Усибалиев" | sed -E 's/(Усибалиев[[:space:]]+Ергали[[:space:]]+)([^[:space:]]{2})[^[:space:]]*/\1\2…[masked]/' | cut -c1-260
+
+[tool result]
+1444:== content/site.json
+1462:      "backRow": "Ергали Усибалиев Ергали [REDACTED-PATRONYMIC]…[masked] Ергали"
+
+[tool call: Bash] Make the patronymic rule ignore the repeated surname, then build the source PDF
+$ python3 - <<'EOF'
+p='scripts/redact-transcript.mjs'
+s=open(p,encoding='utf-8').read()
+a='''    pattern: /(Усибалиев\\s+Ергали)\\s+\\p{Lu}\\p{Ll}+/gu,'''
+assert a in s
+s=s.replace(a,'''    // The surname once more is not a patronymic: the site has a row of repeated names
+    // (content/site.json, "backRow"), which is public.
+    pattern: /(Усибалиев\\s+Ергали)\\s+(?!Усибалиев)\\p{Lu}\\p{Ll}+/gu,''')
+open(p,'w',encoding='utf-8').write(s)
+EOF
+node report/build-source.mjs 2>&1 | tail -4; TZ=Asia/Almaty date "+%H:%M"
+
+[tool result]
+compdef:153: _comps: assignment to invalid subscript range
+02_Source.pdf: 190 pages, 1.5 MB, 77 files, 14240 lines, from v1.0 (b301c6f)
+Page numbers in the contents: 77 of 77 files.
+Redaction check: no private value; 7 example addresses at the reserved domain printed as they are.
+22:53
+
+[tool call: Bash] Render the first pages and a Kazakh page for a look, and scan the PDF text for addresses and paths
+$ O=/private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck && rm -f $O/*.png && pdftoppm -f 1 -l 4 -r 60 -png report/out/02_Source.pdf $O/src && P=$(pdftotext report/out/02_Source.pdf - | awk 'BEGIN{RS="\f"} /File [0-9]+ of 77: content\/kk.json/{print NR; exit}') && echo "kk page $P" && pdftoppm -f $P -l $P -r 80 -png report/out/02_Source.pdf $O/kk && ls $O; pdftotext report/out/02_Source.pdf - | grep -c "@" ; pdftotext report/out/02_Source.pdf - | grep -o "[A-Za-z0-9._%+-]*@[A-Za-z0-9.-]*\.[a-z]\{2,\}" | sed 's/^[^@]*@/…@/' | sort | uniq -c; pdftotext report/out/02_Source.pdf - | grep -c "/Users/\|if0_"
+
+[tool result]
+kk page 18
+kk-018.png
+src-001.png
+src-002.png
+src-003.png
+src-004.png
+117
+   1 …@AGENTS.md
+   8 …@example.com
+3
+
+=== CLAUDE CODE, 2026-12-06 22:54 ===
+`02_Source.pdf` builds (190 pages, 1.5 MB); checking its pages by eye and running the secret scan before I send it.
+
+[tool call: Bash] Check the three path-like matches and scan the printed text for secrets
+$ pdftotext report/out/02_Source.pdf - | grep -n "/Users/\|if0_" | cut -c1-170; mkdir -p /private/tmp/claude-501/s/324207594548/scratchpad/scan && cp report/out/02_Source.html /private/tmp/claude-501/s/324207594548/scratchpad/scan/ && gitleaks dir /private/tmp/claude-501/s/324207594548/scratchpad/scan --no-banner --no-color 2>&1 | tail -3
+
+[tool call: Read] /private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck/src-001.png
+
+[tool call: Read] /private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck/src-002.png
+
+[tool call: Read] /private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck/kk-018.png
+
+[tool result]
+18899:// itself is not written in this file. A path rule below catches it after "/Users/"; this
+18906:pattern: /\bif0_\d+/g,
+18915:// The name follows "/Users/" in a path, or "-Users-" in the folder names Claude Code creates.
+10:54PM INF scanned ~848522 bytes (848.52 KB) in 607ms
+10:54PM INF no leaks found
+
+[tool result]
+
+
+[tool result]
+
+
+[tool result]
+
+
+[tool call: Read] /private/tmp/claude-501/s/324207594548/scratchpad/pdfcheck/src-004.png
+
+[tool result]
+
+
+[tool call: SendUserFile] 
+
+[tool result]
+1 file delivered to user.
+  /Users/[REDACTED-USER]/tsis01-personal-site/report/out/02_Source.pdf → file_uuid: f8249dff-c4bd-4df2-af9f-9582f33cdfc7
+
+[tool call: Bash] Read where the report tools are documented
+$ grep -n "pandoc" docs/licenses.md | cut -c1-260 | head -3; sed -n 1,12p report/README.md | cut -c1-200; grep -n "node report/build.mjs\|report/ " AGENTS.md | cut -c1-160
+
+[tool result]
+18:| pandoc | 3.11 | Markdown to HTML for the submission PDFs (`report/build.mjs`); installed on the development machine, not an npm package | GPL-2.0-or-later (used as a program, unchanged) | No |
+# report/
+
+Builds the submission package (email attachments; `report/out/` is git-ignored) from the files as they are now.
+
+```sh
+node report/build.mjs                    # or: npm run report. The condensed PDFs: 01_Report.pdf, 03_AI_Evidence.pdf
+node report/build.mjs --full             # every document whole: 01_Report_full.pdf, 03_AI_Evidence_full.pdf
+node report/build.mjs --full --no-transcripts   # the complete evidence file with a list of the transcripts instead of their text
+```
+
+Both builds write `04_Demo.txt` and the HTML the PDFs are printed from, then print the pages and size of each PDF,
+the pages of each part (each section of `01`, each entry of `03`) and every placeholder that is still unfilled.
+158:report/                       sources and build script for the submission package: `node report/build.mjs`
+
+[tool call: Bash] Document the new script, record the optional tool in the licence list, keep the secret-scan output
+$ pdftotext -v 2>&1 | head -1 && python3 - <<'EOF'
+def edit(p,pairs):
+    s=open(p,encoding='utf-8').read()
+    for a,b in pairs:
+        assert a in s,(p,a[:60]); s=s.replace(a,b,1)
+    open(p,'w',encoding='utf-8').write(s)
+edit('report/README.md',[
+ ("node report/build.mjs --full --no-transcripts   # the complete evidence file with a list of the transcripts instead of their text\n```",
+  "node report/build.mjs --full --no-transcripts   # the complete evidence file with a list of the transcripts instead of their text\nnode report/build-source.mjs [tag]       # 02_Source.pdf: the source code as text, read from a git tag (v1.0 unless named)\n```\n\n`02_Source.pdf` is for a reader who cannot open the repository: a cover (state printed, licences, checks), the list of\nevery text file of the repository, a table of contents with page numbers, then each source file under its path with\nnumbered lines. The files are read from the tag, not from the working tree. Before printing, the text is read by\n`scripts/redact-transcript.mjs --check`; the script stops on a finding. The page numbers of the contents come from a\nsecond print: the first PDF is read back with `pdftotext` (poppler) to see where each file starts; without that\nprogram the contents list the files without page numbers."),
+])
+edit('AGENTS.md',[
+ ("report/                       sources and build script for the submission package: `node report/build.mjs`",
+  "report/                       sources and build scripts for the submission package. `node report/build-source.mjs`\n                              writes 02_Source.pdf, the source code as text, read from the tag v1.0;\n                              `node report/build.mjs`"),
+])
+s=open('docs/licenses.md',encoding='utf-8').read()
+a=[l for l in s.split("\n") if l.startswith("| pandoc |")][0]
+VER=open('/dev/stdin').read() if False else None
+EOF
+V=$(pdftotext -v 2>&1 | head -1 | awk '{print $3}') && python3 - "$V" <<'EOF'
+import sys
+p='docs/licenses.md'
+s=open(p,encoding='utf-8').read()
+a=[l for l in s.split("\n") if l.startswith("| pandoc |")][0]
+row=f"| pdftotext (poppler) | {sys.argv[1]} | Reads the first print of `02_Source.pdf` back to find the page on which each file starts (`report/build-source.mjs`); optional; installed on the development machine, not an npm package | GPL-2.0-or-later (used as a program, unchanged) | No |"
+s=s.replace(a,a+"\n"+row,1)
+[… 507 more characters not shown]
+
+[tool result]
+pdftotext version 26.09.0
+19:| pdftotext (poppler) | 26.09.0 | Reads the first print of `02_Source.pdf` back to find the page on which each file starts (`report/build-source.mjs`); optional; installed on the development machin
+23:The six npm packages bring further packages with them: `package-lock.json` lists 236
+24:entries under `node_modules/`, the six included (for example the D3 libraries
+59:Nine typefaces are in the repository for the five design prototypes
+10:54PM INF scanned ~848522 bytes (848.52 KB) in 607ms
+10:54PM INF no leaks found
+[This command modified 1 file you've previously read: AGENTS.md. Call Read before editing.]
+
+[tool call: Bash] Log the exchange, commit the source-PDF script with its documents, and push
+$ python3 - <<'EOF'
+p='docs/ai-log/13-launch-form-service-replaced.md'
+s=open(p,encoding='utf-8').read()
+a="## My evaluation"
+add="""### Fourth addendum, about 22:50 to 23:00: the source as a PDF
+
+The author asked (Appendix A.5) for `02_Source.pdf`, because the teacher may accept
+neither links nor archives. Claude Code wrote `report/build-source.mjs`: it reads 77
+source files from the tag `v1.0` (not from the working tree) and prints a cover, the
+list of every text file of the repository, a table of contents with page numbers and
+each file with numbered lines: 190 pages, 1.5 MB. Checks: the redaction check of the
+repository over the printed text (it stops the script on a finding) and `gitleaks`
+over the same text (`docs/evidence/secret-scan/2026-12-06-source-pdf.txt`): nothing.
+One false alarm on the way: the rule for a patronymic matched the row of repeated names
+in `content/site.json` (surname, first name, surname again); the rule now leaves the
+surname out. Three pages were looked at as pictures (cover, file list, a Kazakh page).
+Not checked: every one of the 190 pages by eye. Written after the author's evaluation
+below; this commit comes after the tag, which stays on `b301c6f`.
+
+"""
+assert a in s; s=s.replace(a,add+a,1)
+a="## Appendix B: the prompt given to the subagent (verbatim)"
+s=s.replace(a,"### A.5 The source as a PDF, about 22:50\n\n<<<PROMPT>>>\n\n"+a,1)
+open(p,'w',encoding='utf-8').write(s)
+EOF
+[… 1513 more characters not shown]

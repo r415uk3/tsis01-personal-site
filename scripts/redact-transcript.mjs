@@ -46,7 +46,9 @@ const PATTERN_RULES = [
   },
   {
     name: "patronymic after the Cyrillic surname and first name",
-    pattern: /(Усибалиев\s+Ергали)\s+\p{Lu}\p{Ll}+/gu,
+    // The surname once more is not a patronymic: the site has a row of repeated names
+    // (content/site.json, "backRow"), which is public.
+    pattern: /(Усибалиев\s+Ергали)\s+(?!Усибалиев)\p{Lu}\p{Ll}+/gu,
     replace: (_match, surnameAndName) => `${surnameAndName} [REDACTED-PATRONYMIC]`,
   },
 ];

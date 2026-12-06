@@ -6,7 +6,15 @@ Builds the submission package (email attachments; `report/out/` is git-ignored) 
 node report/build.mjs                    # or: npm run report. The condensed PDFs: 01_Report.pdf, 03_AI_Evidence.pdf
 node report/build.mjs --full             # every document whole: 01_Report_full.pdf, 03_AI_Evidence_full.pdf
 node report/build.mjs --full --no-transcripts   # the complete evidence file with a list of the transcripts instead of their text
+node report/build-source.mjs [tag]       # 02_Source.pdf: the source code as text, read from a git tag (v1.0 unless named)
 ```
+
+`02_Source.pdf` is for a reader who cannot open the repository: a cover (state printed, licences, checks), the list of
+every text file of the repository, a table of contents with page numbers, then each source file under its path with
+numbered lines. The files are read from the tag, not from the working tree. Before printing, the text is read by
+`scripts/redact-transcript.mjs --check`; the script stops on a finding. The page numbers of the contents come from a
+second print: the first PDF is read back with `pdftotext` (poppler) to see where each file starts; without that
+program the contents list the files without page numbers.
 
 Both builds write `04_Demo.txt` and the HTML the PDFs are printed from, then print the pages and size of each PDF,
 the pages of each part (each section of `01`, each entry of `03`) and every placeholder that is still unfilled.
