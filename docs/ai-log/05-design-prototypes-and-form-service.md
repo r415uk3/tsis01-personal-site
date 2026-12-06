@@ -218,7 +218,7 @@ the commits that add `scripts/embed-agent-prompts.mjs`, this entry and the trans
 
 ## My evaluation
 
-<!-- Written by Yergali. Claude Code must leave this section empty. -->
+Five clickable variants made the choice concrete, and its anti-pattern self-check helped avoid a generic look. The agent recommended E because it was cheapest to build; I chose B instead, because it was the strongest and most like me. For the contact form I chose Web3Forms over storing my hosting password inside htdocs.
 
 ## Appendix A: exact prompt of the author (verbatim)
 

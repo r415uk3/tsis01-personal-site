@@ -1,0 +1,1543 @@
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Fable 5.2 · Claude Max
+ ▝▝   ▝▝   ~/tsis01-personal-site
+
+
+  Searched for 1 pattern, read 2 files (ctrl+o to expand)
+
+⏺ Applying your decisions to the prototype now: removing portrait options 2 and
+  3, the colour fringe and the temporary box from the markup, styles, script and
+  the portrait generator.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Now the script edit.
+
+  Searched for 1 pattern, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Markup and generator are reduced (the generator still produces byte-identical
+  files for option 1). Now the styles and script of the portrait, then
+  re-running the checks.
+
+  Searched for 1 pattern, read 1 file, ran 5 shell commands (ctrl+o to expand)
+  ⎿  Referenced file prototypes/b-final/index.html
+  ⎿  Read docs/evidence/manual/2026-12-05-cross-browser-checklist.md (49 lines)
+  ⎿  Referenced file docs/ai-log/08-design-ink-sheet-lens-photo.md
+  ⎿  Referenced file prototypes/b-final/style.css
+  ⎿  Read scripts/render-portrait.mjs (217 lines)
+
+⏺ Task "Start the local preview server for the prototypes on port 4173" still 
+  running in background
+  ⎿  Skills restored (log-exchange, frontend-design:frontend-design, 
+     claude-in-chrome, superpowers:brainstorming)
+
+⏺ The options, the fringe and the temporary box are out of the markup, styles,
+  script, generator and capture script. Now running the checks on the reduced
+  prototype.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Three of four checks pass; the scroll-effects check reports one failure in the
+  fade between pages. Looking at whether my change caused it or it is a timing
+  flake.
+
+  Searched for 1 pattern, ran 2 shell commands (ctrl+o to expand)
+
+⏺ The fade is fine (it was one slow run), but the check now fails repeatably at
+  another step: a pointer click on the held hero. Reading that step.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ All full-page, portrait, lens, hero, closing and menu pictures came out
+  byte-identical to the reviewed ones. Eight differ (four glass stills, four ink
+  stills); measuring how much.
+
+  Read 2 files, ran 4 shell commands (ctrl+o to expand)
+
+⏺ While the films and Lighthouse run in the background, updating the portrait
+  component's README.
+
+  Read 1 file, ran 1 shell command (ctrl+o to expand)
+
+⏺ Write(prototypes/b-final/portrait/README.md)
+  ⎿  Added 142 lines, removed 256 lines
+       1 -# The portrait of `b-final`: three temporary options           
+       1 +# The portrait of `b-final`: a halftone print with a glass lens
+       2 
+       3 -Written by the portrait builder (Claude Code subagent) on 2026-
+         -12-05, from                                                    
+       4 -`docs/design/b-final-brief.md`, sections 4.5 and 6. Requirement
+         -s: FR-04, FR-14, FR-15,                                        
+       5 -NFR-03, NFR-04, NFR-06, NFR-08, NFR-10, NFR-11.                
+       3 +Requirements: FR-04, FR-14, FR-15, FR-20, NFR-03, NFR-04, NFR-0
+         +6, NFR-08, NFR-10, NFR-11.                                     
+       4 
+       7 -The author asked for three treatments of the portrait on Home, 
+         -to compare them and keep                                       
+       8 -one. All three are in this folder, behind one attribute on the 
+         -figure:                                                        
+       9 -`data-portrait="tritone"`, `"resolve"` or `"ascii"`.           
+       5 +The portrait on Home is the author's photo, printed as a halfto
+         +ne in red and ink. A small                                     
+       6 +round lens of glass shows the photo through the print, and a bu
+         +tton under the picture                                         
+       7 +shows the photo without the print.                             
+       8 
+      11 -**The picture is the author's photo** since 2026-12-05 (`CI-23`
+         - in                                                            
+      12 -`docs/02-content-privacy-ethics.md`). The photo as he supplied 
+         -it is not in the repository                                    
+      13 -(`src/img/originals/`, git-ignored); every file here is made fr
+         -om it by the build script                                      
+      14 -and carries no metadata. Until that day a drawn stand-in was us
+         -ed; it is on no page now.                                      
+       9 +**Chosen by the author on 2026-12-05** (ADR-003): this treatmen
+         +t out of three, and the lens                                   
+      10 +with a plain edge, without a colour fringe. Section 7 says what
+         + was removed with that                                         
+      11 +choice and where the comparison is kept.                       
+      12 
+      16 -See it: `npm run prototypes`, then <http://localhost:4173/b-fin
+         -al/portrait/demo.html>                                         
+      17 -(add `?portrait=resolve` or `?portrait=ascii`, `&theme=dark` or
+         - `&theme=light`, and                                           
+      18 -`&fringe=on` for the lens with a colour fringe).               
+      13 +**The picture is the author's photo** (`CI-23` in `docs/02-cont
+         +ent-privacy-ethics.md`).                                       
+      14 +The photo as he supplied it is not in the repository (`src/img/
+         +originals/`, git-ignored);                                     
+      15 +every file here is made from it by the build script and carries
+         + no metadata.                                                  
+      16 
+      17 +See it: `npm run prototypes`, then <http://localhost:4173/b-fin
+         +al/>.                                                          
+      18 +                                                               
+      19  ## 1. Files
+      20 
+      21  | File | Size | What it is |
+      22  |---|---|---|
+      24 -| `../../../scripts/render-portrait.mjs` | 19.7 kB | The build-
+         -time script. Only dependency: `sharp`. |                       
+      25 -| `portrait.css` | 17.4 kB (5.0 kB gzip) | Every style of the f
+         -igure. Each `var()` of a token of the site has a fallback. |   
+      26 -| `portrait.js` | 5.8 kB (2.1 kB gzip) | The button, the scroll
+         - position, the lens. Not needed for the still picture. |       
+      27 -| `snippet.html` | 11.3 kB (3.4 kB gzip) | The complete inner m
+         -arkup of `<figure class="portrait" id="portrait" data-portrait=
+         -"tritone">`, with the two filters of the lens. |               
+      28 -| `lens-map.svg` | 2.1 kB (0.9 kB gzip) | The displacement map 
+         -of the lens: where and how far the glass bends the picture. Wri
+         -tten by hand, like `../glass-map.svg`. |                       
+      29 -| `demo.html`, `demo.css`, `demo.js` | 41.4, 3.8, 1.0 kB | A wo
+         -rking page that shows the figure at the size it has on Home. No
+         -t part of the site. |                                          
+      23 +| `../../../scripts/render-portrait.mjs` | 9.6 kB | The build-t
+         +ime script. Only dependency: `sharp`. |                        
+      24 +| `portrait.css` | 10.4 kB (3.8 kB gzip) | Every style of the f
+         +igure. Each `var()` of a token of the site has a fallback. |   
+      25 +| `portrait.js` | 4.1 kB (1.7 kB gzip) | The button, the scroll
+         + position, the lens. Not needed for the still picture. |       
+      26 +| `snippet.html` | 2.9 kB (1.3 kB gzip) | The complete inner ma
+         +rkup of `<figure class="portrait" id="portrait">`, with the fil
+         +ter of the lens. `../index.html` contains the same markup. |   
+      27 +| `lens-map.svg` | 2.2 kB (1.0 kB gzip) | The displacement map 
+         +of the lens: where and how far the glass bends the picture. Wri
+         +tten by hand, like `../glass-map.svg`. |                       
+      28  | `portrait-384.avif`, `-768.avif` | 8.7, 19.4 kB | The photo.
+          |
+      29  | `portrait-384.webp`, `-768.webp` | 10.7, 24.6 kB | The photo,
+           for browsers without AVIF. |
+      30  | `portrait-768.jpg` | 37.5 kB | The photo, for browsers with n
+          either. |
+      33 -| `portrait-fine-ink.png`, `-fine-red.png` | 8.7, 20.6 kB | Fin
+         -e halftone screen, light theme. |                              
+      34 -| `portrait-fine-ink-dark.png`, `-fine-red-dark.png` | 11.4, 20
+         -.5 kB | Fine halftone screen, dark theme. |                    
+      35 -| `portrait-coarse-ink.png`, `-coarse-red.png` | 6.1, 17.4 kB |
+         - Coarse halftone screen, light theme. |                        
+      36 -| `portrait-coarse-ink-dark.png`, `-coarse-red-dark.png` | 9.0,
+         - 14.8 kB | Coarse halftone screen, dark theme. |               
+      37 -| `portrait-ascii-en.txt`, `-ru.txt`, `-kk.txt` | 2.6, 4.5, 4.4
+         - kB | The portrait as text, light theme. |                     
+      38 -| `portrait-ascii-en-dark.txt`, `-ru-dark.txt`, `-kk-dark.txt` 
+         -| 3.1, 4.7, 4.6 kB | The portrait as text, dark theme. |       
+      31 +| `portrait-ink.png`, `-red.png` | 8.7, 20.6 kB | The halftone 
+         +masks, light theme. |                                          
+      32 +| `portrait-ink-dark.png`, `-red-dark.png` | 11.4, 20.5 kB | Th
+         +e halftone masks, dark theme. |                                
+      33 
+      40 -The letters of the text portrait are part of `snippet.html` and
+         - of `../index.html`,                                           
+      41 -because there they are markup. A rerun of the script with the s
+         -ame photo gives the same                                       
+      42 -bytes. The script can still draw the stand-in (`stand-in` in pl
+         -ace of the path); those                                        
+      43 -files would be called `stand-in-…` and are git-ignored.        
+      34 +A rerun of the script with the same photo gives the same bytes 
+         +(checked on 2026-12-05 after                                   
+      35 +the script was reduced: all nine files are byte-identical to th
+         +e ones the author reviewed).                                   
+      36 
+      37  ## 2. How to put it into a page
+      38 
+     ...
+       43  <script src="portrait/portrait.js" defer></script>
+       44  ```
+       45 
+       54 -Option 3 also needs `../shared/fonts/ibm-plex-mono.css` (alrea
+          -dy linked in `index.html`).                                   
+       55 -                                                              
+       46  In the hero, the figure with the content of `snippet.html` ins
+           ide it:
+       47 
+       48  ```html
+       59 -<figure class="portrait" id="portrait" data-portrait="tritone"
+          ->                                                             
+       49 +<figure class="portrait" id="portrait">                       
+       50    … snippet.html …
+       51  </figure>
+       52  ```
+       53 
+       54  Three things to watch when pasting:
+       55 
+       66 -1. **Do not indent the text inside the two `<pre>` elements.**
+          - Every space there is part                                    
+       67 -   of the picture.                                            
+       68 -2. **The 4:5 box belongs to `.portrait__frame`, not to the fig
+          -ure.** The figure also holds                                  
+       56 +1. **The 4:5 box belongs to `.portrait__frame`, not to the fig
+          +ure.** The figure also holds                                  
+       57     the button and the caption. If `style.css` gives the figure
+            itself `aspect-ratio`, the
+       58     button and the caption fall out of it.
+       71 -3. The `<figcaption>` is the last child on purpose: HTML allow
+          -s it only first or last.                                      
+       59 +2. The `<figcaption>` is the last child on purpose: HTML allow
+          +s it only first or last.                                      
+       60     That is why the button stands between the picture and the c
+           redit line.
+       73 -4. **The `<svg>` with the two filters of the lens is part of t
+          -he snippet** (inside                                          
+       61 +3. **The `<svg>` with the filter of the lens is part of the sn
+          +ippet** (inside                                               
+       62     `.portrait__treatment`, after the lens). It has no size and
+            is hidden from screen
+       63     readers. Its `feImage` asks for `portrait/lens-map.svg`, wr
+           itten from
+       64     `prototypes/b-final/` like every other path of the snippet.
+       65 
+       78 -`portrait.css` uses these tokens of the brief (4.1), each with
+          - a fallback: `--color-paper`,                                 
+       79 -`--color-ink`, `--color-red`, `--font-mono`, and from B `--eas
+          -e`, `--space-1`,                                              
+       80 -`--size-meta`. The glass of the lens has three values of its o
+          -wn at the top of the file                                     
+       81 -(`--lens-tint`, `--lens-light`, `--lens-light-back`); it no lo
+          -nger reads `--glass-edge`,                                    
+       82 -`--glass-shadow` or `--glass-tint`. It follows the theme      
+       83 -through the same two selectors as the tokens:                 
+       66 +`portrait.css` uses these tokens, each with a fallback: `--col
+          +or-paper`, `--color-ink`,                                     
+       67 +`--color-red`, `--ease`, `--space-1`, `--size-meta`. The glass
+          + of the lens has three values                                 
+       68 +of its own at the top of the file (`--lens-tint`, `--lens-ligh
+          +t`, `--lens-light-back`). It                                  
+       69 +follows the theme through the same two selectors as the tokens
+          +:                                                             
+       70  `@media (prefers-color-scheme: dark) { :root:not([data-theme="
+           light"]) … }` and
+       71  `:root[data-theme="dark"] …`.
+       72 
+       73  For the Russian and Kazakh pages: the alternative text and the
+            two texts of the button are
+       88 -in `prototypes/shared/content.md` (the Russian and Kazakh ones
+          - are unreviewed drafts), and                                  
+       89 -the `<pre>` elements take `…-ascii-ru….txt` or `…-ascii-kk….tx
+          -t`.                                                           
+       74 +in `prototypes/shared/content.md` (the Russian and Kazakh ones
+          + are unreviewed drafts).                                      
+       75 
+       91 -## 3. How each option is built                                
+       76 +## 3. How it is built                                         
+       77 
+       78  From back to front, inside `.portrait__frame`:
+       79 
+       80  1. the photo, a `<picture>` with AVIF, WebP and JPEG, `srcset`
+           , `sizes`, `width`, `height`
+       81     and the alternative text. It is always in the page;
+       97 -2. the treatment (`.portrait__treatment`, `aria-hidden="true"`
+          -), which covers the photo;                                    
+       98 -3. in option 1, the lens.                                     
+       82 +2. the treatment (`.portrait__treatment`, `aria-hidden="true"`
+          +), which covers the photo:                                    
+       83 +   the halftone screen;                                       
+       84 +3. the lens.                                                  
+       85 
+      100 -**Halftone (options 1 and 2).** One screen is a sheet of paper
+          - (`background:                                                
+      101 -var(--color-paper)`) with two layers on it. Each layer is a pl
+          -ain rectangle in one colour                                   
+      102 -(`--color-red`, `--color-ink`), and a PNG of the build script 
+          -is its `mask-image`, so only                                  
+      103 -the dots stay. Because the colours are tokens, the inks follow
+          - the theme with no                                            
+      104 -JavaScript. Red carries the whole picture; ink is added only i
+          -n the darker half, as in a                                    
+      105 -two-colour print. The ink dots stand at 45°, the red dots at 7
+          -5°.                                                           
+       86 +**The halftone.** The screen is a sheet of paper (`background:
+          + var(--color-paper)`) with                                    
+       87 +two layers on it. Each layer is a plain rectangle in one colou
+          +r (`--color-red`,                                             
+       88 +`--color-ink`), and a PNG of the build script is its `mask-ima
+          +ge`, so only the dots stay.                                   
+       89 +Because the colours are tokens, the inks follow the theme with
+          + no JavaScript. Red carries                                   
+       90 +the whole picture; ink is added only in the darker half, as in
+          + a two-colour print. The ink                                  
+       91 +dots stand at 45°, the red dots at 75°. The screen has 77 dots
+          + across the portrait.                                         
+       92 
+       93  **Why there are dark files.** In the dark theme the paper is n
+           ear-black and the ink is
+       94  off-white. The same masks would show a negative. So the script
+            makes a second set in which
+      109 -the dots grow where the photo is *light*. The same holds for t
+          -he text portrait.                                             
+       95 +the dots grow where the photo is *light*.                     
+       96 
+      111 -**Option 1, `tritone`.** The fine screen (77 dots across). A r
+          -ound lens shows the photo                                     
+      112 -through it. The lens is a circle with `overflow: hidden`, move
+          -d with `transform`. Inside it                                 
+      113 -is a second copy of the photo, as large as the frame, moved th
+          -e opposite way, so each point                                 
+       97 +**The lens.** A circle with `overflow: hidden`, moved with `tr
+          +ansform`. Inside it is a                                      
+       98 +second copy of the photo, as large as the frame, moved the opp
+          +osite way, so each point                                      
+       99  stays over the same point of the photo underneath (measured: 0
+           .01 px off or less). The
+      100  copy uses the file the browser already loaded, so nothing is d
+           ownloaded twice. A mouse or
+      101  a pen moves the lens; otherwise it rests on the face and slide
+           s down as the page scrolls.
+      102 
+      118 -**The glass of the lens** (restyled on 2026-12-05, at the auth
+          -or's request, to match the                                    
+      119 -glass of the navigation: no ring, no shadow, no glow). The len
+          -s is 27% of the frame wide,                                   
+      120 -but never under 100 px or over 120 px (`--lens-size`). Over th
+          -e copy of the photo lie two                                   
+      121 -layers, neither of them animated:                             
+      103 +**The glass of the lens** matches the glass of the navigation:
+          + no ring, no shadow, no                                       
+      104 +glow. The lens is 27% of the frame wide, but never under 100 p
+          +x or over 120 px                                              
+      105 +(`--lens-size`). Over the copy of the photo lie two layers, ne
+          +ither of them animated:                                       
+      106 
+      107  - `::after`, in every browser: a very thin coat of tint (`--le
+           ns-tint`: white at 8% in
+      108    the light theme, the dark paper at 14% in the dark theme) an
+           d the light on the rim. The
+     ...
+      124  browser: the bend is a layer of its own and nothing else depen
+           ds on it. This is the same
+      125  construction as `.glass::before` in `../style.css`.
+      126 
+      143 -**What bends is the photo, not the print.** The refraction lay
+          -er lies over the copy of the                                  
+      144 -photo, so the picture seen through the glass bends at the rim.
+          - The other way was tried: a                                   
+      145 -ring of clear glass around a smaller photo, in which the halft
+          -one print bends. It read as                                   
+      146 -a frame around the photo (a dark or a white band, depending on
+          - the print behind it), and                                    
+      147 -it needs one more element and a second set of sums for the cop
+          -y. It was not kept.                                           
+      127 +**What bends is the photo, not the print** (a deviation from t
+          +he author's request, accepted                                 
+      128 +by him on 2026-12-05; ADR-003). The refraction layer lies over
+          + the copy of the photo, so                                    
+      129 +the picture seen through the glass bends at the rim. The other
+          + way was tried: a ring of                                     
+      130 +clear glass around a smaller photo, in which the halftone prin
+          +t bends. It read as a frame                                   
+      131 +around the photo (a dark or a white band, depending on the pri
+          +nt behind it), and it needs                                   
+      132 +one more element and a second set of sums for the copy. It was
+          + not kept.                                                    
+      133 
+      149 -**The colour fringe (optional, off).** With `data-lens-fringe=
+          -"on"` on the figure the                                       
+      150 -layer uses the second filter, `#portrait-lens-fringe`. It bend
+          -s the picture three times                                     
+      151 -(`scale` 26, 22 and 18), keeps red from the first, green from 
+          -the second and blue from the                                  
+      152 -third, and adds them up again. In the middle of the lens the t
+          -hree are the same picture;                                    
+      153 -at the rim they part by about one pixel each, which gives a fa
+          -int colour edge where the                                     
+      154 -photo has a sharp edge, and nothing elsewhere.                
+      134 +**The button.** It shows the photo and brings the print back. 
+          +Its two texts are in                                          
+      135 +`data-label-original` and `data-label-stylised`, so the script
+          + holds no words.                                              
+      136 
+      156 -**Option 2, `resolve`.** The coarse screen (32 dots across) li
+          -es on the fine screen, which                                  
+      157 -lies on the photo. `portrait.js` writes `--scroll` (0 to 1) on
+          - the figure. In the first                                     
+      158 -half the coarse screen fades, in the second half the fine one,
+          - and the photo is left.                                       
+      137 +`--scroll`: the slide of the lens starts where the portrait st
+          +ands when the page opens, but                                 
+      138 +not lower than 55% of the window height, and it is over when t
+          +he page has moved on by 40%                                   
+      139 +of the height of the portrait.                                
+      140 
+      160 -**Option 3, `ascii`.** A `<pre>` of 64 letters on 48 lines in 
+          -IBM Plex Mono 500, built only                                 
+      161 -from the letters of the name in the language of the page (plus
+          - the space). The font size is                                 
+      162 -the width of the frame divided by 38.4 (64 letters of 0.6 em),
+          - so the text fills the frame                                  
+      163 -at every width. It fades as the page scrolls, and where a poin
+          -ter can hover, it gives way                                   
+      164 -to the photo while the pointer is on it (CSS only).           
+      165 -                                                              
+      166 -**All options.** A button under the picture shows the photo an
+          -d brings the treatment back.                                  
+      167 -Its two texts are in `data-label-original` and `data-label-sty
+          -lised`, so the script holds                                   
+      168 -no words.                                                     
+      169 -                                                              
+      170 -`--scroll`: the effect starts where the portrait stands when t
+          -he page opens, but not lower                                  
+      171 -than 55% of the window height, and it is over when the page ha
+          -s moved on by 40% of the                                      
+      172 -height of the portrait.                                       
+      173 -                                                              
+      141  ## 4. The build script
+      142 
+      143  ```sh
+      177 -node scripts/render-portrait.mjs stand-in prototypes/b-final/p
+          -ortrait                                                       
+      178 -node scripts/render-portrait.mjs <path to the photo> prototype
+          -s/b-final/portrait                                            
+      144 +node scripts/render-portrait.mjs src/img/originals/photo.jpg p
+          +rototypes/b-final/portrait                                    
+      145  ```
+      146 
+      181 -It writes 19 files: 5 photo files, 8 masks, 6 texts. With `sta
+          -nd-in` their names start with                                 
+      182 -`stand-in-`, with a photo they start with `portrait-`. It then
+          - reads every image again and                                  
+      183 -stops with an error if one contains a metadata block (EXIF, IC
+          -C, IPTC, XMP). Run twice, it                                  
+      147 +It writes 9 files: 5 photo files and 4 masks. It then reads ev
+          +ery image again and stops                                     
+      148 +with an error if one contains a metadata block (EXIF, ICC, IPT
+          +C, XMP). Run twice, it                                        
+      149  writes byte-identical files.
+      150 
+      186 -What it does with a photo: turns it upright (a phone stores th
+          -e turn in EXIF), cuts out                                     
+      151 +What it does with the photo: turns it upright (a phone stores 
+          +the turn in EXIF), cuts out                                   
+      152  the part named by `REGION` at the top of the script (its left
+           edge, its top edge and its
+      153  width as shares of the photo; the height follows from 4:5), re
+           sizes it to 768 × 960, and
+      154  writes no metadata. With `REGION = null` it crops to 4:5 from
+           the centre (`CROP`). In the
+      155  dark theme the light ink of the halftone fades out towards the
+            edge of the picture
+      156  (`SPOTLIGHT_EDGE`), so a light wall behind the person does not
+            print as a bright slab.
+      157 
+      193 -**The real photo arrived on 2026-12-05.** What was done, by Cl
+          -aude Code:                                                    
+      158 +Decisions of Claude Code in the script, **accepted by the auth
+          +or on 2026-12-05** ("Keep the                                 
+      159 +crop"):                                                       
+      160 
+      161  1. The original stays in `src/img/originals/photo.jpg` (git-ig
+           nored). It is 1000 × 1500 px
+      162     and 66 kB, so the 740 px wide part that is used is enlarged
+            a little to 768 px.
+      163  2. `REGION` was set by eye to head, shoulders and the hand at
+           the chin (left 10 %, top
+      198 -   16 %, width 74 % of the photo). This is a decision of Claud
+          -e Code; the author has not                                    
+      199 -   said which part he wants.                                  
+      200 -3. The script was run with the photo; `portrait.css` and the `
+          -<picture>` name the                                           
+      201 -   `portrait-…` files; the two `<pre>` hold the new letter por
+          -traits; the stand-in note in                                  
+      202 -   the caption and the `stand-in-*` files are gone.           
+      203 -4. The white wall of the studio printed as a bright slab in th
+          -e dark theme. The light ink                                   
+      204 -   now fades towards the edge (`SPOTLIGHT_EDGE`, dark masks on
+          -ly). The dark letter                                          
+      205 -   portrait has no such fade.                                 
+      206 -5. `--lens-home-x` and `--lens-home-y` are 47cqw and 40cqw: th
+          -e resting lens shows the                                      
+      164 +   16 %, width 74 % of the photo).                            
+      165 +3. The white wall of the studio printed as a bright slab in th
+          +e dark theme. The light ink                                   
+      166 +   therefore fades towards the edge (`SPOTLIGHT_EDGE`, dark ma
+          +sks only).                                                    
+      167 +4. `--lens-home-x` and `--lens-home-y` are 47cqw and 40cqw: th
+          +e resting lens shows the                                      
+      168     eyes and the hand.
+      208 -6. `COVER`, `SCREENS` and `TEXT_CONTRAST` were left as they we
+          -re tuned on the stand-in.                                     
+      169 
+      210 -**The ink of the letters.** The text portrait needs to know ho
+          -w dark each letter is. sharp                                  
+      211 -cannot read the WOFF2 files of the site (tried: it falls back 
+          -to a system font), so the                                     
+      212 -values in the table `INK` of the script were measured once in 
+          -Chromium, in the site's own                                   
+      213 -IBM Plex Mono 500:                                            
+      214 -                                                              
+      215 -```js                                                         
+      216 -ctx.font = '500 200px "IBM Plex Mono"';                       
+      217 -ctx.fillText(letter, 10, 200);                                
+      218 -// ink = sum of the alpha of all pixels / 255 / (advance width
+          - × 200)                                                       
+      219 -```                                                           
+      220 -                                                              
+      221 -They run from 0.138 (г) to 0.348 (g); every letter is 0.6 em w
+          -ide. If the name or the                                       
+      222 -typeface changes, the script stops and names the letter that h
+          -as no value.                                                  
+      223 -                                                              
+      170  ## 5. Without JavaScript, with reduced motion, on touch, with
+           the keyboard
+      171 
+      172  | Situation | What happens |
+      173  |---|---|
+      228 -| No JavaScript | The still treatment of the option shows (opt
+          -ion 2: the coarse screen). The photo is in the page with its a
+          -lternative text. No lens, no button, no dev control. In option
+          - 3 the hover still shows the photo, because that is CSS. |    
+      229 -| `prefers-reduced-motion: reduce` | The still treatment. The 
+          -script starts neither the lens nor the scroll effect. The butt
+          -on works and switches at once. If the setting is switched on w
+          -hile the page is open, the lens stays but loses its refraction
+          -, as the navigation glass does. |                             
+      174 +| No JavaScript | The still print shows. The photo is in the p
+          +age with its alternative text. No lens, no button. |          
+      175 +| `prefers-reduced-motion: reduce` | The still print. The scri
+          +pt starts neither the lens nor the scroll position. The button
+          + works and switches at once. If the setting is switched on whi
+          +le the page is open, the lens stays but loses its refraction, 
+          +as the navigation glass does. |                               
+      176  | `prefers-reduced-transparency: reduce` | The lens has no ref
+           raction and no tint. The light on its rim stays. |
+      177  | A browser that draws no SVG filter behind an element (Safari
+           , Firefox) | The lens with the tint and the light on the rim,
+           without the bend. |
+      232 -| Touch | A finger does not move the lens; the lens follows th
+          -e scrolling. Options 2 and 3 follow the scrolling. The button 
+          -is the way to the photo. |                                    
+      178 +| Touch | A finger does not move the lens; the lens follows th
+          +e scrolling. The button is the way to the photo. |            
+      179  | Keyboard | The button is reached with Tab and pressed with E
+           nter or Space. Focus ring: 3 px `--color-red`. |
+      180  | Screen reader | The treatment is `aria-hidden`. The photo ha
+           s the alternative text. The name of the button says what a pre
+           ss will do. |
+      181 
+      236 -## 6. What each option costs                                  
+      182 +## 6. What it costs, and what was checked                     
+      183 
+      238 -Measured in Chromium on a phone-sized screen (412 px, 2.6 pixe
+          -ls per pixel), with the option                                
+      239 -written in the markup, as it will be after the choice.        
+      184 +**Weight.** With the 768 px AVIF photo: 48.7 kB of images in 3
+          + files in the light theme,                                    
+      185 +51.3 kB in the dark theme; a phone that takes the 384 px photo
+          + loads 10.7 kB less. Only the                                 
+      186 +masks of the theme in use are requested. The page also asks fo
+          +r `lens-map.svg` (2.2 kB, one                                 
+      187 +request). No request goes to another origin. With the two opti
+          +ons that were not chosen,                                     
+      188 +Home lost 8.9 kB of markup (27.5 kB to 18.6 kB before compress
+          +ion).                                                         
+      189 
+      241 -| Option | Images, light theme | Images, dark theme | Extra in
+          - the HTML |                                                   
+      242 -|---|---|---|---|                                             
+      243 -| 1 `tritone` | 48.7 kB in 3 files | 51.3 kB in 3 files | none
+          - |                                                            
+      244 -| 2 `resolve` | 72.2 kB in 5 files | 75.1 kB in 5 files | none
+          - |                                                            
+      245 -| 3 `ascii` | 19.4 kB in 1 file | 19.4 kB in 1 file | the two 
+          -texts: 5.7 kB |                                               
+      190 +**Checked in Playwright's Chromium on 2026-12-05, after the re
+          +duction to one treatment:**                                   
+      191 
+      247 -Sums of the file sizes with the 768 px AVIF photo (19.4 kB), s
+          -ince the author's photo is                                    
+      248 -in; a phone that takes the 384 px photo loads 10.7 kB less. On
+          -ly the                                                        
+      249 -masks of the option and theme in use are requested. No request
+          - goes to another origin.                                      
+      192 +- `node scripts/check-prototypes.mjs b-final`, with and withou
+          +t `--dark`: "No problems                                      
+      193 +  found" (`docs/evidence/prototypes/2026-12-05-b-final-frozen-
+          +checks.txt`);                                                 
+      194 +- `node scripts/check-scroll-effects.mjs`: the keyboard reache
+          +s the button in the held                                      
+      195 +  hero, a pointer click on it switches the picture and does no
+          +t move the page                                               
+      196 +  (`…-b-final-frozen-scroll-effects.txt`);                    
+      197 +- `node scripts/capture-b-final.mjs shots`: the pictures of th
+          +e whole pages, of the                                         
+      198 +  portrait, of the plain photo and of the lens came out byte-i
+          +dentical to the ones the                                      
+      199 +  author reviewed, so the removal changed nothing that is draw
+          +n;                                                            
+      200 +- the build script from the photo into an empty folder: the sa
+          +me nine files, byte for byte.                                 
+      201 
+      251 -Since the restyle of the lens the page also asks for `lens-map
+          -.svg` (2.1 kB, one request).                                  
+      252 -The filter stands in the markup, so Chromium asks for it in ev
+          -ery option and without                                        
+      253 -JavaScript too. If option 1 is not kept, the `<svg>` goes with
+          - the lens (section 8).                                        
+      202 +**Checked earlier, on the version with three options, and not 
+          +repeated:** the lens is                                       
+      203 +116.6 px across in a 1440 px window (frame 432 px) and 100 px 
+          +in a 390 px window (frame                                     
+      204 +358 px), its computed `box-shadow` is `none`; the copy of the 
+          +photo lies on the photo; the                                  
+      205 +lens goes home when the pointer leaves and is cut off by the f
+          +rame at the edge; reduced                                     
+      206 +motion and reduced transparency as in the table of section 5; 
+          +a test JPEG that carried                                      
+      207 +EXIF with a GPS position, an ICC profile, XMP and a "turned" f
+          +lag came out upright and                                      
+      208 +without metadata.                                             
+      209 
+      255 -Lighthouse, mobile settings, performance, on `demo.html` (not 
+          -on Home), through                                             
+      256 -`scripts/measure-cost.mjs`: **100 for each option**; largest c
+          -ontentful paint 1.6 s                                         
+      257 -(tritone), 1.7 s (resolve), 1.4 s (ascii); total blocking time
+          - 0 ms; layout shift 0.                                        
+      258 -Two limits of that number: the demo starts as `tritone` and sw
+          -itches by script, so the                                      
+      259 -`ascii` run also loaded the fine masks; and a first run gave 9
+          -4 for all three, lost to the                                  
+      260 -demo's own text jumping when the font arrived, not to the port
+          -rait. That was fixed in the                                   
+      261 -demo (font preload, figure first). The button keeps its place 
+          -while hidden for the same                                     
+      262 -reason.                                                       
+      210 +**Not checked: Safari and Firefox.** That they draw nothing fo
+          +r `backdrop-filter: url(…)`                                   
+      211 +was not seen in this repository's tools; what they should show
+          + was only imitated in                                         
+      212 +Chromium, by switching the refraction layer off. The author ch
+          +ecks real Safari himself;                                     
+      213 +Firefox, Windows and a phone are rows of                      
+      214 +`docs/evidence/manual/2026-12-05-cross-browser-checklist.md`. 
+          +`mask-image` (written with                                    
+      215 +and without the `-webkit-` prefix) and container units (`cqw`)
+          + need a look there.                                           
+      216 
+      264 -## 7. What was checked                                        
+      217 +## 7. What was removed with the author's choice               
+      218 
+      266 -In Playwright's Chromium, with scripts kept in `.scratch/portr
+          -ait/` (git-ignored):                                          
+      219 +Until 2026-12-05 this folder held three treatments behind `dat
+          +a-portrait` on the figure,                                    
+      220 +two lens edges and a temporary box of buttons under the pictur
+          +e that switched between                                       
+      221 +them. The author looked at all of them with his own photo and 
+          +decided (ADR-003):                                            
+      222 
+      268 -- screenshots of the three options in both themes at 1440, 128
+          -0 and 390 px, at 1× and 2×;                                   
+      269 -- 23 automatic checks, all passed: the still treatment without
+          - JavaScript (6 cases);                                        
+      270 -  reduced motion (6); the button and the dev control by keyboa
+          -rd (3); no horizontal                                         
+      271 -  overflow, the text fits its box and no script error at 1440 
+          -and at 390 with touch (6);                                    
+      272 -  the lens under the pointer and in register, and back home (2
+          -);                                                            
+      273 -- the script from a clean folder: the same 19 files, byte for 
+          -byte;                                                         
+      274 -- the photo path of the script with a test JPEG made from the 
+          -stand-in that carried EXIF                                    
+      275 -  with a GPS position, an ICC profile, XMP and a "turned" flag
+          -: all 13 outputs upright and                                  
+      276 -  without metadata;                                           
+      277 -- every line with `DEV-ONLY` removed in memory: the CSS and th
+          -e script still parse, the                                     
+      278 -  page works, `?portrait=` is ignored;                        
+      279 -- a dry run in `index.html`: the snippet put in place of the p
+          -laceholder on its way to the                                  
+      280 -  browser (no file changed), with the layout's own `style.css`
+          -, at 1440 in both themes and                                  
+      281 -  at 390. The frame is 432 × 540 and 358 × 448, nothing overfl
+          -ows, no script error.                                         
+      223 +| Decision | Removed |                                        
+      224 +|---|---|                                                     
+      225 +| Portrait: option 1, the halftone with the lens | Option 2 "r
+          +esolve" (a coarse screen that gave way to the fine one and the
+          +n to the photo while the page scrolled): its markup, its rules
+          +, four `portrait-coarse-*.png`. Option 3 "letters" (the portra
+          +it in the letters of the name): two `<pre>` in the markup, its
+          + rules, six `portrait-ascii-*.txt`. The attribute `data-portra
+          +it`. |                                                        
+      226 +| Lens edge: plain | The second filter `#portrait-lens-fringe`
+          + and the attribute `data-lens-fringe`. |                      
+      227 +| Remove the temporary control | The box `.portrait-dev`, its 
+          +styles and its handlers, and the address parameters `?portrait
+          +=` and `?fringe=`. |                                          
+      228 
+      283 -**Not checked: Safari and Firefox.** Playwright's WebKit and F
+          -irefox are not installed on                                   
+      284 -this machine in the version it asks for, and installing was ou
+          -tside the builder's limits.                                   
+      285 -`mask-image` (written with and without the `-webkit-` prefix),
+          - container units (`cqw`) and                                  
+      286 -`clamp()` in `opacity` need a look there.                     
+      229 +Removed with them, because nothing else used them: `demo.html`
+          +, `demo.css`, `demo.js` (a                                    
+      230 +page that showed the figure on its own while it was built); in
+          + the build script the coarse                                  
+      231 +screen, the letter portrait and the drawn stand-in bust that t
+          +ook the place of the photo                                    
+      232 +before it arrived. The four masks of the fine screen lost the 
+          +word "fine" in their names                                    
+      233 +(`portrait-fine-ink.png` is now `portrait-ink.png`); their byt
+          +es are unchanged.                                             
+      234 
+      288 -**The restyle of the lens (2026-12-05)** was checked in Playwr
+          -ight's Chromium only, with                                    
+      289 -scripts kept in `.scratch/lens/` (git-ignored):               
+      235 +Where the comparison is kept:                                 
+      236 
+      291 -- the lens is 116.6 px across in a 1440 px window (frame 432 p
+          -x) and 100 px in a 390 px                                     
+      292 -  window (frame 358 px); its computed `box-shadow` is `none`; 
+      293 -- the copy of the photo lies on the photo (0.01 px off or less
+          -), the lens is under the                                      
+      294 -  pointer, goes home when the pointer leaves, and slides down 
+          -with the scroll;                                              
+      295 -- the refraction is drawn, and only along the rim (the pixel c
+          -ount in section 3);                                           
+      296 -- reduced motion asked for before the page opens: no lens at a
+          -ll; switched on afterwards:                                   
+      297 -  the lens stays, `display` of its `::before` is `none`. Reduc
+          -ed transparency: `display`                                    
+      298 -  of `::before` is `none`, the background of `::after` is tran
+          -sparent, its two inner                                        
+      299 -  shadows are still there;                                    
+      300 -- without JavaScript the lens is not shown and the print is;  
+      301 -- the lens moved to the edge and to a corner of the frame is c
+          -ut off by the frame;                                          
+      302 -- the temporary box lies between the button and the credit lin
+          -e at 1440, 390 and 320 px                                     
+      303 -  and touches neither; the page is not wider than the window; 
+      304 -- every line with `DEV-ONLY` removed in memory: 44 rules parse
+          -, the page works,                                             
+      305 -  `?portrait=` and `?fringe=` are ignored;                    
+      306 -- no console error, no failed request and no request to anothe
+          -r origin in any of these                                      
+      307 -  runs; `node scripts/check-prototypes.mjs b-final`, with and 
+          -without `--dark`, ends with                                   
+      308 -  "No problems found";                                        
+      309 -- frame times while the pointer crosses the portrait: 16.7 ms 
+          -median with the refraction,                                   
+      310 -  with the fringe and without either. This was a desktop machi
+          -ne and a headless browser;                                    
+      311 -  it says nothing about a phone.                              
+      237 +- the pictures `portrait-resolve-*`, `portrait-ascii-*` and `l
+          +ens-fringe-*` in                                              
+      238 +  `docs/design/variants/b-final/`, and the films `b-final-port
+          +rait-resolve` and                                             
+      239 +  `b-final-portrait-ascii` in `prototypes/captures/`. They can
+          + no longer be made again from                                 
+      240 +  this folder;                                                
+      241 +- section 14 of `docs/design/variants/b-final/README.md` (what
+          + each option looked like,                                     
+      242 +  weighed and cost);                                          
+      243 +- the git history: commits `6b605eb` and `c46efd1` hold the ve
+          +rsion with three options.                                     
+      244 
+      313 -**Not checked for the lens: Safari and Firefox, again.** That 
+          -they draw nothing for                                         
+      314 -`backdrop-filter: url(…)` is taken from the comment on `.glass
+          -::before` in `../style.css`                                   
+      315 -and was not seen here. What they should show was only imitated
+          - in Chromium, by switching                                    
+      316 -the refraction layer off. The fringe was looked at in enlarged
+          - screenshots, not on a real                                   
+      317 -screen at its real size.                                      
+      245 +What stays for the display face: the address parameter `?displ
+          +ay=rubik` (marked `DEV-ONLY`                                  
+      246 +in the three pages and in `../style.css`). The author chose a 
+          +pairing that this prototype                                   
+      247 +does not show as one page (Rubik 900 for the name and the year
+          + numerals, Golos Text 800                                     
+      248 +for the statements); it is built in the site itself, and the s
+          +witch stays here so that the                                  
+      249 +comparison pictures can be made again.                        
+      250 
+      319 -## 8. After the choice                                        
+      251 +## 8. Weak points, and where the brief was not followed       
+      252 
+      321 -Remove every line that contains `DEV-ONLY`: 42 in `portrait.cs
+          -s` (lines 402 to 449), 30 in                                  
+      322 -`portrait.js` (lines 90 to 120), 9 in `snippet.html`. `grep -v
+          - DEV-ONLY` does it; this was                                  
+      323 -tested. Then write the chosen option into `data-portrait`, and
+          - remove the parts of the                                      
+      324 -other two:                                                    
+      325 -                                                              
+      326 -| Not kept | Markup | `portrait.css` | `portrait.js` | Files |
+      327 -|---|---|---|---|---|                                         
+      328 -| `tritone` | `.portrait__lens` and the `<svg class="portrait_
+          -_lens-filter">` | section 5, the lens values in section 1, the
+          - lens selectors of section 7 | part 3 (the lens) | `lens-map.s
+          -vg`; fine masks, unless `resolve` stays |                     
+      329 -| `resolve` | `.portrait__screen--coarse` | its rules in secti
+          -ons 3 and 4, the coarse names in section 1 | nothing | coarse 
+          -masks |                                                       
+      330 -| `ascii` | the two `<pre>` | `.portrait__ascii` in sections 3
+          - and 4 | nothing | the six texts |                            
+      331 -                                                              
+      332 -If neither option 2 nor option 3 stays, `--scroll` is still us
+          -ed by the lens.                                               
+      333 -                                                              
+      334 -If option 1 stays, the edge of the lens is the second choice. 
+          -Plain: delete the filter                                      
+      335 -`#portrait-lens-fringe` from the snippet and the rule with `da
+          -ta-lens-fringe` from section                                  
+      336 -5 of `portrait.css`. Fringe: write `data-lens-fringe="on"` on 
+          -the figure; both filters and                                  
+      337 -both rules stay.                                              
+      338 -                                                              
+      339 -## 9. Weak points, and where the brief was not followed       
+      340 -                                                              
+      341 -1. **The text portrait is the weakest of the three.** Letters 
+          -hold little ink (the darkest                                  
+      342 -   covers a third of its cell), so it reads as a head and shou
+          -lders with marks for brows,                                   
+      343 -   eyes, nose and mouth, not as a likeness. To show light grey
+          -s at all, the script hands on                                 
+      344 -   what a cell cannot show to its right and lower neighbours (
+          -error diffusion), which gives                                 
+      345 -   the dotted look of the light areas. At 64 letters across, a
+          - letter is about 6 px wide                                    
+      346 -   (5.6 px on a 390 px phone), so the letters are texture more
+          - than text.                                                   
+      347 -2. **The photo has a white studio wall.** In the light theme t
+          -he wall is paper and                                          
+      253 +1. **The photo has a white studio wall.** In the light theme t
+          +he wall is paper and                                          
+      254     disappears, which suits the print. In the dark theme the wa
+           ll would print as a bright
+      349 -   field of dots; the light ink therefore fades out towards th
+          -e edge (section 4). The dark                                  
+      350 -   letter portrait has no such fade and is the weakest of the 
+          -six pictures.                                                 
+      351 -3. **The masks have hard edges** (1 bit per pixel; 4 times sma
+          -ller than with soft edges).                                   
+      255 +   field of dots; the light ink therefore fades out towards th
+          +e edge (section 4).                                           
+      256 +2. **The masks have hard edges** (1 bit per pixel; 4 times sma
+          +ller than with soft edges).                                   
+      257     At 1× the browser smooths them when it scales them down; at
+            2× small dots look slightly
+      258     square when magnified.
+      354 -4. **Brief: `aria-pressed` on the button. Not done.** The text
+          - of the button changes                                        
+      259 +3. **Brief: `aria-pressed` on the button. Not done.** The text
+          + of the button changes                                        
+      260     ("Show the original photo" / "Show the stylised portrait").
+            With `aria-pressed` a screen
+      261     reader would say "Show the stylised portrait, pressed", whi
+           ch contradicts itself. A
+      357 -   button whose name says what a press will do needs no presse
+          -d state. To follow the brief                                  
+      358 -   instead: one `setAttribute("aria-pressed", …)` in the click
+          - handler, and a fixed text.                                   
+      359 -5. **Brief: in option 3 "hover, focus or scroll" reveals the p
+          -hoto. Focus does not.** The                                   
+      360 -   only thing in the figure that can take focus is the button,
+          - and a photo that appears                                     
+      361 -   when the button is merely focused would make its text wrong
+          -. The button is the keyboard                                  
+      362 -   way.                                                       
+      363 -6. **Brief: 4 masks and 3 texts. There are 8 and 6**, because 
+          -the dark theme needs its own                                  
+      364 -   (section 3).                                               
+      365 -7. **Brief: dark fallbacks in `demo.html`.** They are in `demo
+          -.css`, and the theme script in                                
+      366 -   `demo.js`, because the prototype brief forbids inline `<sty
+          -le>` and `<script>`.                                          
+      367 -8. **The alternative text is the short one** ("Portrait of Yer
+          -gali Ussibaliyev.").                                          
+      262 +   button whose name says what a press will do needs no presse
+          +d state.                                                      
+      263 +4. **The alternative text is the short one** ("Portrait of Yer
+          +gali Ussibaliyev.").                                          
+      264     `content.md` still has a `TODO(Yergali)` for one sentence t
+           hat describes the photo.
+      369 -9. **`sizes` is a guess** (`30vw` from 700 px, else the window
+          - less 2 rem). It must match                                   
+      265 +5. **`sizes` is a guess** (`30vw` from 700 px, else the window
+          + less 2 rem). It must match                                   
+      266     the final layout of Home.
+      371 -10. **Option 3 and the font.** Until IBM Plex Mono has arrived
+          -, the letters are drawn in the                                
+      372 -    system's monospace font and then change once. If option 3 
+          -is chosen, preload                                            
+      373 -    `ibm-plex-mono-latin-500-normal.woff2` on Home, as `demo.h
+          -tml` does.                                                    
+      374 -11. **No film was made** here; `scripts/capture-b-final.mjs` i
+          -s the coordinator's.                                          
+      375 -12. The dev control stands in the figure, between the button a
+          -nd the credit line, so it                                     
+      376 -    covers nothing; while it is there, the figure is about 121
+          - px taller (157 px in a                                       
+      377 -    320 px window, where its first row of buttons wraps). Its 
+          -buttons are 32 px high, not                                   
+      378 -    44 px. It is temporary.                                   
+      379 -13. **The resting place of the lens** was moved after the rest
+          -yle to 47cqw, 40cqw, where                                    
+      380 -    the smaller lens shows the eyes and the hand at the chin (
+          -set by Claude Code by eye).                                   
+      381 -14. **The light on the rim is white, so on white paper it cann
+          -ot be seen.** In the light                                    
+      382 -    theme the upper left edge of the lens shows only where the
+          - print or the photo behind it                                 
+      383 -    is darker than white. This is how a highlight behaves, and
+          - the author asked for no                                      
+      384 -    ring; it is said here so that nobody looks for a bug.     
+      385 -15. **The bend is drawn with hard pixels.** The displacement f
+          -ilter does not smooth what it                                 
+      386 -    stretches, so in a much enlarged screenshot the stretched 
+          -rim shows small steps. At the                                 
+      387 -    real size this was not visible in the screenshots taken at
+          - 1 and 2 pixels per pixel.                                    
+      267 +6. **The light on the rim is white, so on white paper it canno
+          +t be seen.** In the light                                     
+      268 +   theme the upper left edge of the lens shows only where the 
+          +print or the photo behind it                                  
+      269 +   is darker than white. This is how a highlight behaves, and 
+          +the author asked for no                                       
+      270 +   ring; it is said here so that nobody looks for a bug.      
+      271 +7. **The bend is drawn with hard pixels.** The displacement fi
+          +lter does not smooth what it                                  
+      272 +   stretches, so in a much enlarged screenshot the stretched r
+          +im shows small steps. At the                                  
+      273 +   real size this was not visible in the screenshots taken at 
+          +1 and 2 pixels per pixel.                                     
+
+  Ran 1 shell command (ctrl+o to expand)
+
+⏺ Evidence files for the frozen state are saved. Checking their timestamps and
+  the lowest contrast values before writing them into the documents.
+
+  Searched for 4 patterns, read 1 file, ran 6 shell commands (ctrl+o to expand)
+
+⏺ Background command "Re-film the prototype without the temporary box, then run
+  Lighthouse mobile on the frozen state" completed (exit code 0)
+
+⏺ Films and Lighthouse finished. Reading the Lighthouse result for the frozen
+  state.
+
+  Read 1 file, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Prototype, scripts and evidence are committed and pushed (three commits). Now
+  the decision record ADR-003 with your reason, your decisions and the accepted
+  deviations.
+
+⏺ Write(docs/adr/ADR-003-visual-direction.md)
+  ⎿  Added 143 lines, removed 22 lines
+       2 
+       3  | Field | Value |
+       4  |---|---|
+       5 -| Status | **Proposed.** The base was chosen by the author on 2
+         -026-12-05 (self-review CP-3). He accepted the refined design in
+         - `prototypes/b-final/` "with changes" on the same day (self-rev
+         -iew CP-4); the changed design waits for his final review. Not c
+         -hosen yet: the portrait option (he leans towards option 1) and 
+         -the display face (Golos Text or Rubik 900). This record becomes
+         - "Accepted" when the author approves the changed design. |     
+       5 +| Status | **Accepted** by the author on 2026-12-05 (self-revie
+         +w CP-5): "Approved." **The design is frozen**, in his words: "F
+         +urther changes only as small polish in Iteration 2." The base w
+         +as chosen on the same day (CP-3) and the refined design accepte
+         +d "with changes" (CP-4). |                                     
+       6  | Requirements | FR-03, FR-04, FR-06, FR-11, FR-14, FR-15, FR-1
+          9, FR-20, FR-21, FR-22; NFR-01, NFR-03, NFR-04, NFR-06, NFR-08,
+           NFR-10, NFR-11; AC-30, AC-34 to AC-42; R-13, R-14 |
+       7 +| Design as built | `prototypes/b-final/`; pictures, films and 
+         +measurements in `docs/design/variants/b-final/README.md` |     
+       8 
+       9  ## Context
+      10 
+     ...
+      32  > my taste, borrowing a few elements from the other variants pl
+          us liquid glass and a dark
+      33  > mode, which are my personal preferences.
+      34 
+      34 -The refined design is therefore: **base B, tailored with elemen
+         -ts of C, E and A, plus a                                       
+      35 -dark theme and liquid glass on the floating controls.** In deta
+         -il, as the author asked:                                       
+      35 +The design is therefore: **base B, tailored with elements of C,
+         + E and A, plus a dark theme                                    
+      36 +and liquid glass on the floating controls.** In detail, as the 
+         +author asked:                                                  
+      37 
+      38  1. Numerals about half as large, with each description directly
+           beside its year.
+      39  2. Mono route labels (`/en/about/` …) in place of the "Page x o
+          f 6" labels, and a small
+     ...
+      46  6. A light and a dark theme (`FR-14`).
+      47  7. Liquid glass on the floating navigation, the language switch
+          er and the theme toggle
+      48     (`FR-19`).
+      48 -8. A stylised portrait, one of three options that the author wi
+         -ll choose from (`FR-20`).                                      
+      49 +8. A stylised portrait (`FR-20`): the photo printed as a halfto
+         +ne in red and ink, with a                                      
+      50 +   round glass lens that shows the photo through the print.    
+      51 
+      52  ### The author's reasons
+      53 
+      54  Recorded as he gave them; nothing is added.
+      55 
+      56 +- Why B and not another direction: "B felt the most confident a
+         +nd the least like a                                            
+      57 +  template. The bold year numerals tell my timeline at a glance
+         +, and the grid gives the                                       
+      58 +  liquid glass something real to refract."                     
+      59  - Dark theme and liquid glass: "my personal preferences".
+      60  - Glass against his own anti-pattern list: "my taste: a deliber
+          ate exception to the 'no
+      61    glassmorphism' anti-pattern".
+      62  - Why the two go together: "The flat Swiss grid stays crisp und
+          erneath and the glass floats
+      63    over it; that contrast is the concept."
+      59 -- Why B and not another direction: the author stated the choice
+         - without a reason.                                             
+      60 -  `TODO(Yergali)`: one sentence on why B, for the report.      
+      64 
+      65  ### The exception to the anti-pattern list, and its limits
+      66 
+      67  "Glass panels" stays on the list for everything except what is
+          named here. The exception
+      68  is the author's, and he bounded it himself:
+      69 
+      67 -- Glass is used on floating controls only: [[GLASS-ELEMENTS]]. 
+         -Never on a content block or                                    
+      68 -  on running text.                                             
+      70 +- Glass is used on the floating controls: the navigation pill (
+         +which holds the theme                                          
+      71 +  toggle), the language switcher, and the menu sheet that opens
+         + under the pill in a window                                    
+      72 +  narrower than 1200 px. The round lens on the portrait is the 
+         +same material, at his                                          
+      73 +  request ("restyle it to match the nav liquid glass"). Never o
+         +n a content block or on                                        
+      74 +  running text.                                                
+      75  - Text on glass keeps a contrast of at least 4.5:1 over everyth
+          ing that can pass behind it,
+      76    in both themes (`AC-38`).
+      77  - A browser that cannot draw the effect, and a visitor who asks
+           the system for reduced
+     ...
+      86 
+      87  - **The portrait** (2026-12-05, second message): three options
+          built in
+      88    `prototypes/b-final/portrait/` and measured
+      83 -  (`docs/design/variants/b-final/README.md`, section 7). Not ch
+         -osen yet. After the choice                                     
+      84 -  the other two and the temporary control are removed.         
+      89 +  (`docs/design/variants/b-final/README.md`, sections 7 and 14.
+         +1).                                                            
+      90  - **Reference 13** (2026-12-05, third message): the author name
+          d one more reference and
+      91    listed what he liked in it: the typeface and its effect when
+          scrolling, the scrolling,
+      92    the animations, the transitions between pages, and the footer
+           idea. It was analysed
+      93    (`docs/design/references/sources.md`, "Reference 13") and fou
+          r ideas were built as
+      94    separate demos in `prototypes/ideas/`
+      90 -  (`docs/design/reference-13-proposal.md`). Already decided by 
+         -his rules: the reference's                                     
+      95 +  (`docs/design/reference-13-proposal.md`). Decided by his rule
+         +s: the reference's                                             
+      96    typefaces are excluded (commercial and trial files); its smoo
+          th-scroll library is
+      97    rejected, because Page Down, Space and the arrow keys moved t
+          he page by 0 px there; the
+      98    site keeps the browser's own scrolling and real pages.
+     ...
+      101    - The rim of the glass: "tint it to match the body, so the r
+           im reads as glass in every
+      102      browser."
+      103    - The inline navigation from 1200 px with the menu sheet bel
+           ow: "acceptable".
+       99 -  - The lens of portrait option 1: "the behaviour is fine; onl
+          -y its look is wrong",                                         
+      100 -    restyled "to match the nav liquid glass" (no ring, no shad
+          -ow, a thin bright rim,                                        
+      101 -    refraction at the edge where the browser can, smaller, a v
+          -ery light tint).                                              
+      104 +  - The lens of the portrait: "the behaviour is fine; only its
+          + look is wrong", restyled "to                                 
+      105 +    match the nav liquid glass" (no ring, no shadow, a thin br
+          +ight rim, refraction at the                                   
+      106 +    edge where the browser can, smaller, a very light tint).  
+      107    - From reference 13, applied to the refined design: the "goo
+           ey ink-bleed reveal (what I
+      108      liked most in reference 13)" on a large statement of Home
+           and on the closing sheet;
+      109      "a soft blur on page and section transitions as well"; "th
+           e year digits land one by
+     ...
+      116    - This makes a second exception of his own, next to the glas
+           s: a blur may be animated
+      117      in four named places (the lines that set, the held hero, t
+           he page under the sheet).
+      118      Everywhere else only `transform` and `opacity` animate. `F
+           R-21`, `FR-22`, `R-14`.
+      114 -  - Still open: the display face ("leaning towards Rubik 900 f
+          -or the name and year                                          
+      115 -    numerals, Golos for reading"; he asked to see both first) 
+          -and the portrait option.                                      
+      119 
+      120 +### The final choices (2026-12-05, fifth message, self-review 
+          +CP-5)                                                         
+      121 +                                                              
+      122 +"Approved. Decisions:", in his words:                         
+      123 +                                                              
+      124 +1. "Portrait: option 1 (halftone with lens). Remove options 2 
+          +and 3 and the temporary                                       
+      125 +   control."                                                  
+      126 +2. "Lens edge: plain, no colour fringe."                      
+      127 +3. "Display face: Rubik 900 for the name and year numerals, Go
+          +los 800 for statements,                                       
+      128 +   Golos for reading. Build it as one page in Phase 3."       
+      129 +4. "Keep the crop and the "In short" band. Write the RU/KK ver
+          +sions of the new words in                                     
+      130 +   Phase 4 with the rest of the translations, flagged for my r
+          +eview."                                                       
+      131 +5. "Safari: I'll check it myself now and tell you."           
+      132 +6. "Your deviations are all accepted."                        
+      133 +7. On the cost in a desktop window drawn in software: "accept 
+          +it as a known limitation and                                  
+      134 +   record it in docs/08-launch.md's limitations list. Don't sp
+          +end more time on it now."                                     
+      135 +8. "The design is now frozen. Further changes only as small po
+          +lish in Iteration 2."                                         
+      136 +                                                              
+      137 +Options 2 and 3, the lens with the colour fringe and the tempo
+          +rary control were removed                                     
+      138 +from the prototype on the same day (`prototypes/b-final/portra
+          +it/README.md`, section 7).                                    
+      139 +                                                              
+      140  ## How it is built
+      141 
+      119 -[[HOW-BUILT]]                                                 
+      142 +How each part works, rule by rule, is in `prototypes/b-final/R
+          +EADME.md`. In short:                                          
+      143 
+      144 +- **Pages and grid.** Plain HTML pages and one hand-written st
+          +yle sheet with custom                                         
+      145 +  properties. Twelve columns, drawn as faint lines, carry ever
+          +y block. The years are                                        
+      146 +  numerals in three states: solid for the past, red for now, o
+          +utlined for what is                                           
+      147 +  expected.                                                   
+      148 +- **Colour.** White paper, black ink and one red (`#e30613`) i
+          +n the light theme; near-black                                 
+      149 +  paper (`#0e0e10`) and off-white ink (`#ecebe7`) in the dark 
+          +theme. The theme follows the                                  
+      150 +  system and can be set by the visitor (system, light, dark); 
+          +a small script in the                                         
+      151 +  `<head>` applies the stored choice before the first paint.  
+      152 +- **Type.** Golos Text for reading and for the large statement
+          +s (weight 800), Rubik 900                                     
+      153 +  for the name and the year numerals, IBM Plex Mono for the st
+          +atus line, route labels and                                   
+      154 +  the request line. All three are under the SIL Open Font Lice
+          +nse, self-hosted, and draw                                    
+      155 +  every Kazakh and Russian letter themselves (`docs/licenses.m
+          +d`,                                                           
+      156 +  `docs/evidence/fonts/`).                                    
+      157 +- **Glass.** A control with the class `glass` has a body that 
+          +blurs and tints what is                                       
+      158 +  behind it, and a rim of 5 px on a layer of its own. In Chrom
+          +ium the rim bends the page                                    
+      159 +  through an SVG displacement filter (`glass-map.svg`); Safari
+          + and Firefox blur it lightly                                  
+      160 +  instead. Nothing detects a browser. Without `backdrop-filter
+          +`, and under reduced                                          
+      161 +  transparency, the control is a solid surface.               
+      162 +- **Portrait.** The photo is always in the page with its alter
+          +native text. Over it lies a                                   
+      163 +  halftone screen made at build time by `scripts/render-portra
+          +it.mjs` (two masks per                                        
+      164 +  theme, no metadata in any file). A round lens shows the phot
+          +o through the print and                                       
+      165 +  follows a mouse or the scroll; a button shows the plain phot
+          +o. Without JavaScript the                                     
+      166 +  print is shown, without lens and button.                    
+      167 +- **Lines that set like ink.** A large line is blurred inside 
+          +a box whose SVG filter turns                                  
+      168 +  every half-transparent pixel solid or clear, so the letters 
+          +run together into blots and                                   
+      169 +  separate while the blur shrinks. The progress follows the sc
+          +roll position                                                 
+      170 +  (`animation-timeline: view()`); a browser without that gets 
+          +the effect once when the                                      
+      171 +  block comes into view. At rest, without JavaScript and under
+          + reduced motion a line is                                     
+      172 +  plain text without any filter.                              
+      173 +- **Year digits** drop into place one after another while a ye
+          +ar enters the window.                                         
+      174 +- **Held hero.** In a window of 1200 px or more the hero of Ho
+          +me stays in place while the                                   
+      175 +  next band is pulled over it, and it dims and blurs while it 
+          +is covered. No snap points.                                   
+      176 +- **Between pages.** The pages are separate documents. Where t
+          +he browser has                                                
+      177 +  cross-document view transitions, the next page slides up ove
+          +r the current one like a                                      
+      178 +  sheet; elsewhere the next page fades in; under reduced motio
+          +n the change is instant.                                      
+      179 +- **Closing sheet.** Every page ends with a black sheet with w
+          +hite type in both themes:                                     
+      180 +  "Contact", two lines that set like ink, the profile links an
+          +d the link to the contact                                     
+      181 +  form, the date and the request line of the page.            
+      182 +                                                              
+      183  ## Decisions by Claude Code inside the author's request
+      184 
+      123 -The author left these open or asked for a recommendation. Each
+          - can be reversed.                                             
+      185 +The author left these open, or what was built differs from his
+          + words. **He accepted all                                     
+      186 +of them on 2026-12-05** ("Your deviations are all accepted"). 
+          +Each can be reversed.                                         
+      187 
+      125 -[[MY-DECISIONS]]                                              
+      188 +| # | What he asked, or left open | What was built, and why | 
+      189 +|---|---|---|                                                 
+      190 +| 1 | The lens: "so the print bends at the rim like a glass dr
+          +op" | The photo inside the lens bends at the rim, not the prin
+          +t. With the print bending in a ring around a smaller photo, th
+          +e lens got a dark or white band around it: the ring he asked t
+          +o remove. |                                                   
+      191 +| 2 | The rim: "reads as glass in every browser" | The open me
+          +nu sheet has no lens in its rim. The lens map is stretched ove
+          +r the whole element, and on a sheet that tall it moved the wor
+          +ds of the page instead of bending them. Its rim is tinted and 
+          +lightly blurred in every browser. |                           
+      192 +| 3 | "a large statement section on Home (based on my bio, no 
+          +new claims)" | The introduction left the hero and became the b
+          +and "In short": his introduction word for word, set as two lar
+          +ge statements. Only the line breaks and the label are new. He 
+          +decided: keep it. |                                           
+      193 +| 4 | "the year digits land one by one" | Not on the two years
+          + at the top of Education: they are in the window from the star
+          +t and would be caught half-way. The years also no longer trave
+          +l between Home and Education, as they did in B: one moving thi
+          +ng between two pages is enough. |                             
+      194 +| 5 | "held hero only on wide windows" | From 1200 px, the wid
+          +th from which the six links stand in the pill. The hold needs 
+          +JavaScript (a hero taller than the window must first scroll un
+          +til its lower edge shows). Once covered, the hero is not drawn
+          +. When the keyboard focus reaches a control inside the covered
+          + hero, the page goes back to the top. |                       
+      195 +| 6 | "the sheet, with the cross-fade as the fallback" | The f
+          +allback is a fade-in of the next page. A browser without the f
+          +eature never holds two pages at once, so there is nothing to f
+          +ade out. |                                                    
+      196 +| 7 | The photo, as supplied | The crop (head, shoulders and t
+          +he hand at the chin), set by eye; in the dark theme the light 
+          +ink fades towards the edge, so the white studio wall does not 
+          +print as a bright slab. He decided: keep the crop. |          
+      197 +| 8 | The words of the closing sheet | "Contact", "GitHub, Lin
+          +kedIn, Telegram, or a short form.", "Contact form". They state
+          + no fact about him. The Russian and Kazakh versions are writte
+          +n in Phase 4, flagged for his review. |                       
+      198 +| 9 | The six links in the pill | From 1200 px, not from about
+          + 900 px: with the Russian and Kazakh labels the pill is 705 an
+          +d 726 px wide. Below that they are in the menu sheet. He calle
+          +d it "acceptable" at CP-4. |                                  
+      199 +| 10 | The button "Show the original photo" | It changes its t
+          +ext and has no pressed state: "Show the stylised portrait, pre
+          +ssed" would contradict itself. |                              
+      200 +| 11 | Smaller points | `GET /en/ 200` stands in the closing s
+          +heet, not in the hero. On Education the years stay stacked bes
+          +ide their entries. The pad of the language switcher follows th
+          +e pointer and returns. `scripts/serve.mjs` can serve the proto
+          +type to other devices in the same network when started with th
+          +e word `lan`. |                                               
+      201 
+      202  ## Consequences
+      203 
+      129 -[[CONSEQUENCES]]                                              
+      204 +- **Phase 3 builds this design and does not redesign it.** Cha
+          +nges are small polish in                                      
+      205 +  Iteration 2 only.                                           
+      206 +- **The display face is a pairing that no picture shows yet.**
+          + The prototype switches the                                   
+      207 +  name, the numerals and the statements together (`?display=ru
+          +bik`, marked `DEV-ONLY`).                                     
+      208 +  The site needs one more token, so that the name and the nume
+          +rals take Rubik 900 and the                                   
+      209 +  statements keep Golos Text 800. The first page built that wa
+          +y is new to the author's                                      
+      210 +  eye.                                                        
+      211 +- **Three typefaces are loaded**, all self-hosted. Rubik adds 
+          +its Latin file (35 kB) and,                                   
+      212 +  on a page that shows both scripts, its Cyrillic file (15 kB)
+          +.                                                             
+      213 +- **The bend of the glass and of the lens is seen in Chromium 
+          +browsers only.** Safari and                                   
+      214 +  Firefox show the tint, the blur and the rim light. This is b
+          +y construction, not a fault                                   
+      215 +  to fix.                                                     
+      216 +- **A blur is animated in four named keyframes** (`ink-set`, `
+          +ink-edge`, `hero-under`,                                      
+      217 +  `sheet-under`), and nowhere else. `scripts/check-prototypes.
+          +mjs` fails on any other                                       
+      218 +  animated `filter`; the site's tests take that rule over.    
+      219 +- **Known limitation, accepted:** in a desktop-sized window dr
+          +awn without graphics                                          
+      220 +  acceleration, 38 to 40 of 239 frames were late while Home wa
+          +s scrolled; with the                                          
+      221 +  graphics chip 0 or 1. Recorded in `docs/08-launch.md`. If it
+          + has to be cheaper later:                                     
+      222 +  take the blur off the held hero (one keyframe) or let the li
+          +nes stand still (two                                          
+      223 +  keyframes), as they already do without JavaScript and under 
+          +reduced motion (`R-14`).                                      
+      224 +- **New interface words** ("In short", "Contact", "Contact for
+          +m", the two lines of the                                      
+      225 +  closing sheet) go into `content/<lang>.json`; Russian and Ka
+          +zakh in Phase 4, flagged                                      
+      226 +  for the author's review.                                    
+      227 +- **The stand-in portrait.** Until the photo arrived, the prot
+          +otype showed a bust drawn by                                  
+      228 +  a script. It is on no page and in no current picture. Earlie
+          +r commits still hold those                                    
+      229 +  pictures; the author decided to leave them: "They're a drawn
+          + render, not a real person."                                  
+      230 +- The prototypes stay in the repository as design history and 
+          +are never deployed.                                           
+      231 
+      232  ## Measured on the prototype
+      233 
+      133 -[[MEASURED]]                                                  
+      234 +Headless Chromium of the repository's Playwright, prototype se
+          +rved from this computer.                                      
+      235 +Raw outputs: `docs/evidence/prototypes/2026-12-05-b-final-roun
+          +d3-*.txt` (the state the                                      
+      236 +author reviewed) and `…-b-final-frozen-*.txt` (after the remov
+          +als of the final choice);                                     
+      237 +Lighthouse reports in `docs/evidence/lighthouse/`.            
+      238 
+      239 +| What | Result |                                             
+      240 +|---|---|                                                     
+      241 +| Structure, keyboard focus, reduced motion, no script, overfl
+          +ow at 1440, 768, 390 and 320 px, requests to another origin (`
+          +check-prototypes.mjs`, light and dark) | No problems found on 
+          +Home, Education and the type specimen, before and after the re
+          +movals |                                                      
+      242 +| Lowest contrast of text | 4.88:1 light and 3.95:1 dark (the 
+          +red numeral, large text); Education 7.00 and 7.73 |           
+      243 +| Text on glass, from pixels (`check-glass.mjs`, `AC-38`) | 62
+          + measurements over everything that passes behind the controls,
+          + lowest 4.96:1 (limit 4.5:1) |                                
+      244 +| Animated properties | `opacity`, `transform`, and `filter` i
+          +n the four named keyframes only |                             
+      245 +| Keyboard on the held hero; the one-time version of the scrol
+          +l effects; the fade between pages (`check-scroll-effects.mjs`)
+          + | All checks passed. The second part is a simulation in Chrom
+          +ium with two features hidden, not a run in Firefox or Safari |
+      246 +| Lighthouse mobile, performance (limit 95, `NFR-06`) | Frozen
+          + state: Home 98 (239 KiB), Home with Rubik as the display face
+          + 98 (301 KiB), Education 99 (168 KiB) |                       
+      247 +| Cost of the scroll effects per frame, 240 frames of Home (`m
+          +easure-cost.mjs`) | Phone-sized window: no late frame. Desktop
+          + window with the graphics chip: 0 or 1 late of 239. Desktop wi
+          +ndow drawn in software: 38 (light) and 40 (dark) late of 239, 
+          +against 1 without the effects |                               
+      248 +| Portrait files | No metadata in any image (checked by the sc
+          +ript after writing) |                                         
+      249 +                                                              
+      250  ## Not verified
+      251 
+      137 -[[NOT-VERIFIED]]                                              
+      252 +- **Safari** on macOS and iOS: the author checks it himself. *
+          +*Firefox, Windows, a real                                     
+      253 +  phone**: `docs/evidence/manual/2026-12-05-cross-browser-chec
+          +klist.md`, not run yet.                                       
+      254 +- A screen reader; zoom to 200 %.                             
+      255 +- The cost on a real phone or an old laptop. All numbers are f
+          +rom one Mac (Apple M1 Pro).                                   
+      256 +- The HTML of the prototype against a validator.              
+      257 +- The pairing of the two display faces as one page (see Conseq
+          +uences).                                                      
+      258 +- The Russian and Kazakh versions of the new words; the widths
+          + 768 and 1024 px by eye.                                      
+
+  Searched for 1 pattern, ran 6 shell commands (ctrl+o to expand)
+
+⏺ Requirements (CP-5, version 0.6) and the design document (0.4) are updated.
+  Now the limitations list in docs/08-launch.md, the ADR index, licences and the
+  two design READMEs.
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Write(docs/08-launch.md)
+  ⎿  Wrote 28 lines to docs/08-launch.md
+      1 # 08. Launch and known limitations (T8)
+      2 
+      3 | Field | Value |
+      4 |---|---|
+      5 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, So
+        ftware Engineering, KBTU |
+      6 | Status | **Started on 2026-12-05 with the list of known limitat
+        ions only.** The deployment record (what was uploaded, when, how
+        it was checked on the public address) is written in Phase 7. Noth
+        ing is deployed yet except the host's placeholder page. |
+     … +22 lines (ctrl+o to expand)
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Design page updated with a section on your approval. Correcting one count in
+  it (31 of 39 stills identical, not 36 of 44), then the prototype README,
+  AGENTS.md and README.md.
+
+  Searched for 1 pattern, ran 7 shell commands (ctrl+o to expand)
+
+⏺ Documents are nearly done. Fixing one stale comment in .gitignore, then
+  committing the decision record and documents, and writing the AI-log entry.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+⏺ Skill(log-exchange)
+  ⎿  Loaded skill
+
+  Searched for 1 pattern, ran 3 shell commands (ctrl+o to expand)
+
+⏺ Writing the AI-log entry 09 for this exchange (your approval and the freeze),
+  then the transcript export and the final push.
+
+⏺ Write(docs/ai-log/09-design-freeze.md)
+  ⎿  Wrote 170 lines to docs/ai-log/09-design-freeze.md
+       1 # AI log 09: the author approves the design; portrait, lens and
+         display face chosen; the design is frozen
+       2 
+       3 | Field | Value |
+       4 |---|---|
+       5 | Date and time | 2026-12-05, 18:19 to about 18:55 (Asia/Almaty,
+          UTC+5) |
+       6 | Phase | 2, design (T3), end: the author's approval of the refi
+         ned design (self-review CP-5) |
+       7 | Exchange type | Approval with decisions by the author, then re
+     … +164 lines (~14 KB) (ctrl+o to expand)
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+⏺ Done: your decisions are applied, everything is committed and pushed (main is
+  in sync with origin/main, working tree clean), and /log-exchange has run. You
+  can /export and /clear.
+
+  What was done
+
+  - Portrait: only option 1 (halftone with lens) is left. Options 2 and 3, the
+    colour fringe and the temporary box are removed from the pages, styles,
+    script and the portrait generator.
+  - Display face: nothing built now. The prototype keeps ?display=rubik (marked
+    DEV-ONLY) so the comparison pictures stay repeatable; the Rubik/Golos split
+    is built in Phase 3.
+  - ADR-003: accepted and committed, with your reason for B in your words, your
+    choices, and the eleven accepted deviations next to what you had asked.
+  - docs/08-launch.md: started, with the desktop software-rendering limitation
+    as L-01.
+  - AI log: entry docs/ai-log/09-design-freeze.md holds your exact prompt and
+    the note that the stand-in images stay in the git history. "My evaluation"
+    is empty for you.
+  - Other documents: requirements 0.6 with checkpoint CP-5, design document 0.4,
+    licences, both design READMEs, README.md, and the Phase 2 transcript
+    re-exported and redacted.
+
+  Commits: a642f77, ffab9fe, 70f85b6, 74a1bc9, 2ef56ed, e8dce80. The state you
+  reviewed was committed first, in 6b605eb to 9205084.
+
+  Checks on the reduced prototype (Chromium only)
+
+  ┌───────────────────────────────────┬─────────────────────────────────────┐
+  │               Check               │               Result                │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Structure, both themes            │ No problems found                   │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Text on glass                     │ Lowest 4.96:1 (limit 4.5:1)         │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Keyboard on the held hero and     │ Passed after one check step was     │
+  │ fallbacks                         │ corrected                           │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Lighthouse mobile                 │ Home 98, Education 99               │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Secret scan                       │ 0 findings                          │
+  └───────────────────────────────────┴─────────────────────────────────────┘
+
+  - Failed check: the scroll-effects check failed after the box was removed. The
+    hero is now shorter, so the check was clicking the photo button at a scroll
+    position where the next band covers it. I moved the click to where the
+    button is visible; the page itself is unchanged.
+  - One-off failure: the fade-between-pages line failed once on timing and
+    passed in the five runs after it. Both failed outputs are kept in the
+    evidence file.
+  - Pictures and films: 31 of 39 stills came out byte-identical to the ones you
+    reviewed. I replaced the other 8 and re-recorded the films so none shows the
+    temporary box.
+
+  My calls, for you to check
+
+  - I deleted portrait/demo.* and the stand-in generator in the script, since
+    nothing uses them any more.
+  - I renamed the four masks (dropped "fine" from the names; bytes unchanged).
+  - I added a second row, L-02, to the limitations list: the host's browser
+    check blocks visitors without JavaScript. You already accepted this under
+    AC-25.
+  - I added hard rule 10 to AGENTS.md ("the design is frozen") so the Phase 3
+    session reads it. The wording is mine.
+
+  Not verified
+
+  - Safari is yours, and I did not open it.
+  - Firefox, Windows and a phone are still open on the manual checklist.
+  - The Rubik/Golos pairing is in no picture yet; the first page built that way
+    in Phase 3 will be new to you.
+
+  This closing answer is not in the transcript I exported; your /export will
+  have it.
+
+✻ Worked for 30m 26s · done Saturday 6:49 PM
+
+⏺ Background shell command didn't finish before the previous session ended

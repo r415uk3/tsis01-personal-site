@@ -182,6 +182,8 @@ against a validator.
 
 ## My evaluation
 
+The first lens looked like a magnifier sticker; I asked to keep its behaviour but restyle it to match the nav glass. I described the ink-bleed text effect from my own recording, and the agent rebuilt it as real, selectable text with a reduced-motion fallback. Seeing everything with my real photo instead of the stand-in changed my judgement of the portrait.
+
 ## Appendix A: exact prompt of the author, 15:17 (verbatim)
 
 `````text

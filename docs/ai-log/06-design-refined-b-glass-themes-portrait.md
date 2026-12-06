@@ -205,7 +205,7 @@ the transcript. `cc19395` and `178141b` belong to entry 07.
 
 ## My evaluation
 
-<!-- Written by Yergali. Claude Code must leave this section empty. -->
+I tailored B with my own preferences: liquid glass, dark mode and a halftone portrait. These were deliberate exceptions to the anti-pattern list, and I documented why. The agent measured the cost (contrast on glass, Lighthouse 99, frame time). I noticed it had opened Safari and installed browsers without asking, so I told it not to act outside the repo without permission.
 
 ## Appendix A: exact prompt of the author, 01:52 (verbatim)
 

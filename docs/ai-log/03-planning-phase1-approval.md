@@ -145,7 +145,7 @@ Commits (see `git log`):
 
 ## My evaluation
 
-<!-- Written by Yergali. Claude Code must leave this section empty. -->
+I approved Phase 1 with one condition: every AC must be testable, otherwise its item gets downgraded. I rejected publishing the detailed secret-scan findings in the public repo and moved them to private evidence, because describing weak spots in my old repos would itself be oversharing. I also confirmed the official KBTU school names from public sources.
 
 ## Appendix: exact prompt (verbatim)
 

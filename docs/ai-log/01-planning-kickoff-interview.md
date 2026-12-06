@@ -87,7 +87,7 @@ repository, made in the next exchange after the author decided the commit identi
 
 ## My evaluation
 
-<!-- Written by Yergali. Claude Code must leave this section empty. -->
+The kickoff prompt gave the agent the full brief, constraints and phase gates, so it asked a structured interview instead of inventing content about me. Before writing any code it also found that my commits would expose my Gmail address and that my screenshots showed account details. I hadn't noticed either. I checked both in the repo and accepted the fixes (noreply address, redacted screenshots).
 
 ## Appendix: exact prompt (verbatim)
 

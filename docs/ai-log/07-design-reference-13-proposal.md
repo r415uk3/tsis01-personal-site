@@ -138,7 +138,7 @@ that adds this entry.
 
 ## My evaluation
 
-<!-- Written by Yergali. Claude Code must leave this section empty. -->
+I liked artemartemartem.com, and the agent analysed it, finding that its smooth-scroll library breaks PageDown and Space and that its fonts are trial versions. I rejected both and kept native scrolling with a free font that covers Kazakh. That's a case where copying a reference would have hurt accessibility and licensing.
 
 ## Appendix A: exact prompt of the author, 02:14, sent while Claude Code was working (verbatim)
 

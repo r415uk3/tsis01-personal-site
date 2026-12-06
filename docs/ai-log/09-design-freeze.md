@@ -165,6 +165,8 @@ page, and the cost on any machine other than this Mac.
 
 ## My evaluation
 
+I picked option 1 (halftone with lens) and the Rubik/Golos pairing, and froze the design to protect time for implementation and testing. I accepted the remaining desktop software-rendering jank as a documented limitation rather than spending more time on it. The agent added a "design is frozen" rule to AGENTS.md so later sessions respect the decision.
+
 ## Appendix A: exact prompt of the author, 18:19 (verbatim)
 
 `````text
