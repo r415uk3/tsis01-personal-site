@@ -77,11 +77,17 @@ AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
 .claude/commands/             shared Claude Code commands (log-exchange)
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
 package.json                  dev-time tooling only (Playwright, Mermaid, sharp, Lighthouse); no site dependency
-content/{en,ru,kk}.json       (planned) every text string: content, UI labels, validation, metadata
-content/site.json             (planned) values that are the same in every language: site address,
+content/{en,ru,kk}.json       every text string: content, UI labels, validation, metadata
+content/site.json             values that are the same in every language: site address,
                               profile links, address and public key of the form service
-templates/                    (planned) HTML partials, no hard-coded visible text
-src/{css,js,img,fonts}/       (planned) presentation and assets; fonts self-hosted as WOFF2
+templates/                    HTML templates, no hard-coded visible text: layout.html (head, header,
+                              closing sheet), one file per page, chooser.html for the root page
+src/{css,js,img,fonts}/       presentation and assets; fonts self-hosted as WOFF2. The CSS files are
+                              joined into one site.css by the build. js: theme.js (in head), site.js,
+                              portrait.js (Home), form.js (Contact)
+src/.htaccess                 server rules for the site root: HTTPS, 404 page, security headers (ADR-004);
+                              src/lang.htaccess is the 404 rule of one language folder
+src/site.webmanifest          name and icons for "add to home screen"
 scripts/redact-transcript.mjs redacts private values from transcripts and logs; literal values
                               (other people's handles) come from the git-ignored list
                               docs/evidence/private/redaction-terms.txt
@@ -107,7 +113,11 @@ scripts/capture-b-final.mjs   screenshots, browser comparison and films of proto
 scripts/check-scroll-effects.mjs  checks the keyboard on the held hero of b-final, and what a
                               browser without scroll-linked animation and page transitions gets
                               (Chromium with both features hidden)
-scripts/                      (planned) build.mjs, check-i18n.mjs
+scripts/build.mjs             builds dist/ from content/, templates/ and src/; stops on a missing or
+                              empty text
+scripts/check-i18n.mjs        compares the three content files: same keys, no empty text
+scripts/render-share-images.mjs  draws the share image of each language and the icons (run by hand
+                              after a change of the name or the role; the results are committed)
 tests/                        (planned) Playwright specs
 prototypes/b-final/           the design the site is built from, approved and frozen by the author on
                               2026-12-05 (ADR-003): two themes, glass on the floating controls, the
@@ -125,7 +135,7 @@ prototypes/a … e/             the five design variants (Home, Education, type 
                               placeholder; prototypes/captures/ the motion captures
 probe/                        throwaway files and a checklist for testing the real host; run by
                               the author, never deployed with the site
-dist/                         (planned) build output, git-ignored, uploaded to htdocs/
+dist/                         build output, git-ignored, uploaded to htdocs/
 report/                       (planned) sources and build script for the submission PDFs
 docs/
   01-requirements.md          FR, NFR, user stories, ACs, backlog, checkpoint log
@@ -142,11 +152,15 @@ docs/
                               is the refined design), reference-13-proposal.md (the ideas from
                               reference 13 and the author's answer)
   licenses.md                 licence of every tool, typeface and reused item
-  04-implementation-notes.md … 07-agentic-review.md, reflection.md   (planned)
-  08-launch.md                known limitations (started; L-01, L-02); the deployment record is
+  04-implementation-notes.md  the generation prompts (verbatim), the first output, what differs
+  05-i18n-review.md           every Russian and Kazakh string beside the English one; the strings the
+                              author must review are flagged I-01 …
+  06-testing.md, 07-agentic-review.md, reflection.md   (planned)
+  08-launch.md                known limitations (started; L-01 to L-03); the deployment record is
                               written in Phase 7
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
-  evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored)
+  evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored);
+                              safari/ holds real-Safari pictures of the glass and the ink (2026-12-06)
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is
                               located stays in evidence/private/
   evidence/hosting/           research on what the host allows, and the probe results
@@ -161,13 +175,13 @@ docs/
 
 ## 5. Commands
 
-There is no site code before the design phase is approved, so there is no build yet.
-`package.json` holds dev tooling only. Build, i18n check, test and preview commands are
-added in Phase 3.
-
-Available now:
+`package.json` holds dev tooling only. The test commands are added in Phase 5.
 
 ```sh
+npm run build                                            # check the content, then build dist/ (stops on a missing or empty text)
+npm run check:i18n                                       # only the check: same keys in en, ru, kk; no empty text
+npm run preview                                          # serve dist/ at http://localhost:4175/
+npm run share-images                                     # redraw the share images and icons (after a change of name or role)
 git config core.hooksPath .githooks                      # once per clone: enable the pre-commit check
 node scripts/redact-transcript.mjs <file>...             # replace private values in place
 node scripts/redact-transcript.mjs --check <file>...     # exit 1 if a private value is left

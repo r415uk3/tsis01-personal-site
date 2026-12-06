@@ -62,6 +62,15 @@ Fontsource project, which repackage the Google Fonts builds; only the Latin, Lat
 Cyrillic and Cyrillic Extended subsets were kept. The packages were installed without being
 saved, so they are not dependencies of the project.
 
+**As built on 2026-12-06:** the site loads exactly these three from `src/fonts/` (12 WOFF2
+files: Golos Text and Rubik as variable fonts, IBM Plex Mono in weight 400, each in Latin,
+Latin Extended, Cyrillic and Cyrillic Extended). The three licence texts are in
+`src/fonts/licenses/` and are uploaded with the fonts (`/assets/fonts/licenses/`), as the
+licence asks. Phase 3 and 4 added no dependency: the build script uses Node.js only, the
+share images and icons are drawn with the Playwright and `sharp` already listed above.
+The form service Web3Forms is a service used under its terms (free plan), not a component
+of the site; no code of it is loaded (ADR-004).
+
 Every family was checked for the Kazakh letters ә ғ қ ң ө ұ ү һ і and the Russian alphabet
 in a real browser with `scripts/check-fonts.mjs` (assumption `AS-4`). Six other candidates
 failed that check and were not used. Raw output: `docs/evidence/fonts/2026-12-05-coverage.txt`.

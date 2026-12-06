@@ -82,7 +82,7 @@ that fails too, **links only**, with `FR-10` downgraded to Could by the rule in
 <form method="post" action="https://api.web3forms.com/submit">
   hidden: access_key   the public key, from content/site.json
   hidden: subject      a fixed subject line for the author's mailbox
-  hidden: redirect     https://yergali-ussibaliyev.great-site.net/<lang>/contact/sent/
+  hidden: redirect     https://yergali-ussibaliyev.great-site.net/<lang>/contact/thanks/
   hidden: botcheck     the trap field, a checkbox that people cannot see or reach
   name, email, message the three visible fields, each with a label
 </form>
@@ -94,12 +94,12 @@ that fails too, **links only**, with `FR-10` downgraded to Could by the rule in
 | JavaScript on, input valid | `form.js` sends the three fields, the key, the subject and the trap field with `fetch` (without `redirect`) and reads the JSON answer. Success: the confirmation appears in place (`AC-18`). |
 | JavaScript on, the service is down, refuses the message or does not answer within 10 seconds | One plain message in the page language: not sent, please use the links above. No technical detail (`AC-19`). What the visitor typed stays in the fields. |
 | JavaScript off, input wrong | The browser's own check stops the form, from the same rules written as HTML attributes. Its words are the browser's, in the browser's language. |
-| JavaScript off, input valid | The browser posts the form. The service answers with a redirect to `/<lang>/contact/sent/`, a small static page of ours in the page language with links back (`AC-25`). |
+| JavaScript off, input valid | The browser posts the form. The service answers with a redirect to `/<lang>/contact/thanks/`, a small static page of ours in the page language with links back (`AC-25`). |
 | JavaScript off, the service is down or refuses the message | The visitor sees the browser's or the service's error page and can go back. **A limit of a form without script; recorded, not hidden.** |
 | The monthly limit is reached | The service refuses further messages until the next month; visitors with JavaScript get the "not sent" message with the links. The service warns the owner by email before that. |
 
-Three pages are added for this: `/en/contact/sent/`, `/ru/contact/sent/` and
-`/kk/contact/sent/`. They are not in the navigation or the sitemap file and are marked
+Three pages are added for this: `/en/contact/thanks/`, `/ru/contact/thanks/` and
+`/kk/contact/thanks/`. They are not in the navigation or the sitemap file and are marked
 `noindex`.
 
 ## Consequences and trade-offs
@@ -138,10 +138,37 @@ Three pages are added for this: `/en/contact/sent/`, `/ru/contact/sent/` and
 
 ## What the author has to do
 
-`TODO(Yergali)`: create the access key at Web3Forms with the mailbox that should receive
-the messages (the AI tool does not create accounts and is not given the address), set the
-retention of messages to the shortest value offered, and run probe check 10. The mailbox
-address is private and is never written into the repository; only the key is.
+**Done on 2026-12-06.** The author created the access key at Web3Forms himself (the AI
+tool does not create accounts and was not given the mailbox address) and supplied it with
+the words "public by design, OK to commit". It stands in one place, `content/site.json`
+(`form.accessKey`), and from there in the hidden field `access_key` of the three Contact
+pages. It is not a secret: it only lets someone send a message to the owner's mailbox, and
+anyone can read it in the page source. The mailbox address is private and is never
+written into the repository.
+
+Still the author's: set the retention of messages at the service to the shortest value
+offered, and send one real message from the deployed site (`AC-18`). Probe check 10 was
+not run before the build.
+
+## As built (2026-12-06)
+
+- **Processor:** Web3Forms (`https://api.web3forms.com/submit`), named with a link to its
+  privacy policy in the privacy statement on the Contact page, in the three languages.
+- **The confirmation page is `/<lang>/contact/thanks/`**, not `/contact/sent/` as first
+  written here: the author named the address when he supplied the key.
+- **Fields sent:** `access_key`, `subject`, `name`, `email`, `message`; without JavaScript
+  also `redirect` and the trap `botcheck`. Nothing else: no page address, no browser data
+  added by our script.
+- **The trap field.** The vendor's documentation, read again on 2026-12-06, calls the
+  `botcheck` checkbox deprecated and no longer recommends it; its replacement is a
+  captcha, which loads a third-party script and is out of scope (no runtime request to a
+  third party except the form post itself). The trap stays, as the author asked: it costs
+  nothing, and `form.js` does not send a message at all when it is filled.
+- **Content Security Policy:** `connect-src` and `form-action` allow
+  `https://api.web3forms.com` and nothing else outside the site (`src/.htaccess`).
+- **The answer of the service** is described in two different shapes in the vendor's
+  documentation. `form.js` counts a message as sent only when the HTTP status is a success
+  and the answer says `success: true`; everything else is "not sent".
 
 ## Not verified yet
 

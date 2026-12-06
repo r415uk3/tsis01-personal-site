@@ -49,3 +49,41 @@ Wire it into the contact form on all three language pages. Check the Web3Forms d
 With JS, submit via fetch and show the localized success/error state inline. Without JS, a plain POST with the redirect.
 Add api.web3forms.com to the CSP form-action/connect-src. Record the key and the processor in ADR-004 and the privacy statement.
 `````
+
+## 3. The first output (`v0.1-first-output`)
+
+The tag marks the first build that produced every page in the three languages.
+
+| What | Value |
+|---|---|
+| Command | `npm run build` (`scripts/check-i18n.mjs`, then `scripts/build.mjs`) |
+| Result | 25 pages: 8 per language (Home, About, Education, Projects, Plans, Contact, the confirmation page, the 404 page) and the language chooser at `/`; `sitemap.xml`, `robots.txt`, `.htaccess`, the web manifest |
+| Size of `dist/` | about 1.2 MB in 67 files, typefaces and portrait included |
+| Runtime dependencies | none. No framework, no request to another origin except the form post (ADR-004) |
+| How it was made | The content file `content/en.json` was written first from the interview answers (`docs/ai-log/02`), the build script and the templates by the main session, and four subagents worked in parallel on: the Russian and Kazakh content with the review table; the contact form; the icons, share images and print style sheet; the movement of the lens. Their exact prompts are in the AI log entry 10 |
+| Looked at | Every page in English at 1440 and 390 px in headless Chromium, Home in Russian and Kazakh. The automated tests (Phase 5) had not been run at this point |
+
+## 4. Where the build differs from the documents written before it
+
+| # | Document said | Built | Why |
+|---|---|---|---|
+| D-01 | `docs/03-design.md`: scripts `nav.js`, `lang.js`, `reveal.js` | `site.js` holds the three small jobs; the menu needs no script | The frozen prototype has one file `motion.js`, and the menu is a popover of the browser. Fewer files to explain |
+| D-02 | The theme script as a few lines in `head` (prototype) | A file of its own, `theme.js`, loaded without `defer` | The Content Security Policy allows no inline script (NFR-05) |
+| D-03 | ADR-004: confirmation page `/contact/sent/` | `/contact/thanks/` | The author's second prompt |
+| D-04 | The prototype switched the display face with `?display=rubik` | Two tokens: `--font-display` (Rubik 900: name, page titles, year numerals) and `--font-statement` (Golos Text 800: the large statements) | ADR-003, final choice 3 |
+| D-05 | `.htaccess` "with only allow-listed directives (from the probe results)" | Written from the host research of 2026-12-04 (`docs/evidence/hosting/`), because **the probe was never run**: no probe results exist in the repository | The directives are the conservative set from the research. On this host one unknown directive breaks the whole site, so the file is built in blocks that can be removed from the bottom up at the first upload. Not verified on the host |
+| D-06 | Ink: the keyframes animate `filter` | The keyframes animate the number `--ink-blur`, which the filter reads | Safari lost the threshold otherwise (ADR-003, "After the author's Safari test") |
+| D-07 | Glass in Safari and Firefox: tint and a light blur on the rim | A styled rim: light, shade and an inner edge | The author's request of 2026-12-06; limitation L-03 |
+| D-08 | The lyceum by one name | Full official names on the Education page, short forms in the photo credit and in running text | The author's message of 2026-12-06 |
+
+## 5. Left out or deferred
+
+Nothing from the "Must" list of this phase was dropped. Open at the end of the phase:
+
+| What | State | Why |
+|---|---|---|
+| Automated tests, accessibility pass, Lighthouse on the built site (B-18, B-25, B-29) | Phase 5, next | The phase prompt: tests come after the author's go-ahead |
+| The form against the real service | One real message by the author from the deployed site (`AC-18`) | A test never sends a real message. The form was tested against a stand-in for the service |
+| `.htaccess` on the real host | First upload (B-15) | See D-05 |
+| Firefox, Windows, a real phone | `docs/evidence/manual/2026-12-05-cross-browser-checklist.md` | No agent opens another browser without asking (AGENTS.md, rule 9) |
+| Facts still to confirm | `docs/05-i18n-review.md` | The technologies of Tether ("Swift" is taken from the public repository, not from the interview) and of Sandyq ("Mobile app": the stack is not known) |

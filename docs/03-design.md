@@ -79,7 +79,7 @@ Source: `docs/diagrams/sitemap.mmd`.
 | `/<lang>/projects/` | Projects | Five projects with role, technologies, status and link; skills | FR-07 |
 | `/<lang>/plans/` | Plans | Study plan; career plan for one to two years and for the long term | FR-08 |
 | `/<lang>/contact/` | Contact | Three links, the form, the privacy statement | FR-09, FR-10 |
-| `/<lang>/contact/sent/` | Message sent | Where the form service sends a visitor back after a form post without JavaScript: a confirmation, and links to Contact and Home. Not in the navigation or `sitemap.xml`; marked `noindex`. | FR-10, AC-25 |
+| `/<lang>/contact/thanks/` | Message sent | Where the form service sends a visitor back after a form post without JavaScript: a confirmation, and links to Contact and Home. Not in the navigation or `sitemap.xml`; marked `noindex`. | FR-10, AC-25 |
 | `/<lang>/404.html` | Page not found | Message and a link to that language's home page | FR-13 |
 | `/sitemap.xml`, `/robots.txt` | For search engines | All pages with language alternates | FR-16 |
 
@@ -119,11 +119,10 @@ Scripts (all optional for reading the site):
 
 | Script | Does | Without it |
 |---|---|---|
-| `theme.js` | Applies the saved theme early; the toggle | The system theme is used |
-| `nav.js` | Opens and closes the menu on small screens | The menu is a visible list |
-| `lang.js` | Remembers the chosen language; marks the suggestion on `/` | Three plain links |
+| `theme.js` | In `head`, before the first paint: puts back the saved theme and notes how the visitor arrived (for the sheet between pages). A file of its own, because the CSP allows no inline script | The system theme is used |
+| `site.js` | The theme toggle; the header that makes room while scrolling; the reading rule; the one-time version of the ink lines and the landing digits where the browser cannot tie them to the scroll; remembers the chosen language and marks the suggestion on `/` (never redirects). As built on 2026-12-06 it replaces the `nav.js`, `lang.js` and `reveal.js` planned here: the menu needs no script (Popover API) | Everything is visible from the start; the menu still opens; three plain links on `/` |
+| `portrait.js` | Home only: the lens over the portrait and the button that shows the plain photo | The halftone portrait without a lens; the photo is in the page |
 | `form.js` | Checks the form before sending and shows a localized message at each wrong field; sends the message with `fetch` and shows the result on the page | The browser's own check applies (same rules, from the HTML attributes) and the browser posts the form itself |
-| `reveal.js` | Small entrance animations, off when reduced motion is requested | Everything is visible from the start |
 
 ## 5. Navigation
 
@@ -212,7 +211,7 @@ the author's mailbox (`subject`) and the address of our own confirmation page (`
   technical detail (`AC-19`).
 - **Without JavaScript,** the browser applies the same rules from the attributes, in its
   own words, and posts the form itself. The service then sends the visitor back to
-  `/<lang>/contact/sent/`, our own confirmation page in the page language. If the service is down in that moment, the visitor sees the browser's
+  `/<lang>/contact/thanks/`, our own confirmation page in the page language. If the service is down in that moment, the visitor sees the browser's
   or the service's error page and can go back; this is a limit of a form without script and
   is recorded.
 - **Nothing typed is put back into a page as HTML.** The script only sets text content.
