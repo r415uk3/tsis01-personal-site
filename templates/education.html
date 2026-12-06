@@ -1,0 +1,63 @@
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">{{education.title}}</h1>
+      <p class="page-head__lead statement reveal">{{education.lead}}</p>
+    </section>
+
+    <!-- A band: the years stand in the left columns and stay in place (position: sticky)
+         while the entries of those years pass on the right. -->
+    <section class="band grid ruled" aria-labelledby="kbtu-title">
+      <!-- These two years stand in the first screen, so they do not "land": only a year
+           that scrolls into the window does (style.css, section 15). -->
+      <p class="band__years reveal">
+        <time class="year" datetime="{{years.studyStart.value}}">{{years.studyStart.value}}</time>
+        <span class="word">{{site.yearsTo}}</span>
+        <time class="year year--expected" datetime="{{years.studyEnd.value}}">{{years.studyEnd.value}}</time>
+        <span class="word">{{site.yearsExpected}}</span>
+      </p>
+      <div class="band__entries subgrid">
+        <article class="entry entry--school subgrid">
+          <h2 class="entry__title reveal" id="kbtu-title">{{education.university}}</h2>
+          <div class="entry__text reveal">
+            <p>{{education.universitySchool}}</p>
+            <p>{{education.universityProgramme}}</p>
+            <p>{{education.universityYear}}</p>
+          </div>
+        </article>
+
+        <h3 class="section-title reveal" id="subjects-title">{{education.subjectsTitle}}</h3>
+        <ol class="subgrid" role="list" aria-labelledby="subjects-title">
+          {{#each subjects}}
+          <li class="entry subgrid">
+            <div class="entry__head">
+              <h4 class="entry__title">{{this.title}}</h4>
+              {{#if this.tool}}<p class="label">{{this.tool}}</p>{{/if}}
+            </div>
+            <div class="entry__text">
+              <p>{{this.text}}</p>
+              {{#if this.url}}
+              <a class="row row--inline" href="{{this.url}}" rel="noopener noreferrer">
+                <span class="row__title">{{this.linkText}}</span>
+              </a>
+              {{/if}}
+            </div>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="lyceum-title">
+      <p class="band__years">
+        {{#if when.lyceum.before}}<span class="word">{{when.lyceum.before}}</span>{{/if}}
+        <time class="year land" datetime="{{years.lyceumEnd.value}}"><span class="sr-only">{{years.lyceumEnd.value}}</span><span aria-hidden="true">{{#each years.lyceumEnd.digits}}<span class="d">{{this}}</span>{{/each}}</span></time>
+        {{#if when.lyceum.after}}<span class="word">{{when.lyceum.after}}</span>{{/if}}
+      </p>
+      <div class="band__entries subgrid">
+        <article class="entry entry--school subgrid">
+          <h2 class="entry__title" id="lyceum-title">{{education.lyceum}}</h2>
+          <div class="entry__text">
+            <p>{{education.lyceumProfile}}</p>
+          </div>
+        </article>
+      </div>
+    </section>

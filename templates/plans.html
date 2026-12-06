@@ -1,0 +1,35 @@
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">{{plans.title}}</h1>
+      <p class="page-head__lead statement reveal">{{plans.lead}}</p>
+    </section>
+
+    <!-- The study plan: the year of graduation is only expected, so it is drawn in outline
+         (the words beside it say so too). -->
+    <section class="band grid ruled" aria-labelledby="study-title">
+      <p class="band__years reveal">
+        {{#if when.study.before}}<span class="word">{{when.study.before}}</span>{{/if}}
+        <time class="year year--expected" datetime="{{years.studyEnd.value}}">{{years.studyEnd.value}}</time>
+        {{#if when.study.after}}<span class="word">{{when.study.after}}</span>{{/if}}
+        <span class="word">{{site.yearsExpected}}</span>
+      </p>
+      <div class="band__entries subgrid">
+        <article class="entry entry--school subgrid">
+          <h2 class="entry__title reveal" id="study-title">{{plans.studyTitle}}</h2>
+          <div class="entry__text reveal">
+            <p>{{plans.studyText}}</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="career-title">
+      <h2 class="band__years" id="career-title"><span class="word">{{plans.careerTitle}}</span></h2>
+      <ul class="band__entries subgrid" role="list">
+        {{#each plans.career}}
+        <li class="entry subgrid">
+          <h3 class="entry__title">{{this.title}}</h3>
+          <div class="entry__text"><p>{{this.text}}</p></div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>

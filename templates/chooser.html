@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- The language chooser at the site root (FR-01). The page has no language of its own:
+     its only words are the name and the three languages, each marked with its own "lang". -->
+<html lang="{{cfg.defaultLanguage}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{{person}}</title>
+  <link rel="canonical" href="{{cfg.origin}}/">
+  {{#each languages}}
+  <link rel="alternate" hreflang="{{this.code}}" href="{{this.url}}">
+  {{/each}}
+  <link rel="alternate" hreflang="x-default" href="{{cfg.origin}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{person}}">
+  <meta property="og:url" content="{{cfg.origin}}/">
+  <meta property="og:image" content="{{page.shareImage}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script src="/assets/js/theme.js?v={{page.version}}"></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v={{page.version}}">
+  <script src="/assets/js/site.js?v={{page.version}}" defer></script>
+</head>
+<body>
+  <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
+  <div class="gridlines grid" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <main id="main" class="chooser">
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">{{person}}</h1>
+      <p class="hero__names reveal">{{#each otherNames}}<span lang="{{this.code}}">{{this.person}}</span>{{/each}}</p>
+    </section>
+
+    <!-- Three ordinary links: they work without JavaScript. With JavaScript, site.js shows
+         the small line "Suggested for you" in one of them; it never redirects. -->
+    <section class="next grid ruled">
+      <ul class="rows subgrid" role="list">
+        {{#each languages}}
+        <li class="subgrid">
+          <a class="row row--labelled subgrid" href="{{this.href}}" lang="{{this.code}}" hreflang="{{this.code}}">
+            <span class="row__label" hidden>{{this.suggested}}</span>
+            <span class="row__title">{{this.name}}</span>
+            <span class="row__route mono">{{this.href}}</span>
+            <span class="row__text">{{this.line}}</span>
+          </a>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

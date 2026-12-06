@@ -1,0 +1,103 @@
+    <section class="hero grid">
+      <p class="hero__status mono reveal">{{home.status}}</p>
+      <h1 class="hero__name display reveal">{{site.name}}</h1>
+      <p class="hero__names reveal">{{#each page.otherNames}}<span lang="{{this.code}}">{{this.person}}</span>{{/each}}</p>
+      <p class="hero__role statement reveal">{{home.role}}</p>
+      <!-- The portrait: the photo itself, a stylised treatment over it, and a button that
+           shows the photo without the treatment. Styles: portrait.css. Behaviour: portrait.js. -->
+      <figure class="portrait reveal" id="portrait">
+        <div class="portrait__frame">
+          <!-- The photo: always in the page, in three formats and two widths. On a wide
+               screen the portrait is 4 of 12 columns (about 30% of the window), on a phone
+               the full width less the two margins. -->
+          <picture>
+            <source type="image/avif" srcset="/assets/img/portrait/portrait-384.avif 384w, /assets/img/portrait/portrait-768.avif 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+            <source type="image/webp" srcset="/assets/img/portrait/portrait-384.webp 384w, /assets/img/portrait/portrait-768.webp 768w" sizes="(min-width: 43.75em) 30vw, calc(100vw - 2rem)">
+            <img class="portrait__photo" src="/assets/img/portrait/portrait-768.jpg" alt="{{home.portraitAlt}}" width="768" height="960">
+          </picture>
+
+          <!-- The treatment lies over the photo. It is decoration, so it is hidden from
+               screen readers; they get the alternative text of the photo. -->
+          <div class="portrait__treatment" aria-hidden="true">
+            <!-- The halftone screen: a sheet of paper with red dots, then ink dots. -->
+            <div class="portrait__screen">
+              <div class="portrait__dots portrait__dots--red"></div>
+              <div class="portrait__dots portrait__dots--ink"></div>
+            </div>
+            <!-- The lens. portrait.js puts a copy of the photo into it and shows it. -->
+            <div class="portrait__lens" hidden></div>
+            <!-- The filter of the lens. It bends the picture along the rim of the lens, as
+                 a drop of glass does; lens-map.svg says where and how far. "scale" is the
+                 strength. Only Chromium browsers draw a filter like this behind an
+                 element; the others leave it out. -->
+            <svg class="portrait__lens-filter" width="0" height="0" aria-hidden="true" focusable="false">
+              <filter id="portrait-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+                <feImage href="/assets/img/portrait/lens-map.svg" preserveAspectRatio="none" result="map"/>
+                <feDisplacementMap in="SourceGraphic" in2="map" scale="22" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Shown by portrait.js. The two texts are here so that the script holds no words. -->
+        <button class="portrait__toggle" type="button" hidden data-label-original="{{home.portraitShowOriginal}}" data-label-stylised="{{home.portraitShowStylised}}">{{home.portraitShowOriginal}}</button>
+
+        <!-- The caption is the last element on purpose: HTML allows a figcaption only as
+             the first or the last child of a figure. -->
+        <figcaption>{{home.portraitCredit}}</figcaption>
+      </figure>
+    </section>
+
+    <!-- The introduction, as large as the grid allows. Each line is a pair of spans for the
+         ink effect (style.css, section 14); the text itself is ordinary text. The class
+         "sheet" lets a band cover the hero while the hero is held (section 16). -->
+    <section class="intro grid ruled sheet" aria-labelledby="intro-title">
+      <h2 class="section-title" id="intro-title">{{home.introTitle}}</h2>
+      {{#each home.intro}}
+      <p class="headline ink">
+        {{#each this}}
+        <span class="ink__line"><span class="ink__blot">{{this}}</span></span>
+        {{/each}}
+      </p>
+      {{/each}}
+    </section>
+
+    <section class="now grid ruled sheet" aria-labelledby="now-title">
+      <h2 class="section-title reveal" id="now-title">{{home.nowTitle}}</h2>
+      <!-- Each fact is a small table of three rows: the words before the year, the year,
+           the words after it. The sentence stands beside the year, level with its top. -->
+      <ul class="subgrid" role="list">
+        <li class="fact subgrid">
+          {{#if when.nowJob.before}}<span class="word reveal">{{when.nowJob.before}}</span>{{/if}}
+          <time class="year year--now reveal land" datetime="{{years.jobStart.value}}"><span class="sr-only">{{years.jobStart.value}}</span><span aria-hidden="true">{{#each years.jobStart.digits}}<span class="d">{{this}}</span>{{/each}}</span></time>
+          {{#if when.nowJob.after}}<span class="word word--after reveal">{{when.nowJob.after}}</span>{{/if}}
+          <p class="fact__what reveal">{{home.nowJob}}</p>
+        </li>
+        <li class="fact fact--range subgrid">
+          <time class="year reveal land" datetime="{{years.studyStart.value}}"><span class="sr-only">{{years.studyStart.value}}</span><span aria-hidden="true">{{#each years.studyStart.digits}}<span class="d">{{this}}</span>{{/each}}</span></time>
+          <span class="word reveal">{{site.yearsTo}}</span>
+          <time class="year year--expected reveal land" datetime="{{years.studyEnd.value}}"><span class="sr-only">{{years.studyEnd.value}}</span><span aria-hidden="true">{{#each years.studyEnd.digits}}<span class="d">{{this}}</span>{{/each}}</span></time>
+          <span class="word word--after reveal">{{site.yearsExpected}}</span>
+          <p class="fact__what reveal">{{home.nowStudy}}</p>
+        </li>
+        <li class="fact fact--undated subgrid">
+          <span class="word reveal">{{home.nowProjectWhen}}</span>
+          <p class="fact__what reveal">{{home.nowProject}}</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="next grid ruled sheet" aria-labelledby="next-title">
+      <h2 class="section-title" id="next-title">{{home.nextTitle}}</h2>
+      <ul class="rows subgrid" role="list">
+        {{#each page.sections}}
+        <li class="subgrid">
+          <a class="row subgrid" href="{{this.href}}">
+            <span class="row__title">{{this.title}}</span>
+            <span class="row__route mono">{{this.href}}</span>
+            <span class="row__text">{{this.text}}</span>
+          </a>
+        </li>
+        {{/each}}
+      </ul>
+    </section>

@@ -6,6 +6,10 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:i18n": "node scripts/check-i18n.mjs",
+    "preview": "node scripts/serve.mjs dist 4175",
+    "share-images": "node scripts/render-share-images.mjs",
     "diagrams": "node scripts/render-diagrams.mjs",
     "screenshot": "node scripts/screenshot.mjs",
     "prototypes": "node scripts/serve.mjs prototypes 4173",

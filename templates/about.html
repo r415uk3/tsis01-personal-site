@@ -1,0 +1,57 @@
+    <section class="page-head grid">
+      <h1 class="page-head__title display reveal">{{about.title}}</h1>
+      <p class="page-head__lead statement reveal">{{about.lead}}</p>
+    </section>
+
+    <!-- Four bands with the same build: the name of the band in the left columns (it stays
+         in place while its entries pass), the entries on the right. -->
+    <section class="band grid ruled" aria-labelledby="bio-title">
+      <h2 class="band__years reveal" id="bio-title"><span class="word">{{about.bioTitle}}</span></h2>
+      <ul class="band__entries subgrid" role="list">
+        {{#each about.bio}}
+        <li class="entry subgrid">
+          <h3 class="entry__title reveal">{{this.title}}</h3>
+          <div class="entry__text reveal"><p>{{this.text}}</p></div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="hobbies-title">
+      <h2 class="band__years" id="hobbies-title"><span class="word">{{about.hobbiesTitle}}</span></h2>
+      <ul class="band__entries subgrid" role="list">
+        {{#each about.hobbies}}
+        <li class="entry subgrid">
+          <h3 class="entry__title">{{this.title}}</h3>
+          <div class="entry__text"><p>{{this.text}}</p></div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="achievements-title">
+      <h2 class="band__years" id="achievements-title"><span class="word">{{about.achievementsTitle}}</span></h2>
+      <ul class="band__entries subgrid" role="list">
+        {{#each about.achievements}}
+        <li class="entry subgrid">
+          <div class="entry__head">
+            <h3 class="entry__title">{{this.title}}</h3>
+            <p class="label"><time datetime="{{this.year}}">{{this.year}}</time></p>
+          </div>
+          <div class="entry__text"><p>{{this.text}}</p></div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
+
+    <section class="band grid ruled" aria-labelledby="outside-title">
+      <h2 class="band__years" id="outside-title"><span class="word">{{about.outsideTitle}}</span></h2>
+      <ul class="band__entries subgrid" role="list">
+        {{#each about.outside}}
+        <li class="entry subgrid">
+          <h3 class="entry__title">{{this.title}}</h3>
+          <div class="entry__text"><p>{{this.text}}</p></div>
+        </li>
+        {{/each}}
+      </ul>
+    </section>
