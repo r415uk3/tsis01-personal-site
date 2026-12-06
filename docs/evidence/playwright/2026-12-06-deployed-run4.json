@@ -1,0 +1,2256 @@
+{
+  "config": {
+    "argv": [
+      "/Users/[REDACTED-USER]/.nvm/versions/node/v26.13.1/bin/node",
+      "<repo>/node_modules/.bin/playwright",
+      "test",
+      "--project=chromium"
+    ],
+    "configFile": "<repo>/playwright.config.mjs",
+    "rootDir": "<repo>/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<repo>/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "<repo>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "deployed.spec.mjs"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "<repo>/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "<repo>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "deployed.spec.mjs"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "<repo>/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "<repo>/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "deployed.spec.mjs"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<repo>/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "<repo>/tests",
+        "snapshotDir": "<repo>/tests",
+        "testIgnore": [],
+        "testMatch": "deployed.spec.mjs",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "https://yergali-ussibaliyev.great-site.net",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "docs/evidence/playwright/2026-12-06-deployed-run4.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "deployed.spec.mjs",
+      "file": "deployed.spec.mjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the site is up: Home in English is our page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 694,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:33:59.227Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-d73b24e8125beec623f0",
+          "file": "deployed.spec.mjs",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "every page answers 200 with its language: /en/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:02.736Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-5207b30f9d83a01972ac",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/about/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:03.406Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-a90b44558f1e5d14c1a4",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/education/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 631,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:04.057Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-2c852b5a0b964247954e",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/projects/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 630,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:04.693Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-484a7fb92e72efd880f7",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/plans/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:05.334Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-d5733ebb711bbefb37ca",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/contact/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 655,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:05.975Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-cd68dab4cfead904fc04",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /en/contact/thanks/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:06.636Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-2f86aa504e2a8d7c6a38",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 716,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:07.292Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-0462d655b25d3d1482ae",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/about/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:08.016Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-7b92998870f2471bef7e",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/education/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 691,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:08.714Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-a56dda10f723a12940ac",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/projects/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:09.414Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-fc1981d240f696fde9a2",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/plans/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:10.090Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-68dbe088b6f3e3c5cb76",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/contact/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:10.770Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-d656406d674efdb82bd6",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /ru/contact/thanks/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:11.444Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-2ccfe8e54b8b5cac1e16",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 743,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:12.116Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-d9cd9481771daeda487f",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/about/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:12.868Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-5f3d6c4b084086842a28",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/education/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:13.576Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-08f3b4f94bb0d4d2f041",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/projects/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 679,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:14.253Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-52366101774551305af0",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/plans/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:14.940Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-553e2763f7fd14f7f32c",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/contact/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 674,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:15.632Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-4b4c5863fad42747936f",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "every page answers 200 with its language: /kk/contact/thanks/",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 744,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:16.316Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-c972d34ba9a375075f5b",
+          "file": "deployed.spec.mjs",
+          "line": 65,
+          "column": 5
+        },
+        {
+          "title": "AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "Content-Type of /kk/education/: text/html; charset=UTF-8"
+                },
+                {
+                  "type": "observed",
+                  "description": "fonts: {\"golos\":true,\"family\":\"\\\"Golos Text Variable\\\", sans-serif\",\"loaded\":[\"Golos Text Variable\",\"Golos Text Variable\",\"Golos Text Variable\",\"Rubik Variable\",\"Rubik Variable\",\"Rubik Variable\",\"IBM Plex Mono\",\"IBM Plex Mono\",\"IBM Plex Mono\"]}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 678,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:17.065Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "Content-Type of /kk/education/: text/html; charset=UTF-8"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "fonts: {\"golos\":true,\"family\":\"\\\"Golos Text Variable\\\", sans-serif\",\"loaded\":[\"Golos Text Variable\",\"Golos Text Variable\",\"Golos Text Variable\",\"Rubik Variable\",\"Rubik Variable\",\"Rubik Variable\",\"IBM Plex Mono\",\"IBM Plex Mono\",\"IBM Plex Mono\"]}"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-ed1980ad09b886deda4c",
+          "file": "deployed.spec.mjs",
+          "line": 74,
+          "column": 1
+        },
+        {
+          "title": "AC-26 an address that does not exist under /en/ answers 404 with the page in that language",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "status: 404"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 668,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:17.747Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "status: 404"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-20028cba3ccb169a69b3",
+          "file": "deployed.spec.mjs",
+          "line": 103,
+          "column": 3
+        },
+        {
+          "title": "AC-26 an address that does not exist under /ru/ answers 404 with the page in that language",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "status: 404"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:18.422Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "status: 404"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-5ecc1432864a2d090da9",
+          "file": "deployed.spec.mjs",
+          "line": 103,
+          "column": 3
+        },
+        {
+          "title": "AC-26 an address that does not exist under /kk/ answers 404 with the page in that language",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "status: 404"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 677,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:19.098Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "status: 404"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-10639b6163c71c528f1c",
+          "file": "deployed.spec.mjs",
+          "line": 103,
+          "column": 3
+        },
+        {
+          "title": "AC-26 an address outside the language folders answers 404 with the English page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "status: 404"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:19.783Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "status: 404"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-211f9b015dfcb6e243b9",
+          "file": "deployed.spec.mjs",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "AC-27 http:// is sent to https://",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "GET http://yergali-ussibaliyev.great-site.net/en/about/: status 301, Location https://yergali-ussibaliyev.great-site.net/en/about/"
+                },
+                {
+                  "type": "observed",
+                  "description": "a visitor who types http:// ends at https://yergali-ussibaliyev.great-site.net/en/about/"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:20.435Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "GET http://yergali-ussibaliyev.great-site.net/en/about/: status 301, Location https://yergali-ussibaliyev.great-site.net/en/about/"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "a visitor who types http:// ends at https://yergali-ussibaliyev.great-site.net/en/about/"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-1d0c28589474c0737f21",
+          "file": "deployed.spec.mjs",
+          "line": 120,
+          "column": 1
+        },
+        {
+          "title": "NFR-05 the security headers reach the browser",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "strict-transport-security: max-age=15552000"
+                },
+                {
+                  "type": "observed",
+                  "description": "x-content-type-options: nosniff"
+                },
+                {
+                  "type": "observed",
+                  "description": "referrer-policy: strict-origin-when-cross-origin"
+                },
+                {
+                  "type": "observed",
+                  "description": "permissions-policy: camera=(), microphone=(), geolocation=()"
+                },
+                {
+                  "type": "observed",
+                  "description": "content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+                },
+                {
+                  "type": "observed",
+                  "description": "cache-control: no-cache"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 623,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:21.474Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "strict-transport-security: max-age=15552000"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "x-content-type-options: nosniff"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "referrer-policy: strict-origin-when-cross-origin"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "permissions-policy: camera=(), microphone=(), geolocation=()"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "cache-control: no-cache"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-9c24d840f04ef57bfafa",
+          "file": "deployed.spec.mjs",
+          "line": 134,
+          "column": 1
+        },
+        {
+          "title": "NFR-06 observed: whether the host compresses the page, the style sheet and a script",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "/en/: status 200, content-encoding br, 18556 bytes unpacked, 4735 bytes on the wire"
+                },
+                {
+                  "type": "observed",
+                  "description": "/assets/css/site.css?v=5e976645: status 200, content-encoding br, 73719 bytes unpacked, 20055 bytes on the wire"
+                },
+                {
+                  "type": "observed",
+                  "description": "/assets/js/site.js?v=5e976645: status 200, content-encoding br, 9266 bytes unpacked, 3193 bytes on the wire"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1374,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:22.103Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "/en/: status 200, content-encoding br, 18556 bytes unpacked, 4735 bytes on the wire"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "/assets/css/site.css?v=5e976645: status 200, content-encoding br, 73719 bytes unpacked, 20055 bytes on the wire"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "/assets/js/site.js?v=5e976645: status 200, content-encoding br, 9266 bytes unpacked, 3193 bytes on the wire"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-65349a116646ad7d6a6c",
+          "file": "deployed.spec.mjs",
+          "line": 151,
+          "column": 1
+        },
+        {
+          "title": "NFR-05 a folder shows no list of files, and .htaccess cannot be read",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "/assets/img/: status 403"
+                },
+                {
+                  "type": "observed",
+                  "description": "/.htaccess: no answer, the host closed the connection"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1517,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:23.482Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "/assets/img/: status 403"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "/.htaccess: no answer, the host closed the connection"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-2415ffb37de45093277f",
+          "file": "deployed.spec.mjs",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "AC-31 sitemap.xml, robots.txt, favicon and share images are served",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "https://yergali-ussibaliyev.great-site.net/assets/img/icons/favicon-32.png: 200 image/png"
+                },
+                {
+                  "type": "observed",
+                  "description": "https://yergali-ussibaliyev.great-site.net/assets/img/og/og-ru.png: 200 image/png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:25.005Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "https://yergali-ussibaliyev.great-site.net/assets/img/icons/favicon-32.png: 200 image/png"
+                    },
+                    {
+                      "type": "observed",
+                      "description": "https://yergali-ussibaliyev.great-site.net/assets/img/og/og-ru.png: 200 image/png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-323e8a9715f17e33bfc2",
+          "file": "deployed.spec.mjs",
+          "line": 191,
+          "column": 1
+        },
+        {
+          "title": "AC-28 no request to another origin, no error in the console: every page in en",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8075,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:27.520Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-498c49ef04e8e800bd5b",
+          "file": "deployed.spec.mjs",
+          "line": 220,
+          "column": 3
+        },
+        {
+          "title": "AC-28 no request to another origin, no error in the console: every page in ru",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:35.601Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-a3f6d325aaf139373b4d",
+          "file": "deployed.spec.mjs",
+          "line": 220,
+          "column": 3
+        },
+        {
+          "title": "AC-28 no request to another origin, no error in the console: every page in kk",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6944,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:42.423Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-517e33d58257d7febaee",
+          "file": "deployed.spec.mjs",
+          "line": 220,
+          "column": 3
+        },
+        {
+          "title": "NFR-04 the only cookie is the one of the host's browser check",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                },
+                {
+                  "type": "observed",
+                  "description": "cookies: __test"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:49.373Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    },
+                    {
+                      "type": "observed",
+                      "description": "cookies: __test"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-8e157a9d24e24eab02b4",
+          "file": "deployed.spec.mjs",
+          "line": 249,
+          "column": 1
+        },
+        {
+          "title": "the contact form on the public site points at the form service and at our confirmation page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "<repo>/tests/deployed.spec.mjs",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-06T16:34:49.380Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "<repo>/tests/deployed.spec.mjs",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "73f0c3184c3da2b87442-34e6412aa1affe3619d3",
+          "file": "deployed.spec.mjs",
+          "line": 256,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-06T16:33:58.883Z",
+    "duration": 51221.773,
+    "expected": 37,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

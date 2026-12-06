@@ -1,0 +1,110 @@
+compdef:153: _comps: assignment to invalid subscript range
+
+> tsis01-personal-site@0.1.0 test:deployed
+> DEPLOYED_URL=https://yergali-ussibaliyev.great-site.net playwright test --project=chromium
+
+
+Running 37 tests using 1 worker
+
+  ✓   1 [chromium] › tests/deployed.spec.mjs:56:1 › the site is up: Home in English is our page (3.5s)
+  ✓   2 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/ (2.2s)
+  ✓   3 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/about/ (5.0s)
+  ✓   4 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/education/ (5.4s)
+  ✓   5 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/projects/ (4.1s)
+  ✓   6 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/plans/ (2.9s)
+  ✓   7 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/ (3.1s)
+  ✓   8 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/thanks/ (4.2s)
+  ✓   9 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/ (6.5s)
+  ✓  10 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/about/ (2.0s)
+  ✓  11 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/education/ (4.0s)
+  ✓  12 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/projects/ (5.8s)
+  ✓  13 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/plans/ (1.7s)
+  ✓  14 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/ (5.8s)
+  ✓  15 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/thanks/ (2.8s)
+  ✓  16 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/ (2.5s)
+  ✓  17 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/about/ (2.6s)
+  ✓  18 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/education/ (709ms)
+  ✓  19 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/projects/ (720ms)
+  ✓  20 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/plans/ (799ms)
+  ✓  21 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/ (747ms)
+  ✓  22 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/thanks/ (4.4s)
+  ✘  23 [chromium] › tests/deployed.spec.mjs:74:1 › AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font (5.8s)
+  -  24 [chromium] › tests/deployed.spec.mjs:100:3 › AC-26 an address that does not exist under /en/ answers 404 with the page in that language
+  -  25 [chromium] › tests/deployed.spec.mjs:100:3 › AC-26 an address that does not exist under /ru/ answers 404 with the page in that language
+  -  26 [chromium] › tests/deployed.spec.mjs:100:3 › AC-26 an address that does not exist under /kk/ answers 404 with the page in that language
+  -  27 [chromium] › tests/deployed.spec.mjs:110:1 › AC-26 an address outside the language folders answers 404 with the English page
+  -  28 [chromium] › tests/deployed.spec.mjs:117:1 › AC-27 http:// is sent to https://
+  -  29 [chromium] › tests/deployed.spec.mjs:131:1 › NFR-05 the security headers reach the browser
+  -  30 [chromium] › tests/deployed.spec.mjs:148:1 › NFR-06 observed: whether the host compresses the page, the style sheet and a script
+  -  31 [chromium] › tests/deployed.spec.mjs:168:1 › NFR-05 a folder shows no list of files, and .htaccess cannot be read
+  -  32 [chromium] › tests/deployed.spec.mjs:179:1 › AC-31 sitemap.xml, robots.txt, favicon and share images are served
+  -  33 [chromium] › tests/deployed.spec.mjs:208:3 › AC-28 no request to another origin, no error in the console: every page in en
+  -  34 [chromium] › tests/deployed.spec.mjs:208:3 › AC-28 no request to another origin, no error in the console: every page in ru
+  -  35 [chromium] › tests/deployed.spec.mjs:208:3 › AC-28 no request to another origin, no error in the console: every page in kk
+  -  36 [chromium] › tests/deployed.spec.mjs:237:1 › NFR-04 the only cookie is the one of the host's browser check
+  -  37 [chromium] › tests/deployed.spec.mjs:244:1 › the contact form on the public site points at the form service and at our confirmation page
+
+
+  1) [chromium] › tests/deployed.spec.mjs:74:1 › AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font 
+
+    Error: the letter һ is on the page
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "һ"
+    Received string:    "білім·
+    қайда оқимын, бұрын қайда оқыдым және аяқталған әр пән маған не үйретті.·
+    2024
+    –
+    2028
+    (күтілуде)·
+    қазақстан-британ техникалық университеті (қбту)·
+    ақпараттық технологиялар және инженерия мектебі, алматы.·
+    бағдарлама: «есептеу техникасы және бағдарламалық қамтамасыз ету».·
+    үшінші курс.·
+    аяқталған пәндер
+    бағдарламалау қағидаттары 1·
+    c++·
+    бағдарламалау бойынша алғашқы курсым: айнымалылар, шарттар, циклдер, функциялар, массивтер және жолдар. есепті шағын қадамдарға бөліп, оларды тексеру дағдысын қалыптастырды.·
+    бағдарламалау қағидаттары 2·
+    python·
+    объектіге бағытталған бағдарламалау негіздері, файлдармен жұмыс, тұрақты өрнектер, postgresql және pygame-дегі шағын ойындар (snake, racer, paint): бірнеше файлдан тұратын алғашқы жобаларым.·
+    алгоритмдер және деректер құрылымдары·
+    c++·
+    негізгі деректер құрылымдары (тізімдер, стектер, кезектер, хеш-кестелер, үйінділер, екілік іздеу ағаштары, графтар) және алгоритмдер (сұрыптау, екілік іздеу, bfs пен dfs, ең қысқа жолдар, динамикалық бағдарламалау), уақыт пен жад бойынша күрделілікке назар аудара отырып.·
+    объектіге бағытталған бағдарламалау·
+    java·
+    uml (staruml) арқылы жобаланған және junit тесттері бар көпмодульді maven жобасы ретінде жасалған университеттің ақпараттық жүйесі.·
+    университеттің ақпараттық жүйесі
+    веб-әзірлеу·
+    студенттерге арналған жоғалған және табылған заттар веб-қолданбасы: frontend angular-да, backend django rest framework-те.·
+    lost & found
+    операциялық жүйелер және жүйелік бағдарламалау·
+    операциялық жүйе процестерді, жадты және файлдарды қалай басқарады; linux-те жүйелік шақыруларды, арналарды және сигналдарды қолданатын c бағдарламалары; ағындар, мьютекстер және семафорлар арқылы параллель орындау.·
+    2024
+    2024
+    жылы бітірдім·
+    дарынды ер балаларға арналған мамандандырылған «білім-инновация» лицей-интернаты, тараз қ.·
+    информатика-математика бағыты.·
+    келесі бет
+    жобалар
+    /kk/projects/
+    tether, lost & found, университеттің ақпараттық жүйесі, sandyq және осы сайт."
+
+      82 |   const text = await page.locator('main').innerText();
+      83 |   for (const letter of KAZAKH_LETTERS) {
+    > 84 |     expect(text.toLowerCase(), `the letter ${letter} is on the page`).toContain(letter);
+         |                                                                       ^
+      85 |   }
+      86 |   // The reading face is loaded from our own address and has these letters.
+      87 |   await page.evaluate(() => document.fonts.ready);
+        at <repo>/tests/deployed.spec.mjs:84:71
+
+    Error Context: test-results/deployed-AC-07-a-Kazakh-pa-d8de8-kh-letters-in-the-site-font-chromium/error-context.md
+
+    Error Context: test-results/deployed-AC-07-a-Kazakh-pa-d8de8-kh-letters-in-the-site-font-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/deployed.spec.mjs:74:1 › AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font 
+  14 did not run
+  22 passed (1.5m)

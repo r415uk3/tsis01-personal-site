@@ -299,6 +299,42 @@ Safari: `docs/evidence/screenshots/safari/`.
    only, the copy of the photo is 0.18 px off the photo (two checks of the raw output say
    FAIL for this; it was so before).
 
+## After the review of Phase 6 (2026-12-06)
+
+Two decisions by the author on 2026-12-06 (self-review CP-7 in `docs/01-requirements.md`).
+The design stays frozen; the first is a fix of a missed target, the second a refusal to
+change.
+
+1. **A performance fix after the freeze: the first lines no longer fade in at page load;
+   they still slide in.** The load sequence let the first lines of a page start at
+   `opacity: 0` and slide in from the left, column by column (keyframes `type-in`). A
+   browser counts an element as painted only once it is visible. On the pages where the
+   largest element is a line of text, the largest contentful paint therefore waited for
+   the sequence, and the simulated slow phone of Lighthouse measured 2.63 to 2.93 s on
+   six pages, against the target of under 2.5 s in `NFR-06` (`docs/06-testing.md`,
+   `DEF-06`). The author's decision: "drop the page-load fade on the first lines (keep
+   the slide), since it fixes a failing NFR target." One line was removed from
+   `src/css/style.css` (section 13): the keyframe keeps the `transform` and loses the
+   `opacity`. What a visitor sees: the lines are there from the first frame and move a
+   gutter's width into place, instead of appearing while they move. Nothing else of the
+   sequence changed (the grid lines still fall, the order and the timing are the same),
+   and under reduced motion there is no sequence at all, as before. Measured afterwards:
+   Lighthouse mobile on the final build, 2026-12-06 21:28: LCP 1.35 to 1.73 s and
+   performance 99 to 100 on all nine pages; every target of `NFR-06` is met
+   (`docs/evidence/lighthouse/2026-12-06-site-mobile-run2/summary.txt`). **Not
+   verified:** how the page load without the fade looks in real Safari and Firefox; a
+   person has to look (`docs/evidence/manual/`).
+2. **The request line on the "page not found" page stays as it is.** The closing sheet
+   of every page ends with a small mono line in the form of a request and its answer,
+   for example `GET /en/ 200`. On the "page not found" page it reads
+   `GET /<lang>/404.html 404`. The review of Phase 6 pointed out that this is the address
+   of the file and not the address the visitor asked for, which a static page cannot
+   know (`docs/07-agentic-review.md`, R-10). The author rejected a change: "The 'GET …
+   404' line is a deliberate stylistic signature of the frozen design, not a literal
+   request log; changing it is out of scope." The line is decoration in the voice of the
+   design: it is not read as a log by any script, and the page says in plain words above
+   it that the address was not found.
+
 ## Not verified
 
 - **Safari** on macOS and iOS: the author checks it himself. **Firefox, Windows, a real

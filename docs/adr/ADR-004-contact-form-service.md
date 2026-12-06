@@ -91,7 +91,7 @@ that fails too, **links only**, with `FR-10` downgraded to Could by the rule in
 | Situation | What happens |
 |---|---|
 | JavaScript on, input wrong | `form.js` shows a message in the page language at each wrong field and sends nothing (`AC-17`). |
-| JavaScript on, input valid | `form.js` sends the three fields, the key, the subject and the trap field with `fetch` (without `redirect`) and reads the JSON answer. Success: the confirmation appears in place (`AC-18`). |
+| JavaScript on, input valid | `form.js` sends five values with `fetch`: the three fields, the key and the subject (no `redirect`; the trap field is read by the script and never sent, see "As built") and reads the JSON answer. Success: the confirmation appears in place (`AC-18`). |
 | JavaScript on, the service is down, refuses the message or does not answer within 10 seconds | One plain message in the page language: not sent, please use the links above. No technical detail (`AC-19`). What the visitor typed stays in the fields. |
 | JavaScript off, input wrong | The browser's own check stops the form, from the same rules written as HTML attributes. Its words are the browser's, in the browser's language. |
 | JavaScript off, input valid | The browser posts the form. The service answers with a redirect to `/<lang>/contact/thanks/`, a small static page of ours in the page language with links back (`AC-25`). |

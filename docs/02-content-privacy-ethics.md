@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.3. Approved at the Phase 1 gate (CP-1, 2026-12-04); updated after the author's decision of 2026-12-05 to send the contact form through a third-party form service (CP-2, ADR-004) |
+| Version | 0.4. Approved at the Phase 1 gate (CP-1, 2026-12-04); updated after the author's decision of 2026-12-05 to send the contact form through a third-party form service (CP-2, ADR-004) and after his answers of 2026-12-06 on two projects and on the official names |
 | Date | 2026-12-04, updated 2026-12-05 |
 | Source of every fact | The author's interview answers of 2026-12-04, reproduced in `docs/ai-log/02-planning-requirements-content.md`, and the author's decisions at the Phase 1 gate, reproduced in `docs/ai-log/03-planning-phase1-approval.md`, and the author's decisions of 2026-12-05, reproduced in `docs/ai-log/05-design-prototypes-and-form-service.md` |
 
@@ -232,3 +232,4 @@ fallback is the three links alone, with no form and nothing to state about it (`
 | 0.1 | 2026-12-04 | First version, written from the interview before any code. |
 | 0.2 | 2026-12-04 | Approved at the Phase 1 gate. Recorded the author's decisions: both team repositories are linked after review (D-6, E-7); the portrait is kept and its copyright risk accepted (D-2, E-2); the IELTS and SAT numbers stay as a deliberate decision (D-3, new risk E-8); form messages are kept 90 days at most (new D-8); account security confirmed (E-5); official names of the school and the lyceum supplied (CI-04, CI-06); the locations of the scan findings are not published (new D-9); the redaction covers teammates' handles (D-7). |
 | 0.3 | 2026-12-05 | The author decided that the contact form sends its message through a third-party form service and that no password is stored on the host (D-10, ADR-004). Updated: inventory items CI-21 and CI-22, the privacy classification (password, mailbox, access key, messages), D-8, risks E-5 and E-6, the contact method and the data-handling text of section 7, open items 7 and 8. |
+| 0.4 | 2026-12-06 | Three changes made on 2026-12-06 from the author's answers, recorded here after the review of Phase 6 found them without a history entry (`docs/07-agentic-review.md`, R-12). `CI-12` (Tether) and `CI-15` (Sandyq): each says what the project is written in and that it was built with the help of Claude Code, and the page says so in a short note. Open item 2 in section 8: the official Russian and Kazakh names of the lyceum, the university and the school are confirmed by the author and the item is closed. No classification changed. |

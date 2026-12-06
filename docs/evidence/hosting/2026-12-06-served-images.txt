@@ -1,0 +1,23 @@
+# The image files of the public site against the files of the package (dist/ of the final build, version 5e976645)
+# 2026-12-06 21:36 (Asia/Almaty). A scratch script: the Chromium of Playwright opens the site (the host's browser check needs a browser),
+# fetches every image under /assets/img/ and compares it with the file in dist/: bytes, then decoded pixels (sharp), then metadata.
+# Before it, at 21:32, every file of dist/ was compared by SHA-256: 52 of 70 identical (every page, style sheet, script, typeface,
+# the two AVIF pictures, the SVG files, sitemap, robots, manifest), the 14 images below different, the 4 .htaccess files not readable
+# (the host closes the connection).
+
+/assets/img/icons/apple-touch-icon.png: served 2429 bytes, in dist 2303; 180x180 against 180x180; channel values that differ: 0 of 129600, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/icons/favicon-32.png: served 441 bytes, in dist 474; 32x32 against 32x32; channel values that differ: 0 of 4096, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/icons/icon-192.png: served 2688 bytes, in dist 2306; 192x192 against 192x192; channel values that differ: 0 of 147456, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/icons/icon-512.png: served 7683 bytes, in dist 6682; 512x512 against 512x512; channel values that differ: 0 of 1048576, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/og/og-en.png: served 64595 bytes, in dist 55121; 1200x630 against 1200x630; channel values that differ: 0 of 3024000, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/og/og-kk.png: served 70201 bytes, in dist 60630; 1200x630 against 1200x630; channel values that differ: 0 of 3024000, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/og/og-ru.png: served 67869 bytes, in dist 58337; 1200x630 against 1200x630; channel values that differ: 0 of 3024000, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-384.avif: identical bytes (8704)
+/assets/img/portrait/portrait-384.webp: served 11884 bytes, in dist 10726; 384x480 against 384x480; channel values that differ: 229357 of 737280, largest difference 17 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-768.avif: identical bytes (19435)
+/assets/img/portrait/portrait-768.jpg: served 69711 bytes, in dist 37456; 768x960 against 768x960; channel values that differ: 283589 of 2949120, largest difference 11 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-768.webp: served 27092 bytes, in dist 24598; 768x960 against 768x960; channel values that differ: 773259 of 2949120, largest difference 16 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-ink-dark.png: served 11977 bytes, in dist 11423; 768x960 against 768x960; channel values that differ: 0 of 2949120, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-ink.png: served 9432 bytes, in dist 8701; 768x960 against 768x960; channel values that differ: 0 of 2949120, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-red-dark.png: served 21231 bytes, in dist 20481; 768x960 against 768x960; channel values that differ: 0 of 2949120, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false
+/assets/img/portrait/portrait-red.png: served 21265 bytes, in dist 20646; 768x960 against 768x960; channel values that differ: 0 of 2949120, largest difference 0 of 255; served file has exif false, xmp false, iptc false, icc false

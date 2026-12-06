@@ -1,0 +1,35 @@
+Lighthouse, mobile, four categories (NFR-06; AGENTS.md section 6)
+Run: 2026-12-06T16:28:25.118Z   base address: http://127.0.0.1:4177
+Lighthouse 13.7.0; browser: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36
+Settings: form factor mobile, throttling "simulate" (round trip 150 ms, 1638.4 kbit/s, processor 4 times slower)
+Speed of this computer during the runs (Lighthouse benchmark index, higher is faster): 2208 to 2284.5
+This is a LOCAL run: the pages were served from this computer over plain http.
+Lighthouse does not judge HTTPS on a local address, and the response time of the real host is not in these numbers.
+
+page           perf  a11y  best   seo   LCP s    CLS  TBT ms  requests  transfer kB  script kB  in dist kB  script in dist kB
+en-home         100   100   100   100    1.50  0.011       0        19        335.5       21.6       323.4               19.7
+en-about        100   100   100   100    1.35  0.002       0        14        265.2       12.1       256.3               10.8
+en-education    100   100   100   100    1.50  0.006       0        14        267.0       12.1       258.1               10.8
+en-projects     100   100   100   100    1.50  0.001       0        14        269.0       12.1       260.1               10.8
+en-plans        100   100   100   100    1.35  0.003       0        14        263.0       12.1       254.2               10.8
+en-contact      100   100   100   100    1.51  0.002       0        15        276.1       19.0       266.6               17.1
+ru-home          99   100   100   100    1.73  0.001       0        20        346.6       21.6       333.9               19.7
+kk-home         100   100   100   100    1.51  0.008       0        21        354.4       21.6       341.1               19.7
+chooser         100   100   100   100    1.35  0.005       0        13        255.0       12.1       246.7               10.8
+
+perf, a11y, best, seo: the scores for performance, accessibility, best practices and SEO, 0 to 100.
+transfer, script: bytes on the network as Lighthouse saw them, all requests and JavaScript only.
+in dist, script in dist: the size before compression, added up from the files in dist/ that the page requested.
+
+Targets:
+  PASS    performance at least 95: all 9 pages (99 to 100)
+  PASS    accessibility at least 95: all 9 pages (100 to 100)
+  PASS    best-practices at least 95: all 9 pages (100 to 100)
+  PASS    seo at least 95: all 9 pages (100 to 100)
+  PASS    LCP under 2.5 s: all 9 pages (1.35 s to 1.73 s)
+  PASS    CLS under 0.1: all 9 pages (0.001 to 0.011)
+  PASS    TBT under 200 ms: all 9 pages (0 ms to 0 ms)
+  PASS    page weight at most 500 kB before compression: all 9 pages (246.7 kB to 341.1 kB)
+  PASS    JavaScript at most 20 kB before compression: all 9 pages (10.8 kB to 19.7 kB)
+
+Result: every target is met.

@@ -1,0 +1,25 @@
+TSIS #01, Software Engineering, KBTU (Kazakh-British Technical University)
+Yergali Ussibaliyev: personal website
+
+Public address:  {{origin}}
+Repository:      {{repo}}
+Final commit:    {{commitFull}}
+                 ({{commitShort}}, {{commitDate}}){{dirtyNote}}
+This file built: {{buildDate}} (Asia/Almaty)
+
+State of the public site: {{siteState}}
+
+No login: authentication is deliberately out of scope (docs/01-requirements.md, AGENTS.md section 2).
+There are no credentials to hand over.
+
+Languages: {{languages}}.
+The root address shows a language chooser. The pages of one language live under {{langPaths}}.
+The language switcher in the header of every page leads to the same page in the other two languages.
+
+Run it locally (Node.js; dev-time tooling only, the site itself has no dependency):
+  npm install
+  npm run build      # checks the content, then writes dist/
+  npm run preview    # serves dist/ at http://localhost:4175/
+
+Known limitations (docs/08-launch.md, section 2):
+{{limitations}}

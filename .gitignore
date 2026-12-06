@@ -40,3 +40,4 @@ docs/design/references/private/
 prototypes/b-final/portrait/stand-in-*
 # Scratch files of builders and one-off checks
 .scratch/
+report/out/

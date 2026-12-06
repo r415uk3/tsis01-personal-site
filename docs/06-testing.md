@@ -1,11 +1,11 @@
-# 06. Testing (T5)
+# 06. Testing (T6)
 
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.2: three full runs of the test suite, Lighthouse on mobile and desktop, the decisions of the author on the open points (checkpoint CP-6 in `docs/01-requirements.md`) |
+| Version | 0.3: four full runs of the test suite, Lighthouse on mobile (twice) and desktop, the checks on the public address, the decisions of the author on the open points (checkpoints CP-6 and CP-7 in `docs/01-requirements.md`) |
 | Date | 2026-12-06 |
-| Tested build | `npm run build` of commit `0d5e130` (run 3, the last one). Runs 1 and 2 tested earlier builds; section 2 names them |
+| Tested build | `npm run build` of commit `2477569` (run 4, the last one; the build of the final upload package, version `5e976645` in the addresses of its style sheet and scripts). Runs 1 to 3 tested earlier builds; section 2 names them |
 | Tool and model | Claude Code, Claude Fable 5.2; five subagents wrote the test files in parallel. From 18:02 the author worked with a second Claude account, same tool and model (AI log entry 11) |
 
 The acceptance contract is the list of `AC-xx` in `docs/01-requirements.md`. This document
@@ -40,7 +40,7 @@ language by the author, by hand, from the public site (`AC-18`).
 
 ## 2. Results
 
-### 2.1 The three full runs (Chromium, Firefox, WebKit)
+### 2.1 The four full runs (Chromium, Firefox, WebKit)
 
 `npm test` runs every local test in the three browsers of Playwright 1.65 (Chromium 159,
 Firefox 159, WebKit 27.2), four at a time, against `tests/server.mjs`.
@@ -49,12 +49,16 @@ Firefox 159, WebKit 27.2), four at a time, against `tests/server.mjs`.
 |---|---|---|---|---|---|---|---|
 | 1 | 2026-12-06 17:38 | commit `47c17f8` without its last change (the head order of DEF-04) | 1935 | 1918 | 1 | 16 | `docs/evidence/playwright/2026-12-06-local-run1.txt`, `.json` |
 | 2 | 2026-12-06 18:12 | commit `d9fe144` (DEF-04 fixed, the chooser with skip link and closing sheet) | 1938 | 1928 | 0 | 10 | `docs/evidence/playwright/2026-12-06-local-run2.txt`, `.json` |
-| 3 | 2026-12-06 18:29 | commit `0d5e130` (the chooser with a meta description): **the build of the upload package** | 1941 | 1931 | 0 | 10 | `docs/evidence/playwright/2026-12-06-local-run3.txt`, `.json` |
+| 3 | 2026-12-06 18:29 | commit `0d5e130` (the chooser with a meta description): the build of the first upload package | 1941 | 1931 | 0 | 10 | `docs/evidence/playwright/2026-12-06-local-run3.txt`, `.json` |
+| 4 | 2026-12-06 21:19 | commit `2477569` (the fixes after the review of Phase 6 and `DEF-06`): **the build of the final upload package** | 1950 | 1940 | 0 | 10 | `docs/evidence/playwright/2026-12-06-local-run4.txt`, `.json` |
 
-The one failure of run 1 was DEF-04 (section 4). The traceability matrix in section 3 is
-written from run 3.
+The one failure of run 1 was DEF-04 (section 4). Run 4 has nine tests more than run 3:
+three per browser for finding R-01 of the review (`docs/07-agentic-review.md`). In run 4
+the tab order of Contact is walked to the end and back in all three languages (R-09); the
+number of tests is the same, they do more. The traceability matrix in section 3 is
+written from run 4 and from run 4 on the public address (2.2).
 
-Run 3 by test file (passed / skipped / failed):
+Run 4 by test file (passed / skipped / failed):
 
 | Test file | Chromium | Firefox | WebKit |
 |---|---|---|---|
@@ -63,13 +67,13 @@ Run 3 by test file (passed / skipped / failed):
 | `tests/content.spec.mjs` | 145 / 0 / 0 | 145 / 0 / 0 | 145 / 0 / 0 |
 | `tests/form.spec.mjs` | 57 / 0 / 0 | 57 / 0 / 0 | 57 / 0 / 0 |
 | `tests/motion.spec.mjs` | 36 / 0 / 0 | 35 / 1 / 0 | 35 / 1 / 0 |
-| `tests/network.spec.mjs` | 59 / 0 / 0 | 59 / 0 / 0 | 59 / 0 / 0 |
+| `tests/network.spec.mjs` | 62 / 0 / 0 | 62 / 0 / 0 | 62 / 0 / 0 |
 | `tests/nojs.spec.mjs` | 27 / 0 / 0 | 27 / 0 / 0 | 27 / 0 / 0 |
 | `tests/responsive.spec.mjs` | 109 / 0 / 0 | 109 / 0 / 0 | 109 / 0 / 0 |
 | `tests/theme.spec.mjs` | 30 / 0 / 0 | 30 / 0 / 0 | 30 / 0 / 0 |
-| **All** | **647 / 0 / 0** | **642 / 5 / 0** | **642 / 5 / 0** |
+| **All** | **650 / 0 / 0** | **645 / 5 / 0** | **645 / 5 / 0** |
 
-**The 10 skipped tests** are the same in runs 2 and 3 and are not counted as passed:
+**The 10 skipped tests** are the same in runs 2, 3 and 4 and are not counted as passed:
 
 - `AC-38`, the contrast of text on the glass controls from pixels: 4 tests each in
   Firefox and in WebKit. In the full run the pixels are measured in Chromium, where the
@@ -83,13 +87,14 @@ Run 3 by test file (passed / skipped / failed):
 
 | Check | Result | Raw output |
 |---|---|---|
-| HTML: `npm run validate`, run 4, on the build of `0d5e130` | 25 pages, 0 errors, 0 warnings. Two rules are switched off, each with its reason in the head of the output | `docs/evidence/validator/2026-12-06-html-validate-run4.txt` |
-| Links and files: `npm run check:links`, run 4 | 0 failures, 103 ok, 3 to confirm by hand (section 5) | `docs/evidence/links/2026-12-06-links-and-files-run4.txt` |
+| HTML: `npm run validate`, run 5, on the final build | 25 pages, 0 errors, 0 warnings. Two rules are switched off, each with its reason in the head of the output | `docs/evidence/validator/2026-12-06-html-validate-run5.txt` |
+| Links and files: `npm run check:links`, run 5, on the final build | 0 failures, 103 ok, 3 to confirm by hand (section 5) | `docs/evidence/links/2026-12-06-links-and-files-run5.txt` |
 | Dependencies: `npm audit` | 0 vulnerabilities (dev tooling only; the site has no dependency) | `docs/evidence/npm-audit/2026-12-06-npm-audit.txt` |
-| Secrets: `gitleaks dir .` and `gitleaks git .` | No leaks found: working tree, and 89 commits of history (18:38). The one explained finding, the public key of the form service, is in `.gitleaksignore` | `docs/evidence/secret-scan/` |
-| Lighthouse, mobile, nine pages | Performance 95 to 98, accessibility 100, best practices 100, SEO 100 on eight pages and 92 on the chooser (DEF-05, fixed: 100 afterwards). **LCP over the target on six pages** (DEF-06, open). Table in 2.4 | `docs/evidence/lighthouse/2026-12-06-site-mobile/`, `2026-12-06-site-mobile-chooser-after-DEF-05/` |
+| Secrets: `gitleaks dir .` and `gitleaks git .` | No leaks found: working tree, and 95 commits of history (21:35, before the commit of the fixes of Phase 6; at 18:38: 89 commits). The one explained finding, the public key of the form service, is in `.gitleaksignore` | `docs/evidence/secret-scan/` |
+| Lighthouse, mobile, nine pages, run of 18:26 (the build before `DEF-06` was fixed) | Performance 95 to 98, accessibility 100, best practices 100, SEO 100 on eight pages and 92 on the chooser (DEF-05, fixed: 100 afterwards). **LCP over the target on six pages** (DEF-06). Table in 2.4 | `docs/evidence/lighthouse/2026-12-06-site-mobile/`, `2026-12-06-site-mobile-chooser-after-DEF-05/` |
+| Lighthouse, mobile, nine pages, run of 21:28 (the final build) | **Every target of `NFR-06` is met on all nine pages:** performance 99 to 100, the three other categories 100, LCP 1.35 to 1.73 s. Table in 2.4 | `docs/evidence/lighthouse/2026-12-06-site-mobile-run2/` |
 | Lighthouse, desktop, five pages | 100 in all four categories on all five pages, LCP 0.56 to 0.64 s | `docs/evidence/lighthouse/2026-12-06-site-desktop/` |
-| The real host: `npm run test:deployed` | **Not run.** At 18:17 and again at 18:40 the public address showed the placeholder page and answered `/en/` with the host's "404" page: the site is not uploaded (`docs/08-launch.md`, section 1.3). `AC-26` and `AC-27` have no result until then | `docs/evidence/playwright/` |
+| The real host: `npm run test:deployed`, run 4 of 21:33, on the final build | **37 of 37 passed.** Every page answers 200 in its language; a wrong address answers 404 with the page of its language; `http://` is sent to `https://` with status 301; the six headers arrive as written in `.htaccess`; a folder answers 403 and `.htaccess` is not readable; sitemap, robots, icons and share images are served; no request to another origin and no console error on any page; the only cookie is the one of the host's browser check. Runs 1 to 3 of the same half hour each stopped at one fault, two of them faults of the test (DEF-09, DEF-10); `docs/08-launch.md`, section 1.3, tells the whole sequence | `docs/evidence/playwright/2026-12-06-deployed-run1.*` to `-run4.*` |
 
 ### 2.3 Contrast of the text on the glass controls (AC-38)
 
@@ -122,7 +127,7 @@ Lighthouse 13.7 in the Chromium 159 of Playwright, on the build of `d9fe144`, se
 (round trip 150 ms, 1.6 Mbit/s, processor four times slower). The desktop run is
 Lighthouse's desktop preset (round trip 40 ms, 10 Mbit/s, processor not slowed).
 
-Mobile, run of 18:26:
+Mobile, run of 18:26 (before `DEF-06` was fixed):
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Weight before compression | JavaScript before compression |
 |---|---|---|---|---|---|---|---|---|---|
@@ -136,7 +141,22 @@ Mobile, run of 18:26:
 | `/kk/` | 97 | 100 | 100 | 100 | 2.48 s | 0.008 | 0 ms | 340.6 kB | 19.4 kB |
 | `/` (chooser) | 96 | 100 | 100 | **92**, then 100 | **2.70 s** | 0.005 | 0 ms | 245.7 kB | 10.5 kB |
 
-Desktop, run of 18:27:
+Mobile, run of 21:28, the final build (the first lines slide in without a fade, `DEF-06`;
+benchmark index 2208 to 2285; a subagent had finished building PDFs shortly before):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT | Weight before compression | JavaScript before compression |
+|---|---|---|---|---|---|---|---|---|---|
+| `/en/` | 100 | 100 | 100 | 100 | 1.50 s | 0.011 | 0 ms | 323.4 kB | 19.7 kB |
+| `/en/about/` | 100 | 100 | 100 | 100 | 1.35 s | 0.002 | 0 ms | 256.3 kB | 10.8 kB |
+| `/en/education/` | 100 | 100 | 100 | 100 | 1.50 s | 0.006 | 0 ms | 258.1 kB | 10.8 kB |
+| `/en/projects/` | 100 | 100 | 100 | 100 | 1.50 s | 0.001 | 0 ms | 260.1 kB | 10.8 kB |
+| `/en/plans/` | 100 | 100 | 100 | 100 | 1.35 s | 0.003 | 0 ms | 254.2 kB | 10.8 kB |
+| `/en/contact/` | 100 | 100 | 100 | 100 | 1.51 s | 0.002 | 0 ms | 266.6 kB | 17.1 kB |
+| `/ru/` | 99 | 100 | 100 | 100 | 1.73 s | 0.001 | 0 ms | 333.9 kB | 19.7 kB |
+| `/kk/` | 100 | 100 | 100 | 100 | 1.51 s | 0.008 | 0 ms | 341.1 kB | 19.7 kB |
+| `/` (chooser) | 100 | 100 | 100 | 100 | 1.35 s | 0.005 | 0 ms | 246.7 kB | 10.8 kB |
+
+Desktop, run of 18:27 (not repeated on the final build):
 
 | Page | Performance | Accessibility | Best practices | SEO | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|---|
@@ -146,17 +166,19 @@ Desktop, run of 18:27:
 | `/ru/` | 100 | 100 | 100 | 100 | 0.56 s | 0.000 | 0 ms |
 | `/kk/` | 100 | 100 | 100 | 100 | 0.58 s | 0.000 | 0 ms |
 
-Against the targets of NFR-06 (mobile): the four categories are at least 95 on every page
-(after DEF-05); CLS, TBT, page weight (at most 500 kB) and JavaScript (at most 20 kB) are
-met on every page. **LCP under 2.5 s is met on the three Home pages and missed on the six
-other pages** (2.63 to 2.93 s). Section 4, DEF-06, says why, and what was measured to find
-out. Home in the three languages is 0.02 to 0.10 s under the limit, so on another day it
-can fall on either side.
+Against the targets of NFR-06 (mobile). In the run of 18:26 the four categories were at
+least 95 on every page (after DEF-05) and CLS, TBT, page weight (at most 500 kB) and
+JavaScript (at most 20 kB) were met, but **LCP under 2.5 s was missed on six pages** (2.63
+to 2.93 s). Section 4, DEF-06, says why. **In the run of 21:28, on the final build, every
+target is met on all nine pages**; the largest LCP is 1.73 s. JavaScript on Home is 19.7 kB
+of the 20 kB allowed: there is no room left for more script on that page.
 
 What these numbers are not: the pages came from this computer over plain http, without
 compression, so the response time of the real host and its compression are not in them,
 and Lighthouse does not judge HTTPS on a local address. The public site is measured when
-it is up (section 5).
+it is up (section 5). Seen on the public site on 2026-12-06: the host does compress
+(Brotli: Home 18.6 kB as 4.7 kB, the style sheet 73.7 kB as 20.0 kB, `site.js` 9.3 kB as
+3.2 kB; noted by the test "NFR-06 observed" in the deployed run 4).
 
 ## 3. Traceability: every requirement, its tests and what they said
 
@@ -173,7 +195,7 @@ browser. "–" means that no test with this ID ran in that place.
 | AC-04 | Given any page, then the switcher lists the three languages by their own names, marks the current one, and … | `content.spec.mjs` | 3 passed | 3 passed | 3 passed | – |  |
 | AC-05 | Given any page in a language, then the `lang` attribute of the page is that language, the title, meta descr… | `content.spec.mjs` | 32 passed | 32 passed | 32 passed | – |  |
 | AC-06 | Given the three content files, when a key is missing or empty in any language, then the build fails and nam… | `build.spec.mjs` | 7 passed | 7 passed | 7 passed | – |  |
-| AC-07 | Given a Kazakh page on the deployed site, when it is displayed, then the letters ә ғ қ ң ө ұ ү һ і appear c… | – | – | – | – | – | Typeface coverage: `docs/evidence/fonts/` |
+| AC-07 | Given a Kazakh page on the deployed site, when it is displayed, then the letters ә ғ қ ң ө ұ ү һ і appear c… | `deployed.spec.mjs` | – | – | – | 1 passed | Typeface coverage: `docs/evidence/fonts/` |
 | AC-08 | Given the same page in the three languages, then the three versions have the same sections in the same orde… | `content.spec.mjs` | 8 passed | 8 passed | 8 passed | – |  |
 | AC-09 | Given the home page in any language, then it shows the name, the field of study, the current work, a short … | `content.spec.mjs` | 3 passed | 3 passed | 3 passed | – |  |
 | AC-10 | Given the About page, then it presents the bio, the hobbies, the achievements and the activity outside clas… | `content.spec.mjs` | 3 passed | 3 passed | 3 passed | – |  |
@@ -192,12 +214,12 @@ browser. "–" means that no test with this ID ran in that place.
 | AC-23 | Given any page in any language, then axe reports no serious or critical violation, the page has exactly one… | `a11y.spec.mjs` | 85 passed | 85 passed | 85 passed | – |  |
 | AC-24 | Given my system asks for reduced motion, when I open any page, then no animation or transition plays. | `motion.spec.mjs` | 11 passed | 11 passed | 11 passed | – |  |
 | AC-25 | Given JavaScript is disabled, when I browse the pages of the site, then all content is visible and navigati… | `nojs.spec.mjs` | 18 passed | 18 passed | 18 passed | – |  |
-| AC-26 | Given an address that does not exist under `/en/`, `/ru/` or `/kk/`, when I open it, then the response stat… | – | – | – | – | – | Only the real host can show the status 404: column "Public site". The local stand-in is tested under `NFR-09` |
-| AC-27 | Given the site address with `http://`, when I open it, then I am redirected to the same address with `https… | – | – | – | – | – | Only the real host can show the redirect: column "Public site" |
-| AC-28 | Given any page, when it loads, then the browser makes no request to any other origin. A request to the form… | `network.spec.mjs` | 25 passed | 25 passed | 25 passed | – |  |
+| AC-26 | Given an address that does not exist under `/en/`, `/ru/` or `/kk/`, when I open it, then the response stat… | `deployed.spec.mjs` | – | – | – | 4 passed | Only the real host can show the status 404: column "Public site". The local stand-in is tested under `NFR-09` |
+| AC-27 | Given the site address with `http://`, when I open it, then I am redirected to the same address with `https… | `deployed.spec.mjs` | – | – | – | 1 passed | Only the real host can show the redirect: column "Public site" |
+| AC-28 | Given any page, when it loads, then the browser makes no request to any other origin. A request to the form… | `deployed.spec.mjs`, `network.spec.mjs` | 25 passed | 25 passed | 25 passed | 3 passed |  |
 | AC-29 | Given the templates, then they contain no visible text of their own; given I change a value in `content/<la… | `build.spec.mjs` | 13 passed | 13 passed | 13 passed | – |  |
 | AC-30 | Given my system prefers dark, when I open any page, then it uses the dark theme. When I use the theme toggl… | `theme.spec.mjs` | 12 passed | 12 passed | 12 passed | – |  |
-| AC-31 | Given the deployed site, then `sitemap.xml` lists every page in all three languages with language alternate… | – | – | – | – | – | `npm run check:links` (sitemap, robots, icons, share images in `dist/`) |
+| AC-31 | Given the deployed site, then `sitemap.xml` lists every page in all three languages with language alternate… | `deployed.spec.mjs` | – | – | – | 1 passed | `npm run check:links` (sitemap, robots, icons, share images in `dist/`) |
 | AC-32 | Given the About or Education page, when it is printed, then navigation, switcher and toggle are hidden and … | `a11y.spec.mjs` | 18 passed | 18 passed | 18 passed | – |  |
 | AC-33 | Given any page, then the footer shows the date of the last update, and the date was produced by the build, … | `content.spec.mjs` | 4 passed | 4 passed | 4 passed | – |  |
 | AC-34 | Given I chose a theme that differs from my system setting, when I load or reload any page, then the page is… | `theme.spec.mjs` | 9 passed | 9 passed | 9 passed | – |  |
@@ -212,9 +234,9 @@ browser. "–" means that no test with this ID ran in that place.
 | NFR-01 | Responsiveness | – | – | – | – | – | Through `AC-20` and `AC-21` (rows above) |
 | NFR-02 | Usability | – | – | – | – | – | Through `AC-03`; manual user test (Phase 6) |
 | NFR-03 | Accessibility | – | – | – | – | – | Through `AC-22` to `AC-24`, `AC-30`, `AC-35`, `AC-38`, `AC-39`; Lighthouse accessibility (`npm run lighthouse`) |
-| NFR-04 | Privacy | `network.spec.mjs` | 28 passed | 28 passed | 28 passed | – | `npm run check:links` (no metadata in the images) |
-| NFR-05 | Security | `network.spec.mjs` | 27 passed | 27 passed | 27 passed | – | `npm audit`: `docs/evidence/npm-audit/`; gitleaks: `docs/evidence/secret-scan/`; the headers of the real host: column "Public site" |
-| NFR-06 | Performance | – | – | – | – | – | `npm run lighthouse` (scores, LCP, CLS, TBT, page weight): `docs/evidence/lighthouse/` |
+| NFR-04 | Privacy | `deployed.spec.mjs`, `network.spec.mjs` | 31 passed | 31 passed | 31 passed | 1 passed | `npm run check:links` (no metadata in the images) |
+| NFR-05 | Security | `deployed.spec.mjs`, `network.spec.mjs` | 27 passed | 27 passed | 27 passed | 2 passed | `npm audit`: `docs/evidence/npm-audit/`; gitleaks: `docs/evidence/secret-scan/`; the headers of the real host: column "Public site" |
+| NFR-06 | Performance | `deployed.spec.mjs` | – | – | – | 1 passed | `npm run lighthouse` (scores, LCP, CLS, TBT, page weight): `docs/evidence/lighthouse/` |
 | NFR-07 | Maintainability | – | – | – | – | – | Through `AC-06` and `AC-29`; `npm run check:i18n` in every build; `git log` |
 | NFR-08 | Compatibility | – | – | – | – | – | The three browser columns of every row; through `AC-25`, `AC-36`, `AC-40`; manual checklist: `docs/evidence/manual/2026-12-05-cross-browser-checklist.md` |
 | NFR-09 | Dependability | `network.spec.mjs` | 4 passed | 4 passed | 4 passed | – |  |
@@ -234,9 +256,13 @@ again, and the test that had shown the defect passed in the full runs after it (
 | DEF-03 | `tests/nojs.spec.mjs` | AC-41 | With JavaScript switched off, the large lines on Home were still blots that set while scrolling, in all three browsers: the effect is CSS alone, and the criterion says that without JavaScript every line is sharp from the start and nothing moves. | Fixed: `src/css/style.css`. The effect now applies only under the class `js`, which `theme.js` sets before the first paint. |
 | DEF-04 | `tests/theme.spec.mjs`, the AC-37 test (intermittent, Chromium) | no error in the console (no AC of its own) | After a click on a link Chromium sometimes gave up the sheet between two pages and wrote an uncaught error into the console ("Transition was aborted because of invalid state. ViewTransition opt-in disabled"); the page opened, without the move. Measured with a scratch script under load: 27 of 120 page changes. Cause: `theme.js` stood before the style sheet in the head, so the page could be built before the rule `@view-transition` was known. Two first attempts (taking the rejected promise in `site.js` and in `theme.js`) changed nothing (28 of 120) and were taken out again. | Fixed: `templates/layout.html`, the style sheet now stands before `theme.js`; 0 of 96 page changes afterwards. Runs 2 and 3 are full three-browser runs after this change: the test did not fail again. |
 | DEF-05 | Lighthouse, mobile run of 18:26 (SEO 92 on `/`) | FR-12 | The language chooser had no meta description. `AC-05` asks for one on "any page in a language", so no test looked at the root page. | Fixed in `0d5e130`: `templates/chooser.html`, `scripts/build.mjs`. The chooser carries the description of the default language's Home, also as `og:description`; a new test covers it (`tests/content.spec.mjs`, "AC-05 root page"). Lighthouse afterwards: SEO 100 (`docs/evidence/lighthouse/2026-12-06-site-mobile-chooser-after-DEF-05/`). |
-| DEF-06 | Lighthouse, mobile run of 18:26 | NFR-06 | **Open.** LCP is 2.63 to 2.93 s on the five inner pages in English and on the chooser; the target is under 2.5 s. Cause, measured: on these pages the largest element is the first lines of text, and the page-load sequence of the frozen design lets them start at `opacity: 0` (keyframes `type-in`, `src/css/style.css`, section 13). A browser counts an element only once it is visible, so the largest paint waits for the sequence: 0.79 s on this computer, which the simulated slow phone turns into 2.6 to 2.9 s. On Home the largest element is the portrait, which is not part of the sequence. Checked with an experiment on a scratch copy, not on the site: without that one line (the slide stays, the fade goes) LCP is 1.35 to 1.50 s and performance 100 on the four pages measured (`docs/evidence/lighthouse/2026-12-06-experiment-no-fade/summary.txt`). | **Not changed: the design is frozen and a change to the look is the author's decision.** Two ways: accept it as a known limitation in `docs/08-launch.md`, or take the fade out of the first lines and keep the slide. Desktop is not affected (LCP 0.56 to 0.64 s). |
+| DEF-06 | Lighthouse, mobile run of 18:26 | NFR-06 | LCP was 2.63 to 2.93 s on the five inner pages in English and on the chooser; the target is under 2.5 s. Cause, measured: on these pages the largest element is the first lines of text, and the page-load sequence of the frozen design lets them start at `opacity: 0` (keyframes `type-in`, `src/css/style.css`, section 13). A browser counts an element only once it is visible, so the largest paint waits for the sequence: 0.79 s on this computer, which the simulated slow phone turns into 2.6 to 2.9 s. On Home the largest element is the portrait, which is not part of the sequence. Checked with an experiment on a scratch copy, not on the site: without that one line (the slide stays, the fade goes) LCP is 1.35 to 1.50 s and performance 100 on the four pages measured (`docs/evidence/lighthouse/2026-12-06-experiment-no-fade/summary.txt`). | **Fixed in `2477569`** after the author's decision of 2026-12-06 (CP-7): "drop the page-load fade on the first lines (keep the slide), since it fixes a failing NFR target." The keyframe `type-in` keeps its `transform` and loses `opacity: 0`. Measured afterwards on the final build (Lighthouse mobile, 21:28): LCP 1.35 to 1.73 s and performance 99 to 100 on all nine pages. Recorded in ADR-003 as a fix after the freeze. Until then it was left unchanged, because a change to the look is the author's decision. |
 | DEF-07 | `tests/content.spec.mjs`, `tests/a11y.spec.mjs` (run 1: two tests skipped as an open decision) | AC-22, AC-33, AC-42 | The language chooser at `/` had no skip link, no closing sheet and no date; the three criteria say "any page". | Fixed in `d9fe144` after the author's decision (CP-6): the chooser has the skip link and the closing sheet in a short form (four links, date, request line), in the default language. The two tests run; the skip-link test covers the chooser too. |
 | DEF-08 | `tests/a11y.spec.mjs`, "AC-22 tab order and focus indicator: en contact (every stop, there and back)", Firefox only | AC-22 | **A known flaky test; no defect of the site was confirmed.** It passed in the three full runs. Repeated on its own on 2026-12-06 at 18:05, four at a time: 5 of 30 failed, each time at the same stop: after Tab the link "Privacy policy of Web3Forms" had the focus but lay below the window. A scratch script that walks the same page showed what happens: the Firefox of Playwright first scrolls the focused control into the window, and then, with no pause between two key presses, sometimes sets the page back to an earlier scroll position (788, 891 or 1023 px, always one of these three) and leaves it there: 16 of 40 walks four at a time, 3 of 12 one at a time, 12 of 40 with reduced motion. With 300 ms between the key presses: 0 of 24. The site has no script that scrolls on this page (`src/js/site.js` scrolls only on Home, for the held hero). The cause inside Firefox was not found. | Recorded as flaky after the author's decision (CP-6); the test is unchanged. A row for a real Firefox was added to the manual checklist (`docs/evidence/manual/2026-12-05-cross-browser-checklist.md`, row 4a). |
+| DEF-09 | `tests/deployed.spec.mjs`, first run on the public address (21:28) | AC-07 | **A fault of the test, not of the site.** The test expected each of the nine Kazakh letters in the text of `/kk/education/`. The letter һ is in no word of the site's Kazakh texts (`content/kk.json`), so no page can show it. The local suite never runs this file, so the fault showed only on the real host. | Fixed in `2477569`: the text is checked for the eight letters it has; that the typeface has all nine is still checked in the browser (`document.fonts.check`), and it has. |
+| DEF-10 | `tests/deployed.spec.mjs`, third run on the public address (21:33) | NFR-05 | **A fault of the test, not of the site.** For `/.htaccess` the host gives no answer at all: it closes the connection. The test expected an answer with an error status and failed on the closed connection. | Fixed in `2477569`: an error status and a closed connection both count as "cannot be read"; anything else still fails. The note of the run says which one was seen. |
+| DEF-11 | The review of Phase 6 (`docs/07-agentic-review.md`, R-01) | FR-01, AC-02, NFR-04 | A click on the link to the privacy statement of the form service (Contact) was remembered as the visitor's language, because the script remembered the `hreflang` of every link. Reproduced in Chromium. No test had clicked that link. | Fixed in `2477569`: only the language switch and the chooser are remembered. New test in `tests/network.spec.mjs`, run against the old script first (failed), then against the fix (passed, three languages, three browsers in run 4). |
+| DEF-12 | The author, by hand, on the public site, 2026-12-06 about 21:37: one real message from Contact in Kazakh, Russian and English (three screenshots given in the session, not kept in the repository because they show his address) | AC-18 | **Open. The contact form does not send from the public site.** In all three languages the form answered with its failure message ("The message was not sent …", `AC-19`), which is what it must do when nothing was sent. Cause, measured from the live page with an invalid key, so that no message reached anyone: the form service stands behind a protection service (Cloudflare) that answers the request with its own page "Just a moment … Performing security verification" (status 403, header `cf-mitigated: challenge`) instead of passing it on. A script cannot pass that check, so the browser reports the request as blocked ("No 'Access-Control-Allow-Origin' header") and `form.js` reports "not sent". The same for a JSON body, for form data and for the browser's own submission in the headless Chromium of Playwright. Not the Content Security Policy (no violation was reported) and not the key. **Not established:** whether the protection answers every visitor like this tonight or only this network; whether a real browser gets through with its own submission. The local tests could not see it: they answer in place of the service, because no test may send a message. | **Waiting for one test by the author** (the browser's own submission from the live page), then his decision: a fallback in `form.js`, or a recorded limitation. Until then the visitor is told the truth and is pointed to the contact links, which work. |
 
 Decided by the author on 2026-12-06 (CP-6), without a change to the site: the wording of
 `AC-41` now allows `blur(0px)` at the end of an ink line, which the fix for Safari needs
@@ -251,9 +277,9 @@ What a reader must not take as tested. Each row says who has to do it, or why no
 
 | # | What | Why not by a machine, or not yet | Who and where |
 |---|---|---|---|
-| N-01 | **The public site**: HTTPS redirect, status 404, security headers, UTF-8, sitemap, no request to another origin (`AC-07`, `AC-26`, `AC-27`, `AC-28`, `AC-31`, `NFR-05`) | Only the real host can show it, and the site was not uploaded when this was written (18:40) | `npm run test:deployed`; the record goes into `docs/08-launch.md`, section 1.3 |
-| N-02 | **One real message per language through the form** (`AC-18`) | No test may send a message to the form service. The local tests answer in its place | The author, by hand, from the public site, after N-01 has passed |
-| N-03 | **Lighthouse on the public site** (`NFR-06`: "the deployed site is measured too") | The site was not up when Lighthouse ran. The host also puts its own browser check in front of the first request, which a measuring tool meets as an extra page | After the upload; if the browser check cannot be passed by Lighthouse, that is recorded as a limit of the host |
+| N-01 | **The public site**: HTTPS redirect, status 404, security headers, UTF-8, sitemap, no request to another origin (`AC-07`, `AC-26`, `AC-27`, `AC-28`, `AC-31`, `NFR-05`) | **Done on 2026-12-06 at 21:33:** `npm run test:deployed`, 37 of 37 passed on the final build (2.2). Not part of it: the headers on the answer of the redirect and of the "page not found" page were not read one by one | `docs/08-launch.md`, section 1.3; `docs/evidence/playwright/2026-12-06-deployed-run4.*` |
+| N-02 | **One real message per language through the form** (`AC-18`) | No test may send a message to the form service. The local tests answer in its place | **Tried by the author on 2026-12-06 about 21:37: not sent, in all three languages** (DEF-12, open) |
+| N-03 | **Lighthouse on the public site** (`NFR-06`: "the deployed site is measured too") | **Not measured.** The site came up at 21:28 on the day of the deadline. The host also puts its own browser check in front of the first request, which a measuring tool meets as an extra page. Seen instead: the host compresses with Brotli (2.4), and it re-encodes the PNG, JPEG and WebP pictures on the way out (`docs/08-launch.md`, L-04) | Iteration 2; if the browser check cannot be passed by Lighthouse, that is recorded as a limit of the host |
 | N-04 | **Real Safari, Firefox on a desktop, a browser on Windows, a phone** (`NFR-08`) | Playwright's Firefox and WebKit are builds for testing, without a screen. They are not the browsers people use, and the WebKit of Playwright is not Safari on an iPhone | The author and a second person: `docs/evidence/manual/2026-12-05-cross-browser-checklist.md` (**not run yet**; real Safari on the author's Mac was looked at on 2026-12-06 for the glass and the ink only, `docs/evidence/screenshots/safari/`) |
 | N-05 | **The Russian and Kazakh texts** (`NFR-10`) | A machine can compare keys, not meaning | The author with a native speaker of Kazakh: `docs/evidence/manual/2026-12-06-translation-review-checklist.md` (84 strings, **not reviewed yet**) |
 | N-06 | **The manual user test** (`NFR-02`) | It needs a person who has not seen the site | Phase 6; no protocol is written yet |

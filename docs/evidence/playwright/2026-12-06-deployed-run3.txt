@@ -1,0 +1,75 @@
+compdef:153: _comps: assignment to invalid subscript range
+
+> tsis01-personal-site@0.1.0 test:deployed
+> DEPLOYED_URL=https://yergali-ussibaliyev.great-site.net playwright test --project=chromium
+
+
+Running 37 tests using 1 worker
+
+  ✓   1 [chromium] › tests/deployed.spec.mjs:56:1 › the site is up: Home in English is our page (676ms)
+  ✓   2 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/ (668ms)
+  ✓   3 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/about/ (656ms)
+  ✓   4 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/education/ (647ms)
+  ✓   5 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/projects/ (647ms)
+  ✓   6 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/plans/ (641ms)
+  ✓   7 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/ (675ms)
+  ✓   8 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/thanks/ (664ms)
+  ✓   9 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/ (685ms)
+  ✓  10 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/about/ (665ms)
+  ✓  11 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/education/ (844ms)
+  ✓  12 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/projects/ (1.1s)
+  ✓  13 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/plans/ (669ms)
+  ✓  14 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/ (648ms)
+  ✓  15 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/thanks/ (644ms)
+  ✓  16 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/ (703ms)
+  ✓  17 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/about/ (677ms)
+  ✓  18 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/education/ (661ms)
+  ✓  19 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/projects/ (675ms)
+  ✓  20 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/plans/ (664ms)
+  ✓  21 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/ (682ms)
+  ✓  22 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/thanks/ (661ms)
+  ✓  23 [chromium] › tests/deployed.spec.mjs:74:1 › AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font (678ms)
+  ✓  24 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /en/ answers 404 with the page in that language (660ms)
+  ✓  25 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /ru/ answers 404 with the page in that language (654ms)
+  ✓  26 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /kk/ answers 404 with the page in that language (655ms)
+  ✓  27 [chromium] › tests/deployed.spec.mjs:113:1 › AC-26 an address outside the language folders answers 404 with the English page (644ms)
+  ✓  28 [chromium] › tests/deployed.spec.mjs:120:1 › AC-27 http:// is sent to https:// (1.1s)
+  ✓  29 [chromium] › tests/deployed.spec.mjs:134:1 › NFR-05 the security headers reach the browser (639ms)
+  ✓  30 [chromium] › tests/deployed.spec.mjs:151:1 › NFR-06 observed: whether the host compresses the page, the style sheet and a script (1.4s)
+  ✘  31 [chromium] › tests/deployed.spec.mjs:171:1 › NFR-05 a folder shows no list of files, and .htaccess cannot be read (1.7s)
+  -  32 [chromium] › tests/deployed.spec.mjs:182:1 › AC-31 sitemap.xml, robots.txt, favicon and share images are served
+  -  33 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in en
+  -  34 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in ru
+  -  35 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in kk
+  -  36 [chromium] › tests/deployed.spec.mjs:240:1 › NFR-04 the only cookie is the one of the host's browser check
+  -  37 [chromium] › tests/deployed.spec.mjs:247:1 › the contact form on the public site points at the form service and at our confirmation page
+
+
+  1) [chromium] › tests/deployed.spec.mjs:171:1 › NFR-05 a folder shows no list of files, and .htaccess cannot be read 
+
+    Error: apiRequestContext.get: socket hang up (ECONNRESET)
+    Call log:
+      - → GET https://yergali-ussibaliyev.great-site.net/.htaccess
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - cookie: __test=[value of the host's check cookie]
+
+
+      175 |   expect(body).not.toContain('Index of');
+      176 |   expect(folder.status()).not.toBe(200);
+    > 177 |   const rules = await context.request.get(`${ORIGIN}/.htaccess`);
+          |                                       ^
+      178 |   note(`/.htaccess: status ${rules.status()}`);
+      179 |   expect(rules.status()).not.toBe(200);
+      180 | });
+        at <repo>/tests/deployed.spec.mjs:177:39
+
+    Error Context: test-results/deployed-NFR-05-a-folder-s-4b6ee-and-htaccess-cannot-be-read-chromium/error-context.md
+
+    Error Context: test-results/deployed-NFR-05-a-folder-s-4b6ee-and-htaccess-cannot-be-read-chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/deployed.spec.mjs:171:1 › NFR-05 a folder shows no list of files, and .htaccess cannot be read 
+  6 did not run
+  30 passed (26.8s)

@@ -80,7 +80,8 @@ playwright.config.mjs         the test configuration: three browsers, the local 
                               public address when DEPLOYED_URL is set
 .claude/commands/             shared Claude Code commands (log-exchange)
 .githooks/pre-commit          blocks a commit if docs/ still contains a private value
-package.json                  dev-time tooling only (Playwright, Mermaid, sharp, Lighthouse); no site dependency
+package.json                  dev-time tooling only (Playwright, Mermaid, sharp, Lighthouse, axe-core,
+                              html-validate); no site dependency
 content/{en,ru,kk}.json       every text string: content, UI labels, validation, metadata
 content/site.json             values that are the same in every language: site address,
                               profile links, address and public key of the form service
@@ -153,7 +154,9 @@ prototypes/a … e/             the five design variants (Home, Education, type 
 probe/                        throwaway files and a checklist for testing the real host; run by
                               the author, never deployed with the site
 dist/                         build output, git-ignored, uploaded to htdocs/
-report/                       (planned) sources and build script for the submission PDFs
+report/                       sources and build script for the submission package: `node report/build.mjs`
+                              writes 01_Report.pdf, 03_AI_Evidence.pdf and 04_Demo.txt into report/out/
+                              (git-ignored); see report/README.md
 docs/
   01-requirements.md          FR, NFR, user stories, ACs, backlog, checkpoint log
   02-content-privacy-ethics.md content inventory, privacy classification, risks
@@ -174,7 +177,11 @@ docs/
                               author must review are flagged I-01 …
   06-testing.md               test plan, results, traceability matrix (AC and NFR to tests and
                               evidence), defects found, what is not tested by a machine
-  07-agentic-review.md, reflection.md   (planned)
+  06-security-review.md       the written security and dependability review (NFR-04, NFR-05, NFR-09)
+  06-user-test.md             the protocol of the manual user test; the results are filled in by the author
+  07-agentic-review.md        the 14 findings of the review subagent of Phase 6, how each was checked,
+                              the author's triage and what was done
+  reflection.md               (planned) the author's reflection
   08-launch.md                upload steps and the check of each .htaccess block; known limitations
                               (L-01 to L-03); the deployment record is filled in after the upload
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md (it also records

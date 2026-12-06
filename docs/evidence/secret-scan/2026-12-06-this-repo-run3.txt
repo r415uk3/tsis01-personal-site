@@ -1,0 +1,10 @@
+# gitleaks 8.30.1, 2026-12-06 21:35 (Asia/Almaty), working tree with the fixes of Phase 6 not yet committed (head ecf2cab)
+
+$ gitleaks dir . --no-banner
+9:35PM INF scanned ~159458623 bytes (159.46 MB) in 27.7s
+9:35PM INF no leaks found
+
+$ gitleaks git . --no-banner
+9:35PM INF 95 commits scanned.
+9:35PM INF scanned ~16722230 bytes (16.72 MB) in 2.86s
+9:35PM INF no leaks found

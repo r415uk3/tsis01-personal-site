@@ -3,7 +3,7 @@
   "note": "Written by tests/a11y.spec.mjs (AC-38). Lowest contrast between the text colour of a glass control and the pixels behind its text, read from a screenshot with the text made see-through. Needed: 4.5:1.",
   "results": {
     "/en/ light, 1440 x 900": {
-      "measured": "2026-12-06T13:29:59.907Z",
+      "measured": "2026-12-06T16:19:40.347Z",
       "lowest": {
         ".nav-pill over only ink #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
         ".lang-switch over only ink #000000": "6.58:1 (at \"English\")",
@@ -25,7 +25,7 @@
       }
     },
     "/en/ light, 390 x 844": {
-      "measured": "2026-12-06T13:30:22.831Z",
+      "measured": "2026-12-06T16:20:03.184Z",
       "lowest": {
         ".nav-pill over only ink #000000": "7.84:1 (at \"Yergali Ussibaliyev\")",
         ".lang-switch over only ink #000000": "6.41:1 (at \"English\")",
@@ -51,7 +51,7 @@
       }
     },
     "/en/ dark, 1440 x 900": {
-      "measured": "2026-12-06T13:30:42.650Z",
+      "measured": "2026-12-06T16:20:23.066Z",
       "lowest": {
         ".nav-pill over only ink #ecebe7": "7.28:1 (at \"Yergali Ussibaliyev\")",
         ".lang-switch over only ink #ecebe7": "5.34:1 (at \"English\")",
@@ -73,7 +73,7 @@
       }
     },
     "/en/ dark, 390 x 844": {
-      "measured": "2026-12-06T13:31:05.995Z",
+      "measured": "2026-12-06T16:20:46.425Z",
       "lowest": {
         ".nav-pill over only ink #ecebe7": "7.28:1 (at \"Yergali Ussibaliyev\")",
         ".lang-switch over only ink #ecebe7": "5.34:1 (at \"English\")",

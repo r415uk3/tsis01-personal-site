@@ -1,0 +1,69 @@
+compdef:153: _comps: assignment to invalid subscript range
+
+> tsis01-personal-site@0.1.0 test:deployed
+> DEPLOYED_URL=https://yergali-ussibaliyev.great-site.net playwright test --project=chromium
+
+
+Running 37 tests using 1 worker
+
+  ✓   1 [chromium] › tests/deployed.spec.mjs:56:1 › the site is up: Home in English is our page (2.5s)
+  ✓   2 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/ (1.9s)
+  ✓   3 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/about/ (1.0s)
+  ✓   4 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/education/ (2.1s)
+  ✓   5 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/projects/ (1.1s)
+  ✓   6 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/plans/ (660ms)
+  ✓   7 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/ (672ms)
+  ✓   8 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /en/contact/thanks/ (644ms)
+  ✓   9 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/ (885ms)
+  ✓  10 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/about/ (652ms)
+  ✓  11 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/education/ (661ms)
+  ✓  12 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/projects/ (661ms)
+  ✓  13 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/plans/ (660ms)
+  ✓  14 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/ (693ms)
+  ✘  15 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/thanks/ (22.5s)
+  -  16 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/
+  -  17 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/about/
+  -  18 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/education/
+  -  19 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/projects/
+  -  20 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/plans/
+  -  21 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/
+  -  22 [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /kk/contact/thanks/
+  -  23 [chromium] › tests/deployed.spec.mjs:74:1 › AC-07 a Kazakh page declares UTF-8 and shows the Kazakh letters in the site font
+  -  24 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /en/ answers 404 with the page in that language
+  -  25 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /ru/ answers 404 with the page in that language
+  -  26 [chromium] › tests/deployed.spec.mjs:103:3 › AC-26 an address that does not exist under /kk/ answers 404 with the page in that language
+  -  27 [chromium] › tests/deployed.spec.mjs:113:1 › AC-26 an address outside the language folders answers 404 with the English page
+  -  28 [chromium] › tests/deployed.spec.mjs:120:1 › AC-27 http:// is sent to https://
+  -  29 [chromium] › tests/deployed.spec.mjs:134:1 › NFR-05 the security headers reach the browser
+  -  30 [chromium] › tests/deployed.spec.mjs:151:1 › NFR-06 observed: whether the host compresses the page, the style sheet and a script
+  -  31 [chromium] › tests/deployed.spec.mjs:171:1 › NFR-05 a folder shows no list of files, and .htaccess cannot be read
+  -  32 [chromium] › tests/deployed.spec.mjs:182:1 › AC-31 sitemap.xml, robots.txt, favicon and share images are served
+  -  33 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in en
+  -  34 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in ru
+  -  35 [chromium] › tests/deployed.spec.mjs:211:3 › AC-28 no request to another origin, no error in the console: every page in kk
+  -  36 [chromium] › tests/deployed.spec.mjs:240:1 › NFR-04 the only cookie is the one of the host's browser check
+  -  37 [chromium] › tests/deployed.spec.mjs:247:1 › the contact form on the public site points at the form service and at our confirmation page
+
+
+  1) [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/thanks/ 
+
+    TimeoutError: page.waitForFunction: Timeout 20000ms exceeded.
+
+      33 |   if (!(await isOurs())) {
+      34 |     // The check page reloads the address by itself (it adds "?i=1").
+    > 35 |     await page.waitForFunction(() => document.querySelector('link[rel="icon"][href^="/assets/"]'), null, { timeout: 20_000 });
+         |                ^
+      36 |     response = await page.goto(path, { waitUntil: 'load' });
+      37 |   }
+      38 |   return response;
+        at open (<repo>/tests/deployed.spec.mjs:35:16)
+        at <repo>/tests/deployed.spec.mjs:66:24
+
+    Error Context: test-results/deployed-every-page-answer-ce01b-language-ru-contact-thanks--chromium/error-context.md
+
+    Error Context: test-results/deployed-every-page-answer-ce01b-language-ru-contact-thanks--chromium/error-context.md
+
+  1 failed
+    [chromium] › tests/deployed.spec.mjs:65:5 › every page answers 200 with its language: /ru/contact/thanks/ 
+  22 did not run
+  14 passed (43.5s)

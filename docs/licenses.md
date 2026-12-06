@@ -15,10 +15,12 @@ list is part of the deployed site unless the last column says so.
 | `axe-core` | 4.14.1 | The accessibility rules that `tests/a11y.spec.mjs` runs on every page (`AC-23`). It was already installed as a part of `lighthouse`; since 2026-12-06 it is named in `package.json` because the tests load it themselves | MPL-2.0 (used unchanged) | No |
 | `html-validate` | 11.26.0 | Checks every built page for valid HTML (`scripts/validate-html.mjs`) | MIT | No |
 | gitleaks | 8.30.1 | Secret scans | MIT | No |
+| pandoc | 3.11 | Markdown to HTML for the submission PDFs (`report/build.mjs`); installed on the development machine, not an npm package | GPL-2.0-or-later (used as a program, unchanged) | No |
 | ffmpeg | 9.0.2 | Redacting screenshots, preparing images | LGPL-2.1-or-later (the Homebrew build also contains GPL parts) | No |
 | Git, GitHub | | Version control, backup | GPL-2.0 (Git) | No |
 
-The four npm packages bring 194 further packages with them (for example the D3 libraries
+The six npm packages bring further packages with them: `package-lock.json` lists 236
+entries under `node_modules/`, the six included (for example the D3 libraries
 that Mermaid draws with, and the many parts of Lighthouse). They are installed only by
 `npm install` on the development
 machine and are pinned in `package-lock.json`. Their licences are summarised below; the
@@ -117,11 +119,10 @@ then reduced to those, with the weights actually shipped.
 
 | Item | Source | Licence or permission |
 |---|---|---|
-| Portrait | Graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 | No written licence; risk accepted by the author (`docs/02-content-privacy-ethics.md`, E-2) |
 | Icons and graphics | Drawn for this project | Own work |
-| Portrait of the author | His photo from the graduation photo session (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats and the halftone masks, all made from it by `scripts/render-portrait.mjs`. Until the author chose the portrait treatment on 2026-12-05, a coarse screen and a portrait in letters were published too; they are removed from the current tree and remain in earlier commits | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
+| Portrait of the author | His photo from the graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats and the halftone masks, all made from it by `scripts/render-portrait.mjs`. Until the author chose the portrait treatment on 2026-12-05, a coarse screen and a portrait in letters were published too; they are removed from the current tree and remain in earlier commits | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
 | Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the current tree, and since the same day the script no longer draws it. Pictures of it remain in earlier commits; the author decided to leave them there ("a drawn render, not a real person") | Own work |
-| Text | The author's interview answers; translations drafted by Claude Code and reviewed by the author | All rights reserved (`LICENSE`) |
+| Text | The author's interview answers; translations drafted by Claude Code. The author's review of the flagged Russian and Kazakh strings is open (`docs/06-testing.md`, N-05) | All rights reserved (`LICENSE`) |
 
 ## Design references
 
