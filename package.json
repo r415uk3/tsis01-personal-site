@@ -9,6 +9,12 @@
     "build": "node scripts/build.mjs",
     "check:i18n": "node scripts/check-i18n.mjs",
     "preview": "node scripts/serve.mjs dist 4175",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:deployed": "DEPLOYED_URL=https://yergali-ussibaliyev.great-site.net playwright test --project=chromium",
+    "validate": "node scripts/validate-html.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "lighthouse": "node scripts/run-lighthouse.mjs",
     "share-images": "node scripts/render-share-images.mjs",
     "diagrams": "node scripts/render-diagrams.mjs",
     "screenshot": "node scripts/screenshot.mjs",
@@ -19,6 +25,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "axe-core": "4.14.1",
+    "html-validate": "11.26.0",
     "lighthouse": "13.7.0",
     "mermaid": "12.4.1",
     "sharp": "0.35.6"
