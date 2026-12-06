@@ -408,9 +408,10 @@ for (const address of [CHOOSER, ...SITE_PAGES]) {
 
   if (address === CHOOSER) continue;
 
-  // Home and Contact in English are walked to the end and back again, the other pages
-  // for 8 stops.
-  const whole = address.lang === 'en' && (address.page.id === 'home' || address.page.id === 'contact');
+  // Home in English and Contact in all three languages (the form) are walked to the end
+  // and back again, the other pages for 8 stops. Not every page: the walk is slow, and in
+  // Firefox it is the test that sometimes fails for a reason outside the site (DEF-08).
+  const whole = address.page.id === 'contact' || (address.lang === 'en' && address.page.id === 'home');
   test(`AC-22 tab order and focus indicator: ${address.name} (${whole ? 'every stop, there and back' : 'first 8 stops'})`, async ({ page, browserName }) => {
     const tabKey = tabKeyOf(browserName);
     await page.goto(address.path);

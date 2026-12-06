@@ -154,13 +154,16 @@
   }
 
   // ---------- 5. The chosen language ----------
-  // Every link that changes the language carries the attribute hreflang. When a visitor
-  // follows one, its language is remembered in the browser (never sent anywhere). The
+  // The links that change the language stand in the language switch of the header and in
+  // the chooser at the site root; each carries the attribute hreflang. When a visitor
+  // follows one, its language is remembered in the browser (never sent anywhere). A link
+  // to another site may carry hreflang too (the privacy statement of the form service on
+  // Contact): it does not change the language of this site and is not remembered. The
   // language chooser at the site root uses it to mark one language as suggested: the
   // remembered one or, failing that, the first language of the browser that the site has.
   // It only marks; it never redirects (FR-01).
   document.addEventListener('click', function (event) {
-    var link = event.target.closest ? event.target.closest('a[hreflang]') : null;
+    var link = event.target.closest ? event.target.closest('.lang-switch a[hreflang], .chooser a[hreflang]') : null;
     if (link) {
       try {
         localStorage.setItem('lang', link.getAttribute('hreflang'));

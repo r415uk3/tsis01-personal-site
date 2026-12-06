@@ -201,7 +201,7 @@
 }
 
 @supports (backdrop-filter: blur(1px)) {
-  /* The filter #portrait-lens stands in the figure, next to the lens (snippet.html). In
+  /* The filter #portrait-lens stands in the figure, next to the lens (templates/home.html). In
      the outer fifth of the circle it fetches every pixel from a little nearer to the
      centre (lens-map.svg says where and how far), so a line of the picture bends where
      it reaches the rim, as it does under a drop of glass. Only Chromium browsers draw an

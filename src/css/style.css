@@ -317,8 +317,8 @@ main {
 }
 
 /* The signature: a year as four large digits that stand on the grid lines, one digit on
-   one column. --module is one column plus one gutter. A digit of Golos Text 900 is
-   0.65 em wide on average (measured: 0.63 to 0.67 em; --digit-width), so the font size
+   one column. --module is one column plus one gutter. A digit of Rubik 900 is
+   0.7 em wide (measured; --digit-width in section 1), so the font size
    below makes one digit as wide as one column, and the letter-spacing puts one gutter
    between the digits. */
 .year {
@@ -585,14 +585,11 @@ main {
 }
 
 .site-menu a[aria-current],
-.site-menu .is-current,
-.lang-switch a[aria-current],
-.lang-switch .is-current {
+.lang-switch a[aria-current] {
   font-weight: 600;
 }
 
-.site-menu a[aria-current]::after,
-.site-menu .is-current::after {
+.site-menu a[aria-current]::after {
   background: var(--color-red);
   transform: scaleX(1);
 }
@@ -717,7 +714,7 @@ html[data-theme="dark"] .theme-icon--dark {
     display: flex;
   }
 
-  /* The pill becomes a little more compact once the page has been scrolled (motion.js
+  /* The pill becomes a little more compact once the page has been scrolled (site.js
      sets the class). Only a transform, so nothing else on the page moves. */
   html.scrolled .nav-pill {
     transform: scale(0.92);
@@ -825,16 +822,9 @@ html[data-theme="dark"] .theme-icon--dark {
 }
 
 /* The portrait: only its place, the 4:5 box of the placeholder and the credit line are
-   styled here. Everything inside belongs to portrait/portrait.css. */
+   styled here. Everything inside belongs to portrait.css. */
 .portrait {
   margin-top: var(--space-3);
-}
-
-.portrait > img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
 }
 
 .portrait figcaption {
@@ -1012,7 +1002,7 @@ html[data-theme="dark"] .theme-icon--dark {
   border-top: 2px solid var(--color-ink);
 }
 
-/* The red rule beside the first grid line. It is as tall as the page, and motion.js
+/* The red rule beside the first grid line. It is as tall as the page, and site.js
    scales it to the share of the page that has been read (--progress, from 0 to 1).
    Without JavaScript --progress is not set and the whole rule is shown. */
 .reading-rule {
@@ -1139,6 +1129,8 @@ html[data-theme="dark"] .theme-icon--dark {
 }
 
 /* ---------- 12. Wider screens ---------- */
+/* There is no section 11: in the prototype it was the type specimen, which is not part of
+   the site. The numbers stay as they are because comments in other files name them. */
 
 @media (min-width: 43.75em) {
   /* Home: status line, name, the two other spellings and the role line in columns 1
@@ -1372,9 +1364,11 @@ html.js:not(.arrived) .reveal {
   animation-delay: calc(var(--type-start) + var(--col, 1) * var(--type-step));
 }
 
+/* Only a slide, no fade: a line that starts at opacity 0 is not counted as painted, and
+   the largest line of the page then came too late for the target of NFR-06 (largest
+   contentful paint under 2.5 s; docs/06-testing.md, DEF-06; ADR-003). */
 @keyframes type-in {
   from {
-    opacity: 0;
     transform: translateX(calc(-1 * var(--gutter)));
   }
 }
@@ -1488,7 +1482,7 @@ html.js:not(.arrived) .reveal {
   to { transform: translateX(0%); }
 }
 
-/* The fallback (motion.js sets the class "io" where the block above does not apply): the
+/* The fallback (site.js sets the class "io" where the block above does not apply): the
    same blot, played once when the block enters the window, each line a little later than
    the one before (--n is the number of the line). */
 .io .ink:not(.is-in) .ink__line {
@@ -1566,7 +1560,7 @@ html.js:not(.arrived) .reveal {
 /* ---------- 16. The held hero ---------- */
 
 /* On a wide window the hero of Home stays where it is while the next band is pulled over
-   it like a sheet, and it blurs a little while it is being covered. motion.js sets the
+   it like a sheet, and it blurs a little while it is being covered. site.js sets the
    class "holding" on a wide window, never under reduced motion, and writes --hold-top:
    0 when the hero fits into the window; when the hero is taller, the (negative) distance
    by which it must scroll up first, so that its lower edge rests on the lower edge of the

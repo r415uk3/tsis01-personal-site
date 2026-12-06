@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
   <!-- The displacement map of the portrait lens (see section 5 of portrait.css and the
-       filter #portrait-lens in snippet.html). It is the round sister of ../glass-map.svg.
+       filter #portrait-lens in templates/home.html). It is the round sister of ../glass-map.svg.
        The filter stretches this picture over the lens and reads it as instructions: the
        red value of a pixel says how far to fetch the picture from the right or the left,
        the green value how far from below or above. 128 (half) means "do not move". The

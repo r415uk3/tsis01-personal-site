@@ -361,8 +361,10 @@ sitemap += '</urlset>\n';
 write(path.join(OUT, 'sitemap.xml'), sitemap);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${cfg.origin}/sitemap.xml\n`);
 
-// ---------- 8. Last checks on what was written ----------
-// The built site must not contain a placeholder that was left unfilled (NFR-11).
+// ---------- 8. A last warning ----------
+// The share images are drawn by hand (scripts/render-share-images.mjs) and committed; the
+// build only says when they are missing. That no placeholder is left in the built pages
+// (NFR-11) is checked elsewhere: scripts/check-links.mjs and tests/content.spec.mjs.
 
 if (!existsSync(path.join(OUT, 'assets/img/og/og-en.png'))) {
   console.warn('Warning: the share images are missing. Run: node scripts/render-share-images.mjs');

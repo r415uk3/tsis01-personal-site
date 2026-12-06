@@ -115,6 +115,22 @@ for (const lang of LANGS) {
     // Both values stay in the browser. Still no cookie.
     expect(await context.cookies()).toEqual([]);
   });
+
+  // Found by the review of Phase 6 (docs/07-agentic-review.md, R-01): the link to the
+  // privacy statement of the form service carries hreflang="en", and a click on it was
+  // remembered as the visitor's language. Only the language switch and the chooser may
+  // do that.
+  test(`NFR-04 [${lang}] a link to another site that carries hreflang is not remembered as the language`, async ({ page }) => {
+    await page.goto(`/${lang}/contact/`);
+    const link = page.locator('main a[hreflang][href^="https://"]');
+    await expect(link).toHaveCount(1);
+
+    // The test keeps the browser from following the link (nothing leaves the machine);
+    // the script of the site sees the click all the same.
+    await link.evaluate((element) => element.addEventListener('click', (event) => event.preventDefault()));
+    await link.click();
+    expect(await storedKeys(page)).toEqual([]);
+  });
 }
 
 // ---------- NFR-05: the Content Security Policy ----------

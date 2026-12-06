@@ -615,13 +615,9 @@ test.describe('JavaScript off', () => {
   // AC-41 says: "Given JavaScript is switched off [...] then every line is sharp from the
   // start and nothing moves." This test asserts exactly that.
   //
-  // KNOWN TO FAIL on 2026-12-06 in Chromium 159, Firefox 159 and WebKit 27.2. All three
-  // can tie an animation to the scroll position, and that part of the style sheet
-  // (style.css section 14, "@supports (animation-timeline: view())") needs no script. So
-  // without JavaScript the lines are blots below the window and set while they scroll
-  // in, exactly as with JavaScript. They are sharp from the start only in a browser
-  // without scroll-driven animation. The test is left as the criterion is written; the
-  // author decides whether the criterion or the style sheet changes.
+  // It failed in all three browsers until DEF-03 was fixed (docs/06-testing.md): the
+  // scroll-linked part of the style sheet needed no script. Now it applies only under
+  // the class "js", which theme.js sets.
   test('AC-41: with JavaScript off every line is sharp from the start and nothing moves', async ({ page }) => {
     for (const lang of LANGS) {
       await page.goto(url(lang, HOME));
@@ -638,11 +634,11 @@ test.describe('JavaScript off', () => {
         const blots = states.filter((state) => describeLine(state) !== PLAIN).length;
         mostBlots = Math.max(mostBlots, blots);
       }
-      expect.soft(mostBlots, `ink lines on ${url(lang, HOME)} that were not plain text at one scroll position`).toBe(0);
+      expect(mostBlots, `ink lines on ${url(lang, HOME)} that were not plain text at one scroll position`).toBe(0);
 
       // "Nothing moves": the browser knows of no animation on the ink lines.
       const inkAnimations = (await page.evaluate(listAnimations)).filter((entry) => entry.startsWith('ink-'));
-      expect.soft(inkAnimations.length, `animations on the ink lines of ${url(lang, HOME)}`).toBe(0);
+      expect(inkAnimations.length, `animations on the ink lines of ${url(lang, HOME)}`).toBe(0);
     }
   });
 });

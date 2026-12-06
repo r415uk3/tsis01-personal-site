@@ -26,8 +26,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/favicon-32.png">
   <link rel="apple-touch-icon" href="/assets/img/icons/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <script src="/assets/js/theme.js?v={{page.version}}"></script>
+  <!-- The same order as in layout.html: the style sheet stands before theme.js, and
+       theme.js runs before the first paint (no "defer"). -->
   <link rel="stylesheet" href="/assets/css/site.css?v={{page.version}}">
+  <script src="/assets/js/theme.js?v={{page.version}}"></script>
   <script src="/assets/js/site.js?v={{page.version}}" defer></script>
 </head>
 <body>
