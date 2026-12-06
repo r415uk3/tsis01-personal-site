@@ -1,0 +1,70 @@
+/* pages.css: the few rules that the pages beyond the prototype need (About, Projects,
+   Plans, Contact, the language chooser). The prototype showed Home and Education; the
+   other pages are built from the same parts (page head, bands, entries, rows), and this
+   file only adds what those parts did not have yet. No new colour, typeface or effect. */
+
+/* The name in the two other scripts, under the name on Home and on the language chooser:
+   a middle dot stands between them. */
+.hero__names span + span::before {
+  content: " · ";
+}
+
+/* A band without a year (About, Projects, Contact): its name stands where the years
+   stand on Education. It is a heading, so it takes the size and weight of a section title. */
+h2.band__years {
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+}
+
+/* Some languages put the year first ("2026 жылдың қаңтарынан бері"): the words after a
+   year stand under it, as "(expected)" does in the fact with two years. */
+@media (min-width: 43.75em) {
+  .fact:not(.fact--range) > .word--after {
+    grid-row: 3;
+  }
+
+  .fact:not(.fact--range):has(.word--after) > .fact__what {
+    grid-row: 2 / span 2;
+  }
+}
+
+/* Projects: role and technologies as a short list of name and value under the description. */
+.facts {
+  margin: var(--space-2) 0 0;
+}
+
+.facts > div {
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--color-ink);
+}
+
+.facts dt {
+  font-size: var(--size-meta);
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* Skills: the boxed labels of the subjects, in a row that wraps. */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.skills .label {
+  margin-top: 0;
+}
+
+/* The language chooser: the suggested language carries the red bar of a row that is
+   pointed at, so the suggestion does not depend on its small line of text alone. */
+.chooser .row.is-suggested::before {
+  transform: scaleX(1);
+}
+
+.chooser .row.is-suggested > * {
+  transform: translateX(var(--gutter));
+}

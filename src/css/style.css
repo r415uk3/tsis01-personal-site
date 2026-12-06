@@ -1,0 +1,1599 @@
+/* The style sheet of the site, taken over from the approved prototype "b-final" (ADR-003): direction B (Swiss grid) with a light and a dark theme.
+   One typeface for reading (Golos Text), one for routes and the status line (IBM Plex
+   Mono), black on white or off-white on near-black, one red, and a column grid whose
+   lines are drawn on the page. The page itself is flat; only the floating controls
+   (navigation pill, language switcher, menu sheet) are glass.
+   Mobile first: 4 columns on a phone, 12 columns from 700 px, the wide layout from 1200 px. */
+
+/* ---------- 1. Design tokens ---------- */
+
+:root {
+  color-scheme: light; /* tells the browser which scrollbars and form colours to draw */
+
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-ink-soft: #595959; /* quiet text: routes, status line, photo credit */
+  --color-red: #e30613;      /* "here and now": current page, current year, reading position, focus */
+  --color-line: #e8e8e8;     /* the grid lines; decoration, never text */
+
+  --year-stroke: 0.03em;     /* outline of a year that is only expected */
+
+  /* Glass (section 5). */
+  --glass-tint: rgb(255 255 255 / 0.62);  /* the frosted body */
+  --glass-edge: rgb(255 255 255 / 0.95);  /* light on the top edge */
+  --glass-line: rgb(0 0 0 / 0.12);        /* the outline and the dark bottom edge */
+  --glass-shadow: rgb(0 0 0 / 0.16);      /* the shadow that lifts the glass off the page */
+  --glass-thumb: rgb(0 0 0 / 0.09);       /* the pad under the current language */
+
+  --font-sans: 'Golos Text Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Two display roles (the author's choice of 2026-12-05, ADR-003):
+     --font-display is Rubik 900: the name, the page titles and the year numerals.
+     --digit-width is the width of one digit of Rubik 900 in em (measured), which the year
+     numerals need to stand one digit on one column.
+     --font-statement is Golos Text 800: the large statements (section 14). */
+  --font-display: 'Rubik Variable', sans-serif;
+  --weight-display: 900;
+  --digit-width: 0.7;
+  --font-statement: var(--font-sans);
+  --weight-statement: 800;
+  --headline-spacing: -0.035em; /* how tight the letters of a large statement stand */
+
+  /* Few sizes on purpose. Hierarchy comes from size and weight only. */
+  --size-meta: 0.875rem;      /* 14 px: credit, labels, routes, status line */
+  --size-nav: 0.9375rem;      /* 15 px: the floating controls */
+  --size-text: 1rem;          /* 16 px on a phone, 17 px from 700 px: everything that is read */
+  --size-title: 1.375rem;     /* 22 px: section titles, subject names, words beside a year */
+  --size-statement: 1.5rem;   /* 24 px on a phone, 34 px from 700 px */
+  --size-display: 14cqw;      /* the name and the page title; 1cqw = 1% of the width of <main> */
+  --size-headline: 2rem;           /* 32 px on a phone: the large statement in the display face */
+
+  /* The grid: --cols columns, a --gutter between them, a --margin left and right. */
+  --cols: 4;
+  --margin: 1rem;
+  --gutter: 0.5rem;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 3rem;
+  --space-5: 5rem;
+
+  /* The floating controls. */
+  --float-top: 0.75rem;     /* their distance from the top of the window */
+  --float-height: 3rem;     /* 48 px, so every control in them is a 44 px tap target */
+  --glass-radius: 1.75rem;  /* more than half of 48 px: a pill; a rounded corner on the taller menu sheet */
+  --glass-rim: 0.3125rem;   /* 5 px of clear glass around the frosted body */
+  --header-room: var(--space-3); /* space above the first block of a page */
+
+  /* Motion: one curve for things that arrive, one for the lines that fall. */
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-fall: cubic-bezier(0.5, 0, 0.9, 0.5);
+  --type-start: 350ms;  /* the type starts to appear this long after the first line */
+  --type-step: 40ms;    /* extra delay for every column further to the right */
+}
+
+/* The dark theme. The values stand twice, and the two blocks must stay identical:
+   the first is used when the system is dark and the visitor chose nothing (or JavaScript
+   is off), the second when the visitor chose "dark" with the button. A visitor who chose
+   "light" gets neither. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #0e0e10;
+    --color-ink: #ecebe7;
+    --color-ink-soft: #a5a4a0;
+    --color-line: #222225;
+    --year-stroke: 0.022em;
+    --glass-tint: rgb(14 14 16 / 0.72);
+    --glass-edge: rgb(255 255 255 / 0.3);
+    --glass-line: rgb(255 255 255 / 0.12);
+    --glass-shadow: rgb(0 0 0 / 0.55);
+    --glass-thumb: rgb(236 235 231 / 0.12);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #0e0e10;
+  --color-ink: #ecebe7;
+  --color-ink-soft: #a5a4a0;
+  --color-line: #222225;
+  --year-stroke: 0.022em;
+  --glass-tint: rgb(14 14 16 / 0.72);
+  --glass-edge: rgb(255 255 255 / 0.3);
+  --glass-line: rgb(255 255 255 / 0.12);
+  --glass-shadow: rgb(0 0 0 / 0.55);
+  --glass-thumb: rgb(236 235 231 / 0.12);
+}
+
+@media (min-width: 43.75em) {
+  :root {
+    --cols: 12;
+    --margin: 2rem;
+    --gutter: 1rem;
+    --size-text: 1.0625rem;
+    --size-display: 9.4cqw;
+    --size-statement: 2.125rem;
+    --size-headline: 5cqw;         /* 72 px in a 1440 px window */
+    --float-top: 1rem;
+  }
+}
+
+@media (min-width: 75em) {
+  :root {
+    --margin: 3rem;
+    --gutter: 1.5rem;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  /* A link to a place in the page, and keyboard focus, stop below the floating controls
+     instead of under them. */
+  scroll-padding-top: calc(var(--float-top) + var(--float-height) + var(--space-2));
+}
+
+body {
+  position: relative; /* the grid lines are positioned against the whole page */
+  min-height: 100vh;
+  margin: 0;
+  font-size: var(--size-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* The display size and the year numerals are measured against the width of <main>
+   (container query units), so a scrollbar cannot push them off the grid. */
+main {
+  container-type: inline-size;
+}
+
+/* ---------- 3. The grid ---------- */
+
+/* Every band of the page is one of these: the same columns, gutters and margins. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--margin);
+}
+
+/* A nested element that keeps using the column lines of its parent. */
+.subgrid {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+/* The visible lines: one hairline on the left edge of every column, over the whole page
+   height, behind the content. One more line closes the grid on the right. */
+.gridlines {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.gridlines span {
+  border-left: 1px solid var(--color-line);
+  transform-origin: top;
+}
+
+.gridlines span:nth-child(n + 5) {
+  display: none; /* a phone has 4 columns */
+}
+
+.gridlines::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: var(--margin);
+  border-left: 1px solid var(--color-line);
+  transform-origin: top;
+}
+
+@media (min-width: 43.75em) {
+  .gridlines span:nth-child(n + 5) {
+    display: block;
+  }
+}
+
+/* A heavy horizontal rule from margin to margin opens every band below the first. */
+.ruled::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-ink);
+}
+
+/* ---------- 4. Type roles ---------- */
+
+/* The name on Home and the page title elsewhere. */
+.display {
+  font-family: var(--font-display);
+  font-size: var(--size-display);
+  font-weight: var(--weight-display);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+
+/* A large sentence in text weight: the role line. */
+.statement {
+  font-size: var(--size-statement);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+/* A large statement in the display face: the introduction on Home and the line on the
+   closing sheet. */
+.headline {
+  font-family: var(--font-statement);
+  font-size: var(--size-headline);
+  font-weight: var(--weight-statement);
+  line-height: 1.04;
+  letter-spacing: var(--headline-spacing);
+}
+
+/* The second voice: routes, the status line and the request line, in the mono typeface. */
+.mono {
+  color: var(--color-ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--size-meta);
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+
+.section-title {
+  grid-column: 1 / -1;
+  padding-block: var(--space-2) var(--space-3);
+  font-size: var(--size-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* A small word that belongs to a year: "Since January", "to", "(expected)". */
+.word {
+  display: block;
+  font-size: var(--size-title);
+  line-height: 1.5;
+}
+
+/* The signature: a year as four large digits that stand on the grid lines, one digit on
+   one column. --module is one column plus one gutter. A digit of Golos Text 900 is
+   0.65 em wide on average (measured: 0.63 to 0.67 em; --digit-width), so the font size
+   below makes one digit as wide as one column, and the letter-spacing puts one gutter
+   between the digits. */
+.year {
+  --module: calc((100cqw - 2 * var(--margin) + var(--gutter)) / var(--cols));
+  display: block;
+  font-family: var(--font-display);
+  font-size: calc((var(--module) - var(--gutter)) / var(--digit-width));
+  font-weight: 900;
+  line-height: 0.82;
+  letter-spacing: var(--gutter);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Three states of time. A past year is solid, the current year is red, a year that is
+   only expected is drawn in outline. The words beside the year say the same thing, so
+   the meaning never depends on the colour. */
+.year--now {
+  color: var(--color-red);
+}
+
+.year--expected {
+  color: var(--color-paper);
+  -webkit-text-stroke: var(--year-stroke) var(--color-ink);
+  paint-order: stroke fill; /* the fill covers the inner half of the stroke */
+}
+
+/* A small boxed label: the programming language of a subject. */
+.label {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--size-meta);
+  font-weight: 600;
+}
+
+/* ---------- 5. Glass ---------- */
+
+/* The author's taste, and a deliberate exception to "no glass panels": only the controls
+   that float over the page are glass, never a block of content.
+
+   One glass element is built from back to front like this:
+     ::before  the rim: a ring 5 px wide in the colour of the tint; in Chromium browsers
+               the lens bends the page under it, in the others it is lightly blurred;
+     ::after   the frosted body: blurs and tints the page; it is 5 px smaller on every
+               side, so the rim stays visible around it;
+     the rim lines: light on the top edge, a dark line on the bottom edge, an outline
+               and a shadow, all drawn with box-shadow and never animated;
+     the content.
+
+   This first rule is the base that every browser understands: a solid surface. */
+.glass {
+  position: relative;
+  z-index: 0; /* keeps the two layers behind the content but in front of the page */
+  border-radius: var(--glass-radius);
+  background: var(--color-paper);
+  box-shadow:
+    inset 0 1px 0 var(--glass-edge),
+    inset 0 -1px 0 var(--glass-line),
+    0 0 0 1px var(--glass-line),
+    0 0.5rem 1.5rem var(--glass-shadow);
+}
+
+.glass::before,
+.glass::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  display: none;
+  pointer-events: none;
+}
+
+/* Where the browser can filter what lies behind an element, the surface becomes glass. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: none;
+  }
+
+  .glass::before,
+  .glass::after {
+    display: block;
+  }
+
+  /* The rim. Its tint is an ordinary border in the colour of the body, so every browser
+     draws it and the rim reads as glass everywhere.
+     Under the border lies the lens. The filter #glass-lens stands in every page; it moves
+     the pixels of the page inwards along the rim, so a grid line bends where it passes
+     under the edge. Only Chromium browsers draw an SVG filter behind an element.
+     Safari reads that line and draws nothing for it; the line with the prefix, which
+     only Safari reads, gives it a light blur instead. No browser has to be detected. */
+  .glass::before {
+    inset: 0;
+    border: var(--glass-rim) solid var(--glass-tint);
+    border-radius: inherit;
+    backdrop-filter: url(#glass-lens);
+    -webkit-backdrop-filter: blur(0.25rem);
+  }
+
+  /* The frosted body. No brightness() or contrast() here: they would make the text
+     harder to read when a dark numeral passes behind it. */
+  .glass::after {
+    inset: var(--glass-rim);
+    border-radius: calc(var(--glass-radius) - var(--glass-rim));
+    background: var(--glass-tint);
+    -webkit-backdrop-filter: blur(0.875rem) saturate(1.4);
+    backdrop-filter: blur(0.875rem) saturate(1.4);
+  }
+}
+
+/* A visitor who asked the system for less transparency gets the solid surface back. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--color-paper);
+  }
+
+  .glass::before,
+  .glass::after {
+    display: none;
+  }
+}
+
+/* ---------- 6. Header: the floating controls ---------- */
+
+.skip {
+  position: absolute;
+  top: 0;
+  left: var(--margin);
+  z-index: 20; /* above the floating controls */
+  padding: 0.75rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-110%); /* above the window until it has focus */
+}
+
+.skip:focus {
+  transform: translateY(0);
+}
+
+/* The filter of the lens is an <svg> without a picture; it must not take up room. */
+.glass-filter {
+  position: absolute;
+}
+
+/* 6a. The base, for a browser without the Popover API (before 2024): the header is an
+   ordinary block at the top of the page, all six links are visible, nothing is fixed. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--float-top) var(--margin) 0;
+  font-size: var(--size-nav);
+}
+
+.nav-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+  min-height: var(--float-height);
+  padding-inline: 1.125rem 0.25rem;
+}
+
+/* Every control in the header: one line, at least 44 px high. */
+.site-header a,
+.site-header button {
+  position: relative; /* for the bar under a navigation link */
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.625rem;
+  border-radius: 1.375rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* The "hidden" attribute must win over the line above (the theme button without JavaScript). */
+.site-header [hidden] {
+  display: none;
+}
+
+.site-header .site-name {
+  margin-right: auto; /* pushes the other controls to the right end of the pill */
+  padding-left: 0;
+  font-weight: 700;
+}
+
+.site-header .menu-button {
+  display: none; /* shown only where it can open something (6b) */
+  font-weight: 600;
+}
+
+/* The list of the six links. The browser's own popover styles (a centred box with a
+   border) are taken off first, so the same list can stand inline in the pill. */
+.site-menu {
+  position: static;
+  inset: auto;
+  display: flex;
+  flex-wrap: wrap;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+/* A bar under a link. It marks the current page (red, with bolder text, so not by colour
+   alone) and draws from the left on hover and keyboard focus. */
+.site-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0.625rem;
+  right: 0.625rem;
+  bottom: 0.5rem;
+  height: 3px;
+  background: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms var(--ease);
+}
+
+.site-menu a:hover::after,
+.site-menu a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.site-menu a[aria-current],
+.site-menu .is-current,
+.lang-switch a[aria-current],
+.lang-switch .is-current {
+  font-weight: 600;
+}
+
+.site-menu a[aria-current]::after,
+.site-menu .is-current::after {
+  background: var(--color-red);
+  transform: scaleX(1);
+}
+
+/* The theme button: a round button with one of three small drawings. */
+.theme-toggle {
+  justify-content: center;
+  width: 2.75rem;
+  padding: 0;
+}
+
+.theme-icon {
+  display: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-icon__half {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* No data-theme on <html> means "follow the system": the half-and-half disc. */
+html:not([data-theme]) .theme-icon--system,
+html[data-theme="light"] .theme-icon--light,
+html[data-theme="dark"] .theme-icon--dark {
+  display: block;
+}
+
+/* The language switcher: three equal segments and a thumb under the current one. */
+.lang-switch {
+  padding-inline: var(--glass-rim);
+}
+
+.lang-switch ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lang-switch a {
+  justify-content: center;
+  width: 100%;
+  min-height: var(--float-height);
+}
+
+/* The thumb lies on the frosted body, behind the three words. --at is the number of the
+   segment it stands under, counted from 0. It rests under the current language
+   (data-current, written into the page) and slides under the language the pointer or the
+   keyboard is on. The current language is also bolder and carries aria-current. */
+.lang-switch__thumb {
+  position: absolute;
+  z-index: -1;
+  top: var(--glass-rim);
+  bottom: var(--glass-rim);
+  left: var(--glass-rim);
+  width: calc((100% - 2 * var(--glass-rim)) / 3);
+  border-radius: var(--glass-radius);
+  background: var(--glass-thumb);
+  transform: translateX(calc(var(--at, 0) * 100%));
+  transition: transform 300ms var(--ease);
+}
+
+.lang-switch[data-current="2"] .lang-switch__thumb { --at: 1; }
+.lang-switch[data-current="3"] .lang-switch__thumb { --at: 2; }
+
+.lang-switch:has(li:nth-child(1) a:is(:hover, :focus-visible)) .lang-switch__thumb { --at: 0; }
+.lang-switch:has(li:nth-child(2) a:is(:hover, :focus-visible)) .lang-switch__thumb { --at: 1; }
+.lang-switch:has(li:nth-child(3) a:is(:hover, :focus-visible)) .lang-switch__thumb { --at: 2; }
+
+/* 6b. Where the Popover API exists the controls float: the pill is fixed to the top of
+   the window, and on a small screen its six links fold into a menu sheet that the "Menu"
+   button opens without JavaScript. */
+@supports selector(:popover-open) {
+  .site-header {
+    display: block;
+    /* The pill has left the flow; this keeps its place free above the language switcher. */
+    padding-top: calc(var(--float-top) + var(--float-height) + var(--space-1));
+  }
+
+  .nav-pill {
+    position: fixed;
+    top: var(--float-top);
+    left: var(--margin);  /* its left edge stands on the first grid line */
+    right: var(--margin);
+    z-index: 10;
+    flex-wrap: nowrap;
+    transform-origin: center top;
+    transition: transform 300ms var(--ease);
+  }
+
+  /* On a phone the language switcher stays at the top of the page and scrolls away. */
+  .lang-nav {
+    display: flex;
+    justify-content: flex-end; /* its right edge stands on the last grid line */
+  }
+
+  .site-header .menu-button {
+    display: inline-flex;
+  }
+
+  .site-menu[popover]:not(:popover-open) {
+    display: none;
+  }
+
+  /* The open menu: a sheet of glass under the pill. An open popover is drawn above
+     everything else in the page (the "top layer"). */
+  .site-menu:popover-open {
+    position: fixed;
+    top: calc(var(--float-top) + var(--float-height) + var(--space-1));
+    left: var(--margin);
+    right: var(--margin);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 0.75rem;
+    font-size: var(--size-text);
+  }
+
+  .site-menu:popover-open a {
+    display: flex;
+  }
+
+  /* The pill becomes a little more compact once the page has been scrolled (motion.js
+     sets the class). Only a transform, so nothing else on the page moves. */
+  html.scrolled .nav-pill {
+    transform: scale(0.92);
+  }
+
+  @media (min-width: 43.75em) {
+    :root {
+      --header-room: calc(var(--float-top) + var(--float-height) + var(--space-4));
+    }
+
+    /* From 700 px both controls float, each as wide as its content. */
+    .site-header {
+      padding: 0;
+    }
+
+    .nav-pill {
+      right: auto;
+      transform-origin: left top; /* the left edge stays on the first grid line */
+    }
+
+    .lang-nav {
+      position: fixed;
+      top: var(--float-top);
+      right: var(--margin);
+      z-index: 10;
+    }
+
+    .lang-switch {
+      transform-origin: right top;
+      transition: transform 300ms var(--ease);
+    }
+
+    html.scrolled .lang-switch {
+      transform: scale(0.92);
+    }
+
+    .site-menu:popover-open {
+      right: auto;
+      min-width: 16rem;
+    }
+  }
+
+  /* From 1200 px the six links fit into the pill in every language (the longest set is
+     the Russian one), so the menu button goes and the list is inline. */
+  @media (min-width: 75em) {
+    .site-header .menu-button {
+      display: none;
+    }
+
+    .site-menu[popover]:not(:popover-open) {
+      display: flex;
+    }
+
+    .nav-pill .site-name {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+/* The list of links carries the class "glass" for the one case where it is a sheet of
+   its own: the open menu. Standing inline in the pill it is part of the pill, so the
+   glass is taken off again. */
+.site-menu:not(:popover-open) {
+  background: none;
+  box-shadow: none;
+}
+
+.site-menu:not(:popover-open)::before,
+.site-menu:not(:popover-open)::after {
+  display: none;
+}
+
+/* The open menu sheet is much taller than the pill, and the lens map is stretched over
+   the whole element. Its band would be far deeper than the rim there and would move the
+   words of the page instead of bending them. So the rim of the sheet is tinted and
+   lightly blurred glass in every browser, without the lens. */
+.site-menu:popover-open::before {
+  backdrop-filter: blur(0.25rem);
+}
+
+/* ---------- 7. Home ---------- */
+
+.hero {
+  padding-block: var(--header-room) var(--space-5);
+}
+
+.hero > * {
+  grid-column: 1 / -1;
+}
+
+.hero__name {
+  margin-top: var(--space-2);
+}
+
+/* The name in the two other scripts of the site. */
+.hero__names {
+  margin-top: var(--space-2);
+  font-size: var(--size-title);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hero__role {
+  margin-top: var(--space-3);
+}
+
+/* The portrait: only its place, the 4:5 box of the placeholder and the credit line are
+   styled here. Everything inside belongs to portrait/portrait.css. */
+.portrait {
+  margin-top: var(--space-3);
+}
+
+.portrait > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.portrait figcaption {
+  padding-top: var(--space-1);
+  color: var(--color-ink-soft);
+  font-size: var(--size-meta);
+  line-height: 1.4;
+}
+
+.intro,
+.now,
+.next {
+  padding-bottom: var(--space-5);
+}
+
+/* The introduction: two sentences as large as the grid allows. */
+.intro .headline {
+  grid-column: 1 / -1;
+}
+
+.intro .headline + .headline {
+  margin-top: 0.7em;
+}
+
+/* One fact of "Now": the words and the year, then the sentence. On a phone they are
+   stacked and the year fills the width. */
+.fact {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.fact > * {
+  grid-column: 1 / -1;
+}
+
+.fact__what {
+  max-width: 26rem;
+  margin-top: var(--space-2);
+  font-size: var(--size-title);
+  line-height: 1.35;
+}
+
+/* ---------- 8. Rows that are links ---------- */
+
+/* "Where to go next" is a table of contents: one link per row. A row has a title, under
+   it the address of the page in mono, and the description. */
+.rows > li {
+  border-top: 1px solid var(--color-ink);
+}
+
+.row {
+  position: relative; /* for the red bar */
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.row > * {
+  grid-column: 1 / -1;
+  transition: transform 300ms var(--ease);
+}
+
+.row__title {
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* "Next page", above the title of the last row on Education. */
+.row__label {
+  font-size: var(--size-meta);
+}
+
+.row__text {
+  max-width: 38rem;
+  margin-top: var(--space-1);
+}
+
+/* A link inside a subject: the same behaviour on one line. */
+.row--inline {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px tap target */
+  margin-top: var(--space-2);
+  border-block: 1px solid var(--color-ink);
+}
+
+.row--inline .row__title {
+  font-size: var(--size-text);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+/* Hover and keyboard focus: the words of the row step one gutter to the right and a red
+   bar grows in the space they left. */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--gutter) / 2);
+  background: var(--color-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms var(--ease);
+}
+
+.row:hover > *,
+.row:focus-visible > * {
+  transform: translateX(var(--gutter));
+}
+
+.row:hover::before,
+.row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* ---------- 9. Education ---------- */
+
+.page-head {
+  padding-block: var(--header-room) var(--space-4);
+}
+
+.page-head > * {
+  grid-column: 1 / -1;
+}
+
+.page-head__lead {
+  margin-top: var(--space-3);
+}
+
+.band {
+  padding-bottom: var(--space-4);
+}
+
+.band__years {
+  grid-column: 1 / -1;
+  padding-block: var(--space-2);
+}
+
+.entry {
+  row-gap: var(--space-1);
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-ink);
+}
+
+.band__entries > .entry:first-child {
+  border-top: 0; /* the heavy rule of the band is already above it */
+}
+
+.entry > * {
+  grid-column: 1 / -1;
+}
+
+.entry__title {
+  font-size: var(--size-title);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.entry--school .entry__title {
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.entry__text {
+  max-width: 38rem;
+}
+
+.band .section-title {
+  margin-top: var(--space-3);
+  border-top: 2px solid var(--color-ink);
+}
+
+/* The red rule beside the first grid line. It is as tall as the page, and motion.js
+   scales it to the share of the page that has been read (--progress, from 0 to 1).
+   Without JavaScript --progress is not set and the whole rule is shown. */
+.reading-rule {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin) - 3px);
+  width: 3px;
+  background: var(--color-red);
+  transform: scaleY(var(--progress, 1));
+  transform-origin: top;
+  pointer-events: none;
+}
+
+/* ---------- 10. The closing sheet ---------- */
+
+/* Every page ends in one window-high sheet in the opposite colours, with one job: how to
+   reach the author. Its colours are its own and the same in both themes: black paper,
+   white type, one red. */
+.closing {
+  --closing-paper: #000000;
+  --closing-ink: #ffffff;
+  --closing-soft: #b3b3b3; /* 9.9:1 on black */
+  --closing-line: #262626;
+  position: relative;
+  background: var(--closing-paper);
+  color: var(--closing-ink);
+  view-timeline-name: --closing; /* its way into the window drives the rows and lines below */
+}
+
+/* The back layer stays in the window while the front scrolls over it: the name in the
+   three scripts of the site, in outline, as wide as the window. Decoration only. */
+.closing__back {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.06em;
+  font-family: var(--font-display);
+  font-size: 15vw;
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: var(--closing-paper);
+  -webkit-text-stroke: 1px var(--closing-line);
+}
+
+/* The front: pulled up by one window, so it lies on top of the back layer. */
+.closing__front {
+  position: relative;
+  margin-top: -100svh;
+  min-height: 100svh;
+  align-content: end;
+  row-gap: var(--space-2);
+  padding-block: 28svh var(--space-4);
+}
+
+.closing__front > * {
+  grid-column: 1 / -1;
+}
+
+.closing__front::before {
+  content: "";
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--color-red);
+}
+
+.closing .mono {
+  color: var(--closing-soft);
+}
+
+.closing__links {
+  margin-block: var(--space-3);
+}
+
+.closing__links li {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.closing__links a {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: baseline;
+  min-height: 3.5rem;
+  padding-block: var(--space-1);
+  border-top: 1px solid var(--closing-line);
+  color: var(--closing-ink);
+  text-decoration: none;
+}
+
+.closing__links .where {
+  grid-column: 1 / -1;
+  font-size: var(--size-statement);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.closing__links .host {
+  grid-column: 1 / -1;
+}
+
+.closing__links a:hover .where,
+.closing__links a:focus-visible .where {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.closing a:focus-visible {
+  outline: 3px solid var(--closing-ink);
+  outline-offset: 2px;
+}
+
+/* The request line: the last, quiet line of every page. */
+.closing__request {
+  padding-top: var(--space-2);
+}
+
+/* ---------- 12. Wider screens ---------- */
+
+@media (min-width: 43.75em) {
+  /* Home: status line, name, the two other spellings and the role line in columns 1
+     to 8, one under the other, starting right under the floating controls. The portrait
+     stands beside them in columns 9 to 12. The fifth row takes the height that is left
+     over when the portrait is taller than the text, so the text stays packed at the top. */
+  .hero {
+    grid-template-rows: repeat(4, auto) 1fr;
+  }
+
+  .hero > * {
+    grid-column: 1 / span 8;
+  }
+
+  .portrait {
+    grid-column: 9 / span 4;
+    grid-row: 1 / -1;
+    align-self: start;
+    margin-top: 0;
+    --col: 9;
+  }
+
+  /* A fact is a small table of three rows: the words before the year, the year, the
+     words after it. A year takes four columns, one per digit. The sentence starts in
+     the column right after the year and is level with its top. */
+  .fact > .word {
+    grid-column: 1 / span 4;
+    grid-row: 1;
+  }
+
+  .fact > .year {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+  }
+
+  .fact__what {
+    grid-column: 5 / -1;
+    grid-row: 2 / span 2;
+    align-self: start;
+    margin-top: 0;
+    --col: 5;
+  }
+
+  /* "2024 to 2028 (expected)" on one line: the second year in columns 5 to 8, "to"
+     above it, "(expected)" below it, the sentence in columns 9 to 12. */
+  .fact--range > .word,
+  .fact--range > .year:nth-of-type(2) {
+    grid-column: 5 / span 4;
+    --col: 5;
+  }
+
+  .fact--range > .word--after {
+    grid-row: 3;
+  }
+
+  .fact--range > .fact__what {
+    grid-column: 9 / -1;
+    --col: 9;
+  }
+
+  /* A fact without a year: its words stand where a year would. */
+  .fact--undated > .word {
+    grid-row: 2;
+  }
+
+  /* Rows: title and route in columns 1 to 4, the description right beside them. */
+  .row {
+    align-items: baseline;
+  }
+
+  .row__title,
+  .row__route,
+  .row__label {
+    grid-column: 1 / span 4;
+  }
+
+  .row__text {
+    grid-column: 5 / -1;
+    grid-row: 1 / span 2;
+    margin-top: 0;
+    --col: 5;
+  }
+
+  /* The last row on Education has a label above its title, so the description moves
+     one row down to stay on the line of the title. */
+  .row--labelled .row__text {
+    grid-row: 2 / span 2;
+  }
+
+  /* Education: the years in columns 1 to 4, pinned below the floating controls while
+     their entries pass in columns 5 to 12. */
+  .page-head > * {
+    grid-column: 1 / span 8;
+  }
+
+  .band__years {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--float-top) + var(--float-height) + var(--space-2));
+    align-self: start;
+  }
+
+  .band .band__entries {
+    grid-column: 5 / span 8;
+    --col: 5;
+  }
+
+  .entry > * {
+    --col: 5;
+  }
+
+  .closing__links .where {
+    grid-column: 1 / span 5;
+  }
+
+  .closing__links .host {
+    grid-column: 7 / -1;
+  }
+}
+
+/* From 1200 px a subject shows its name and its description side by side. */
+@media (min-width: 75em) {
+  .entry > :first-child {
+    grid-column: 1 / span 4;
+  }
+
+  .entry > .entry__text {
+    grid-column: 5 / span 4;
+    --col: 9;
+  }
+}
+
+/* ---------- 13. Motion ---------- */
+
+/* Page transitions (View Transitions API): a link to another page of this site. The old
+   page stays, dims and blurs a little, and the new page is pulled over it from below like
+   a sheet of paper. The browser takes a picture of each page and moves the pictures.
+   "types: sheet" names this kind of transition, so the rules below apply to a change of
+   page only: the theme button uses the same API and keeps its plain cross-fade.
+   A browser without this feature opens the next page, which then fades in (see the end
+   of this block). */
+@view-transition {
+  navigation: auto;
+  types: sheet;
+}
+
+/* During a change of page the floating controls have names of their own. They are then
+   not part of the two pictures, so they stand still while the sheet moves under them. */
+html:active-view-transition-type(sheet) .nav-pill {
+  view-transition-name: nav-pill;
+}
+
+html:active-view-transition-type(sheet) .lang-switch {
+  view-transition-name: lang-switch;
+}
+
+html:active-view-transition-type(sheet)::view-transition-old(root) {
+  animation: 520ms var(--ease) both sheet-under;
+}
+
+html:active-view-transition-type(sheet)::view-transition-new(root) {
+  animation: 520ms var(--ease) both sheet-over;
+}
+
+@keyframes sheet-over {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-under {
+  to {
+    opacity: 0.35;
+    transform: translateY(-6%);
+    filter: blur(0.375rem);
+  }
+}
+
+/* The theme switch: the old and the new colours cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}
+
+/* The fallback for a change of page. A browser without the feature never sends the event
+   "pagereveal"; the script in the <head> then gives a page that was reached from another
+   page of this site the class "faded", and the page fades in. It is a fade-in, not a
+   cross-fade: without the feature the browser never holds both pages at once. */
+html.faded body {
+  animation: page-fade 300ms var(--ease) both;
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Load sequence, part 1: the grid lines fall from the top, one after another.
+   --i is the number of the line. Only when JavaScript runs (html.js), and not when the
+   page arrives through a page transition (html.arrived). */
+.gridlines span:nth-child(1) { --i: 0; }
+.gridlines span:nth-child(2) { --i: 1; }
+.gridlines span:nth-child(3) { --i: 2; }
+.gridlines span:nth-child(4) { --i: 3; }
+.gridlines span:nth-child(5) { --i: 4; }
+.gridlines span:nth-child(6) { --i: 5; }
+.gridlines span:nth-child(7) { --i: 6; }
+.gridlines span:nth-child(8) { --i: 7; }
+.gridlines span:nth-child(9) { --i: 8; }
+.gridlines span:nth-child(10) { --i: 9; }
+.gridlines span:nth-child(11) { --i: 10; }
+.gridlines span:nth-child(12) { --i: 11; }
+.gridlines::after { --i: 12; }
+
+html.js:not(.arrived) .gridlines span,
+html.js:not(.arrived) .gridlines::after {
+  animation: line-fall 600ms var(--ease-fall) backwards;
+  animation-delay: calc(var(--i) * 25ms);
+}
+
+@keyframes line-fall {
+  from { transform: scaleY(0); }
+}
+
+/* Load sequence, part 2: the type appears column by column, from left to right.
+   --col is the column an element starts on; it is set where the element is placed.
+   The floating controls take no part: they are there, and usable, from the start. */
+html.js:not(.arrived) .reveal {
+  animation: type-in 300ms var(--ease) backwards;
+  animation-delay: calc(var(--type-start) + var(--col, 1) * var(--type-step));
+}
+
+@keyframes type-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--gutter)));
+  }
+}
+
+/* ---------- 14. Type that sets like ink ---------- */
+
+/* A large line of type arrives as a few blots of ink and sharpens into letters while it
+   scrolls into the window, one line after the other. The text is ordinary text all the
+   time: it can be selected, searched and read by a screen reader. Only two filters lie
+   over it while it sets, and they lie on these lines and on nothing else.
+
+   One line is built like this:
+     .ink__line  the line. While it sets, the filter #ink lies on it (the filter stands
+                 in every page). It makes every pixel either full ink or nothing, which
+                 turns a blur into a blot with a hard edge.
+     .ink__blot  the words of the line. Their blur goes from wide to none.
+   When the blur is gone, #ink is taken off as well, so the finished line is plain text
+   with its normal soft edges.
+
+   Without the block below (a browser that cannot tie an animation to the scroll position,
+   and no JavaScript for the fallback) the text simply stands there, sharp. Reduced motion
+   switches every animation off (section 17), with the same result. */
+.ink__line {
+  display: block;
+  width: fit-content; /* only as wide as its words: a filter costs by the area it covers */
+}
+
+.ink__blot {
+  display: inline-block; /* a box of its own, so that the blur has clear bounds */
+}
+
+@supports (animation-timeline: view()) {
+  /* Each line has its own timeline: its way through the window. It is sharp before it
+     has covered 38% of that way, so the line above is always further than the line below. */
+  .ink__line,
+  .ink__blot {
+    animation: linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 38%;
+  }
+
+  .ink__line {
+    animation-name: ink-edge;
+  }
+
+  .ink__blot {
+    animation-name: ink-set;
+  }
+
+  /* On the closing sheet the lines cannot travel that far: the page ends there. They
+     follow the sheet instead (its timeline is named in section 10) and are sharp when the
+     sheet has arrived. --ink-from and --ink-to say which part of that way a line uses. */
+  .closing .ink__line,
+  .closing .ink__blot {
+    animation-timeline: --closing;
+    animation-range: entry var(--ink-from, 30%) entry var(--ink-to, 100%);
+  }
+
+  .closing__title .ink__line { --ink-from: 30%; --ink-to: 68%; }
+  .closing__say .ink__line:nth-child(1) { --ink-from: 46%; --ink-to: 84%; }
+  .closing__say .ink__line:nth-child(2) { --ink-from: 62%; --ink-to: 100%; }
+
+  /* The back layer of the closing sheet: while the sheet crosses the window the rows
+     drift sideways, the middle one the other way. */
+  .closing__row {
+    animation: drift-left linear both;
+    animation-timeline: --closing;
+  }
+
+  .closing__row:nth-child(2) {
+    animation-name: drift-right;
+  }
+}
+
+@keyframes ink-set {
+  from { filter: blur(0.28em); }
+  to { filter: none; } /* "none" counts as a blur of 0 on the way, and leaves no filter at the end */
+}
+
+/* Not a movement: the filter is on until the very end, then off. */
+@keyframes ink-edge {
+  from, 99% { filter: url(#ink); }
+  to { filter: none; }
+}
+
+@keyframes drift-left {
+  from { transform: translateX(4%); }
+  to { transform: translateX(-22%); }
+}
+
+@keyframes drift-right {
+  from { transform: translateX(-26%); }
+  to { transform: translateX(0%); }
+}
+
+/* The fallback (motion.js sets the class "io" where the block above does not apply): the
+   same blot, played once when the block enters the window, each line a little later than
+   the one before (--n is the number of the line). */
+.io .ink:not(.is-in) .ink__line {
+  opacity: 0;
+}
+
+.io .ink.is-in .ink__line {
+  animation: ink-edge 900ms linear both;
+  animation-delay: calc(var(--n, 0) * 140ms);
+}
+
+.io .ink.is-in .ink__blot {
+  animation: ink-set 900ms var(--ease) both;
+  animation-delay: calc(var(--n, 0) * 140ms);
+}
+
+/* ---------- 15. Year digits that land ---------- */
+
+/* The four digits of a year fall into place one after another while the year scrolls
+   into the window, like the grid lines when the page loads. Each digit is a box of its
+   own (an inline box cannot be moved with transform). Screen readers get the year as one
+   number from the element .sr-only and do not hear the four boxes. */
+.land .d {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  /* Each digit has a line of its own across the window, a little higher than the line of
+     the digit before it, and lands while it crosses that line: view(auto 8%) means "the
+     window, less its lowest 8%". A year that already stands above the lines when the page
+     opens is simply there. Only the entry is used, so a year in a band that stays in
+     place (Education) lands in the same way. */
+  .land .d {
+    animation: land-digit linear both;
+    animation-range: entry 0% entry 100%;
+  }
+
+  .land .d:nth-child(1) { animation-timeline: view(auto 8%); }
+  .land .d:nth-child(2) { animation-timeline: view(auto 14%); }
+  .land .d:nth-child(3) { animation-timeline: view(auto 20%); }
+  .land .d:nth-child(4) { animation-timeline: view(auto 26%); }
+}
+
+@keyframes land-digit {
+  from {
+    opacity: 0;
+    transform: translateY(-0.3em);
+  }
+}
+
+/* The fallback, as in section 14: once, when the year enters the window. */
+.io .land .d {
+  opacity: 0;
+  transform: translateY(-0.3em);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  transition-delay: calc(var(--n, 0) * 90ms);
+}
+
+.io .land.is-in .d {
+  opacity: 1;
+  transform: none;
+}
+
+/* Text for screen readers only. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- 16. The held hero ---------- */
+
+/* On a wide window the hero of Home stays where it is while the next band is pulled over
+   it like a sheet, and it blurs a little while it is being covered. motion.js sets the
+   class "holding" on a wide window, never under reduced motion, and writes --hold-top:
+   0 when the hero fits into the window; when the hero is taller, the (negative) distance
+   by which it must scroll up first, so that its lower edge rests on the lower edge of the
+   window and nothing of it stays unread. "sticky" is ordinary layout, not an animation.
+   There are no snap points: the page stops where the visitor stops. */
+html.holding .hero {
+  position: sticky;
+  top: var(--hold-top, 0px);
+}
+
+/* A band that covers the hero has to be a sheet of paper: it has its own background and
+   draws the column lines again on itself. The first picture is the closing line on the
+   right, the second the line at the left edge of every column. */
+html.holding .sheet {
+  position: relative; /* puts it in front of the held hero */
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(var(--color-line), var(--color-line)),
+    repeating-linear-gradient(to right, var(--color-line) 0 1px, transparent 1px calc((100% + var(--gutter)) / var(--cols)));
+  background-size: 1px 100%, calc(100% - 2 * var(--margin)) 100%;
+  background-position: calc(100% - var(--margin)) 0, var(--margin) 0;
+  background-repeat: no-repeat;
+}
+
+/* The blur follows the scroll position: none until the hero is held, full one window
+   height later, when the hero is covered. From then on the hero is not drawn at all
+   (opacity 0, no filter): it lies under the bands for the rest of the page, and a blurred
+   layer that nobody sees would be computed again for every frame (measured: section 14.9
+   of docs/design/variants/b-final/README.md). */
+@supports (animation-timeline: scroll()) {
+  html.holding .hero {
+    animation: hero-under linear both;
+    animation-timeline: scroll(root);
+    animation-range: calc(-1 * var(--hold-top, 0px)) calc(100svh - var(--hold-top, 0px));
+  }
+}
+
+@keyframes hero-under {
+  99% {
+    opacity: 0.45;
+    filter: blur(0.375rem);
+  }
+
+  to {
+    opacity: 0;
+    filter: none;
+  }
+}
+
+/* ---------- 17. Reduced motion ---------- */
+
+/* Reduced motion: nothing moves and nothing waits. The final state is shown at once.
+   The lens goes too: it would warp everything that scrolls behind the glass. The rim
+   keeps its tint and gets a light blur instead. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .row:hover > *,
+  .row:focus-visible > * {
+    transform: none;
+  }
+
+  .row::before {
+    display: none;
+  }
+
+  .glass::before {
+    -webkit-backdrop-filter: blur(0.25rem);
+    backdrop-filter: blur(0.25rem);
+  }
+
+  html.scrolled .nav-pill,
+  html.scrolled .lang-switch {
+    transform: none;
+  }
+}

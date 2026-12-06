@@ -1,0 +1,282 @@
+/* The portrait on Home: the photo printed as a halftone in red and ink, and a round lens
+   of glass that shows the photo through the print.
+
+   How it is built, from back to front, inside .portrait__frame:
+     1. the real photo (<picture>), always in the page, with its alternative text;
+     2. the treatment (.portrait__treatment, aria-hidden), which lies over the photo: a
+        halftone screen, made at build time by scripts/render-portrait.mjs, so it shows
+        without JavaScript;
+     3. the lens, which shows the photo again through a round glass.
+
+   The author chose this treatment from three options on 2026-12-05 (ADR-003); the other
+   two and the control that switched between them were removed.
+   Every var() has a fallback value, so this file also works without style.css. */
+
+/* ---------- 1. Files and sizes ---------- */
+
+.portrait {
+  /* The halftone masks, made from the photo by scripts/render-portrait.mjs. */
+  --portrait-ink: url("/assets/img/portrait/portrait-ink.png");
+  --portrait-red: url("/assets/img/portrait/portrait-red.png");
+
+  /* The lens: its width, and where its centre rests while no pointer is on the portrait.
+     1cqw is 1% of the width of the frame, so 50cqw is the middle and 125cqw the bottom.
+     The width is 27% of the frame, but never under 100 px and never over 120 px. */
+  --lens-size: clamp(6.25rem, 27cqw, 7.5rem);
+  --lens-home-x: 47cqw;
+  --lens-home-y: 40cqw;
+
+  /* The glass of the lens (section 4). The tint is the tint of the navigation glass
+     (--glass-tint in style.css) in a much thinner coat, so the photo stays clear. The
+     light on the rim is white in both themes: it is the lamp, not the paper. */
+  --lens-tint: rgb(255 255 255 / 0.08);
+  --lens-light: rgb(255 255 255 / 0.9);
+  --lens-light-back: rgb(255 255 255 / 0.22);
+
+  --portrait-ease: var(--ease, cubic-bezier(0.2, 0.7, 0.1, 1));
+}
+
+/* In the dark theme the paper is dark and the ink is light. The same masks would show a
+   negative, so the build script makes a second set in which the dots grow where the photo
+   is light. The tint of the lens turns dark too, like the tint of the navigation glass.
+   The two blocks below are identical, like the two blocks of dark tokens in style.css:
+   one for "the system is dark", one for "the visitor chose dark". */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .portrait {
+    --portrait-ink: url("/assets/img/portrait/portrait-ink-dark.png");
+    --portrait-red: url("/assets/img/portrait/portrait-red-dark.png");
+    --lens-tint: rgb(14 14 16 / 0.14);
+  }
+}
+
+:root[data-theme="dark"] .portrait {
+  --portrait-ink: url("/assets/img/portrait/portrait-ink-dark.png");
+  --portrait-red: url("/assets/img/portrait/portrait-red-dark.png");
+  --lens-tint: rgb(14 14 16 / 0.14);
+}
+
+/* ---------- 2. The frame and the photo ---------- */
+
+.portrait__frame {
+  position: relative;        /* the layers are placed against it */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;          /* the lens is cut off at the edge of the picture */
+  container-type: inline-size; /* gives the layers the cqw unit */
+  background: var(--color-paper, #ffffff);
+}
+
+.portrait .portrait__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- 3. The treatment ---------- */
+
+.portrait__treatment,
+.portrait__screen,
+.portrait__dots {
+  position: absolute;
+  inset: 0;
+}
+
+/* The halftone screen: a sheet of paper with two layers of dots on it. A layer is a plain
+   coloured rectangle; the PNG of the build script is its mask, so only the dots are left.
+   The colour is a token, which is why the inks follow the theme without JavaScript. */
+.portrait__screen {
+  background: var(--color-paper, #ffffff);
+}
+
+.portrait__dots {
+  -webkit-mask-size: 100% 100%; /* Safari before 15.4 and Chromium before 120 need the prefix */
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.portrait__dots--red {
+  background: var(--color-red, #e30613);
+  -webkit-mask-image: var(--portrait-red);
+  mask-image: var(--portrait-red);
+}
+
+.portrait__dots--ink {
+  background: var(--color-ink, #000000);
+  -webkit-mask-image: var(--portrait-ink);
+  mask-image: var(--portrait-ink);
+}
+
+/* ---------- 4. The lens ---------- */
+
+/* A round window that is moved with transform. Its centre is at --lens-x / --lens-y,
+   measured from the top left corner of the frame. While a pointer is on the portrait,
+   portrait.js writes the pointer position into these two properties. Otherwise the lens
+   rests at its home and slides down the face as the page scrolls (--scroll, 0 to 1). */
+.portrait__frame {
+  --lens-x: var(--lens-home-x);
+  --lens-y: calc(var(--lens-home-y) + var(--scroll, 0) * 50cqw);
+}
+
+/* portrait.js removes the attribute "hidden" from the lens when it may be used. Until
+   then, and without JavaScript, the browser does not show it. */
+.portrait__lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  border-radius: 50%;
+  overflow: hidden;
+  /* translate(-50%, -50%) puts the centre of the lens, not its corner, on the point. */
+  transform: translate(var(--lens-x), var(--lens-y)) translate(-50%, -50%);
+  transition: transform 200ms var(--portrait-ease);
+  animation: portrait-lens-in 400ms var(--portrait-ease) backwards;
+  /* No ring, no shadow, no glow: nothing is drawn outside the circle. */
+}
+
+@keyframes portrait-lens-in {
+  from { opacity: 0; }
+}
+
+/* The copy of the photo inside the lens (made by portrait.js). It is as large as the
+   frame and is moved the opposite way of the lens, so every point of it stays exactly
+   over the same point of the photo underneath: the lens seems to look through the dots. */
+.portrait .portrait__lens img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100cqw;
+  height: 125cqw;
+  max-width: none; /* style.css limits images to the width of their parent */
+  object-fit: cover;
+  transform: translate(calc(var(--lens-size) / 2 - var(--lens-x)), calc(var(--lens-size) / 2 - var(--lens-y)));
+  transition: transform 200ms var(--portrait-ease);
+}
+
+/* The glass. The lens is the same material as the navigation ("Glass" in style.css): a
+   drop of clear glass that lies on the print. It is built from two layers, both as large
+   as the lens and both over the copy of the photo:
+     ::before  the refraction: bends the picture along the rim (Chromium browsers only);
+     ::after   a thin coat of tint and the light on the rim.
+   Neither layer is animated. */
+.portrait__lens::before,
+.portrait__lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* above the copy of the photo; ::after comes later, so it lies on top */
+  border-radius: 50%;
+}
+
+/* Every browser draws this layer. The light on the rim is two inner shadows without blur.
+   A shadow that is pushed 1 px to the right and 1 px down leaves a thin sickle of its
+   colour along the upper left edge: about 1.4 px wide at the upper left, thinner to both
+   sides, and gone where the edge turns to the upper right and to the lower left. The
+   second shadow is pushed the other way and is much fainter: the light that comes back
+   through the glass at the lower right. */
+.portrait__lens::after {
+  background: var(--lens-tint);
+  box-shadow:
+    inset 1px 1px 0 var(--lens-light),
+    inset -1px -1px 0 var(--lens-light-back);
+}
+
+/* The refraction is drawn only where the browser can filter what lies behind an element. */
+.portrait__lens::before {
+  display: none;
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  /* The filter #portrait-lens stands in the figure, next to the lens (snippet.html). In
+     the outer fifth of the circle it fetches every pixel from a little nearer to the
+     centre (lens-map.svg says where and how far), so a line of the picture bends where
+     it reaches the rim, as it does under a drop of glass. Only Chromium browsers draw an
+     SVG filter behind an element. Safari and Firefox read this line, draw nothing for it
+     and show the same lens without the bend. That is why the bend has a layer of its
+     own: nothing else depends on it, and no browser has to be detected. */
+  .portrait__lens::before {
+    display: block;
+    backdrop-filter: url(#portrait-lens);
+  }
+}
+
+/* A visitor who asked the system for less transparency gets the lens without the bend
+   and without the tint. The light on the rim stays. */
+@media (prefers-reduced-transparency: reduce) {
+  .portrait__lens::before {
+    display: none;
+  }
+
+  .portrait__lens::after {
+    background: none;
+  }
+}
+
+/* The filter is an <svg> without a picture; it must not take up room. */
+.portrait__lens-filter {
+  position: absolute;
+}
+
+/* ---------- 5. The button "Show the original photo" ---------- */
+
+/* portrait.js removes "hidden" from the button; without JavaScript it is never seen. */
+.portrait__toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; /* 44 px tap target */
+  margin-top: var(--space-1, 0.5rem);
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-ink, #000000);
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink, #000000);
+  font: inherit;
+  font-size: var(--size-meta, 0.875rem);
+  cursor: pointer;
+}
+
+/* While hidden, the button is invisible but keeps its place. Otherwise the text under
+   the portrait would jump down by one line when the script shows the button. */
+.portrait__toggle[hidden] {
+  visibility: hidden;
+}
+
+.portrait__toggle:hover {
+  background: var(--color-ink, #000000);
+  color: var(--color-paper, #ffffff);
+}
+
+.portrait__toggle:focus-visible {
+  outline: 3px solid var(--color-red, #e30613);
+  outline-offset: 2px;
+}
+
+/* The button was pressed: the whole treatment fades and the photo is seen. */
+.portrait .portrait__treatment {
+  transition: opacity 400ms var(--portrait-ease);
+}
+
+.portrait.is-original .portrait__treatment {
+  opacity: 0;
+}
+
+/* ---------- 6. Reduced motion ---------- */
+
+/* Nothing moves and nothing fades: portrait.js does not start the lens or the scroll
+   effect, and the button switches at once. The script decides
+   once, when the page opens. A visitor who switches the setting on while the page is
+   open still has the lens; it then loses its refraction, as the navigation glass does,
+   because a picture that warps while the lens passes over it is movement too. */
+@media (prefers-reduced-motion: reduce) {
+  .portrait .portrait__treatment,
+  .portrait__lens,
+  .portrait .portrait__lens img {
+    transition: none;
+    animation: none;
+  }
+
+  .portrait__lens::before {
+    display: none;
+  }
+}

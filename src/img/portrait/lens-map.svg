@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <!-- The displacement map of the portrait lens (see section 5 of portrait.css and the
+       filter #portrait-lens in snippet.html). It is the round sister of ../glass-map.svg.
+       The filter stretches this picture over the lens and reads it as instructions: the
+       red value of a pixel says how far to fetch the picture from the right or the left,
+       the green value how far from below or above. 128 (half) means "do not move". The
+       picture uses no CSS, so a strict Content Security Policy cannot break it. -->
+  <defs>
+    <!-- Sheet 1: red falls from left to right (green stays at the neutral 128). The left
+         half fetches from the right and the right half from the left. -->
+    <linearGradient id="across" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff8000"/>
+      <stop offset="1" stop-color="#008000"/>
+    </linearGradient>
+    <!-- Sheet 2: green falls from top to bottom (red stays at 128): the same idea for the
+         upper and the lower half. Together the two sheets point every pixel towards the
+         centre of the circle, and the further out it lies, the further it fetches. -->
+    <linearGradient id="down" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#80ff00"/>
+      <stop offset="1" stop-color="#800000"/>
+    </linearGradient>
+    <!-- Sheet 3: the neutral middle (red 128, green 128). It is solid up to 80% of the
+         radius and fades out from there to the edge, so only the rim bends the picture,
+         a little where the rim begins and most at the very edge. -->
+    <radialGradient id="still">
+      <stop offset="0.8" stop-color="#808000"/>
+      <stop offset="1" stop-color="#808000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="100" height="100" fill="url(#across)"/>
+  <!-- Half transparent, so every pixel is the average of the two sheets: its red still
+       follows sheet 1 and its green follows sheet 2, each at half strength. -->
+  <rect width="100" height="100" fill="url(#down)" opacity="0.5"/>
+  <rect width="100" height="100" fill="url(#still)"/>
+</svg>
