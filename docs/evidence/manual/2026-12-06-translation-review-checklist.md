@@ -6,6 +6,12 @@ of the first review and two that were added on 2026-12-06 (I-83, I-84). All 225 
 the site are in `docs/05-i18n-review.md`. Generated from that file, so the numbers I-01 …
 are the same.
 
+**Status on 2026-12-06, 22:10, as reported by the author:** Tester 1, a native speaker of
+Kazakh, read the Kazakh version on the public site during the user test and named no
+correction ("checked everything, all good"; `docs/06-testing.md`, 2.5). The rows below
+were not filled in one by one, so their cells stay empty. A review of the Russian strings
+was not reported.
+
 **How to use it.** Tick "OK" when a string can stay. Otherwise write the better wording
 into the last table of this file, with the number. A cell stays empty until a person has
 read the string: nobody ticks a box for someone else.

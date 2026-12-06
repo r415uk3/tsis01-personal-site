@@ -1928,7 +1928,7 @@ node --version >/dev/null 2>&1; npx playwright test -g "AC-34|AC-37" 2>&1 | tail
   45 passed (31.7s)
 
 [tool call: Bash] Check the new evidence files for private values before committing
-$ node --version >/dev/null 2>&1; node scripts/redact-transcript.mjs --check docs/evidence/playwright/*.txt docs/evidence/axe/*.json docs/06-testing.md docs/08-launch.md docs/evidence/manual/2026-12-06-translation-review-checklist.md 2>&1 | tail -1; grep -c "esbolusibaliev" docs/evidence/playwright/2026-12-06-local-run1.txt docs/evidence/playwright/2026-12-06-local-run1.json
+$ node --version >/dev/null 2>&1; node scripts/redact-transcript.mjs --check docs/evidence/playwright/*.txt docs/evidence/axe/*.json docs/06-testing.md docs/08-launch.md docs/evidence/manual/2026-12-06-translation-review-checklist.md 2>&1 | tail -1; grep -c "[REDACTED-USER]" docs/evidence/playwright/2026-12-06-local-run1.txt docs/evidence/playwright/2026-12-06-local-run1.json
 
 [tool result]
 1 private value(s) found. Run the script without --check to redact them.
@@ -1936,7 +1936,7 @@ docs/evidence/playwright/2026-12-06-local-run1.txt:1
 docs/evidence/playwright/2026-12-06-local-run1.json:57
 
 [tool call: Bash] Redact the local paths in the test evidence, check again, then commit and push the Phase 5 work so far
-$ sed -i '' 's#/Users/[REDACTED-USER]/tsis01-personal-site#<repo>#g; s#/Users/[REDACTED-USER]#<home>#g; s#esbolusibaliev#[user]#g' docs/evidence/playwright/2026-12-06-local-run1.txt docs/evidence/playwright/2026-12-06-local-run1.json && node scripts/redact-transcript.mjs docs/evidence/playwright/*.txt docs/evidence/playwright/*.json docs/evidence/axe/*.json >/dev/null 2>&1; node scripts/redact-transcript.mjs --check docs/evidence/playwright/* docs/evidence/axe/* docs/evidence/validator/* docs/evidence/links/* docs/06-testing.md docs/08-launch.md docs/evidence/manual/2026-12-06-translation-review-checklist.md 2>&1 | tail -1; git add -A . && git status --short | grep -v "^A  \|^M  \|^R  " | head; git commit -q -m "test: Phase 5 suite, validator, link check; four defects found and fixed
+$ sed -i '' 's#/Users/[REDACTED-USER]/tsis01-personal-site#<repo>#g; s#/Users/[REDACTED-USER]#<home>#g; s#[REDACTED-USER]#[user]#g' docs/evidence/playwright/2026-12-06-local-run1.txt docs/evidence/playwright/2026-12-06-local-run1.json && node scripts/redact-transcript.mjs docs/evidence/playwright/*.txt docs/evidence/playwright/*.json docs/evidence/axe/*.json >/dev/null 2>&1; node scripts/redact-transcript.mjs --check docs/evidence/playwright/* docs/evidence/axe/* docs/evidence/validator/* docs/evidence/links/* docs/06-testing.md docs/08-launch.md docs/evidence/manual/2026-12-06-translation-review-checklist.md 2>&1 | tail -1; git add -A . && git status --short | grep -v "^A  \|^M  \|^R  " | head; git commit -q -m "test: Phase 5 suite, validator, link check; four defects found and fixed
 
 Playwright specs for content, build, accessibility (axe), layout, themes,
 motion, no JavaScript, the contact form (stand-in service) and the network,

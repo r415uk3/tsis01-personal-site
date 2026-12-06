@@ -1,11 +1,10 @@
 # Findings of gitleaks that were looked at and are not secrets. One fingerprint per line.
 #
-# The access key of the contact form service (Web3Forms), content/site.json, form.accessKey.
-# Justification: public by design (Web3Forms docs). The key stands in the HTML of every
-# Contact page, where any visitor can read it; it only lets someone send a message to the
-# owner's mailbox. Supplied by the author on 2026-12-06 with the words "public by design,
-# OK to commit". Decision record: docs/adr/ADR-004-contact-form-service.md.
-# First line: the working tree (gitleaks dir). Second line: the commit that added the
-# file (gitleaks git).
-content/site.json:generic-api-key:68
+# The access key of the first contact form service (Web3Forms), content/site.json,
+# form.accessKey. Justification: public by design (Web3Forms docs). The key stood in the
+# HTML of every Contact page, where any visitor could read it; it only let someone send a
+# message to the owner's mailbox. Supplied by the author on 2026-12-06 with the words
+# "public by design, OK to commit". Decision record: docs/adr/ADR-004-contact-form-service.md.
+# Since the change to Formspree on 2026-12-06 the key is no longer in the working tree;
+# it remains in the history, so the line of the commit that added it stays.
 28351c48d549a827db07995607624ae7eb18d41a:content/site.json:generic-api-key:68

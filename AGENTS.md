@@ -41,8 +41,8 @@ service (ADR-004); the engineering evidence for assessed tasks T1 to T8.
    documents. The public / private / omitted classification in
    `docs/02-content-privacy-ethics.md` decides what may appear on the site.
 3. **Never commit secrets or private values.** Hosting and FTP passwords are never given
-   to an agent and are never stored on the host. The site holds no secret; the key of the
-   form service is public by design (ADR-004). Text that comes from a conversation or a
+   to an agent and are never stored on the host. The site holds no secret; the address of
+   the form at the form service is public by design (ADR-004). Text that comes from a conversation or a
    tool (transcripts, logs, reports) is redacted with `scripts/redact-transcript.mjs`
    before it is committed (section 5).
 4. **Honest testing.** A test is marked passed only after it was actually run.
@@ -74,8 +74,8 @@ Items marked *(planned)* do not exist yet. Remove the mark when the item is crea
 
 ```
 AGENTS.md  CLAUDE.md  README.md  LICENSE  .gitignore  .editorconfig
-.gitleaksignore               the one explained finding of the secret scan: the key of the form
-                              service, public by design (ADR-004)
+.gitleaksignore               the one explained finding of the secret scan: the key of the first form
+                              service, public by design, now only in the history (ADR-004)
 playwright.config.mjs         the test configuration: three browsers, the local test server, or the
                               public address when DEPLOYED_URL is set
 .claude/commands/             shared Claude Code commands (log-exchange)
@@ -84,7 +84,7 @@ package.json                  dev-time tooling only (Playwright, Mermaid, sharp,
                               html-validate); no site dependency
 content/{en,ru,kk}.json       every text string: content, UI labels, validation, metadata
 content/site.json             values that are the same in every language: site address,
-                              profile links, address and public key of the form service
+                              profile links, address of the form at the form service
 templates/                    HTML templates, no hard-coded visible text: layout.html (head, header,
                               closing sheet), one file per page, chooser.html for the root page
 src/{css,js,img,fonts}/       presentation and assets; fonts self-hosted as WOFF2. The CSS files are
@@ -93,7 +93,8 @@ src/{css,js,img,fonts}/       presentation and assets; fonts self-hosted as WOFF
 src/.htaccess                 server rules for the site root: HTTPS, 404 page, security headers (ADR-004);
                               src/lang.htaccess is the 404 rule of one language folder
 src/site.webmanifest          name and icons for "add to home screen"
-scripts/redact-transcript.mjs redacts private values from transcripts and logs; literal values
+scripts/redact-transcript.mjs redacts private values from transcripts and logs (also the login
+                              name of the machine it runs on, read from the system); literal values
                               (other people's handles) come from the git-ignored list
                               docs/evidence/private/redaction-terms.txt
 scripts/embed-prompt.mjs      copies an exact prompt from the session transcript into an AI-log entry
@@ -178,7 +179,9 @@ docs/
   06-testing.md               test plan, results, traceability matrix (AC and NFR to tests and
                               evidence), defects found, what is not tested by a machine
   06-security-review.md       the written security and dependability review (NFR-04, NFR-05, NFR-09)
-  06-user-test.md             the protocol of the manual user test; the results are filled in by the author
+  06-user-test.md             the protocol of the manual user test (its result cells are for the author);
+                              section 8 maps the user test the author ran on 2026-12-06 to its tasks.
+                              The record of that test is docs/06-testing.md, section 2.5
   07-agentic-review.md        the 14 findings of the review subagent of Phase 6, how each was checked,
                               the author's triage and what was done
   reflection.md               (planned) the author's reflection

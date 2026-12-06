@@ -73,7 +73,7 @@ Latin Extended, Cyrillic and Cyrillic Extended). The three licence texts are in
 `src/fonts/licenses/` and are uploaded with the fonts (`/assets/fonts/licenses/`), as the
 licence asks. Phase 3 and 4 added no dependency: the build script uses Node.js only, the
 share images and icons are drawn with the Playwright and `sharp` already listed above.
-The form service Web3Forms is a service used under its terms (free plan), not a component
+The form service Formspree (since 2026-12-06; before it Web3Forms, ADR-004) is a service used under its terms (free plan), not a component
 of the site; no code of it is loaded (ADR-004).
 
 Every family was checked for the Kazakh letters ә ғ қ ң ө ұ ү һ і and the Russian alphabet

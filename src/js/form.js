@@ -20,7 +20,7 @@
   }
 
   var fields = form.querySelectorAll('.field__control'); /* name, email, message */
-  var trap = form.elements.botcheck;                      /* the box no person can see */
+  var trap = form.elements._gotcha;                       /* the field no person can see */
   var button = form.querySelector('.form__send');
   var status = document.getElementById('form-status');
   var buttonLabel = button.textContent;                   /* "Send", to put back later */
@@ -101,8 +101,8 @@
       return;
     }
 
-    /* The trap is ticked: a program filled the form. Send nothing and say nothing. */
-    if (trap && trap.checked) {
+    /* The trap is filled: a program filled the form. Send nothing and say nothing. */
+    if (trap && trap.value !== '') {
       return;
     }
 
@@ -120,16 +120,15 @@
       return; /* nothing is sent */
     }
 
-    /* What goes to the form service: its two settings and the three fields. The
-       "redirect" setting is left out on purpose: it is only for the post without
-       JavaScript, and without it the service answers with JSON instead. */
-    var message = {
-      access_key: form.elements.access_key.value,
-      subject: form.elements.subject.value,
+    /* What goes to the form service: the subject line and the three fields, packed the
+       way a browser packs an ordinary form (URLSearchParams). The empty trap field is
+       left out. */
+    var message = new URLSearchParams({
+      _subject: form.elements._subject.value,
       name: form.elements.name.value.trim(),
       email: form.elements.email.value.trim(),
       message: form.elements.message.value.trim()
-    };
+    });
 
     clearStatus();
     button.disabled = true;
@@ -145,13 +144,16 @@
     try {
       var response = await fetch(form.getAttribute('action'), {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(message),
+        /* "Answer with JSON, not with your thank-you page." No other header: the body
+           then goes out as an ordinary form, which a browser may send to another site
+           without asking that site first. */
+        headers: { Accept: 'application/json' },
+        body: message,
         signal: controller.signal
       });
       var answer = await response.json();
-      /* Sent means: the service answered "OK" and its JSON says success. */
-      sent = response.ok && answer.success === true;
+      /* Sent means: the service answered "OK" and its JSON says ok. */
+      sent = response.ok && answer.ok === true;
     } catch (error) {
       /* No network, a time-out, or an answer that is not JSON: all count as "not sent".
          The visitor gets one plain sentence and no technical detail (AC-19). */

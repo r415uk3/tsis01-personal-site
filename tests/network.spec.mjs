@@ -230,8 +230,8 @@ test('NFR-05 the answers of the test server carry the security headers of .htacc
     expect(policy, address).toContain("script-src 'self';");
     expect(policy, address).toContain("style-src 'self';");
     // fetch and a form may reach this site and the form service, nothing else.
-    expect(policy, address).toContain("connect-src 'self' https://api.web3forms.com;");
-    expect(policy, address).toContain("form-action 'self' https://api.web3forms.com;");
+    expect(policy, address).toContain("connect-src 'self' https://formspree.io;");
+    expect(policy, address).toContain("form-action 'self' https://formspree.io;");
     expect(policy, address).toContain("frame-ancestors 'none'");
     // Nothing that would switch the protection off again.
     expect(policy, address).not.toContain('unsafe-inline');

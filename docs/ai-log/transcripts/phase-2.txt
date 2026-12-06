@@ -21429,12 +21429,12 @@ const sharp = require("sharp");
 
 [tool result]
 total 872
-drwxr-xr-x@ 6 esbolusibaliev  staff     192 Dec  5 18:33 .
-drwxr-xr-x@ 8 esbolusibaliev  staff     256 Dec  5 18:33 ..
--rw-r--r--@ 1 esbolusibaliev  staff  152982 Dec  5 18:33 glass-old.png
--rw-r--r--@ 1 esbolusibaliev  staff   91068 Dec  5 18:33 glass.jpg
--rw-r--r--@ 1 esbolusibaliev  staff  130412 Dec  5 18:33 ink-old.png
--rw-r--r--@ 1 esbolusibaliev  staff   63498 Dec  5 18:33 ink.jpg
+drwxr-xr-x@ 6 [REDACTED-USER]  staff     192 Dec  5 18:33 .
+drwxr-xr-x@ 8 [REDACTED-USER]  staff     256 Dec  5 18:33 ..
+-rw-r--r--@ 1 [REDACTED-USER]  staff  152982 Dec  5 18:33 glass-old.png
+-rw-r--r--@ 1 [REDACTED-USER]  staff   91068 Dec  5 18:33 glass.jpg
+-rw-r--r--@ 1 [REDACTED-USER]  staff  130412 Dec  5 18:33 ink-old.png
+-rw-r--r--@ 1 [REDACTED-USER]  staff   63498 Dec  5 18:33 ink.jpg
 
 [tool call: Read] /Users/[REDACTED-USER]/tsis01-personal-site/.scratch/main/frozen/cmp/ink.jpg
 
@@ -21913,17 +21913,17 @@ Lighthouse, mobile settings, performance only
 exit 0
 docs/evidence/lighthouse/2026-12-05-b-final-frozen/:
 total 728
-drwxr-xr-x@ 6 esbolusibaliev  staff     192 Dec  5 18:38 .
-drwxr-xr-x@ 5 esbolusibaliev  staff     160 Dec  5 18:37 ..
--rw-r--r--@ 1 esbolusibaliev  staff  107821 Dec  5 18:38 education.json
--rw-r--r--@ 1 esbolusibaliev  staff  130199 Dec  5 18:38 home-rubik.json
--rw-r--r--@ 1 esbolusibaliev  staff  123030 Dec  5 18:38 home.json
--rw-r--r--@ 1 esbolusibaliev  staff    1201 Dec  5 18:38 summary.txt
+drwxr-xr-x@ 6 [REDACTED-USER]  staff     192 Dec  5 18:38 .
+drwxr-xr-x@ 5 [REDACTED-USER]  staff     160 Dec  5 18:37 ..
+-rw-r--r--@ 1 [REDACTED-USER]  staff  107821 Dec  5 18:38 education.json
+-rw-r--r--@ 1 [REDACTED-USER]  staff  130199 Dec  5 18:38 home-rubik.json
+-rw-r--r--@ 1 [REDACTED-USER]  staff  123030 Dec  5 18:38 home.json
+-rw-r--r--@ 1 [REDACTED-USER]  staff    1201 Dec  5 18:38 summary.txt
 
 docs/evidence/lighthouse/2026-12-05-b-final-round3/:
 total 1232
-drwxr-xr-x@ 8 esbolusibaliev  staff     256 Dec  5 16:38 .
-drwxr-xr-x@ 5 esbolusibaliev  staff     160 Dec  5 18:37 ..
+drwxr-xr-x@ 8 [REDACTED-USER]  staff     256 Dec  5 16:38 .
+drwxr-xr-x@ 5 [REDACTED-USER]  staff     160 Dec  5 18:37 ..
 [… 2766 more characters not shown]
 
 [tool call: Bash] Make a frame sheet of the re-filmed portrait film

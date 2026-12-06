@@ -887,8 +887,8 @@ M  templates/chooser.html
 M  tests/a11y.spec.mjs
 M  tests/content.spec.mjs
 ?? docs/ai-log/transcripts/phase-3-5.txt
--rw-r--r--@ 1 esbolusibaliev  staff  724282 Dec  6 18:12 .scratch/site-upload-2.zip
--rw-r--r--@ 1 esbolusibaliev  staff  720131 Dec  6 17:06 .scratch/site-upload.zip
+-rw-r--r--@ 1 [REDACTED-USER]  staff  724282 Dec  6 18:12 .scratch/site-upload-2.zip
+-rw-r--r--@ 1 [REDACTED-USER]  staff  720131 Dec  6 17:06 .scratch/site-upload.zip
   1083329                     100 files
 4
 
@@ -1711,12 +1711,12 @@ docs/evidence/playwright/2026-12-06-local-run1.json:0
 31:    // The name follows "/Users/" in a path, or "-Users-" in the folder names Claude Code creates.
 34:    replace: (_match, separator) => `${separator}Users${separator}[REDACTED-USER]`,
 total 8112
-drwxr-xr-x@  6 esbolusibaliev  staff      192 Dec  6 18:19 .
-drwxr-xr-x@ 17 esbolusibaliev  staff      544 Dec  6 18:15 ..
--rw-r--r--@  1 esbolusibaliev  staff  1769844 Dec  6 17:54 2026-12-06-local-run1.json
--rw-r--r--@  1 esbolusibaliev  staff   276171 Dec  6 17:54 2026-12-06-local-run1.txt
--rw-r--r--@  1 esbolusibaliev  staff  1765464 Dec  6 18:19 2026-12-06-local-run2.json
--rw-r--r--@  1 esbolusibaliev  staff   275398 Dec  6 18:19 2026-12-06-local-run2.txt
+drwxr-xr-x@  6 [REDACTED-USER]  staff      192 Dec  6 18:19 .
+drwxr-xr-x@ 17 [REDACTED-USER]  staff      544 Dec  6 18:15 ..
+-rw-r--r--@  1 [REDACTED-USER]  staff  1769844 Dec  6 17:54 2026-12-06-local-run1.json
+-rw-r--r--@  1 [REDACTED-USER]  staff   276171 Dec  6 17:54 2026-12-06-local-run1.txt
+-rw-r--r--@  1 [REDACTED-USER]  staff  1765464 Dec  6 18:19 2026-12-06-local-run2.json
+-rw-r--r--@  1 [REDACTED-USER]  staff   275398 Dec  6 18:19 2026-12-06-local-run2.txt
 
 [tool call: Bash] Replace the local path in the run 2 report, write the traceability matrix from it and count the results per test file and browser
 $ python3 - <<'EOF'

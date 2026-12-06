@@ -253,7 +253,6 @@ for (const lang of LANGUAGES) {
         url: cfg.origin + paths[page.id],
         home: paths.home,
         paths,
-        thanksUrl: cfg.origin + paths.thanks,
         indexed: !page.hidden,
         hidden: Boolean(page.hidden),
         // Every page that exists in the three languages names its other versions (AC-05),

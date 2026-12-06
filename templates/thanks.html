@@ -1,8 +1,9 @@
-<!-- "Message sent": what stands inside the main element. A visitor without JavaScript
-     arrives here after the form service has taken the message: the hidden "redirect" field
-     of the form names this address (ADR-004). With JavaScript the confirmation is shown on
-     the Contact page itself and this page is not used. Every visible word comes from the
-     content file of the language (AC-29). -->
+<!-- "Message sent": what stands inside the main element. Since the form goes through
+     Formspree (ADR-004, 2026-12-06) no link and no form leads here: with JavaScript the
+     confirmation is shown on the Contact page itself, and without it the service shows
+     its own "thank you" page. The page is kept for a service that can send the visitor
+     back to an address of the site. Every visible word comes from the content file of
+     the language (AC-29). -->
 <section class="page-head grid">
   <h1 class="page-head__title display reveal">{{thanks.title}}</h1>
   <p class="page-head__lead statement reveal">{{thanks.lead}}</p>

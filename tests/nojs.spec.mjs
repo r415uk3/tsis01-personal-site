@@ -15,7 +15,6 @@ test.use({ javaScriptEnabled: false });
 const ALL_PAGES = [...PAGES, ...HIDDEN_PAGES];
 const HOME = PAGES[0];
 const CONTACT = PAGES[5];
-const THANKS = HIDDEN_PAGES[0];
 
 // The colours of the two themes as a browser reports them (style.css, section 1).
 const THEME = {
@@ -124,13 +123,9 @@ for (const lang of LANGS) {
     await expect(form).toHaveAttribute('action', site.form.action);
     await expect(form).not.toHaveAttribute('novalidate');
 
-    // The three settings the form service reads. After sending, it leads the visitor back
-    // to the "Message sent" page of this language on the site's own address.
-    await expect(form.locator('input[type="hidden"][name="access_key"]')).toHaveValue(site.form.accessKey);
-    await expect(form.locator('input[type="hidden"][name="subject"]')).toHaveValue(words.subject);
-    await expect(form.locator('input[type="hidden"][name="redirect"]')).toHaveValue(`${site.origin}${url(lang, THANKS)}`);
-    const thanks = await page.request.get(url(lang, THANKS));
-    expect(thanks.status(), 'the "Message sent" page exists').toBe(200);
+    // The one setting the form service reads: the subject line of the email. After
+    // sending, the service shows its own "thank you" page (ADR-004).
+    await expect(form.locator('input[type="hidden"][name="_subject"]')).toHaveValue(words.subject);
 
     // The three fields, found by their visible labels, with the rules the browser checks.
     const name = form.getByLabel(words.nameLabel, { exact: true });

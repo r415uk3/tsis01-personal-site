@@ -39,8 +39,8 @@
 
 <!-- Band 2: the form. It is an ordinary HTML form that posts to the form service
      (ADR-004), so it works without JavaScript: the browser checks the attributes
-     (required, minlength, maxlength, type="email") and the service sends the visitor back
-     to the address in "redirect". With JavaScript, form.js takes over: it checks the same
+     (required, minlength, maxlength, type="email") and the service shows its own short
+     "thank you" page. With JavaScript, form.js takes over: it checks the same
      rules, shows the messages from the data-msg-… attributes and sends with fetch.
      There is no "novalidate" here on purpose: form.js switches the browser's own check
      off only when it runs. -->
@@ -51,16 +51,16 @@
       <p>{{contact.formIntro}}</p>
 
       <form class="form" id="contact-form" method="post" action="{{cfg.form.action}}" data-timeout="{{cfg.form.timeoutMs}}">
-        <!-- Settings the form service asks for. The key is public by design (ADR-004). -->
-        <input type="hidden" name="access_key" value="{{cfg.form.accessKey}}">
-        <input type="hidden" name="subject" value="{{contact.subject}}">
-        <input type="hidden" name="redirect" value="{{page.thanksUrl}}">
+        <!-- The one setting the form service reads: the subject line of the email it
+             sends. The address of the form (in "action") is public by design (ADR-004). -->
+        <input type="hidden" name="_subject" value="{{contact.subject}}">
 
-        <!-- The trap field of the form service: a checkbox named "botcheck" that people
+        <!-- The trap field of the form service: a text field named "_gotcha" that people
              never see (the class sets display: none) and that assistive technology and the
-             Tab key skip. A program that ticks every box gives itself away. -->
+             Tab key skip. A program that fills every field gives itself away; the service
+             throws such a message away, and form.js does not even send it. -->
         <div class="form__trap" aria-hidden="true">
-          <input type="checkbox" name="botcheck" tabindex="-1">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
         </div>
 
         <div class="field">

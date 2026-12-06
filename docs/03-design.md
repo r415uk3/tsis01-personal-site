@@ -51,7 +51,7 @@ Source: `docs/diagrams/component.mmd`.
 | Part | Where | Role |
 |---|---|---|
 | Content | `content/en.json`, `ru.json`, `kk.json` | Every visible text: page content, labels, validation messages, titles and descriptions. Same keys in all three. |
-| Settings | `content/site.json` | Values that are not text and are the same in every language: the site's address, the three profile links, the address and public key of the form service. |
+| Settings | `content/site.json` | Values that are not text and are the same in every language: the site's address, the three profile links, the address of the form at the form service (public by design). |
 | Templates | `templates/` | HTML with named gaps such as `{{home.intro}}`. No visible text of their own. |
 | Presentation | `src/css/`, `src/js/`, `src/img/`, `src/fonts/` | Hand-written CSS with custom properties; small scripts that only add comfort; optimized images; self-hosted fonts. |
 | Build | `scripts/build.mjs`, `scripts/check-i18n.mjs` | Checks the content files, fills the templates once per language, copies assets, writes `sitemap.xml`. Fails on a missing or empty key. |
@@ -79,7 +79,7 @@ Source: `docs/diagrams/sitemap.mmd`.
 | `/<lang>/projects/` | Projects | Five projects with role, technologies, status and link; skills | FR-07 |
 | `/<lang>/plans/` | Plans | Study plan; career plan for one to two years and for the long term | FR-08 |
 | `/<lang>/contact/` | Contact | Three links, the form, the privacy statement | FR-09, FR-10 |
-| `/<lang>/contact/thanks/` | Message sent | Where the form service sends a visitor back after a form post without JavaScript: a confirmation, and links to Contact and Home. Not in the navigation or `sitemap.xml`; marked `noindex`. | FR-10, AC-25 |
+| `/<lang>/contact/thanks/` | Message sent | A confirmation with links to Contact and Home. Built for the first form service, which sent a visitor back here after a form post without JavaScript; since the change to Formspree (2026-12-06, ADR-004) no form leads here. Not in the navigation or `sitemap.xml`; marked `noindex`. | FR-10, AC-25 |
 | `/<lang>/404.html` | Page not found | Message and a link to that language's home page | FR-13 |
 | `/sitemap.xml`, `/robots.txt` | For search engines | All pages with language alternates | FR-16 |
 
@@ -176,7 +176,7 @@ writes to.
 | Site content in three languages | JSON files in the repository | Versioned, reviewable side by side, nothing to attack or back up on the server. A text is changed in one place (`US-11`). |
 | Messages from the form | Not stored by the site. The form service forwards each one to the author's mailbox; what the service itself keeps, and for how long, is in ADR-004 and in the privacy statement. | The site needs no secret and no server-side code. The author deletes a message after replying, 90 days at the latest (decision D-8). |
 | Language choice, theme choice | `localStorage` in the visitor's browser: two keys | Comfort only. Never sent anywhere. |
-| Secrets | None | The key of the form service is public by design: it stands in for the author's email address and is restricted to this site's address where the service allows that. |
+| Secrets | None | The address of the form at the form service is public by design: it stands in for the author's email address. |
 
 Cookies: our pages set none. The host sets its own `__test` cookie for its browser check. It
 does not track a visitor, and the privacy statement names it.
@@ -185,13 +185,14 @@ does not track a visitor, and the privacy statement names it.
 
 ![Sequence: contact form](diagrams/seq-contact-form.svg)
 
-Source: `docs/diagrams/seq-contact-form.mmd`. The service is Web3Forms, on the condition
-that a test from the real host passes; the comparison and the reasons are in ADR-004.
+Source: `docs/diagrams/seq-contact-form.mmd`. The service is Formspree since 2026-12-06;
+the first choice, Web3Forms, refused messages from the address of the free host. The
+comparison, the reasons and the change are in ADR-004.
 
-The form is ordinary HTML: `<form method="post" action="https://api.web3forms.com/submit">`
-with three visible fields, one trap field that people do not see (`botcheck`), and three
-hidden settings that the service asks for: its public key (`access_key`), a subject line for
-the author's mailbox (`subject`) and the address of our own confirmation page (`redirect`).
+The form is ordinary HTML: `<form method="post" action="https://formspree.io/f/…">`
+with three visible fields, one trap field that people do not see (`_gotcha`), and one
+hidden setting that the service reads: a subject line for the author's mailbox
+(`_subject`). Without JavaScript the service answers with its own "thank you" page.
 
 | Rule | Field attribute (always) | `form.js` (with JavaScript) |
 |---|---|---|

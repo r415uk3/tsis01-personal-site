@@ -32,7 +32,7 @@ const SUCCESS = {
   status: 200,
   contentType: 'application/json',
   headers: CORS,
-  body: JSON.stringify({ success: true, message: 'Email sent successfully!' }),
+  body: JSON.stringify({ next: '/thanks', ok: true }),
 };
 
 // Stops every request that would leave the test server and returns the list of their
@@ -58,6 +58,7 @@ async function routeService(page, answer) {
       method: request.method(),
       address: request.url(),
       type: request.headers()['content-type'],
+      accept: request.headers()['accept'],
       body: request.postData(),
     });
     await answer(route);
@@ -223,17 +224,17 @@ for (const lang of LANGS) {
     expect(text.messageLong).toContain(String(limits.messageMax));
   });
 
-  test(`AC-17 [${lang}] a ticked trap field: nothing is sent`, async ({ page }) => {
+  test(`AC-17 [${lang}] a filled trap field: nothing is sent`, async ({ page }) => {
     const calls = await routeService(page, (route) => route.fulfill(SUCCESS));
     await openForm(page, lang);
     await fillForm(page, GOOD);
 
-    // No person can see or reach the trap, so only a script can tick it, as a spam
+    // No person can see or reach the trap, so only a script can fill it, as a spam
     // program would.
-    const trap = page.locator('input[name="botcheck"]');
+    const trap = page.locator('input[name="_gotcha"]');
     await expect(trap).toBeHidden();
     await expect(trap).toHaveAttribute('tabindex', '-1');
-    await trap.evaluate((box) => { box.checked = true; });
+    await trap.evaluate((field) => { field.value = 'filled by a program'; });
 
     await page.locator('.form__send').click();
 
@@ -249,7 +250,7 @@ for (const lang of LANGS) {
 for (const lang of LANGS) {
   const text = content[lang].contact;
 
-  test(`AC-18 [${lang}] a correct form is sent once, with five values and nothing else`, async ({ page }) => {
+  test(`AC-18 [${lang}] a correct form is sent once, with four values and nothing else`, async ({ page }) => {
     const calls = await routeService(page, (route) => route.fulfill(SUCCESS));
     await openForm(page, lang);
     await fillForm(page, GOOD);
@@ -262,17 +263,19 @@ for (const lang of LANGS) {
     await expect(status).toHaveAttribute('aria-live', 'polite');
     await expect(status).toBeFocused();
 
-    // Exactly one call, a POST with a JSON body, to the address in content/site.json.
+    // Exactly one call, a POST packed like an ordinary form, to the address in
+    // content/site.json. (No JSON body: that would make the browser ask the service for
+    // permission first, with a second request.)
     expect(calls).toHaveLength(1);
     expect(calls[0].method).toBe('POST');
     expect(calls[0].address).toBe(site.form.action);
-    expect(calls[0].type).toBe('application/json');
+    expect(calls[0].type).toContain('application/x-www-form-urlencoded');
+    expect(calls[0].accept).toBe('application/json');
 
-    // The body: the two settings of the service and the three fields, as typed. toEqual
-    // fails on a missing key and on any extra key (no "redirect", no "botcheck").
-    expect(JSON.parse(calls[0].body)).toEqual({
-      access_key: site.form.accessKey,
-      subject: text.subject,
+    // The body: the subject line and the three fields, as typed. toEqual fails on a
+    // missing key and on any extra key (no trap field "_gotcha").
+    expect(Object.fromEntries(new URLSearchParams(calls[0].body))).toEqual({
+      _subject: text.subject,
       name: GOOD.name,
       email: GOOD.email,
       message: GOOD.message,
@@ -358,22 +361,22 @@ const FAILURES = [
       status: 500,
       contentType: 'application/json',
       headers: CORS,
-      body: JSON.stringify({ success: false, message: 'Internal Server Error' }),
+      body: JSON.stringify({ error: 'Internal Server Error' }),
     }),
   },
   {
-    // Sent means both: the status is fine AND the JSON says success. This answer has
-    // only the second.
-    title: 'the service answers 500 although its JSON says success',
+    // Sent means both: the status is fine AND the JSON says ok. This answer has only
+    // the second.
+    title: 'the service answers 500 although its JSON says ok',
     answer: (route) => route.fulfill({ ...SUCCESS, status: 500 }),
   },
   {
-    title: 'the service answers 200 with success: false',
+    title: 'the service answers 200 with ok: false',
     answer: (route) => route.fulfill({
       status: 200,
       contentType: 'application/json',
       headers: CORS,
-      body: JSON.stringify({ success: false, message: 'Invalid access key' }),
+      body: JSON.stringify({ ok: false, error: 'Form not found' }),
     }),
   },
   {
@@ -435,7 +438,7 @@ for (const lang of LANGS) {
 // ---------- Without JavaScript ----------
 
 // form.js never runs here, so the browser itself would post the form to the service and
-// the service would send the visitor to the address in "redirect". The tests only read
+// the service would show its own "thank you" page. The tests only read
 // the form. They do not press "Send": the answer of the real service cannot be simulated
 // in a way that proves anything, and nothing may leave the machine.
 test.describe('without JavaScript', () => {
@@ -451,10 +454,9 @@ test.describe('without JavaScript', () => {
       // The browser's own check of required, minlength, maxlength and type is on.
       await expect(form).not.toHaveAttribute('novalidate');
 
-      // The settings of the service, and the page the visitor comes back to.
-      await expect(form.locator('input[name="access_key"]')).toHaveValue(site.form.accessKey);
-      await expect(form.locator('input[name="subject"]')).toHaveValue(content[lang].contact.subject);
-      await expect(form.locator('input[name="redirect"]')).toHaveValue(`${site.origin}/${lang}/contact/thanks/`);
+      // The one setting of the service: the subject line. No key and no other hidden value.
+      await expect(form.locator('input[name="_subject"]')).toHaveValue(content[lang].contact.subject);
+      await expect(form.locator('input[type="hidden"]')).toHaveCount(1);
 
       // The three fields are posted under the names the service expects.
       for (const id of FIELDS) {
@@ -462,12 +464,7 @@ test.describe('without JavaScript', () => {
       }
       await expect(form.locator('button[type="submit"]')).toBeVisible();
       // The trap is in the form and no person sees it.
-      await expect(form.locator('input[name="botcheck"]')).toBeHidden();
-
-      // The page named in "redirect" exists on this site, in this language.
-      const thanks = await page.goto(`/${lang}/contact/thanks/`);
-      expect(thanks.status()).toBe(200);
-      await expect(page.locator('html')).toHaveAttribute('lang', lang);
+      await expect(form.locator('input[name="_gotcha"]')).toBeHidden();
     });
   }
 });

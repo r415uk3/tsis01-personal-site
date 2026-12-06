@@ -63,9 +63,9 @@ Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 #   script-src, style-src, img-src, font-src 'self'
 #                         our own files only; no inline script, no inline style, no data: address
 #   connect-src           fetch may reach us and the form service (form.js)
-#   form-action           a form may post to us and to the form service. 'self' must stay:
-#                         the service sends the visitor back to our own page, and Chromium
-#                         checks that address too (ADR-004)
+#   form-action           a form may post to us and to the form service; the service's own
+#                         "thank you" page, where a post without JavaScript ends, has the
+#                         same address and is covered (ADR-004)
 #   base-uri 'self'       no page can change what relative links are relative to
 #   frame-ancestors 'none'  no other site can show ours in a frame
 #   object-src 'none'     no plug-ins
@@ -73,7 +73,7 @@ Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
 # page with an inline script that sets the cookie "__test") is, according to the research,
 # sent by the host's front server before this file applies. If this policy did reach that
 # page, its script would be blocked and no visitor could get in: then remove this line.
-Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self' https://api.web3forms.com; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+Header set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
 
 # Block 5. A browser asks every time whether a page has changed. Without this the host
 # lets browsers keep an HTML page for 30 days, and a correction would not be seen (NFR-09).

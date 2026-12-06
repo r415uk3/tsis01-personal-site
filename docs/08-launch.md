@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** From 21:32 the public address serves the final build (version `5e976645`, commit `2477569`), and the checks on the real host passed, 37 of 37 (section 1.3). **Open: the contact form does not send from the public site** (`AC-18`; `docs/06-testing.md`, DEF-12): three real messages by the author were not sent, and the form told him so; the cause is not established yet. Also open: the release tag `v1.0`; the manual checks. Known limitations: section 2. |
+| Status | **Live since 2026-12-06, 21:28 (Asia/Almaty).** From 21:32 the public address serves the final build (version `5e976645`, commit `2477569`), and the checks on the real host passed, 37 of 37 (section 1.3). The first form service refused messages from the address of this host (`docs/06-testing.md`, DEF-12); the form was moved to Formspree at 21:55 (ADR-004), and a new package went to the author at 21:58 (version `b7802c09`). **Open:** the upload of that package and one real message per language through the new form (`AC-18`). Also open: the release tag `v1.0`; the manual checks. Known limitations: section 2. |
 | Public address | <https://yergali-ussibaliyev.great-site.net> (InfinityFree, free plan, HTTPS) |
 
 ## 1. Deployment record
@@ -19,7 +19,9 @@ repository.
    build of commit `0d5e130`, the build of test run 3 (`site-upload-3.zip`). The final
    package is the build of commit `2477569`, the build of test run 4
    (`docs/06-testing.md`, section 2): `site-upload-FINAL.zip`, given to the author at
-   21:29. Both lie in the git-ignored folder `.scratch/`.
+   21:29. After the change of the form service (1.3) a third package followed at 21:58:
+   `site-upload-FINAL-2.zip`, the build of test run 5. All lie in the git-ignored folder
+   `.scratch/`.
 2. InfinityFree control panel, File Manager, folder `htdocs/`: delete the placeholder
    `index.html` (and the host's `index2.html` if it is there), then "Upload & Unzip" the
    package, so that `index.html`, `.htaccess`, `en/`, `ru/`, `kk/` and `assets/` lie
@@ -85,15 +87,23 @@ a phone (`docs/evidence/manual/`).
 
 **The three real messages (`AC-18`), 2026-12-06 about 21:37, by the author:** one from
 Contact in Kazakh, Russian and English, in Chrome. **None was sent.** Each time the form
-showed its failure message, as it must when nothing was sent (`AC-19`). The cause in
-his browser is not established. In the headless test browser the form service answers the
-same request with the page of a protection service ("Just a moment … Performing security
-verification", status 403), which a script cannot pass; whether his Chrome met the same
-answer is not known. How this was measured, and its limit, is in `docs/06-testing.md`,
-DEF-12. The contact links on the same page work.
+showed its failure message, as it must when nothing was sent (`AC-19`). The author
+then read the answer of the service in the developer tools of his Chrome: status 400,
+"Form submissions from this domain TLD is blocked". The form service refuses the address
+ending of this free host (risk `R-12`). A first diagnosis by Claude Code, made in the
+headless test browser, had named a different cause and was wrong for his browser
+(`docs/06-testing.md`, DEF-12).
 
-TODO(Yergali): the red line in the console of your browser after a press on Send, the
-result of your test of the browser's own submission, and your decision on DEF-12.
+**The service was replaced the same evening** (the author's decision; ADR-004, "Replaced
+on 2026-12-06"): the form goes to Formspree. The new build (version `b7802c09`) differs
+from the one that is up in the Contact pages, `form.js`, the style sheet (one comment),
+the confirmation pages (a comment) and the root `.htaccess` (the two entries of the
+Content-Security-Policy). The package `site-upload-FINAL-2.zip` went to the author at
+21:58.
+
+TODO(Yergali): when the new package was uploaded, and the result of one real message per
+language through the new form (time, did it arrive, do the Kazakh and Russian letters
+arrive unchanged).
 
 ## 2. Known limitations
 

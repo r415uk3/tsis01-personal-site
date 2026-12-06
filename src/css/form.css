@@ -30,7 +30,7 @@
 }
 
 /* The trap field of the form service. display: none hides it from sight, from the Tab
-   key and from screen readers; a person can never tick it. */
+   key and from screen readers; a person can never fill it. */
 .form__trap {
   display: none;
 }

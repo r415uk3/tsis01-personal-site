@@ -5,21 +5,21 @@ sequenceDiagram
   actor V as Visitor
   participant B as Browser
   participant S as Our site (static files)
-  participant F as Form service (Web3Forms)
+  participant F as Form service (Formspree)
   participant M as Author's mailbox
 
   V->>B: Opens /en/contact/
   B->>S: GET /en/contact/
-  S-->>B: Static page with the form and the public key
+  S-->>B: Static page with the form
 
   V->>B: Fills in name, email and message, presses Send
 
   alt JavaScript is on
     B->>B: form.js checks the fields and shows messages in English
     Note over B,S: If a field is wrong, nothing is sent
-    B->>F: fetch POST as JSON (name, email, message, key, trap field)
+    B->>F: fetch POST as form data (name, email, message, subject)
     alt The service accepts the message
-      F-->>B: 200, success
+      F-->>B: 200, JSON says ok
       F-)M: Email with the message
       B-->>V: Confirmation in English, shown in the page
     else The service refuses, is down or does not answer within 10 seconds
@@ -28,10 +28,8 @@ sequenceDiagram
     end
   else JavaScript is off
     B->>B: The browser checks required, type and length from the HTML attributes
-    B->>F: Plain form POST (same fields and the address of our "sent" page)
+    B->>F: Plain form POST (same fields and the empty trap field)
     F-)M: Email with the message
-    F-->>B: 303 redirect to /en/contact/sent/
-    B->>S: GET /en/contact/sent/
-    S-->>B: Static confirmation page in English
-    B-->>V: Confirmation page
+    F-->>B: The service's own "thank you" page
+    B-->>V: Confirmation page of the service
   end

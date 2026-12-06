@@ -15,9 +15,9 @@ A three-language (English, Russian, Kazakh) personal website, built as TSIS #01 
 | 2 | T3 design and UML | approved by the author on 2026-12-05 (self-review CP-5); **the design is frozen**. Design document, diagrams, wireframes and ADRs are written; five design prototypes were built ([`docs/design/variants/`](docs/design/variants/README.md)) and the author chose B (Swiss grid) as the base; the refined design has two themes, glass on the floating controls, the portrait as a halftone with a glass lens made from his photo, large lines that set like ink, year digits that land, a held hero, a sheet between pages and a closing sheet on every page ([`docs/design/variants/b-final/`](docs/design/variants/b-final/README.md)). His choices, his reasons and the points where what was built differs from his words are in [ADR-003](docs/adr/ADR-003-visual-direction.md). Open: a manual check in Safari (by the author), Firefox, Windows and on a phone ([`docs/evidence/manual/`](docs/evidence/manual/2026-12-05-cross-browser-checklist.md)) |
 | 3 | T4 implementation | built on 2026-12-06 from the frozen design: 25 pages (8 per language and the language chooser), contact form through a form service, no server-side code ([`docs/04-implementation-notes.md`](docs/04-implementation-notes.md)) |
 | 4 | T5 three-language experience | English, Russian and Kazakh are complete and have the same keys (the build stops otherwise). Open: the author's review of the flagged Russian and Kazakh strings with a native speaker ([`docs/05-i18n-review.md`](docs/05-i18n-review.md)) |
-| 5 | T6 testing, security and quality | run on 2026-12-06: 1950 local tests in Chromium, Firefox and WebKit (1940 passed, 0 failed, 10 skipped), validator, link check, Lighthouse on mobile (every target met on nine pages) and desktop, secret scan, `npm audit`, the written security review. Open: the manual checks and the user test ([`docs/06-testing.md`](docs/06-testing.md), [`docs/06-security-review.md`](docs/06-security-review.md), [`docs/06-user-test.md`](docs/06-user-test.md)) |
+| 5 | T6 testing, security and quality | run on 2026-12-06: 1950 local tests in Chromium, Firefox and WebKit (last run: 1939 passed, 1 failed, the known flaky Firefox test DEF-08, 10 skipped; the run before it: 1940 passed, 0 failed), validator, link check, Lighthouse on mobile (every target met on nine pages) and desktop, secret scan, `npm audit`, the written security review, a user test with one tester on the public site. Open: the manual checklists, the review of the Russian texts, one real message per language through the new form ([`docs/06-testing.md`](docs/06-testing.md), [`docs/06-security-review.md`](docs/06-security-review.md), [`docs/06-user-test.md`](docs/06-user-test.md)) |
 | 6 | T7 AI workflow and agentic review | an independent read-only review by a second agent on 2026-12-06: 14 findings, 11 accepted, 2 corrected, 1 rejected by the author; the accepted ones are fixed ([`docs/07-agentic-review.md`](docs/07-agentic-review.md)). The AI log has 12 entries ([`docs/ai-log/`](docs/ai-log/README.md)) |
-| 7 | T8 deployment and launch | **live since 2026-12-06, 21:28**; the checks on the real host passed, 37 of 37. **Open: the contact form does not send from the public site** (three real messages by the author were not sent; the form says so and the contact links work; the cause is not established yet). Not released yet ([`docs/08-launch.md`](docs/08-launch.md)) |
+| 7 | T8 deployment and launch | **live since 2026-12-06, 21:28**; the checks on the real host passed, 37 of 37. The first form service refused messages from the host's address; the form now goes through Formspree (ADR-004). **Open:** one real message per language through the new form, sent by the author. Not released yet ([`docs/08-launch.md`](docs/08-launch.md)) |
 | 8 | Submission package | built by `node report/build.mjs` into `report/out/` ([`report/README.md`](report/README.md)); the author's reflection and evaluations are still to be written |
 
 ## What it is
@@ -39,7 +39,7 @@ no database ([ADR-004](docs/adr/ADR-004-contact-form-service.md)).
   stops on a missing or empty text.
 - **Themes.** Light and dark, following the system until the visitor presses the theme
   button; then the choice is remembered (`localStorage`, key `theme`).
-- **Contact form.** Checked in the browser, then sent to a form service (Web3Forms). It
+- **Contact form.** Checked in the browser, then sent to a form service (Formspree). It
   also works with JavaScript switched off, as does the rest of the site.
 - **No cookies, no analytics, no request to another origin** while a page loads.
 
@@ -84,7 +84,7 @@ All engineering evidence lives in [`docs/`](docs/). Files appear as their phase 
 | `docs/04-implementation-notes.md` | initial generation prompt and first usable output |
 | `docs/05-i18n-review.md` | side-by-side string table for translation review |
 | `docs/06-testing.md` | test plan, results, traceability matrix, defects, what is not tested by a machine |
-| `docs/06-security-review.md`, `docs/06-user-test.md` | the written security and dependability review; the protocol of the manual user test |
+| `docs/06-security-review.md`, `docs/06-user-test.md` | the written security and dependability review; the protocol of the manual user test (the test the author ran is in `docs/06-testing.md`, 2.5) |
 | `docs/07-agentic-review.md` | agent code review and triage of its findings |
 | `docs/08-launch.md` | upload steps, the check of each `.htaccess` block, the deployment record, known limitations |
 | `docs/ai-log/` | log of AI exchanges (prompts, responses, evaluation) |

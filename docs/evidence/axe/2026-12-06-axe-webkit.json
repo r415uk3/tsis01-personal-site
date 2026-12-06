@@ -11,7 +11,7 @@
   "note": "Written by tests/a11y.spec.mjs (AC-23). Reduced motion is emulated, so axe sees the final state of the page. \"incomplete\" are checks that axe could not decide by itself (mostly the contrast of text on glass, measured from pixels for AC-38).",
   "results": {
     "/ light": {
-      "measured": "2026-12-06T16:23:25.620Z",
+      "measured": "2026-12-06T17:02:49.841Z",
       "rulesPassed": 16,
       "violations": {
         "critical": [],
@@ -25,7 +25,7 @@
       ]
     },
     "/en/ light": {
-      "measured": "2026-12-06T16:23:26.467Z",
+      "measured": "2026-12-06T17:02:50.524Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -39,7 +39,7 @@
       ]
     },
     "/en/about/ light": {
-      "measured": "2026-12-06T16:23:27.045Z",
+      "measured": "2026-12-06T17:02:51.192Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -53,7 +53,7 @@
       ]
     },
     "/en/education/ light": {
-      "measured": "2026-12-06T16:23:27.876Z",
+      "measured": "2026-12-06T17:02:51.939Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -67,7 +67,7 @@
       ]
     },
     "/en/projects/ light": {
-      "measured": "2026-12-06T16:23:28.626Z",
+      "measured": "2026-12-06T17:02:52.944Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -81,7 +81,7 @@
       ]
     },
     "/en/plans/ light": {
-      "measured": "2026-12-06T16:23:29.316Z",
+      "measured": "2026-12-06T17:02:53.725Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -95,7 +95,7 @@
       ]
     },
     "/en/contact/ light": {
-      "measured": "2026-12-06T16:23:29.945Z",
+      "measured": "2026-12-06T17:02:54.651Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -109,7 +109,7 @@
       ]
     },
     "/en/contact/thanks/ light": {
-      "measured": "2026-12-06T16:23:30.485Z",
+      "measured": "2026-12-06T17:02:55.366Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -123,7 +123,7 @@
       ]
     },
     "/en/404.html light": {
-      "measured": "2026-12-06T16:23:31.075Z",
+      "measured": "2026-12-06T17:02:56.032Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -137,7 +137,7 @@
       ]
     },
     "/ru/ light": {
-      "measured": "2026-12-06T16:23:31.759Z",
+      "measured": "2026-12-06T17:02:56.763Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -151,7 +151,7 @@
       ]
     },
     "/ru/about/ light": {
-      "measured": "2026-12-06T16:23:32.381Z",
+      "measured": "2026-12-06T17:02:57.388Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -165,7 +165,7 @@
       ]
     },
     "/ru/education/ light": {
-      "measured": "2026-12-06T16:23:32.994Z",
+      "measured": "2026-12-06T17:02:58.029Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -179,7 +179,7 @@
       ]
     },
     "/ru/projects/ light": {
-      "measured": "2026-12-06T16:23:33.564Z",
+      "measured": "2026-12-06T17:02:58.768Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -193,7 +193,7 @@
       ]
     },
     "/ru/plans/ light": {
-      "measured": "2026-12-06T16:23:34.150Z",
+      "measured": "2026-12-06T17:02:59.373Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -207,7 +207,7 @@
       ]
     },
     "/ru/contact/ light": {
-      "measured": "2026-12-06T16:23:34.728Z",
+      "measured": "2026-12-06T17:02:59.999Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -221,7 +221,7 @@
       ]
     },
     "/ru/contact/thanks/ light": {
-      "measured": "2026-12-06T16:23:35.275Z",
+      "measured": "2026-12-06T17:03:00.649Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -235,7 +235,7 @@
       ]
     },
     "/ru/404.html light": {
-      "measured": "2026-12-06T16:23:35.926Z",
+      "measured": "2026-12-06T17:03:01.283Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -249,7 +249,7 @@
       ]
     },
     "/kk/ light": {
-      "measured": "2026-12-06T16:23:36.701Z",
+      "measured": "2026-12-06T17:03:01.992Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -263,7 +263,7 @@
       ]
     },
     "/kk/about/ light": {
-      "measured": "2026-12-06T16:23:37.335Z",
+      "measured": "2026-12-06T17:03:02.582Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -277,7 +277,7 @@
       ]
     },
     "/kk/education/ light": {
-      "measured": "2026-12-06T16:23:38.278Z",
+      "measured": "2026-12-06T17:03:03.238Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -291,7 +291,7 @@
       ]
     },
     "/kk/projects/ light": {
-      "measured": "2026-12-06T16:23:39.132Z",
+      "measured": "2026-12-06T17:03:03.932Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -305,7 +305,7 @@
       ]
     },
     "/kk/plans/ light": {
-      "measured": "2026-12-06T16:23:40.004Z",
+      "measured": "2026-12-06T17:03:04.531Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -319,7 +319,7 @@
       ]
     },
     "/kk/contact/ light": {
-      "measured": "2026-12-06T16:23:40.679Z",
+      "measured": "2026-12-06T17:03:05.198Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -333,7 +333,7 @@
       ]
     },
     "/kk/contact/thanks/ light": {
-      "measured": "2026-12-06T16:23:41.484Z",
+      "measured": "2026-12-06T17:03:05.813Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -347,7 +347,7 @@
       ]
     },
     "/kk/404.html light": {
-      "measured": "2026-12-06T16:23:42.093Z",
+      "measured": "2026-12-06T17:03:06.464Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -361,7 +361,7 @@
       ]
     },
     "/en/ light, 360 px, menu open": {
-      "measured": "2026-12-06T16:23:42.887Z",
+      "measured": "2026-12-06T17:03:07.243Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -375,7 +375,7 @@
       ]
     },
     "/ dark": {
-      "measured": "2026-12-06T16:23:43.552Z",
+      "measured": "2026-12-06T17:03:07.807Z",
       "rulesPassed": 16,
       "violations": {
         "critical": [],
@@ -389,7 +389,7 @@
       ]
     },
     "/en/ dark": {
-      "measured": "2026-12-06T16:23:44.422Z",
+      "measured": "2026-12-06T17:03:08.494Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -403,7 +403,7 @@
       ]
     },
     "/en/about/ dark": {
-      "measured": "2026-12-06T16:23:45.579Z",
+      "measured": "2026-12-06T17:03:09.076Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -417,7 +417,7 @@
       ]
     },
     "/en/education/ dark": {
-      "measured": "2026-12-06T16:23:46.599Z",
+      "measured": "2026-12-06T17:03:09.792Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -431,7 +431,7 @@
       ]
     },
     "/en/projects/ dark": {
-      "measured": "2026-12-06T16:23:47.400Z",
+      "measured": "2026-12-06T17:03:10.450Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -445,7 +445,7 @@
       ]
     },
     "/en/plans/ dark": {
-      "measured": "2026-12-06T16:23:48.093Z",
+      "measured": "2026-12-06T17:03:11.079Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -459,7 +459,7 @@
       ]
     },
     "/en/contact/ dark": {
-      "measured": "2026-12-06T16:23:48.783Z",
+      "measured": "2026-12-06T17:03:11.750Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -473,7 +473,7 @@
       ]
     },
     "/en/contact/thanks/ dark": {
-      "measured": "2026-12-06T16:23:49.394Z",
+      "measured": "2026-12-06T17:03:12.669Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -487,7 +487,7 @@
       ]
     },
     "/en/404.html dark": {
-      "measured": "2026-12-06T16:23:50.074Z",
+      "measured": "2026-12-06T17:03:13.382Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -501,7 +501,7 @@
       ]
     },
     "/ru/ dark": {
-      "measured": "2026-12-06T16:23:50.844Z",
+      "measured": "2026-12-06T17:03:14.497Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -515,7 +515,7 @@
       ]
     },
     "/ru/about/ dark": {
-      "measured": "2026-12-06T16:23:51.722Z",
+      "measured": "2026-12-06T17:03:15.224Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -529,7 +529,7 @@
       ]
     },
     "/ru/education/ dark": {
-      "measured": "2026-12-06T16:23:52.804Z",
+      "measured": "2026-12-06T17:03:15.921Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -543,7 +543,7 @@
       ]
     },
     "/ru/projects/ dark": {
-      "measured": "2026-12-06T16:23:53.569Z",
+      "measured": "2026-12-06T17:03:16.702Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -557,7 +557,7 @@
       ]
     },
     "/ru/plans/ dark": {
-      "measured": "2026-12-06T16:23:54.309Z",
+      "measured": "2026-12-06T17:03:17.358Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -571,7 +571,7 @@
       ]
     },
     "/ru/contact/ dark": {
-      "measured": "2026-12-06T16:23:55.084Z",
+      "measured": "2026-12-06T17:03:18.010Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -585,7 +585,7 @@
       ]
     },
     "/ru/contact/thanks/ dark": {
-      "measured": "2026-12-06T16:23:55.755Z",
+      "measured": "2026-12-06T17:03:18.597Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -599,7 +599,7 @@
       ]
     },
     "/ru/404.html dark": {
-      "measured": "2026-12-06T16:23:56.633Z",
+      "measured": "2026-12-06T17:03:19.203Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -613,7 +613,7 @@
       ]
     },
     "/kk/ dark": {
-      "measured": "2026-12-06T16:23:57.519Z",
+      "measured": "2026-12-06T17:03:19.829Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],
@@ -627,7 +627,7 @@
       ]
     },
     "/kk/about/ dark": {
-      "measured": "2026-12-06T16:23:58.184Z",
+      "measured": "2026-12-06T17:03:20.432Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -641,7 +641,7 @@
       ]
     },
     "/kk/education/ dark": {
-      "measured": "2026-12-06T16:23:59.684Z",
+      "measured": "2026-12-06T17:03:21.036Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -655,7 +655,7 @@
       ]
     },
     "/kk/projects/ dark": {
-      "measured": "2026-12-06T16:24:00.795Z",
+      "measured": "2026-12-06T17:03:21.618Z",
       "rulesPassed": 27,
       "violations": {
         "critical": [],
@@ -669,7 +669,7 @@
       ]
     },
     "/kk/plans/ dark": {
-      "measured": "2026-12-06T16:24:01.537Z",
+      "measured": "2026-12-06T17:03:22.259Z",
       "rulesPassed": 25,
       "violations": {
         "critical": [],
@@ -683,7 +683,7 @@
       ]
     },
     "/kk/contact/ dark": {
-      "measured": "2026-12-06T16:24:02.234Z",
+      "measured": "2026-12-06T17:03:22.945Z",
       "rulesPassed": 28,
       "violations": {
         "critical": [],
@@ -697,7 +697,7 @@
       ]
     },
     "/kk/contact/thanks/ dark": {
-      "measured": "2026-12-06T16:24:02.904Z",
+      "measured": "2026-12-06T17:03:23.691Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -711,7 +711,7 @@
       ]
     },
     "/kk/404.html dark": {
-      "measured": "2026-12-06T16:24:03.591Z",
+      "measured": "2026-12-06T17:03:24.362Z",
       "rulesPassed": 24,
       "violations": {
         "critical": [],
@@ -725,7 +725,7 @@
       ]
     },
     "/en/ dark, 360 px, menu open": {
-      "measured": "2026-12-06T16:24:04.500Z",
+      "measured": "2026-12-06T17:03:25.222Z",
       "rulesPassed": 26,
       "violations": {
         "critical": [],

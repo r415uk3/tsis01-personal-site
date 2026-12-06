@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Accepted.** The approach (a form service instead of PHP and MySQL) was decided by the author on 2026-12-05. The service, Web3Forms, was chosen from the research below, as the author asked; the choice holds only if a test from the real host passes (probe check 10), and the author confirms or changes it at the Phase 2 gate. |
+| Status | **Accepted.** The approach (a form service instead of PHP and MySQL) was decided by the author on 2026-12-05. The service, Web3Forms, was chosen from the research below, as the author asked; the choice holds only if a test from the real host passes (probe check 10), and the author confirms or changes it at the Phase 2 gate. **Changed on 2026-12-06: the service is now Formspree.** Web3Forms refused messages from this address on the real host (section "Replaced on 2026-12-06" at the end). The approach of this record is unchanged; the sections above that section describe the first service and are kept as the history of the decision. |
 | Replaces | The proposal of 2026-12-04 in this record ("store the message in MySQL"), which the author rejected. The earlier text is in the git history of this file under its former name, `ADR-004-contact-form-storage.md`. |
 | Requirements | FR-09, FR-10, NFR-04, NFR-05, NFR-09; AC-17, AC-18, AC-19, AC-25, AC-28; risks R-06, R-12 |
 | Evidence | `docs/evidence/forms/2026-12-05-form-services.md`, `docs/evidence/hosting/2026-12-04-infinityfree-research.md` |
@@ -178,3 +178,67 @@ the exact JSON answers; what a visitor without JavaScript sees when the service 
 message; that Kazakh and Russian letters arrive intact; that the notification email does not
 show the owner's address to the sender. Check 10 covers the first, second and fifth; the
 rest are tested when the form is built.
+
+## Replaced on 2026-12-06: Formspree instead of Web3Forms
+
+**What happened.** The site went up on 2026-12-06 at 21:28. About 21:37 the author sent
+one real message from the Contact page in Kazakh, Russian and English. None was sent,
+and the form said so (`AC-19`). The author then read the answer of the service in the
+developer tools of his own Chrome: status 400 with the JSON
+`{"success":false,"message":"Error! Form submissions from this domain TLD is blocked"}`.
+Web3Forms blocks the address ending of this free host (`great-site.net`). His screenshots
+of the developer tools are the evidence; they are not in the repository because they
+show his address. This is risk `R-12` of `docs/01-requirements.md` ("the form service
+refuses messages from this free subdomain"), which this record had named and for which
+it had kept the way out short: another address for the form, other hidden fields, two
+entries of the Content-Security-Policy.
+
+**What the planned safeguard was, and why it did not catch this.** The choice of
+Web3Forms held "only if a test from the real host passes" (probe check 10). That probe
+was never run: the site was built and tested first, and the host was reached only on the
+evening of the deadline. No local test could see the refusal, because no test may send a
+message to the service; the tests answer in its place.
+
+**A wrong first diagnosis, recorded.** Before the author looked, Claude Code repeated the
+request in the headless test browser with an invalid key and met the security check of a
+protection service in front of Web3Forms. It reported that as the cause. It was the
+answer a headless browser gets, not the answer the author's Chrome got
+(`docs/06-testing.md`, DEF-12).
+
+**The author's decision (2026-12-06, about 21:53):** "switch the form to Formspree", with
+the address of his form and the note "public by design". He checked the address himself
+with one request that carried the site's own `Origin` and `Referer`; the service answered
+`{"next":"/thanks","ok":true}`. Formspree was the second service in the comparison of
+this record (`docs/evidence/forms/2026-12-05-form-services.md`).
+
+**As built now.**
+
+| Point | Web3Forms (until 21:55) | Formspree (now) |
+|---|---|---|
+| Address of the form | `https://api.web3forms.com/submit` | `https://formspree.io/f/…` (in `content/site.json`, `form.action`). The address itself names the form; there is no separate key |
+| Hidden settings | `access_key`, `subject`, `redirect` | `_subject` only |
+| Trap field | checkbox `botcheck` | text field `_gotcha`, hidden from people in the same way. The service throws away a message that has it filled; `form.js` does not even send it |
+| With JavaScript | `fetch`, JSON body, five values | `fetch` with the header `Accept: application/json`; the body is packed like an ordinary form (`URLSearchParams`), four values: `_subject`, `name`, `email`, `message`. An ordinary form body needs no second "may I?" request to the other site |
+| Sent means | status OK and `success: true` in the JSON | status OK and `ok: true` in the JSON |
+| Without JavaScript | post, then back to our `/<lang>/contact/thanks/` | post, then **the service's own "thank you" page**, in English (the author: "Formspree's thank-you page is fine"). Our three confirmation pages are still built but no form leads to them |
+| Content-Security-Policy | `connect-src` and `form-action` name `https://api.web3forms.com` | both name `https://formspree.io` |
+| Privacy statement | names Web3Forms and links its policy | names Formspree and links its policy; the rest of the sentence is unchanged ("a form service run by another company on servers in the United States … may keep a copy") |
+
+Unchanged: the localized checks of the fields and their limits, the three localized
+states of the form (summary of errors, sent, not sent), the guard against a double
+press, the time-out of 10 seconds, and that the site holds no secret.
+
+**Not verified yet.**
+
+- One real message per language from the public site after the upload of the new build
+  (`AC-18`): the author sends them; the result goes into `docs/08-launch.md`.
+- That Kazakh and Russian letters arrive unchanged, what the notification shows to the
+  sender, and how long the service keeps a message in the author's account. The privacy
+  statement says "may keep a copy"; the author reads the service's policy and sets the
+  shortest retention it offers (open item 8 of `docs/02-content-privacy-ethics.md`).
+- The post without JavaScript on the public site: the host's own browser check needs
+  JavaScript (limitation L-02), so this path can only be tried with JavaScript switched
+  off after the page has loaded.
+- The key of Web3Forms stays in the history of this repository and in the first prompt
+  of `docs/04-implementation-notes.md`. It was public by design and now belongs to a
+  form that nothing uses; the author may delete that form at the service.

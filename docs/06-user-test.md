@@ -3,9 +3,9 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.1: the protocol. **The test has not been run. Every result cell in this file is empty** |
+| Version | 0.2: the protocol, and section 8: what the author ran with Tester 1 on 2026-12-06. **The ten tasks of this protocol were not run as written; the result cells of sections 3 to 7 are empty** |
 | Date | 2026-12-06 |
-| Status | Not run yet. The public site is up since 2026-12-06, 21:28 (`docs/08-launch.md`, section 1.3). Task 6 does not send a message; note that on 2026-12-06 the form could not send at all (`docs/06-testing.md`, DEF-12). A cell is filled in only by the person who watched the test |
+| Status | A user test was run by the author on 2026-12-06 about 21:35 on the public site, with seven points of his own (section 8; the full record is `docs/06-testing.md`, 2.5). This protocol was written the same evening and was not the script of that session. A cell of sections 3 to 7 is filled in only by the person who watched a test run with these tasks |
 | Requirements | `NFR-02` (usability), `NFR-08` (compatibility), `NFR-10` (language quality); backlog `B-30` (this protocol and its results) and `B-19` (fixes for what it finds); assumption `AS-5` |
 | Tool and model | Claude Code, Claude Fable 5.2 (a subagent wrote the first version; the author reviews it) |
 
@@ -205,3 +205,26 @@ What happens with the defects:
    this file and to say what the result was.
 5. If the test is run a second time after fixes, the second run gets its own copy of
    sections 3 to 7 below this one, with its date. The first results are not overwritten.
+
+## 8. What was run on 2026-12-06 (user test round 2)
+
+The author ran a shorter test of his own with Tester 1 on the public site, on an
+iPhone X with Safari and on a Windows laptop with Chrome, and reported it in the
+session. The record, in his words, is in `docs/06-testing.md`, section 2.5. This table
+only says which tasks of this protocol his seven points touch, so that nobody reads the
+empty cells above as "passed" or as "failed".
+
+| Point of the author | Nearest task here | Difference |
+|---|---|---|
+| 1. First impression | none | A question, not a task |
+| 2. Find the previous school | 2 | The same page (Education), another thing to find |
+| 3. Switch to Kazakh and open Projects | 3 and 4 | The language was named to the tester; the role and the technologies of a project were not asked for |
+| 4. Dark mode | 5 | Whether the next page kept the theme was not reported |
+| 5. The photo and its lens | none | Not in this protocol. Finding UT-01 |
+| 6. Contact form: an invalid email address, then a real message | 6 | This protocol sends nothing; the author's point sent a real message, which failed (`DEF-12`) |
+| 7. Anything confusing, broken or slow | Q1 and Q4 | |
+| not run | 1, 7, 8, 9, 10 | The first page as a task, the privacy statement, "page not found", the date, the keyboard alone |
+
+Findings: `DEF-12`, UT-01 and UT-02, with what was done, in `docs/06-testing.md`, 2.5.
+The decisions on UT-01 and UT-02 and the verdict on `NFR-02` are the author's and are
+open there.

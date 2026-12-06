@@ -1807,30 +1807,30 @@ $ rm -f .scratch/site-upload-FINAL.zip && (cd dist && zip -q -r -X ../.scratch/s
 
 [tool result]
 total 6880
-drwxr-xr-x@ 49 esbolusibaliev  staff    1568 Dec  6 21:21 .
-drwxr-xr-x@ 29 esbolusibaliev  staff     928 Dec  6 21:19 ..
-drwxr-xr-x@ 11 esbolusibaliev  staff     352 Dec  6 16:35 dist-test
--rw-r--r--@  1 esbolusibaliev  staff    1227 Dec  6 16:51 ff-shot.mjs
--rw-r--r--@  1 esbolusibaliev  staff  160405 Dec  6 16:31 final-education-A4.pdf
--rw-r--r--@  1 esbolusibaliev  staff  161438 Dec  6 16:31 final-education-A5.pdf
--rw-r--r--@  1 esbolusibaliev  staff  700856 Dec  6 16:31 final-index-A4.pdf
--rw-r--r--@  1 esbolusibaliev  staff  689441 Dec  6 16:31 final-index-A5.pdf
-drwxr-xr-x@ 22 esbolusibaliev  staff     704 Dec  6 16:37 form-test
--rw-r--r--@  1 esbolusibaliev  staff    3970 Dec  6 16:35 i18n-check.mjs
--rw-r--r--@  1 esbolusibaliev  staff    5262 Dec  6 17:12 i18n-checklist.mjs
--rw-r--r--@  1 esbolusibaliev  staff   17090 Dec  6 17:05 i18n-table.mjs
-drwxr-xr-x@ 39 esbolusibaliev  staff    1248 Dec  6 16:53 lab
-drwxr-xr-x@ 23 esbolusibaliev  staff     736 Dec  5 14:09 layout
-drwxr-xr-x@ 16 esbolusibaliev  staff     512 Dec  5 15:56 lens
-drwxr-xr-x@ 12 esbolusibaliev  staff     384 Dec  6 16:52 lens-fix
-drwxr-xr-x@  4 esbolusibaliev  staff     128 Dec  6 17:19 lh-trial
-drwxr-xr-x@ 55 esbolusibaliev  staff    1760 Dec  5 18:49 main
--rw-r--r--@  1 esbolusibaliev  staff     610 Dec  6 17:13 poll.mjs
-drwxr-xr-x@ 67 esbolusibaliev  staff    2144 Dec  5 14:12 portrait
--rw-r--r--@  1 esbolusibaliev  staff    7074 Dec  6 16:31 print-test-output.txt
--rw-r--r--@  1 esbolusibaliev  staff    4868 Dec  6 16:28 print-test.mjs
--rw-r--r--@  1 esbolusibaliev  staff     863 Dec  6 16:30 print-variants.mjs
--rw-r--r--@  1 esbolusibaliev  staff  145855 Dec  6 17:05 projects-en.png
+drwxr-xr-x@ 49 [REDACTED-USER]  staff    1568 Dec  6 21:21 .
+drwxr-xr-x@ 29 [REDACTED-USER]  staff     928 Dec  6 21:19 ..
+drwxr-xr-x@ 11 [REDACTED-USER]  staff     352 Dec  6 16:35 dist-test
+-rw-r--r--@  1 [REDACTED-USER]  staff    1227 Dec  6 16:51 ff-shot.mjs
+-rw-r--r--@  1 [REDACTED-USER]  staff  160405 Dec  6 16:31 final-education-A4.pdf
+-rw-r--r--@  1 [REDACTED-USER]  staff  161438 Dec  6 16:31 final-education-A5.pdf
+-rw-r--r--@  1 [REDACTED-USER]  staff  700856 Dec  6 16:31 final-index-A4.pdf
+-rw-r--r--@  1 [REDACTED-USER]  staff  689441 Dec  6 16:31 final-index-A5.pdf
+drwxr-xr-x@ 22 [REDACTED-USER]  staff     704 Dec  6 16:37 form-test
+-rw-r--r--@  1 [REDACTED-USER]  staff    3970 Dec  6 16:35 i18n-check.mjs
+-rw-r--r--@  1 [REDACTED-USER]  staff    5262 Dec  6 17:12 i18n-checklist.mjs
+-rw-r--r--@  1 [REDACTED-USER]  staff   17090 Dec  6 17:05 i18n-table.mjs
+drwxr-xr-x@ 39 [REDACTED-USER]  staff    1248 Dec  6 16:53 lab
+drwxr-xr-x@ 23 [REDACTED-USER]  staff     736 Dec  5 14:09 layout
+drwxr-xr-x@ 16 [REDACTED-USER]  staff     512 Dec  5 15:56 lens
+drwxr-xr-x@ 12 [REDACTED-USER]  staff     384 Dec  6 16:52 lens-fix
+drwxr-xr-x@  4 [REDACTED-USER]  staff     128 Dec  6 17:19 lh-trial
+drwxr-xr-x@ 55 [REDACTED-USER]  staff    1760 Dec  5 18:49 main
+-rw-r--r--@  1 [REDACTED-USER]  staff     610 Dec  6 17:13 poll.mjs
+drwxr-xr-x@ 67 [REDACTED-USER]  staff    2144 Dec  5 14:12 portrait
+-rw-r--r--@  1 [REDACTED-USER]  staff    7074 Dec  6 16:31 print-test-output.txt
+-rw-r--r--@  1 [REDACTED-USER]  staff    4868 Dec  6 16:28 print-test.mjs
+-rw-r--r--@  1 [REDACTED-USER]  staff     863 Dec  6 16:30 print-variants.mjs
+-rw-r--r--@  1 [REDACTED-USER]  staff  145855 Dec  6 17:05 projects-en.png
 [… 1939 more characters not shown]
 
 [tool call: Bash] Record the two decisions in ADR-003

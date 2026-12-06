@@ -141,7 +141,7 @@ test('NFR-05 the security headers reach the browser', async () => {
   expect.soft(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect.soft(headers['permissions-policy']).toContain('camera=()');
   expect.soft(headers['content-security-policy']).toContain("default-src 'self'");
-  expect.soft(headers['content-security-policy']).toContain('https://api.web3forms.com');
+  expect.soft(headers['content-security-policy']).toContain('https://formspree.io');
   expect.soft(headers['cache-control']).toContain('no-cache');
 });
 
@@ -253,11 +253,11 @@ test('NFR-04 the only cookie is the one of the host\'s browser check', async () 
   expect(cookies.map((cookie) => cookie.name).filter((name) => name !== '__test')).toEqual([]);
 });
 
-test('the contact form on the public site points at the form service and at our confirmation page', async () => {
+test('the contact form on the public site points at the form service', async () => {
   await open('/kk/contact/');
   const form = page.locator('main form');
   await expect(form).toHaveAttribute('action', site.form.action);
-  await expect(form.locator('input[name="redirect"]')).toHaveValue(`${site.origin}/kk/contact/thanks/`);
-  await expect(form.locator('input[name="access_key"]')).toHaveValue(site.form.accessKey);
+  await expect(form.locator('input[name="_subject"]')).toHaveValue(content.kk.contact.subject);
+  expect(site.form.action).toMatch(/^https:\/\/formspree\.io\/f\//);
   // Not submitted here: a test never sends a real message.
 });

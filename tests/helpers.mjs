@@ -29,4 +29,4 @@ export const site = JSON.parse(readFileSync(new URL('../content/site.json', impo
 
 // The form service. No test may let a request reach it: a test that submits the form
 // first routes this address to an answer of its own.
-export const FORM_SERVICE = 'https://api.web3forms.com/**';
+export const FORM_SERVICE = 'https://formspree.io/**';

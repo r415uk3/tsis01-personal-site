@@ -63,10 +63,9 @@
     "Django"
   ],
   "form": {
-    "service": "Web3Forms",
-    "action": "https://api.web3forms.com/submit",
-    "accessKey": "5f152dc7-d98e-486d-a213-b7d564f78fe3",
-    "privacyUrl": "https://web3forms.com/privacy",
+    "service": "Formspree",
+    "action": "https://formspree.io/f/xbgyjpyw",
+    "privacyUrl": "https://formspree.io/legal/privacy-policy/",
     "limits": {
       "nameMin": 2,
       "nameMax": 80,

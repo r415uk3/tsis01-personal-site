@@ -252,13 +252,13 @@
     "privacyTitle": "Privacy",
     "privacy": [
       "The form asks only for your name, an email address for the reply, and your message.",
-      "Nothing is sent until you press Send. Then the three fields go to Web3Forms, a form service run by another company on servers in the United States. It forwards the message to my mailbox and may keep a copy.",
+      "Nothing is sent until you press Send. Then the three fields go to Formspree, a form service run by another company on servers in the United States. It forwards the message to my mailbox and may keep a copy.",
       "Only I read the message, and I use it only to reply. It is not shared, published or used for anything else.",
       "I delete a message after I have replied, and at the latest 90 days after it was sent. You can ask me to delete it earlier through any of the links above.",
       "This site has no analytics and no advertising, and its pages load nothing from other sites. To remember your language and theme it saves two small values in your browser; they are never sent anywhere.",
       "The hosting provider keeps its own technical logs and sets one technical cookie for its browser check. I control neither."
     ],
-    "privacyLink": "Privacy policy of Web3Forms"
+    "privacyLink": "Privacy policy of Formspree"
   },
   "thanks": {
     "metaTitle": "Message sent · Yergali Ussibaliyev",

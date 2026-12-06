@@ -10,10 +10,16 @@
 // are read from a git-ignored list by scripts/private-list.mjs.
 // Running the script twice is safe, because a [REDACTED-…] marker never matches a rule.
 import { readFileSync, writeFileSync } from "node:fs";
+import { userInfo } from "node:os";
 import { readPrivateList } from "./private-list.mjs";
 
 // Addresses that are public on purpose and stay readable.
 const PUBLIC_EMAILS = /^(noreply@anthropic\.com|git@github\.com|[\w.+-]+@users\.noreply\.github\.com)$/;
+
+// The login name of the person who runs this script, asked from the system, so the name
+// itself is not written in this file. A path rule below catches it after "/Users/"; this
+// one catches it where it stands alone, for example as the owner in a file listing.
+const LOCAL_USER = userInfo().username.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Each rule says what to look for and what to write instead.
 const PATTERN_RULES = [
@@ -32,6 +38,11 @@ const PATTERN_RULES = [
     name: "local user name in a home-directory path",
     pattern: /([/-])Users\1[A-Za-z0-9._]+/g,
     replace: (_match, separator) => `${separator}Users${separator}[REDACTED-USER]`,
+  },
+  {
+    name: "local user name outside a path",
+    pattern: new RegExp(`\\b${LOCAL_USER}\\b`, "g"),
+    replace: () => "[REDACTED-USER]",
   },
   {
     name: "patronymic after the Cyrillic surname and first name",
