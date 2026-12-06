@@ -1,0 +1,12 @@
+# gitleaks, 2026-12-06, after .gitleaksignore
+
+$ gitleaks dir . --no-banner --redact
+5:06PM INF scanned ~140506144 bytes (140.51 MB) in 20.6s
+5:06PM INF no leaks found
+
+$ gitleaks git . --no-banner --redact
+5:06PM INF 83 commits scanned.
+5:06PM INF scanned ~6189086 bytes (6.19 MB) in 1.29s
+5:06PM INF no leaks found
+
+8.30.1
