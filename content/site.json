@@ -1,0 +1,85 @@
+{
+  "origin": "https://yergali-ussibaliyev.great-site.net",
+  "host": "yergali-ussibaliyev.great-site.net",
+  "defaultLanguage": "en",
+  "languages": [
+    {
+      "code": "kk",
+      "name": "Қазақша",
+      "locale": "kk_KZ",
+      "person": "Ерғали Усибалиев",
+      "backRow": "Ерғали Усибалиев Ерғали Усибалиев"
+    },
+    {
+      "code": "ru",
+      "name": "Русский",
+      "locale": "ru_RU",
+      "person": "Ергали Усибалиев",
+      "backRow": "Ергали Усибалиев Ергали Усибалиев Ергали"
+    },
+    {
+      "code": "en",
+      "name": "English",
+      "locale": "en_GB",
+      "person": "Yergali Ussibaliyev",
+      "backRow": "Yergali Ussibaliyev Yergali Ussibaliyev"
+    }
+  ],
+  "links": {
+    "github": {
+      "name": "GitHub",
+      "url": "https://github.com/r415uk3",
+      "label": "github.com/r415uk3"
+    },
+    "linkedin": {
+      "name": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yergali-ussibaliyev/",
+      "label": "linkedin.com/in/yergali-ussibaliyev"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "url": "https://t.me/sleepiswhenidie",
+      "label": "t.me/sleepiswhenidie"
+    }
+  },
+  "repositories": {
+    "tether": "https://github.com/r415uk3/Tether",
+    "lostAndFound": "https://github.com/r415uk3/lost-and-found",
+    "universitySystem": "https://github.com/r415uk3/oop-project"
+  },
+  "skills": [
+    "TypeScript / JavaScript",
+    "Node.js",
+    "Express",
+    "NestJS",
+    "MongoDB",
+    "Git",
+    "Linux / WSL",
+    "Flutter / Dart",
+    "Java",
+    "Python",
+    "C++",
+    "Angular",
+    "Django"
+  ],
+  "form": {
+    "service": "Web3Forms",
+    "action": "https://api.web3forms.com/submit",
+    "accessKey": "5f152dc7-d98e-486d-a213-b7d564f78fe3",
+    "privacyUrl": "https://web3forms.com/privacy",
+    "limits": {
+      "nameMin": 2,
+      "nameMax": 80,
+      "emailMax": 120,
+      "messageMin": 10,
+      "messageMax": 2000
+    },
+    "timeoutMs": 10000
+  },
+  "years": {
+    "jobStart": "2026",
+    "studyStart": "2024",
+    "studyEnd": "2028",
+    "lyceumEnd": "2024"
+  }
+}

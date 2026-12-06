@@ -1,0 +1,276 @@
+{
+  "site": {
+    "name": "Yergali Ussibaliyev",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "navLabel": "Main",
+    "langLabel": "Language",
+    "nextLabel": "Next page",
+    "updated": "Last updated",
+    "themeSystem": "Theme: system. Switch to light.",
+    "themeLight": "Theme: light. Switch to dark.",
+    "themeDark": "Theme: dark. Switch to system.",
+    "shareImageAlt": "Yergali Ussibaliyev, the name in white letters on black.",
+    "yearsTo": "to",
+    "yearsExpected": "(expected)"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "education": "Education",
+    "projects": "Projects",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "teaser": {
+    "home": "Who I am, what I do now, and where to go next.",
+    "about": "Hobbies, achievements and what I do outside class.",
+    "education": "KBTU, the lyceum in Taraz, and six completed subjects.",
+    "projects": "Tether, Lost & Found, a university information system, Sandyq and this website.",
+    "plans": "Finish the degree in 2028, grow into a mid-level backend engineer, then build my own products.",
+    "contact": "GitHub, LinkedIn, Telegram, or a short form."
+  },
+  "closing": {
+    "title": "Contact",
+    "say": ["GitHub, LinkedIn, Telegram,", "or a short form."],
+    "form": "Contact form"
+  },
+  "chooser": {
+    "line": "Read the site in English",
+    "suggested": "Suggested for you"
+  },
+  "home": {
+    "metaTitle": "Yergali Ussibaliyev: KBTU student and junior backend developer",
+    "metaDescription": "Personal website of Yergali Ussibaliyev: third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.",
+    "status": "Third year at KBTU · Junior backend developer · Almaty",
+    "role": "Third-year Computer Systems and Software student at KBTU in Almaty and a junior backend developer at Invictus.",
+    "portraitAlt": "Portrait of Yergali Ussibaliyev.",
+    "portraitCredit": "Photo: graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024.",
+    "portraitShowOriginal": "Show the original photo",
+    "portraitShowStylised": "Show the stylised portrait",
+    "introTitle": "In short",
+    "intro": [
+      [
+        "I build backend services",
+        "with Node.js and NestJS,",
+        "and I enjoy learning",
+        "new technologies early,",
+        "especially breakthroughs in AI."
+      ],
+      [
+        "Outside of work",
+        "I build side projects,",
+        "train at the gym,",
+        "play competitive games",
+        "(CS2 on FACEIT, PUBG, Dota 2),",
+        "and watch and edit anime."
+      ]
+    ],
+    "nowTitle": "Now",
+    "nowJobWhen": "Since January {year}",
+    "nowJob": "junior backend developer at Invictus, a fitness club network.",
+    "nowStudy": "Computer Systems and Software at KBTU, now in the third year.",
+    "nowProjectWhen": "In progress",
+    "nowProject": "Sandyq, a warehouse cell booking app. I am the mobile lead on a small team.",
+    "nextTitle": "Where to go next"
+  },
+  "about": {
+    "metaTitle": "About · Yergali Ussibaliyev",
+    "metaDescription": "About Yergali Ussibaliyev: study and work, hobbies, achievements and activity outside class.",
+    "title": "About",
+    "lead": "What I do, what I enjoy, what I have achieved so far, and what I do outside class.",
+    "bioTitle": "Bio",
+    "bio": [
+      { "title": "Study", "text": "Third-year Computer Systems and Software student at KBTU in Almaty." },
+      { "title": "Work", "text": "Junior backend developer at Invictus, a fitness club network, since January 2026. I build backend services with Node.js and NestJS." },
+      { "title": "Interests", "text": "I enjoy learning new technologies early, especially breakthroughs in AI. Outside of work I build side projects." }
+    ],
+    "hobbiesTitle": "Hobbies",
+    "hobbies": [
+      { "title": "Anime", "text": "I watch anime and edit anime videos." },
+      { "title": "Competitive gaming", "text": "CS2 on FACEIT, PUBG and Dota 2." },
+      { "title": "Fitness", "text": "I train at the gym." }
+    ],
+    "achievementsTitle": "Achievements",
+    "achievements": [
+      { "title": "IELTS Academic", "year": "2023", "text": "Score: 7.5." },
+      { "title": "SAT", "year": "2023", "text": "Score: 1500." },
+      { "title": "First job as a developer", "year": "2026", "text": "I started working as a junior backend developer in January 2026, in my second year at KBTU." }
+    ],
+    "outsideTitle": "Outside class",
+    "outside": [
+      { "title": "Work and side projects", "text": "I am not a member of any formal club. Outside study I work and build side projects." }
+    ]
+  },
+  "education": {
+    "metaTitle": "Education · Yergali Ussibaliyev",
+    "metaDescription": "Education of Yergali Ussibaliyev: Computer Systems and Software at KBTU, Bilim-Innovation Lyceum in Taraz, and six completed subjects with what each one taught.",
+    "title": "Education",
+    "lead": "Where I study, where I studied before, and what each completed subject taught me.",
+    "university": "Kazakh-British Technical University (KBTU)",
+    "universitySchool": "School of Information Technologies and Engineering, Almaty.",
+    "universityProgramme": "Programme: Computer Systems and Software.",
+    "universityYear": "Third year.",
+    "subjectsTitle": "Completed subjects",
+    "subjects": [
+      {
+        "title": "Principles of Programming 1",
+        "tool": "C++",
+        "text": "My first programming course: variables, conditions, loops, functions, arrays and strings. It built the habit of breaking a problem into small steps and testing them."
+      },
+      {
+        "title": "Principles of Programming 2",
+        "tool": "Python",
+        "text": "OOP basics, file handling, regular expressions, PostgreSQL, and small Pygame games (Snake, Racer, Paint): my first multi-file projects."
+      },
+      {
+        "title": "Algorithms and Data Structures",
+        "tool": "C++",
+        "text": "Core data structures (lists, stacks, queues, hash tables, heaps, binary search trees, graphs) and algorithms (sorting, binary search, BFS and DFS, shortest paths, dynamic programming), with attention to time and space complexity."
+      },
+      {
+        "title": "Object-Oriented Programming",
+        "tool": "Java",
+        "text": "A university information system designed with UML (StarUML), built as a Maven multi-module project with JUnit tests.",
+        "repository": "universitySystem",
+        "linkText": "University information system"
+      },
+      {
+        "title": "Web Development",
+        "text": "A lost-and-found web app for students: Angular frontend, Django REST Framework backend.",
+        "repository": "lostAndFound",
+        "linkText": "Lost & Found"
+      },
+      {
+        "title": "Operating Systems and Systems Programming",
+        "text": "How the operating system manages processes, memory and files; C programs on Linux using system calls, pipes and signals; concurrency with threads, mutexes and semaphores."
+      }
+    ],
+    "lyceumWhen": "Graduated {year}",
+    "lyceum": "Bilim-Innovation Lyceum, Taraz",
+    "lyceumProfile": "Informatics and mathematics profile."
+  },
+  "projects": {
+    "metaTitle": "Projects · Yergali Ussibaliyev",
+    "metaDescription": "Projects of Yergali Ussibaliyev: Tether, Lost & Found, a university information system, Sandyq and this website, with the role, the technologies and the status of each.",
+    "title": "Projects",
+    "lead": "What I built, what my part was, which technologies I used, and where the code is.",
+    "listTitle": "Projects",
+    "roleLabel": "My role",
+    "techLabel": "Technologies",
+    "statusLabel": "Status",
+    "codeLabel": "Code on GitHub",
+    "list": [
+      {
+        "title": "Tether",
+        "text": "A native macOS app for transferring files to and from Android phones over USB (MTP).",
+        "role": "My own project.",
+        "tech": "Swift, macOS, MTP over USB",
+        "status": "Public on GitHub under the MIT licence",
+        "repository": "tether"
+      },
+      {
+        "title": "Lost & Found",
+        "text": "A lost-and-found web app for students.",
+        "role": "Team project. I was the team lead and wrote most of the code.",
+        "tech": "Angular, Django REST Framework",
+        "status": "Finished course project (Web Development)",
+        "repository": "lostAndFound"
+      },
+      {
+        "title": "University information system",
+        "text": "A course project in object-oriented programming, designed with UML.",
+        "role": "Team project. My part was users and authentication.",
+        "tech": "Java, UML (StarUML), Maven, JUnit",
+        "status": "Finished course project (Object-Oriented Programming)",
+        "repository": "universitySystem"
+      },
+      {
+        "title": "Sandyq",
+        "text": "A warehouse cell booking app.",
+        "role": "I am the mobile lead on a small team.",
+        "tech": "Mobile app",
+        "status": "In progress, not public yet"
+      },
+      {
+        "title": "This website",
+        "text": "My personal website in Kazakh, Russian and English, made for the course Software Engineering at KBTU (TSIS #01).",
+        "role": "My own project.",
+        "tech": "HTML, CSS, JavaScript, a build script on Node.js",
+        "status": "Online"
+      }
+    ],
+    "skillsTitle": "Skills",
+    "skillsLead": "Technologies I have worked with and can explain."
+  },
+  "plans": {
+    "metaTitle": "Plans · Yergali Ussibaliyev",
+    "metaDescription": "Study and career plans of Yergali Ussibaliyev: finish the bachelor's degree at KBTU in 2028, grow into a mid-level backend engineer, then build own products.",
+    "title": "Plans",
+    "lead": "What I plan to study, and where I want to be as an engineer in one to two years and in the long term.",
+    "studyWhen": "by {year}",
+    "studyTitle": "Finish the bachelor's degree",
+    "studyText": "Computer Systems and Software at KBTU. I started in 2024 and expect to graduate in 2028.",
+    "careerTitle": "Career",
+    "career": [
+      { "title": "The next one to two years", "text": "Grow from a junior into a mid-level backend engineer." },
+      { "title": "Long term", "text": "Build my own products." }
+    ]
+  },
+  "contact": {
+    "metaTitle": "Contact · Yergali Ussibaliyev",
+    "metaDescription": "Contact Yergali Ussibaliyev through GitHub, LinkedIn, Telegram or a short form. With a short statement on what happens to your message.",
+    "title": "Contact",
+    "lead": "Three links, a short form, and a plain statement of what happens to your message.",
+    "linksTitle": "Links",
+    "githubText": "My code and projects.",
+    "linkedinText": "My professional profile.",
+    "telegramText": "The quickest way to reach me.",
+    "formTitle": "Form",
+    "formIntro": "All three fields are required. Please read the privacy statement below before you send.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "emailHint": "Used only to reply to you.",
+    "messageLabel": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "subject": "New message from yergali-ussibaliyev.great-site.net",
+    "errorSummary": "The message was not sent. Please correct the marked fields.",
+    "nameRequired": "Enter your name.",
+    "nameShort": "The name must be at least 2 characters long.",
+    "nameLong": "The name must be at most 80 characters long.",
+    "emailRequired": "Enter your email address.",
+    "emailInvalid": "Enter a valid email address, for example name@example.com.",
+    "emailLong": "The email address must be at most 120 characters long.",
+    "messageRequired": "Enter your message.",
+    "messageShort": "The message must be at least 10 characters long.",
+    "messageLong": "The message must be at most 2000 characters long.",
+    "success": "Thank you. Your message was sent. I will reply to the email address you gave.",
+    "failure": "The message was not sent. Please try again later or use one of the links above.",
+    "privacyTitle": "Privacy",
+    "privacy": [
+      "The form asks only for your name, an email address for the reply, and your message.",
+      "Nothing is sent until you press Send. Then the three fields go to Web3Forms, a form service run by another company on servers in the United States. It forwards the message to my mailbox and may keep a copy.",
+      "Only I read the message, and I use it only to reply. It is not shared, published or used for anything else.",
+      "I delete a message after I have replied, and at the latest 90 days after it was sent. You can ask me to delete it earlier through any of the links above.",
+      "This site has no analytics and no advertising, and its pages load nothing from other sites. To remember your language and theme it saves two small values in your browser; they are never sent anywhere.",
+      "The hosting provider keeps its own technical logs and sets one technical cookie for its browser check. I control neither."
+    ],
+    "privacyLink": "Privacy policy of Web3Forms"
+  },
+  "thanks": {
+    "metaTitle": "Message sent · Yergali Ussibaliyev",
+    "metaDescription": "Your message to Yergali Ussibaliyev was sent.",
+    "title": "Message sent",
+    "lead": "Thank you. Your message was sent. I will reply to the email address you gave.",
+    "backContact": "Back to Contact",
+    "backHome": "To the home page"
+  },
+  "notFound": {
+    "metaTitle": "Page not found · Yergali Ussibaliyev",
+    "metaDescription": "This address does not exist on the website of Yergali Ussibaliyev.",
+    "title": "Page not found",
+    "lead": "This address does not exist on the site. The link may be old or mistyped.",
+    "backHome": "To the home page"
+  }
+}
