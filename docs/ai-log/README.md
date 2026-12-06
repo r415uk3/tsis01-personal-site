@@ -23,7 +23,7 @@ this table and from the field "Model" of each entry.
 | From | Until | Tool | Model | Account | Entries |
 |---|---|---|---|---|---|
 | 2026-12-04 | 2026-12-06 17:59 (Asia/Almaty), when its usage limit was reached in the middle of Phase 5 | Claude Code | Claude Fable 5.2 (`claude-fable-5-2`) | the author's first Claude account | 01 to 10, and the first session of 11 |
-| 2026-12-06 18:02 | – | Claude Code | Claude Fable 5.2 (`claude-fable-5-2`). In his note about the switch the author left the model as a blank to fill in from `/status`; the name here is the one the tool reports about itself, **to be confirmed by the author with `/status`** | a second Claude account of the author, on an organization plan | the second session of 11, and every later entry |
+| 2026-12-06 18:02 | – | Claude Code | Claude Fable 5.2 (`claude-fable-5-2`). In his note about the switch the author left the model as a blank to fill in from `/status`; the name here is the one the tool reports about itself, **confirmed by the author on 2026-12-06, about 22:43: `/status` shows Fable 5.2, effort high** | a second Claude account of the author, on an organization plan | the second session of 11, and every later entry |
 
 The switch changed neither the tool nor the model nor the repository; the second session
 started from the repository alone (`AGENTS.md`, `docs/06-testing.md`, `docs/08-launch.md`),

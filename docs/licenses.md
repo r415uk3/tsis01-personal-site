@@ -122,7 +122,7 @@ then reduced to those, with the weights actually shipped.
 | Icons and graphics | Drawn for this project | Own work |
 | Portrait of the author | His photo from the graduation photo session, Bilim-Innovation Lyceum, Taraz, 2024 (`CI-23` in `docs/02-content-privacy-ethics.md`). The photo as supplied stays outside the repository (`src/img/originals/`, git-ignored). Published are a crop without metadata in three formats and the halftone masks, all made from it by `scripts/render-portrait.mjs`. Until the author chose the portrait treatment on 2026-12-05, a coarse screen and a portrait in letters were published too; they are removed from the current tree and remain in earlier commits | No written licence. Personal, non-commercial use with a credit line; the author accepted the remaining risk (`D-2`, `E-2` in the same document) |
 | Portrait stand-in | A bust drawn from SVG shapes by `scripts/render-portrait.mjs`; not a photo and no real person. Used until the author supplied his photo on 2026-12-05; since then on no page and in no picture of the current tree, and since the same day the script no longer draws it. Pictures of it remain in earlier commits; the author decided to leave them there ("a drawn render, not a real person") | Own work |
-| Text | The author's interview answers; translations drafted by Claude Code. The author's review of the flagged Russian and Kazakh strings is open (`docs/06-testing.md`, N-05) | All rights reserved (`LICENSE`) |
+| Text | The author's interview answers; translations drafted by Claude Code. The author reviewed the Russian texts and a native speaker read the Kazakh ones on the public site on 2026-12-06; no correction was named (`docs/06-testing.md`, N-05) | All rights reserved (`LICENSE`) |
 
 ## Design references
 

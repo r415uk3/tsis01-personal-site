@@ -16,6 +16,11 @@ Read section 3 first, then section 4 row by row, and correct a string directly i
 names as they are). Run `npm run build`: it fails if a key is missing or empty. Then tick
 the row in the `Reviewed` column here; a string without a tick counts as not reviewed.
 
+**Status on 2026-12-06, about 22:43, as stated by the author:** he reviewed the Russian
+texts and named no correction; Tester 1, a native speaker of Kazakh, read the Kazakh
+version on the public site and named none either (`docs/06-testing.md`, 2.5 and N-05).
+The column `Reviewed` below was not ticked row by row.
+
 ## 2. Glossary
 
 One term, one translation, on every page. Status: **A** = official, supplied by the author;

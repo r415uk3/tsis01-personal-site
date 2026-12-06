@@ -6,7 +6,7 @@
 | Phase | 6, AI workflow and agentic review (T7), with the fix of one open defect of Phase 5 (`DEF-06`) |
 | Exchange type | Review and debugging: an independent read-only code review by a subagent, verification of its findings, the author's triage, fixes, a regression run |
 | Tool | Claude Code; the review by a separate subagent of the same tool with a fresh context. Two more subagents wrote first versions of documents and of the report build in parallel (their exact prompts are in Appendix B) |
-| Model | Claude Fable 5.2 (`claude-fable-5-2`), on the second account (organization plan) used since 18:02 (`docs/ai-log/README.md`). In his message of about 21:10 the author again left the model as a blank ("Model: [confirm from /status]"); the name written here is the one the tool reports about itself, **not yet confirmed by the author with `/status`** |
+| Model | Claude Fable 5.2 (`claude-fable-5-2`), on the second account (organization plan) used since 18:02 (`docs/ai-log/README.md`). In his message of about 21:10 the author again left the model as a blank ("Model: [confirm from /status]"); the name written here is the one the tool reports about itself, **confirmed by the author on 2026-12-06, about 22:43: `/status` shows Fable 5.2, effort high** |
 | Transcript | `docs/ai-log/transcripts/phase-6.txt` (the session from 18:40, where the review subagent is launched, to the commit of this entry) |
 
 ## Prompt

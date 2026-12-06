@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.3 (UT-02 withdrawn): the protocol, and section 8: what the author ran with Tester 1 on 2026-12-06. **The ten tasks of this protocol were not run as written; the result cells of sections 3 to 7 are empty** |
+| Version | 0.4 (the author's verdict on `NFR-02`; UT-02 withdrawn): the protocol, and section 8: what the author ran with Tester 1 on 2026-12-06. **The ten tasks of this protocol were not run as written; the result cells of sections 3 to 7 are empty** |
 | Date | 2026-12-06 |
 | Status | A user test was run by the author on 2026-12-06 about 21:35 on the public site, with seven points of his own (section 8; the full record is `docs/06-testing.md`, 2.5). This protocol was written the same evening and was not the script of that session. A cell of sections 3 to 7 is filled in only by the person who watched a test run with these tasks |
 | Requirements | `NFR-02` (usability), `NFR-08` (compatibility), `NFR-10` (language quality); backlog `B-30` (this protocol and its results) and `B-19` (fixes for what it finds); assumption `AS-5` |
@@ -227,4 +227,5 @@ empty cells above as "passed" or as "failed".
 
 Findings: `DEF-12` and UT-01, with what was done, in `docs/06-testing.md`, 2.5. (UT-02
 was withdrawn there: it was an interpretation by Claude Code, not a finding.) The
-decision on UT-01 and the verdict on `NFR-02` are the author's and are open there.
+author's decisions (his statement of 2026-12-06, about 22:43): UT-01 is accepted as a limitation (L-05 in
+`docs/08-launch.md`); Tester 1 needed no hint on any point; `NFR-02` is met.

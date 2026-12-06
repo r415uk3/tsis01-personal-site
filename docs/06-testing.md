@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.6 (UT-02 withdrawn, 2.5): five full runs of the test suite, Lighthouse on mobile (twice) and desktop, the checks on the public address, the user test on the public site (2.5), the change of the form service (DEF-12), the decisions of the author on the open points (checkpoints CP-6 to CP-8 in `docs/01-requirements.md`) |
+| Version | 0.7 (the author's decisions of checkpoint CP-9: `NFR-02` met, UT-01 accepted as a limitation, the Russian texts reviewed; UT-02 withdrawn, 2.5): five full runs of the test suite, Lighthouse on mobile (twice) and desktop, the checks on the public address, the user test on the public site (2.5), the change of the form service (DEF-12), the decisions of the author on the open points (checkpoints CP-6 to CP-8 in `docs/01-requirements.md`) |
 | Date | 2026-12-06 |
 | Tested build | Run 5, the last one: `npm run build` of the commit that carries this version of the document (the form through Formspree; version `b7802c09` in the addresses of its style sheet and scripts; the third upload package). Run 4 tested commit `2477569` (version `5e976645`), the build that was on the public address during the user test of 2.5. The build of run 5 is on the public address since about 22:18 and was checked there (2.2). Runs 1 to 3 tested earlier builds; section 2 names them |
 | Tool and model | Claude Code, Claude Fable 5.2; five subagents wrote the test files in parallel. From 18:02 the author worked with a second Claude account, same tool and model (AI log entry 11) |
@@ -196,9 +196,8 @@ it is up (section 5). Seen on the public site on 2026-12-06: the host does compr
 ### 2.5 User test round 2: Tester 1 on the public site (`NFR-02`, `NFR-08`, `NFR-10`)
 
 Run and reported by the author; written down here as he reported it in the session
-(AI log entry 13). The author calls it round 2. **No earlier round with a tester is
-recorded in this repository.** `TODO(Yergali)`: if a first round took place (on the
-prototypes, for example), its date and what was seen.
+(AI log entry 13). The author calls it round 2. **There was no earlier round with a
+tester** (his statement of 2026-12-06, about 22:43); the name stands as he gave it.
 
 | Fact | As reported |
 |---|---|
@@ -227,7 +226,7 @@ cool and the animations are so fluid".
 | ID | Point | What was seen | What it is | What was done |
 |---|---|---|---|---|
 | `DEF-12` | 6, 7 | A real message from the form was not sent. | A defect of the site on its real host (section 4). | The form service was replaced the same evening. About 22:18 the author sent one real message per language through the new form and received all three (N-02). Tester 1 did not try the new form. |
-| UT-01 | 5 | On the portrait, holding a finger on the picture does not move the lens; it moves only while the page scrolls. | **As built, and decided in the frozen design:** on a touch screen the lens follows the scrolling, and a finger is left out on purpose, because a finger on the portrait is there to scroll the page (`src/js/portrait.js`, part 3; with a mouse or a pen the lens follows the pointer). So the site did what it was built to do, and the tester expected something else. On which of the two devices it was seen is not recorded. | Nothing changed (the design is frozen, ADR-003). `TODO(Yergali)`: the decision, either "accept as a limitation" (a row in `docs/08-launch.md`, section 2) or "Iteration 2" (backlog `B-19`). |
+| UT-01 | 5 | On the portrait, holding a finger on the picture does not move the lens; it moves only while the page scrolls. | **As built, and decided in the frozen design:** on a touch screen the lens follows the scrolling, and a finger is left out on purpose, because a finger on the portrait is there to scroll the page (`src/js/portrait.js`, part 3; with a mouse or a pen the lens follows the pointer). So the site did what it was built to do, and the tester expected something else. On which of the two devices it was seen is not recorded. | **Accepted as a limitation by the author** (his statement of 2026-12-06, about 22:43): limitation L-05 in `docs/08-launch.md`, section 2. Nothing changed on the site (the design is frozen, ADR-003). |
 | UT-02 | 2 | **Withdrawn on 2026-12-06, about 22:40.** The first version of this row called the two to three minutes of point 2 a problem of findability. | **Not a finding.** That was Claude Code's reading of the time, not something the tester or the author said. The report is the row of point 2 above: the school was found on the Education page while the tester clicked through the site; no difficulty was reported. The author pointed the mistake out. | The row is kept, because an ID is not reused. Point 2 counts as done. No decision is open for it. |
 
 **The Kazakh texts (`NFR-10`).** Reported: "checked everything, all good". Tester 1
@@ -236,11 +235,11 @@ changed and the site was not rebuilt for this. The checklist of 84 strings
 (`docs/evidence/manual/2026-12-06-translation-review-checklist.md`) was not filled in
 string by string. The Russian texts were not part of what was reported (N-05).
 
-**Against `NFR-02`** ("Tester 1 completes every task without help"). Six of the seven
+**Against `NFR-02`** ("Tester 1 completes every task without help"): **met, by the
+author's verdict; Tester 1 needed no hint on any point** (his statement of 2026-12-06, about 22:43). Six of the seven
 points ended as intended as reported (point 2 among them: the school was found); the real message of point 6 did not, because of
-`DEF-12`. Whether any point needed a hint was not reported. `TODO(Yergali)`: "without
-help" yes or no for each point, and the verdict met / not met. It is his to give: he
-watched.
+`DEF-12`: the tester did the task, and the site failed to send. That defect is fixed and
+verified on the host (section 4). The verdict is the author's: he watched.
 
 **Not part of this round:** the "page not found" page, the date of the last update, the
 keyboard alone, the privacy statement of the form (tasks 7 to 10 of the protocol), the
@@ -347,8 +346,8 @@ What a reader must not take as tested. Each row says who has to do it, or why no
 | N-02 | **One real message per language through the form** (`AC-18`) | No test may send a message to the form service. The local tests answer in its place | Tried by the author on 2026-12-06 about 21:37 with the first service: not sent (DEF-12). The service was replaced. **About 22:18, with the new build on the public address: one real message per language, all three received, as reported by the author.** Not reported: whether the Kazakh and Russian letters arrived unchanged, and what the notification shows. No screenshot is kept (a notification shows his address) |
 | N-03 | **Lighthouse on the public site** (`NFR-06`: "the deployed site is measured too") | **Not measured.** The site came up at 21:28 on the day of the deadline. The host also puts its own browser check in front of the first request, which a measuring tool meets as an extra page. Seen instead: the host compresses with Brotli (2.4), and it re-encodes the PNG, JPEG and WebP pictures on the way out (`docs/08-launch.md`, L-04) | Iteration 2; if the browser check cannot be passed by Lighthouse, that is recorded as a limit of the host |
 | N-04 | **Real Safari, Firefox on a desktop, a browser on Windows, a phone** (`NFR-08`) | Playwright's Firefox and WebKit are builds for testing, without a screen. They are not the browsers people use, and the WebKit of Playwright is not Safari on an iPhone | The author and a second person: `docs/evidence/manual/2026-12-05-cross-browser-checklist.md` (**not run row by row**; Tester 1 used the public site on an iPhone X with Safari and on a Windows laptop with Chrome on 2026-12-06 and reported one thing about the look, UT-01 in 2.5; real Safari on the author's Mac was looked at on 2026-12-06 for the glass and the ink only, `docs/evidence/screenshots/safari/`) |
-| N-05 | **The Russian and Kazakh texts** (`NFR-10`) | A machine can compare keys, not meaning | **Kazakh: read on the public site by Tester 1, a native speaker, on 2026-12-06; no correction named (2.5).** The checklist `docs/evidence/manual/2026-12-06-translation-review-checklist.md` (84 strings) was not filled in string by string. **Russian: no review reported yet**; the author |
-| N-06 | **The manual user test** (`NFR-02`) | It needs a person who has not seen the site | **Run by the author with Tester 1 on 2026-12-06 about 21:35, with seven points of his own (2.5).** The ten tasks of the protocol `docs/06-user-test.md` were not run as written; the verdict on `NFR-02` is the author's and is open |
+| N-05 | **The Russian and Kazakh texts** (`NFR-10`) | A machine can compare keys, not meaning | **Kazakh: read on the public site by Tester 1, a native speaker, on 2026-12-06; no correction named (2.5). Russian: reviewed by the author; no correction named** (his statement of 2026-12-06, about 22:43). The checklist `docs/evidence/manual/2026-12-06-translation-review-checklist.md` (84 strings) and the column "Reviewed" of `docs/05-i18n-review.md` were not filled in string by string |
+| N-06 | **The manual user test** (`NFR-02`) | It needs a person who has not seen the site | **Run by the author with Tester 1 on 2026-12-06 about 21:35, with seven points of his own (2.5).** The ten tasks of the protocol `docs/06-user-test.md` were not run as written. **The author's verdict on `NFR-02`: met; no hint was needed** |
 | N-07 | **Two external links**: Telegram and LinkedIn (`AC-15`) | These sites refuse automated requests (status 999, a browser check). The link check confirms the address and HTTPS, not that the page opens | The author opens each once; `docs/evidence/links/2026-12-06-links-and-files-run6.txt` lists them as "by hand". (The privacy page of the first form service was the third; the page of the new one answers the link check.) |
 | N-08 | **A screen reader** (`AC-23`, `AC-41`: "a screen reader reads it as one ordinary sentence") | axe and the tests read the structure a screen reader gets (roles, names, hidden layers, the text of a statement as one string). Nobody listened to VoiceOver or NVDA | The author, if time allows; not planned |
 | N-09 | **Reduced transparency in Firefox and Safari** (`AC-39`) | Playwright switches the setting on in Chromium only | The rule is read from the style sheet in all three browsers; a real Safari or Firefox with "Reduce transparency" is row 18 of the cross-browser checklist |

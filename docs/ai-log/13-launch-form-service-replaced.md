@@ -6,7 +6,7 @@
 | Phase | 7, deployment and launch (T8), with a regression run of the tests (T6) |
 | Exchange type | Debugging on the real host: a defect found by the author with real messages, a diagnosis by the AI that was wrong, the root cause found by the author, the fix; then the record of the user test the author had run |
 | Tool | Claude Code; one subagent of the same tool condensed the submission PDFs in parallel (its exact prompt is in Appendix B) |
-| Model | Claude Fable 5.2 (`claude-fable-5-2`), on the second account (`docs/ai-log/README.md`); **not yet confirmed by the author with `/status`** |
+| Model | Claude Fable 5.2 (`claude-fable-5-2`), on the second account (`docs/ai-log/README.md`); **confirmed by the author on 2026-12-06, about 22:43: `/status` shows Fable 5.2, effort high** |
 | Transcript | `docs/ai-log/transcripts/phase-7.txt` (the session from 21:37 to the commit of this entry) |
 
 ## Prompt
@@ -172,6 +172,17 @@ as withdrawn, because an ID is not reused), and the two half-sentences were take
 `docs/reflection.md`. Nothing else in the reflection was changed. This addendum was
 written after the author's evaluation below.
 
+### Third addendum, about 22:43: the author's last decisions
+
+In one message (Appendix A.4) the author decided the open points: UT-01 is accepted as
+a limitation; Tester 1 needed no hint and `NFR-02` is met; there was no earlier round
+with a tester; he reviewed the Russian texts; limitation L-04 is accepted; `/status`
+shows Fable 5.2 with effort high; the final commit is to be tagged. Claude Code wrote
+each into the place that had waited for it (checkpoint CP-9 in
+`docs/01-requirements.md`, limitation L-05 in `docs/08-launch.md`, `docs/06-testing.md`
+0.7) as his statement, with the time, and tagged the commit `v1.0`. Written after the
+author's evaluation below.
+
 ## My evaluation
 
 When the form failed on the live site, the agent's first diagnosis was wrong for my browser: it reported what a headless test browser got. I found the root cause myself in Chrome's developer tools. Web3Forms blocks the address ending of my free host. I decided to switch to Formspree, after checking its endpoint with curl. The agent made the change inside my 20-minute time box and recorded its wrong diagnosis in ADR-004 and DEF-12. After the upload I sent one real message per language and received all three.
@@ -217,6 +228,12 @@ Record this in docs/06-testing.md as user test round 2 (and the early prototype 
 
 `````text
 Uploaded FINAL-2, sent messages in all languages, all three received
+`````
+
+### A.4 The last decisions, about 22:43
+
+`````text
+UT-01 accept as limitation, tester didn't need any hints, the verdict is met, there was no earlier round, i reviewed the russian text, L-04 accept, model name Fable 5.2 high, tag it
 `````
 
 ## Appendix B: the prompt given to the subagent (verbatim)
