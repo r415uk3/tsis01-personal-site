@@ -186,7 +186,7 @@ docs/
                               The record of that test is docs/06-testing.md, section 2.5
   07-agentic-review.md        the 14 findings of the review subagent of Phase 6, how each was checked,
                               the author's triage and what was done
-  reflection.md               (planned) the author's reflection
+  reflection.md               the author's reflection: from the first prompt to launch
   08-launch.md                upload steps and the check of each .htaccess block; known limitations
                               (L-01 to L-03); the deployment record is filled in after the upload
   ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md (it also records

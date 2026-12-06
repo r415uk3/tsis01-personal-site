@@ -9,7 +9,7 @@
   "docs/03-design.md": { "keep": ["2. Architecture in one paragraph", "6. Language switching", "7. Storage"], "images": false },
   "docs/adr/ADR-004-contact-form-service.md": { "keep": ["Decision", "As built"] },
   "docs/04-implementation-notes.md": { "keep": ["1. The initial generation prompt", "3. The first output", "4. Where the build differs"] },
-  "docs/05-i18n-review.md": { "keep": ["1. How to review", "3. Strings the author must check first"], "rows": { "3. Strings the author must check first": 20 } },
+  "docs/05-i18n-review.md": { "keep": ["1. How to review", "3. Strings the author must check first"], "rows": { "3. Strings the author must check first": 10 } },
   "docs/06-testing.md": { "keep": ["2. Results", "3. Traceability", "4. Defects found", "5. Not tested"], "drop": ["2.3 Contrast of the text on the glass controls", "2.4 Lighthouse"] },
   "docs/06-security-review.md": { "keep": ["8. Summary and open points"], "paragraphs": ["Added on 2026-12-06"] },
   "docs/06-user-test.md": { "keep": ["8. What was run on 2026-12-06"] },
