@@ -160,7 +160,7 @@ Recorded as not reported: the minute of the upload, whether the Kazakh and Russi
 letters arrived unchanged, what the notification shows. So of the list above, the first
 two points are now verified; the others stay open.
 
-### Second addendum, about 22:45: a finding that was only the AI's reading
+### Second addendum, about 22:40: a finding that was only the AI's reading
 
 The author asked who had said that his previous school was hard to find. Nobody had.
 He had reported "found at the Education page in ~2-3 minutes while they clicked through
