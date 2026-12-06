@@ -308,10 +308,24 @@ for (const lang of LANGUAGES) {
   }
 }
 
-// The language chooser at the site root (FR-01). It has no language of its own.
+// The language chooser at the site root (FR-01). It has no language of its own; the few
+// words of its skip link and of its short closing sheet are those of the default language.
+const defaultText = content[cfg.defaultLanguage];
 const chooserView = {
   cfg,
-  page: { version, shareImage: `${cfg.origin}/assets/img/og/og-${cfg.defaultLanguage}.png` },
+  site: defaultText.site,
+  closing: defaultText.closing,
+  page: {
+    version,
+    shareImage: `${cfg.origin}/assets/img/og/og-${cfg.defaultLanguage}.png`,
+    contact: address(cfg.defaultLanguage, PAGES.find((page) => page.id === 'contact')),
+    request: 'GET / 200',
+    updatedIso: buildDate,
+    updatedText: new Intl.DateTimeFormat(DATE_LOCALES[cfg.defaultLanguage], {
+      day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Almaty',
+    }).format(now),
+    backRows: [...cfg.languages].reverse(),
+  },
   person: cfg.languages.find((entry) => entry.code === cfg.defaultLanguage).person,
   otherNames: cfg.languages.filter((entry) => entry.code !== cfg.defaultLanguage).reverse(),
   languages: cfg.languages.map((entry) => ({

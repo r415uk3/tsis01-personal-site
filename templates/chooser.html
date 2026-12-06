@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <!-- The language chooser at the site root (FR-01). The page has no language of its own:
-     its only words are the name and the three languages, each marked with its own "lang". -->
+     its main part is the name and the three languages, each marked with its own "lang".
+     The skip link and the short closing sheet are in the default language, the language
+     of the "lang" attribute below (AC-22, AC-33, AC-42 say "any page"). -->
 <html lang="{{cfg.defaultLanguage}}">
 <head>
   <meta charset="utf-8">
@@ -27,6 +29,8 @@
   <script src="/assets/js/site.js?v={{page.version}}" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">{{site.skip}}</a>
+
   <!-- The 12 column lines (4 on a phone). Decoration only, so hidden from screen readers. -->
   <div class="gridlines grid" aria-hidden="true">
     <span></span><span></span><span></span><span></span>
@@ -57,5 +61,27 @@
       </ul>
     </section>
   </main>
+
+  <!-- The closing sheet in its short form: the same links, date and request line as on
+       every page (FR-22), without the two large lines, which belong to a language. The
+       back layer is decoration, so it is hidden from screen readers. -->
+  <footer class="closing">
+    <div class="closing__back" aria-hidden="true">
+      {{#each page.backRows}}
+      <p class="closing__row" lang="{{this.code}}">{{this.backRow}}</p>
+      {{/each}}
+    </div>
+    <div class="closing__front grid">
+      <ul class="closing__links subgrid" role="list">
+        <li><a href="{{cfg.links.github.url}}" rel="noopener noreferrer"><span class="where">{{cfg.links.github.name}}</span><span class="host mono">{{cfg.links.github.label}}</span></a></li>
+        <li><a href="{{cfg.links.linkedin.url}}" rel="noopener noreferrer"><span class="where">{{cfg.links.linkedin.name}}</span><span class="host mono">{{cfg.links.linkedin.label}}</span></a></li>
+        <li><a href="{{cfg.links.telegram.url}}" rel="noopener noreferrer"><span class="where">{{cfg.links.telegram.name}}</span><span class="host mono">{{cfg.links.telegram.label}}</span></a></li>
+        <li><a href="{{page.contact}}"><span class="where">{{closing.form}}</span><span class="host mono">{{page.contact}}</span></a></li>
+      </ul>
+      <!-- The date is written by the build script, not typed (FR-18). -->
+      <p class="mono">{{site.updated}} <time datetime="{{page.updatedIso}}">{{page.updatedText}}</time></p>
+      <p class="closing__request mono">{{page.request}}</p>
+    </div>
+  </footer>
 </body>
 </html>

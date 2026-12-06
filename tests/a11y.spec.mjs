@@ -182,11 +182,12 @@ test.describe('AC-23 axe', () => {
 // ---------- AC-23: one h1, landmarks, alternative text, current page ----------
 
 test('AC-23 structure: chooser', async ({ page }) => {
-  // The chooser is a page of its own: a name and three links. It has no header, no
-  // navigation and no closing sheet, so it needs one h1 and a main, nothing more.
+  // The chooser is a page of its own: a name, three links and a short closing sheet. It
+  // has no header and no navigation, so it needs one h1, a main and the footer.
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('body > main')).toHaveCount(1);
+  await expect(page.locator('body > footer')).toHaveCount(1);
   await expect(page.locator('img:not([alt])')).toHaveCount(0);
 });
 
@@ -371,7 +372,9 @@ async function walkBack(page, tabKey, stops) {
 // "Press Tab to highlight each item"; Playwright's WebKit behaves the same.
 const tabKeyOf = (browserName) => (browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
 
-for (const address of SITE_PAGES) {
+// The skip link is tested on the chooser too; the walks through the tab stops below are
+// for the pages of a language, and the chooser has a walk of its own after them.
+for (const address of [CHOOSER, ...SITE_PAGES]) {
   test(`AC-22 skip link: ${address.name}`, async ({ page, browserName }) => {
     const tabKey = tabKeyOf(browserName);
     await page.goto(address.path);
@@ -403,6 +406,8 @@ for (const address of SITE_PAGES) {
     expect(now.index, `the focus after the skip link is on ${now.html}`).toBe(firstAfterMain);
   });
 
+  if (address === CHOOSER) continue;
+
   // Home and Contact in English are walked to the end and back again, the other pages
   // for 8 stops.
   const whole = address.lang === 'en' && (address.page.id === 'home' || address.page.id === 'contact');
@@ -418,11 +423,12 @@ for (const address of SITE_PAGES) {
 }
 
 test('AC-22 tab order and focus indicator: chooser (every stop)', async ({ page, browserName }) => {
-  // The chooser has nothing before its three links, so it has no skip link: there is
-  // nothing to skip. Its stops are the three languages, in order.
+  // The stops of the chooser, in order: the skip link, the three languages, the four
+  // links of the closing sheet.
   await page.goto('/');
   const walk = await walkTabStops(page, tabKeyOf(browserName), 1000);
-  expect(walk.presses).toBe(3);
+  expect(walk.stops[0].skipLink, 'the first stop is the skip link').toBe(true);
+  expect(walk.presses).toBe(8);
   expect(walk.problems).toEqual([]);
 });
 

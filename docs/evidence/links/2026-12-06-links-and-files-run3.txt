@@ -1,0 +1,125 @@
+compdef:153: _comps: assignment to invalid subscript range
+Links and files of dist/, checked 2026-12-06T13:12:17.686Z
+Public origin (content/site.json): https://yergali-ussibaliyev.great-site.net
+70 files in dist/, 25 of them pages
+
+1. Internal references lead to a file in dist/, fragments to an id
+  ok    dist/en/404.html: 24 references
+  ok    dist/en/about/index.html: 29 references
+  ok    dist/en/contact/index.html: 36 references
+  ok    dist/en/contact/thanks/index.html: 28 references
+  ok    dist/en/education/index.html: 31 references
+  ok    dist/en/index.html: 40 references
+  ok    dist/en/plans/index.html: 29 references
+  ok    dist/en/projects/index.html: 32 references
+  ok    dist/index.html: 20 references
+  ok    dist/kk/404.html: 24 references
+  ok    dist/kk/about/index.html: 29 references
+  ok    dist/kk/contact/index.html: 36 references
+  ok    dist/kk/contact/thanks/index.html: 28 references
+  ok    dist/kk/education/index.html: 31 references
+  ok    dist/kk/index.html: 40 references
+  ok    dist/kk/plans/index.html: 29 references
+  ok    dist/kk/projects/index.html: 32 references
+  ok    dist/ru/404.html: 24 references
+  ok    dist/ru/about/index.html: 29 references
+  ok    dist/ru/contact/index.html: 36 references
+  ok    dist/ru/contact/thanks/index.html: 28 references
+  ok    dist/ru/education/index.html: 31 references
+  ok    dist/ru/index.html: 40 references
+  ok    dist/ru/plans/index.html: 29 references
+  ok    dist/ru/projects/index.html: 32 references
+  ok    dist/site.webmanifest: icon /assets/img/icons/icon-192.png
+  ok    dist/site.webmanifest: icon /assets/img/icons/icon-512.png
+  ok    dist/assets/css/site.css: 19 distinct url(...) values
+
+2. AC-31: sitemap.xml, robots.txt, favicon and share image, noindex
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/about/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/about/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/about/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/education/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/education/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/education/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/projects/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/projects/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/projects/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/plans/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/plans/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/plans/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/kk/contact/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ru/contact/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/en/contact/ with alternates en, ru, kk, x-default
+  ok    dist/sitemap.xml: https://yergali-ussibaliyev.great-site.net/ (the language chooser) is listed and exists
+  ok    dist/sitemap.xml: all 18 indexed pages exist in dist/ (19 addresses listed)
+  ok    dist/robots.txt: "Sitemap: https://yergali-ussibaliyev.great-site.net/sitemap.xml"
+  ok    dist/en/404.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, noindex (not an indexed page)
+  ok    dist/en/about/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/en/contact/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/en/contact/thanks/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, noindex (not an indexed page)
+  ok    dist/en/education/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/en/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/en/plans/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/en/projects/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-en.png, indexed, no noindex
+  ok    dist/kk/404.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, noindex (not an indexed page)
+  ok    dist/kk/about/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/kk/contact/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/kk/contact/thanks/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, noindex (not an indexed page)
+  ok    dist/kk/education/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/kk/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/kk/plans/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/kk/projects/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-kk.png, indexed, no noindex
+  ok    dist/ru/404.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, noindex (not an indexed page)
+  ok    dist/ru/about/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+  ok    dist/ru/contact/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+  ok    dist/ru/contact/thanks/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, noindex (not an indexed page)
+  ok    dist/ru/education/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+  ok    dist/ru/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+  ok    dist/ru/plans/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+  ok    dist/ru/projects/index.html: favicon /assets/img/icons/favicon-32.png, share image /assets/img/og/og-ru.png, indexed, no noindex
+
+3. AC-15: external links are https:// and on the approved list
+  ok    https://api.web3forms.com/submit  (site.form.action; 3 pages)
+  ok    https://github.com/r415uk3  (site.links.github; 25 pages)
+  ok    https://github.com/r415uk3/Tether  (site.repositories.tether; 3 pages)
+  ok    https://github.com/r415uk3/lost-and-found  (site.repositories.lostAndFound; 6 pages)
+  ok    https://github.com/r415uk3/oop-project  (site.repositories.universitySystem; 6 pages)
+  ok    https://t.me/sleepiswhenidie  (site.links.telegram; 25 pages)
+  ok    https://web3forms.com/privacy  (site.form.privacyUrl; 3 pages)
+  ok    https://www.linkedin.com/in/yergali-ussibaliyev/  (site.links.linkedin; 25 pages)
+
+4. External links: one request each (GET, redirects followed, 10 s time-out)
+  note  not requested, only listed: https://api.web3forms.com/submit (the submit address of the form service)
+  ok    https://github.com/r415uk3: 200
+  ok    https://github.com/r415uk3/Tether: 200
+  ok    https://github.com/r415uk3/lost-and-found: 200
+  ok    https://github.com/r415uk3/oop-project: 200
+  hand  https://t.me/sleepiswhenidie: 200. Cannot be confirmed automatically (Telegram answers 200 for any name); open it by hand once.
+  hand  https://web3forms.com/privacy: 403. Cannot be confirmed automatically (the answer is a Cloudflare browser check (header "cf-mitigated: challenge"), not the page); open it by hand once.
+  hand  https://www.linkedin.com/in/yergali-ussibaliyev/: 999, redirected to https://www.linkedin.com/in/yergali-ussibaliyev. Cannot be confirmed automatically (LinkedIn answers automated clients with 999 or a login page); open it by hand once.
+
+5. NFR-11: no "TODO", "FIXME", "lorem ipsum" or "{{" in a built file
+  ok    36 files (.html, .css, .js, .xml, .txt, .webmanifest): none found
+
+6. NFR-04: published images carry no EXIF, XMP or IPTC metadata
+  ok    dist/assets/img/icons/apple-touch-icon.png: png 180 x 180, no exif, xmp or iptc
+  ok    dist/assets/img/icons/favicon-32.png: png 32 x 32, no exif, xmp or iptc
+  ok    dist/assets/img/icons/icon-192.png: png 192 x 192, no exif, xmp or iptc
+  ok    dist/assets/img/icons/icon-512.png: png 512 x 512, no exif, xmp or iptc
+  ok    dist/assets/img/og/og-en.png: png 1200 x 630, no exif, xmp or iptc
+  ok    dist/assets/img/og/og-kk.png: png 1200 x 630, no exif, xmp or iptc
+  ok    dist/assets/img/og/og-ru.png: png 1200 x 630, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-384.avif: heif 384 x 480, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-384.webp: webp 384 x 480, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-768.avif: heif 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-768.jpg: jpeg 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-768.webp: webp 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-ink-dark.png: png 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-ink.png: png 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-red-dark.png: png 768 x 960, no exif, xmp or iptc
+  ok    dist/assets/img/portrait/portrait-red.png: png 768 x 960, no exif, xmp or iptc
+
+Result: 0 FAIL, 103 ok, 3 to confirm by hand.

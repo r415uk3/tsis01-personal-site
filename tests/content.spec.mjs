@@ -614,14 +614,12 @@ for (const lang of LANGS) {
 
 // AC-33 says "any page", and the language chooser is a page too.
 test('AC-33 the footer of the root page shows the date of the build in a time element', async ({ page, request }) => {
-  // OPEN DECISION of the author (docs/06-testing.md, section 5): the chooser at "/" is a
-  // page without a language and was built without a footer. The criterion says "any
-  // page". Until the author decides (narrow the criterion to the pages of a language, or
-  // give the chooser a footer), the test is skipped and counted as skipped, not as passed.
-  test.skip(true, 'Open decision: the language chooser has no closing sheet and no date');
+  // The author's decision of 2026-12-06: the chooser gets a short closing sheet, so that
+  // the criterion holds for the root page too. Its few words are in the default language.
   const buildDate = await readBuildDate(request);
   await page.goto('/');
   await expectUpdateDate(page, buildDate, 'root');
+  await expect(page.locator('footer')).toContainText(content[site.defaultLanguage].site.updated);
 });
 
 // ---------- AC-42: the closing sheet (structure; the contrast is tested elsewhere) ----------
@@ -662,15 +660,21 @@ for (const lang of LANGS) {
 
 // AC-42 says "any page", and the language chooser is a page too.
 test('AC-42 the root page ends in the closing sheet', async ({ page }) => {
-  // OPEN DECISION of the author (docs/06-testing.md, section 5): the chooser at "/" is a
-  // page without a language and was built without a footer. The criterion says "any
-  // page". Until the author decides (narrow the criterion to the pages of a language, or
-  // give the chooser a footer), the test is skipped and counted as skipped, not as passed.
-  test.skip(true, 'Open decision: the language chooser has no closing sheet and no date');
+  // The author's decision of 2026-12-06: the chooser ends in a short closing sheet: the
+  // four links, the date and the request line, without the two large lines. The contact
+  // link leads to the contact page of the default language.
   await page.goto('/');
-  await expect(page.locator('body > footer.closing')).toHaveCount(1);
-  await expect(page.locator('footer.closing .closing__links a')).toHaveCount(4);
-  await expect(page.locator('footer.closing .closing__back')).toHaveAttribute('aria-hidden', 'true');
+  const closing = page.locator('body > footer.closing');
+  await expect(closing).toHaveCount(1);
+  expect(await page.evaluate(() => document.body.lastElementChild.matches('footer.closing'))).toBe(true);
+  await expect(closing.locator('.closing__links a')).toHaveCount(4);
+  for (const profile of Object.values(site.links)) {
+    await expect(closing.locator(`.closing__links a[href="${profile.url}"]`), profile.name).toHaveCount(1);
+  }
+  await expect(closing.locator(`.closing__links a[href="${url(site.defaultLanguage, PAGES[5])}"]`)).toHaveCount(1);
+  await expect(closing.locator('time[datetime]')).toHaveCount(1);
+  await expect(closing.locator('.closing__request')).toHaveText('GET / 200');
+  await expect(closing.locator('.closing__back')).toHaveAttribute('aria-hidden', 'true');
 });
 
 // ---------- NFR-11: no placeholder text ----------

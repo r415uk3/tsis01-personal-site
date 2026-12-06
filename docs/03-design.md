@@ -72,7 +72,7 @@ Source: `docs/diagrams/sitemap.mmd`.
 
 | Address | Page | Main blocks | Requirements |
 |---|---|---|---|
-| `/` | Language chooser | Three links by their own names; a short line in each language | FR-01 |
+| `/` | Language chooser | Three links by their own names; a short line in each language. A skip link and the closing sheet in a short form (four links, date, request line), in the default language | FR-01, FR-11, FR-18, FR-22 |
 | `/<lang>/` | Home | Name, role line, short introduction, portrait, "now", links to the five sections | FR-04 |
 | `/<lang>/about/` | About | Bio, hobbies, achievements, outside class | FR-05 |
 | `/<lang>/education/` | Education | KBTU, the lyceum, six subjects with descriptions | FR-06 |
@@ -110,7 +110,7 @@ layout
 | `layout.html` | every page | The frame above. |
 | `home.html`, `about.html`, `education.html`, `projects.html`, `plans.html`, `not-found.html` | one page each | Lists (subjects, projects, skills) are repeated from arrays in the content file. |
 | `contact.html` | Contact | A static page like the others. The form's target and public key are filled in from `content/site.json` at build time. |
-| `chooser.html` | `/` | Has no language of its own; each link carries its own `lang`. |
+| `chooser.html` | `/` | Has no language of its own; each link carries its own `lang`. The skip link and the short closing sheet use the words of the default language (the author's decision of 2026-12-06, CP-6). |
 
 Semantics: landmarks `header`, `nav`, `main`, `footer`; one `h1` per page; headings in order;
 lists as lists; the subjects and projects as `article` elements; dates in `time` elements.
