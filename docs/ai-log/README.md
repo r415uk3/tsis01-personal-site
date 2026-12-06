@@ -15,6 +15,20 @@ named `NN-<phase>-<topic>.md`, in the order the exchanges happened.
 
 An entry is created with the `/log-exchange` command (`.claude/commands/log-exchange.md`).
 
+## Tool, model and accounts
+
+The report's section on tools and models (`03_AI_Evidence.pdf`, Phase 8) is written from
+this table and from the field "Model" of each entry.
+
+| From | Until | Tool | Model | Account | Entries |
+|---|---|---|---|---|---|
+| 2026-12-04 | 2026-12-06 17:59 (Asia/Almaty), when its usage limit was reached in the middle of Phase 5 | Claude Code | Claude Fable 5.2 (`claude-fable-5-2`) | the author's first Claude account | 01 to 10, and the first session of 11 |
+| 2026-12-06 18:02 | – | Claude Code | Claude Fable 5.2 (`claude-fable-5-2`). In his note about the switch the author left the model as a blank to fill in from `/status`; the name here is the one the tool reports about itself, **to be confirmed by the author with `/status`** | a second Claude account of the author, on an organization plan | the second session of 11, and every later entry |
+
+The switch changed neither the tool nor the model nor the repository; the second session
+started from the repository alone (`AGENTS.md`, `docs/06-testing.md`, `docs/08-launch.md`),
+without the conversation of the first.
+
 ## How prompts are captured
 
 Prompts are not retyped. Claude Code keeps every session as a JSONL file on the author's
@@ -61,7 +75,7 @@ node scripts/redact-transcript.mjs --check docs/ai-log/*.md                     
 
 | Marker | Replaces | Why |
 |---|---|---|
-| `[REDACTED-ACCOUNT-ID]` | the hosting account username | It is also the FTP login, half of a credential. |
+| `[REDACTED-ACCOUNT-ID]` | the hosting account username; in `transcripts/phase-5b.txt` also the two identifiers of the Claude account that one tool output had printed (replaced by hand) | It is also the FTP login, half of a credential. An account identifier is not needed by any reader. |
 | `[REDACTED-EMAIL]` | any email address except GitHub and Anthropic no-reply addresses | The author's addresses are private; the course mailbox belongs to someone else. |
 | `[REDACTED-USER]` | the user name of the development computer in file paths | Not needed, and it can name a person. |
 | `[REDACTED-PATRONYMIC]` | the patronymic after the author's Cyrillic name | Classified private in `docs/02-content-privacy-ethics.md`. |

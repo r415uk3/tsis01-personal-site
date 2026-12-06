@@ -177,7 +177,8 @@ docs/
   07-agentic-review.md, reflection.md   (planned)
   08-launch.md                upload steps and the check of each .htaccess block; known limitations
                               (L-01 to L-03); the deployment record is filled in after the upload
-  ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md
+  ai-log/                     AI exchange log (T7 evidence); see ai-log/README.md (it also records
+                              the tool, the model and the change of account on 2026-12-06)
   evidence/screenshots/       redacted screenshots; originals in evidence/private/ (git-ignored);
                               safari/ holds real-Safari pictures of the glass and the ink (2026-12-06)
   evidence/secret-scan/       gitleaks reports and the public summary; where a finding is

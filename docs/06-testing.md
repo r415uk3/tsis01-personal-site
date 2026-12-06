@@ -6,7 +6,7 @@
 | Version | 0.2: three full runs of the test suite, Lighthouse on mobile and desktop, the decisions of the author on the open points (checkpoint CP-6 in `docs/01-requirements.md`) |
 | Date | 2026-12-06 |
 | Tested build | `npm run build` of commit `0d5e130` (run 3, the last one). Runs 1 and 2 tested earlier builds; section 2 names them |
-| Tool and model | Claude Code, Claude Fable 5.2; five subagents wrote the test files in parallel. From 18:01 the author worked with a second Claude account, same tool and model (AI log entry 11) |
+| Tool and model | Claude Code, Claude Fable 5.2; five subagents wrote the test files in parallel. From 18:02 the author worked with a second Claude account, same tool and model (AI log entry 11) |
 
 The acceptance contract is the list of `AC-xx` in `docs/01-requirements.md`. This document
 says how each of them is tested, what the tests said, and where the raw output is. A test
