@@ -98,4 +98,7 @@ A redaction changes nothing else in the text. Everything outside a marker is ver
 session of entry 13): he drafted the reflection himself and then gave it to Claude Code,
 in a separate session, to correct factual and logical mistakes and typing errors. The
 session of entry 13 compared the statements of the final text with the decision records
-before it was committed (`8493e26`) and changed nothing in it.
+before it was committed (`8493e26`) and changed nothing in it then. Later the same
+evening it removed, at the author's word, two half-sentences about a "hard-to-find
+school": they rested on a finding that Claude Code had made up from a time the author
+had reported (UT-02, withdrawn; `docs/06-testing.md`, 2.5; entry 13, second addendum).

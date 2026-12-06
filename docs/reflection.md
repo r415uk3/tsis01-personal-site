@@ -12,7 +12,7 @@ The architecture also changed. Originally the contact form was going to write to
 
 ## 3. What I verified
 
-I did not accept the AI's output without checking. When the form failed, Claude Code blamed a security check it had met in its headless test browser. I opened the developer tools in my own Chrome and read the real answer of the service. My own browser testing showed that no real message was sent, which 1,940 passing local tests had missed, because no test may send a message. In the user test, a native Kazakh speaker named no correction to the Kazakh text, but a held finger did not move the portrait lens, and my previous school took two to three minutes to find. In the agentic review, I accepted eleven findings, corrected two, and rejected R-10 because the "GET … 404" line is a deliberate signature of the frozen design, not a request log.
+I did not accept the AI's output without checking. When the form failed, Claude Code blamed a security check it had met in its headless test browser. I opened the developer tools in my own Chrome and read the real answer of the service. My own browser testing showed that no real message was sent, which 1,940 passing local tests had missed, because no test may send a message. In the user test, a native Kazakh speaker named no correction to the Kazakh text, but a held finger did not move the portrait lens. In the agentic review, I accepted eleven findings, corrected two, and rejected R-10 because the "GET … 404" line is a deliberate signature of the frozen design, not a request log.
 
 ## 4. Limitations
 
@@ -20,4 +20,4 @@ Some limitations remain. The glass bends the page only in Chromium browsers; Saf
 
 ## 5. Next improvement
 
-If I continued, my first improvement would be to fix what the user test found: the lens on touch screens and the hard-to-find school. A real visitor ran into both, and both are still open. My main lesson is to test on the real host early: the probe that would have caught the Web3Forms block was planned and never run.
+If I continued, my first improvement would be to fix what the user test found: the lens on touch screens. A real visitor ran into it, and it is still open. My main lesson is to test on the real host early: the probe that would have caught the Web3Forms block was planned and never run.

@@ -160,6 +160,18 @@ Recorded as not reported: the minute of the upload, whether the Kazakh and Russi
 letters arrived unchanged, what the notification shows. So of the list above, the first
 two points are now verified; the others stay open.
 
+### Second addendum, about 22:45: a finding that was only the AI's reading
+
+The author asked who had said that his previous school was hard to find. Nobody had.
+He had reported "found at the Education page in ~2-3 minutes while they clicked through
+the website"; Claude Code had made a finding of it (UT-02, "findability"), asked him to
+decide on it, and repeated "hard to find" in two answers as if it were established. The
+wording had also reached two sentences of the reflection. At his word ("do it") UT-02
+was withdrawn in `docs/06-testing.md` and `docs/06-user-test.md` (the row stays, marked
+as withdrawn, because an ID is not reused), and the two half-sentences were taken out of
+`docs/reflection.md`. Nothing else in the reflection was changed. This addendum was
+written after the author's evaluation below.
+
 ## My evaluation
 
 When the form failed on the live site, the agent's first diagnosis was wrong for my browser: it reported what a headless test browser got. I found the root cause myself in Chrome's developer tools. Web3Forms blocks the address ending of my free host. I decided to switch to Formspree, after checking its endpoint with curl. The agent made the change inside my 20-minute time box and recorded its wrong diagnosis in ADR-004 and DEF-12. After the upload I sent one real message per language and received all three.

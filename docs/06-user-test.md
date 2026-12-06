@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.2: the protocol, and section 8: what the author ran with Tester 1 on 2026-12-06. **The ten tasks of this protocol were not run as written; the result cells of sections 3 to 7 are empty** |
+| Version | 0.3 (UT-02 withdrawn): the protocol, and section 8: what the author ran with Tester 1 on 2026-12-06. **The ten tasks of this protocol were not run as written; the result cells of sections 3 to 7 are empty** |
 | Date | 2026-12-06 |
 | Status | A user test was run by the author on 2026-12-06 about 21:35 on the public site, with seven points of his own (section 8; the full record is `docs/06-testing.md`, 2.5). This protocol was written the same evening and was not the script of that session. A cell of sections 3 to 7 is filled in only by the person who watched a test run with these tasks |
 | Requirements | `NFR-02` (usability), `NFR-08` (compatibility), `NFR-10` (language quality); backlog `B-30` (this protocol and its results) and `B-19` (fixes for what it finds); assumption `AS-5` |
@@ -225,6 +225,6 @@ empty cells above as "passed" or as "failed".
 | 7. Anything confusing, broken or slow | Q1 and Q4 | |
 | not run | 1, 7, 8, 9, 10 | The first page as a task, the privacy statement, "page not found", the date, the keyboard alone |
 
-Findings: `DEF-12`, UT-01 and UT-02, with what was done, in `docs/06-testing.md`, 2.5.
-The decisions on UT-01 and UT-02 and the verdict on `NFR-02` are the author's and are
-open there.
+Findings: `DEF-12` and UT-01, with what was done, in `docs/06-testing.md`, 2.5. (UT-02
+was withdrawn there: it was an interpretation by Claude Code, not a finding.) The
+decision on UT-01 and the verdict on `NFR-02` are the author's and are open there.

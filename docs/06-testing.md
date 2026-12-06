@@ -3,7 +3,7 @@
 | Field | Value |
 |---|---|
 | Project | Personal website of Yergali Ussibaliyev, TSIS #01, Software Engineering, KBTU |
-| Version | 0.5: five full runs of the test suite, Lighthouse on mobile (twice) and desktop, the checks on the public address, the user test on the public site (2.5), the change of the form service (DEF-12), the decisions of the author on the open points (checkpoints CP-6 to CP-8 in `docs/01-requirements.md`) |
+| Version | 0.6 (UT-02 withdrawn, 2.5): five full runs of the test suite, Lighthouse on mobile (twice) and desktop, the checks on the public address, the user test on the public site (2.5), the change of the form service (DEF-12), the decisions of the author on the open points (checkpoints CP-6 to CP-8 in `docs/01-requirements.md`) |
 | Date | 2026-12-06 |
 | Tested build | Run 5, the last one: `npm run build` of the commit that carries this version of the document (the form through Formspree; version `b7802c09` in the addresses of its style sheet and scripts; the third upload package). Run 4 tested commit `2477569` (version `5e976645`), the build that was on the public address during the user test of 2.5. The build of run 5 is on the public address since about 22:18 and was checked there (2.2). Runs 1 to 3 tested earlier builds; section 2 names them |
 | Tool and model | Claude Code, Claude Fable 5.2; five subagents wrote the test files in parallel. From 18:02 the author worked with a second Claude account, same tool and model (AI log entry 11) |
@@ -228,7 +228,7 @@ cool and the animations are so fluid".
 |---|---|---|---|---|
 | `DEF-12` | 6, 7 | A real message from the form was not sent. | A defect of the site on its real host (section 4). | The form service was replaced the same evening. About 22:18 the author sent one real message per language through the new form and received all three (N-02). Tester 1 did not try the new form. |
 | UT-01 | 5 | On the portrait, holding a finger on the picture does not move the lens; it moves only while the page scrolls. | **As built, and decided in the frozen design:** on a touch screen the lens follows the scrolling, and a finger is left out on purpose, because a finger on the portrait is there to scroll the page (`src/js/portrait.js`, part 3; with a mouse or a pen the lens follows the pointer). So the site did what it was built to do, and the tester expected something else. On which of the two devices it was seen is not recorded. | Nothing changed (the design is frozen, ADR-003). `TODO(Yergali)`: the decision, either "accept as a limitation" (a row in `docs/08-launch.md`, section 2) or "Iteration 2" (backlog `B-19`). |
-| UT-02 | 2 | The previous school was found, but only after two to three minutes of clicking through the site. | An observation on findability (`NFR-02`), not a fault: the school is on the Education page, where it was found. Whether a hint was given is not recorded. | Nothing changed. `TODO(Yergali)`: the decision, as for UT-01. |
+| UT-02 | 2 | **Withdrawn on 2026-12-06, about 22:45.** The first version of this row called the two to three minutes of point 2 a problem of findability. | **Not a finding.** That was Claude Code's reading of the time, not something the tester or the author said. The report is the row of point 2 above: the school was found on the Education page while the tester clicked through the site; no difficulty was reported. The author pointed the mistake out. | The row is kept, because an ID is not reused. Point 2 counts as done. No decision is open for it. |
 
 **The Kazakh texts (`NFR-10`).** Reported: "checked everything, all good". Tester 1
 read the Kazakh version on the public site and named no correction, so no text was
@@ -237,7 +237,7 @@ changed and the site was not rebuilt for this. The checklist of 84 strings
 string by string. The Russian texts were not part of what was reported (N-05).
 
 **Against `NFR-02`** ("Tester 1 completes every task without help"). Six of the seven
-points ended as intended as reported; the real message of point 6 did not, because of
+points ended as intended as reported (point 2 among them: the school was found); the real message of point 6 did not, because of
 `DEF-12`. Whether any point needed a hint was not reported. `TODO(Yergali)`: "without
 help" yes or no for each point, and the verdict met / not met. It is his to give: he
 watched.
